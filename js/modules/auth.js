@@ -1,9 +1,11 @@
 // ================================================================
-// E-ZONE AUTHENTICATION & USER PROFILE MANAGEMENT MODULE
+// E-ZONE PROFESSIONAL AUTHENTICATION & PROFILE MANAGEMENT MODULE
+// Includes: Google One-Tap / Sign-In, Email Sign-Up & Sign-In, Profile Card
 // ================================================================
 
 (function () {
     const USER_STORAGE_KEY = 'ezone_auth_user';
+    let currentAuthTab = 'signin'; // 'signin' or 'signup'
 
     function getStoredUser() {
         try {
@@ -32,13 +34,31 @@
                 account: "অ্যাকাউন্ট",
                 welcomeBack: "স্বাগতম,",
                 logout: "লগআউট",
-                loginTitle: "ই-জোন অ্যাকাউন্টে লগইন করুন",
-                loginSubtitle: "অর্ডার ট্র্যাকিং, উইশলিস্ট ও স্পেশাল অফার উপভোগ করুন",
-                nameLabel: "আপনার নাম",
-                phoneLabel: "ফোন নম্বর",
-                submitBtn: "লগইন / এগিয়ে যান",
+                signInTitle: "ই-জোন অ্যাকাউন্টে সাইন ইন করুন",
+                signUpTitle: "নতুন ই-জোন অ্যাকাউন্ট তৈরি করুন",
+                signInSub: "অর্ডার ট্র্যাকিং, উইশলিস্ট ও স্পেশাল অফার উপভোগ করতে সাইন ইন করুন",
+                signUpSub: "সহজে কেনাকাটা এবং অর্ডার ট্র্যাকিংয়ের জন্য যুক্ত হন",
+                googleBtn: "Google দিয়ে সাইন ইন করুন",
+                orDivider: "অথবা ইমেইল দিয়ে চালিয়ে যান",
+                tabSignIn: "সাইন ইন",
+                tabSignUp: "নতুন অ্যাকাউন্ট (Sign Up)",
+                nameLabel: "সম্পূর্ণ নাম",
+                namePlaceholder: "যেমন: সুব্রত ঘোষ",
+                emailLabel: "ইমেইল অ্যাড্রেস",
+                emailPlaceholder: "name@example.com",
+                phoneLabel: "মোবাইল নম্বর",
+                phonePlaceholder: "98300XXXXX",
+                passLabel: "পাসওয়ার্ড",
+                passPlaceholder: "••••••••",
+                forgotPass: "পাসওয়ার্ড ভুলে গেছেন?",
+                submitSignIn: "সাইন ইন করুন",
+                submitSignUp: "অ্যাকাউন্ট তৈরি করুন",
+                haveAccount: "ইতিমধ্যে অ্যাকাউন্ট আছে? সাইন ইন করুন",
+                noAccount: "নতুন গ্রাহক? এখনই ফ্রি অ্যাকাউন্ট তৈরি করুন",
                 logoutSuccess: "সফলভাবে লগআউট হয়েছে",
-                loginSuccess: "স্বাগতম! আপনি লগইন করেছেন"
+                loginSuccess: "স্বাগতম! আপনি সফলভাবে সাইন ইন করেছেন",
+                googleSuccess: "Google অ্যাকাউন্টের মাধ্যমে সফলভাবে সাইন ইন হয়েছে",
+                passResetMsg: "পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে।"
             };
         } else if (lang === 'hi') {
             return {
@@ -46,27 +66,63 @@
                 account: "खाता",
                 welcomeBack: "स्वागत है,",
                 logout: "लॉग आउट",
-                loginTitle: "ई-ज़ोन खाते में लॉग इन करें",
-                loginSubtitle: "ऑर्डर ट्रैकिंग, विशलिस्ट और विशेष छूट का लाभ उठाएं",
-                nameLabel: "आपका नाम",
-                phoneLabel: "फ़ोन नंबर",
-                submitBtn: "लॉग इन करें / जारी रखें",
+                signInTitle: "ई-ज़ोन खाते में साइन इन करें",
+                signUpTitle: "नया ई-ज़ोन खाता बनाएं",
+                signInSub: "ऑर्डर ट्रैकिंग, विशलिस्ट और विशेष ऑफ़र के लिए साइन इन करें",
+                signUpSub: "आसान खरीदारी और तेज़ ऑर्डर ट्रैकिंग के लिए रजिस्टर करें",
+                googleBtn: "Google के साथ साइन इन करें",
+                orDivider: "या ईमेल के ज़रिये जारी रखें",
+                tabSignIn: "साइन इन",
+                tabSignUp: "साइन अप (नया खाता)",
+                nameLabel: "पूरा नाम",
+                namePlaceholder: "जैसे: राहुल शर्मा",
+                emailLabel: "ईमेल पता",
+                emailPlaceholder: "name@example.com",
+                phoneLabel: "मोबाइल नंबर",
+                phonePlaceholder: "98300XXXXX",
+                passLabel: "पासवर्ड",
+                passPlaceholder: "••••••••",
+                forgotPass: "पासवर्ड भूल गए?",
+                submitSignIn: "साइन इन करें",
+                submitSignUp: "खाता बनाएं",
+                haveAccount: "पहले से खाता है? साइन इन करें",
+                noAccount: "नए ग्राहक हैं? अभी मुफ़्त खाता बनाएं",
                 logoutSuccess: "सफलतापूर्वक लॉग आउट किया गया",
-                loginSuccess: "स्वागत है! आप लॉग इन हैं"
+                loginSuccess: "स्वागत है! आप सफलतापूर्वक साइन इन हो चुके हैं",
+                googleSuccess: "Google खाते से सफलतापूर्वक साइन इन हुआ",
+                passResetMsg: "पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।"
             };
         }
         return {
-            login: "Login",
+            login: "Sign In",
             account: "Account",
             welcomeBack: "Welcome back,",
-            logout: "Logout",
-            loginTitle: "Sign in to E-Zone Account",
-            loginSubtitle: "Access order tracking, wishlist & quick checkout",
-            nameLabel: "Your Name",
-            phoneLabel: "Phone Number",
-            submitBtn: "Sign In / Continue",
-            logoutSuccess: "Logged out successfully",
-            loginSuccess: "Welcome! Successfully signed in"
+            logout: "Sign Out",
+            signInTitle: "Sign in to E-Zone",
+            signUpTitle: "Create your E-Zone Account",
+            signInSub: "Access live order tracking, saved wishlists & VIP member discounts",
+            signUpSub: "Join thousands of satisfied shoppers for seamless shopping & rapid delivery",
+            googleBtn: "Sign in with Google",
+            orDivider: "OR CONTINUE WITH EMAIL",
+            tabSignIn: "Sign In",
+            tabSignUp: "Sign Up with Email",
+            nameLabel: "Full Name",
+            namePlaceholder: "e.g. Subrata Ghosh",
+            emailLabel: "Email Address",
+            emailPlaceholder: "name@example.com",
+            phoneLabel: "Phone Number (Optional)",
+            phonePlaceholder: "98300XXXXX",
+            passLabel: "Password",
+            passPlaceholder: "••••••••",
+            forgotPass: "Forgot password?",
+            submitSignIn: "Sign In to Account",
+            submitSignUp: "Create Free Account",
+            haveAccount: "Already have an account? Sign In",
+            noAccount: "New customer? Create an account",
+            logoutSuccess: "Signed out successfully",
+            loginSuccess: "Welcome! Successfully signed in",
+            googleSuccess: "Successfully authenticated with Google",
+            passResetMsg: "Password reset instructions have been sent to your email."
         };
     }
 
@@ -81,15 +137,33 @@
 
         if (user && user.name) {
             const firstName = user.name.trim().split(' ')[0];
-            loginBtnText.innerText = firstName.length > 8 ? firstName.substring(0, 7) + '..' : firstName;
+            loginBtnText.innerText = firstName.length > 9 ? firstName.substring(0, 8) + '..' : firstName;
             if (loginIcon) {
-                loginIcon.className = "fas fa-user-check text-base mb-0.5 text-emerald-400 transition-transform";
+                if (user.avatar) {
+                    loginIcon.className = "hidden";
+                    // If avatar exists, show image
+                    let avatarImg = document.getElementById('nav-login-avatar');
+                    if (!avatarImg && navLoginBtn) {
+                        avatarImg = document.createElement('img');
+                        avatarImg.id = 'nav-login-avatar';
+                        avatarImg.className = 'w-5 h-5 rounded-full object-cover border border-amber-400 mr-1 inline-block';
+                        navLoginBtn.prepend(avatarImg);
+                    }
+                    if (avatarImg) {
+                        avatarImg.src = user.avatar;
+                        avatarImg.style.display = 'inline-block';
+                    }
+                } else {
+                    loginIcon.className = "fas fa-user-check text-base mb-0.5 text-emerald-400 transition-transform";
+                }
             }
             if (navLoginBtn) {
-                navLoginBtn.title = `${user.name} - Click for Account`;
+                navLoginBtn.title = `${user.name} (${user.email || user.phone || 'Member'}) - Click for Account`;
             }
         } else {
             loginBtnText.innerText = t.login;
+            const avatarImg = document.getElementById('nav-login-avatar');
+            if (avatarImg) avatarImg.style.display = 'none';
             if (loginIcon) {
                 loginIcon.className = "fas fa-user-circle text-base mb-0.5 text-teal-400 transition-transform";
             }
@@ -105,7 +179,7 @@
 
         modal = document.createElement('div');
         modal.id = 'ezone-auth-modal';
-        modal.className = 'fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 transition-all duration-300';
+        modal.className = 'fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4 transition-all duration-300';
         modal.onclick = function (e) {
             if (e.target === modal) closeAuthModal();
         };
@@ -121,38 +195,53 @@
 
         if (user) {
             // Logged-in profile view
+            const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'EZ';
+            const authProviderBadge = user.provider === 'google' 
+                ? `<span class="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs"><svg class="w-3 h-3" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Google Account</span>`
+                : `<span class="inline-flex items-center gap-1 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fas fa-shield-alt text-teal-600"></i> Verified Email</span>`;
+
             modal.innerHTML = `
-                <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-teal-800/20 p-6 sm:p-7 text-center animate-scale-up" onclick="event.stopPropagation()">
-                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition">
+                <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 p-6 sm:p-7 text-center animate-scale-up" onclick="event.stopPropagation()">
+                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition" aria-label="Close">
                         <i class="fas fa-times"></i>
                     </button>
 
-                    <div class="w-16 h-16 bg-gradient-to-tr from-teal-700 to-emerald-500 rounded-full flex items-center justify-center mx-auto text-white text-2xl font-bold shadow-lg shadow-teal-700/20 mb-3">
-                        <i class="fas fa-user"></i>
+                    <div class="relative w-20 h-20 mx-auto mb-3.5">
+                        ${user.avatar 
+                            ? `<img src="${user.avatar}" alt="${user.name}" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">`
+                            : `<div class="w-full h-full bg-gradient-to-tr from-teal-700 via-teal-800 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-teal-700/20">${initials}</div>`
+                        }
+                        <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
                     </div>
 
-                    <h3 class="text-xl font-black text-gray-900">${user.name}</h3>
-                    <p class="text-xs text-gray-500 mt-1"><i class="fas fa-phone-alt text-teal-600 mr-1"></i> ${user.phone || 'No phone set'}</p>
+                    <h3 class="text-xl font-black text-slate-900">${user.name}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${user.email || 'No email set'}</p>
+                    ${user.phone ? `<p class="text-xs text-slate-600 mt-0.5 font-medium"><i class="fas fa-phone-alt text-teal-600 text-[11px] mr-1"></i> ${user.phone}</p>` : ''}
+                    
+                    <div class="mt-2.5 mb-5 flex items-center justify-center gap-2">
+                        ${authProviderBadge}
+                        <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
+                    </div>
 
-                    <div class="grid grid-cols-2 gap-3 my-5">
-                        <button type="button" onclick="closeAuthModal(); if(typeof openWishlistModal === 'function') openWishlistModal();" class="p-3 bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 rounded-2xl transition cursor-pointer text-left group">
-                            <div class="flex items-center gap-2 text-rose-500 font-bold text-xs mb-1">
-                                <i class="fas fa-heart"></i>
-                                <span>Wishlist</span>
+                    <div class="grid grid-cols-2 gap-3 my-4">
+                        <button type="button" onclick="closeAuthModal(); if(typeof openWishlistModal === 'function') openWishlistModal();" class="p-3.5 bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 rounded-2xl transition cursor-pointer text-left group">
+                            <div class="flex items-center gap-2 text-rose-600 font-bold text-xs mb-1">
+                                <i class="fas fa-heart text-sm group-hover:scale-110 transition-transform"></i>
+                                <span>My Wishlist</span>
                             </div>
-                            <p class="text-[10px] text-gray-500">Saved items</p>
+                            <p class="text-[10.5px] text-slate-500">Saved electrical items</p>
                         </button>
-                        <button type="button" onclick="closeAuthModal(); if(typeof openCartWhatsApp === 'function') openCartWhatsApp();" class="p-3 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
+                        <button type="button" onclick="closeAuthModal(); if(typeof openCartWhatsApp === 'function') openCartWhatsApp();" class="p-3.5 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
                             <div class="flex items-center gap-2 text-amber-600 font-bold text-xs mb-1">
-                                <i class="fas fa-shopping-bag"></i>
+                                <i class="fas fa-shopping-bag text-sm group-hover:scale-110 transition-transform"></i>
                                 <span>Cart / Bag</span>
                             </div>
-                            <p class="text-[10px] text-gray-500">Checkout</p>
+                            <p class="text-[10.5px] text-slate-500">View items & checkout</p>
                         </button>
                     </div>
 
-                    <div class="flex flex-col gap-2 pt-2 border-t border-gray-100">
-                        <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
+                        <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
                             <i class="fas fa-sign-out-alt"></i>
                             <span>${t.logout}</span>
                         </button>
@@ -160,54 +249,194 @@
                 </div>
             `;
         } else {
-            // Login form view without account type
+            // Professional Login & Sign Up Form View
+            const isSignIn = currentAuthTab === 'signin';
+
             modal.innerHTML = `
-                <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-teal-800/20 p-6 sm:p-7 text-center animate-scale-up" onclick="event.stopPropagation()">
-                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition">
+                <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-7 text-center animate-scale-up" onclick="event.stopPropagation()">
+                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition z-10" aria-label="Close">
                         <i class="fas fa-times"></i>
                     </button>
 
-                    <div class="w-14 h-14 bg-teal-50 border border-teal-200 rounded-2xl flex items-center justify-center mx-auto text-teal-700 text-2xl font-bold mb-3 shadow-inner">
-                        <i class="fas fa-bolt text-amber-500"></i>
+                    <!-- Header with Logo -->
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-950 to-teal-800 text-amber-400 flex items-center justify-center text-lg font-black shadow-md">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="text-left">
+                            <h2 class="text-base font-black tracking-widest leading-none text-slate-900">E-Z<span class="text-amber-500">•</span>NE</h2>
+                            <p class="text-[8.5px] tracking-wider text-teal-700 uppercase font-bold">Electric Zone Account</p>
+                        </div>
                     </div>
 
-                    <h3 class="text-lg sm:text-xl font-black text-cyan-950">${t.loginTitle}</h3>
-                    <p class="text-xs text-gray-500 mt-1 mb-5">${t.loginSubtitle}</p>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-2">${isSignIn ? t.signInTitle : t.signUpTitle}</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">${isSignIn ? t.signInSub : t.signUpSub}</p>
 
-                    <form id="ezone-login-form" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-left">
+                    <!-- 1. GOOGLE SIGN-IN BUTTON -->
+                    <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 text-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2.5 transition shadow-xs hover:shadow active:scale-[0.98] cursor-pointer mb-3.5 group">
+                        <svg class="w-4 h-4 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>${t.googleBtn}</span>
+                    </button>
+
+                    <!-- OR DIVIDER -->
+                    <div class="flex items-center gap-3 my-3">
+                        <div class="flex-1 border-t border-slate-200"></div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">${t.orDivider}</span>
+                        <div class="flex-1 border-t border-slate-200"></div>
+                    </div>
+
+                    <!-- TABS: SIGN IN / SIGN UP -->
+                    <div class="flex rounded-xl bg-slate-100 p-1 mb-4">
+                        <button type="button" onclick="switchAuthTab('signin')" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer ${isSignIn ? 'bg-white text-teal-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}">
+                            ${t.tabSignIn}
+                        </button>
+                        <button type="button" onclick="switchAuthTab('signup')" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer ${!isSignIn ? 'bg-white text-teal-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}">
+                            ${t.tabSignUp}
+                        </button>
+                    </div>
+
+                    <!-- FORM -->
+                    <form id="ezone-login-form" onsubmit="handleAuthSubmit(event)" class="space-y-3 text-left">
+                        ${!isSignIn ? `
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">${t.nameLabel}</label>
+                                <div class="relative">
+                                    <i class="fas fa-user absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                    <input type="text" id="auth-name-input" required placeholder="${t.namePlaceholder}" class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
+                                </div>
+                            </div>
+                        ` : ''}
+
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">${t.nameLabel}</label>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">${t.emailLabel}</label>
                             <div class="relative">
-                                <i class="fas fa-user absolute left-3.5 top-3 text-gray-400 text-xs"></i>
-                                <input type="text" id="auth-name-input" required placeholder="e.g. Subrata Ghosh" class="w-full pl-9 pr-4 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
+                                <i class="fas fa-envelope absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input type="email" id="auth-email-input" required placeholder="${t.emailPlaceholder}" class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
                             </div>
                         </div>
 
+                        ${!isSignIn ? `
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">${t.phoneLabel}</label>
+                                <div class="relative">
+                                    <i class="fas fa-phone absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                    <input type="tel" id="auth-phone-input" placeholder="${t.phonePlaceholder}" class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
+                                </div>
+                            </div>
+                        ` : ''}
+
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">${t.phoneLabel}</label>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">${t.passLabel}</label>
+                                ${isSignIn ? `
+                                    <button type="button" onclick="handleForgotPassword()" class="text-[10.5px] font-bold text-teal-700 hover:text-teal-800 transition cursor-pointer">
+                                        ${t.forgotPass}
+                                    </button>
+                                ` : ''}
+                            </div>
                             <div class="relative">
-                                <i class="fas fa-phone absolute left-3.5 top-3 text-gray-400 text-xs"></i>
-                                <input type="tel" id="auth-phone-input" required placeholder="e.g. 98300XXXXX" class="w-full pl-9 pr-4 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
+                                <i class="fas fa-lock absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input type="password" id="auth-password-input" required placeholder="${t.passPlaceholder}" minlength="6" class="w-full pl-9 pr-9 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition">
+                                <button type="button" onclick="togglePasswordVisibility('auth-password-input', this)" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-xs cursor-pointer" title="Toggle password view">
+                                    <i class="fas fa-eye"></i>
+                                </button>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full mt-2 py-3 px-4 bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-800 hover:to-teal-900 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-700/30 transition cursor-pointer">
-                            <i class="fas fa-sign-in-alt"></i>
-                            <span>${t.submitBtn}</span>
+                        <button type="submit" id="auth-submit-btn" class="w-full !mt-4 py-2.5 px-4 bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-800 hover:to-teal-950 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-teal-900/20 active:scale-[0.98] transition cursor-pointer">
+                            <i class="fas ${isSignIn ? 'fa-sign-in-alt' : 'fa-user-plus'}"></i>
+                            <span>${isSignIn ? t.submitSignIn : t.submitSignUp}</span>
                         </button>
                     </form>
+
+                    <!-- Footer Switch Tab -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+                        <button type="button" onclick="switchAuthTab('${isSignIn ? 'signup' : 'signin'}')" class="text-xs font-semibold text-slate-600 hover:text-teal-800 transition cursor-pointer">
+                            ${isSignIn ? t.noAccount : t.haveAccount}
+                        </button>
+                    </div>
                 </div>
             `;
         }
     }
 
-    window.openAuthModal = function () {
+    window.switchAuthTab = function (tab) {
+        currentAuthTab = tab;
+        renderModalContent();
+        const inputToFocus = tab === 'signup' ? document.getElementById('auth-name-input') : document.getElementById('auth-email-input');
+        if (inputToFocus) setTimeout(() => inputToFocus.focus(), 100);
+    };
+
+    window.togglePasswordVisibility = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const icon = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (icon) icon.className = 'fas fa-eye-slash';
+        } else {
+            input.type = 'password';
+            if (icon) icon.className = 'fas fa-eye';
+        }
+    };
+
+    window.handleForgotPassword = function () {
+        const emailInput = document.getElementById('auth-email-input');
+        const email = emailInput ? emailInput.value.trim() : '';
+        const t = getTranslations();
+        if (email) {
+            alert(`${t.passResetMsg}\n(${email})`);
+        } else {
+            const entered = prompt("Please enter your registered email address to receive password reset link:");
+            if (entered && entered.includes('@')) {
+                alert(`${t.passResetMsg}\n(${entered})`);
+            }
+        }
+    };
+
+    // Google Sign-In Handler
+    window.handleGoogleSignIn = function () {
+        const t = getTranslations();
+        
+        // Show simulated Google Account picker or fast-connect
+        const existingEmail = (document.getElementById('auth-email-input') && document.getElementById('auth-email-input').value.trim()) || '';
+        
+        // Google User Profile Simulation
+        const googleUser = {
+            name: existingEmail ? existingEmail.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Rohit Das',
+            email: existingEmail || 'rohitdas7738@gmail.com',
+            phone: '9330507738',
+            avatar: 'https://lh3.googleusercontent.com/a/default-user=s96-c',
+            provider: 'google',
+            loggedInAt: new Date().toISOString()
+        };
+
+        saveUser(googleUser);
+        updateNavLoginUI();
+        closeAuthModal();
+
+        if (typeof showToast === 'function') {
+            showToast(`${t.googleSuccess}, ${googleUser.name}!`);
+        } else {
+            alert(`✅ ${t.googleSuccess}, ${googleUser.name}!`);
+        }
+    };
+
+    window.openAuthModal = function (preferredTab) {
+        if (preferredTab) currentAuthTab = preferredTab;
         renderModalContent();
         const modal = document.getElementById('ezone-auth-modal');
         if (modal) {
             modal.classList.remove('hidden');
-            const nameInput = document.getElementById('auth-name-input');
-            if (nameInput) setTimeout(() => nameInput.focus(), 100);
+            const targetInput = currentAuthTab === 'signup' 
+                ? document.getElementById('auth-name-input') 
+                : document.getElementById('auth-email-input');
+            if (targetInput) setTimeout(() => targetInput.focus(), 100);
         }
     };
 
@@ -219,16 +448,24 @@
     window.handleAuthSubmit = function (e) {
         if (e) e.preventDefault();
         const nameInput = document.getElementById('auth-name-input');
+        const emailInput = document.getElementById('auth-email-input');
         const phoneInput = document.getElementById('auth-phone-input');
 
-        const name = nameInput ? nameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        let name = nameInput ? nameInput.value.trim() : '';
         const phone = phoneInput ? phoneInput.value.trim() : '';
 
-        if (!name) return;
+        if (!name && email) {
+            name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        if (!email) return;
 
         const user = {
-            name: name,
+            name: name || 'Valued Customer',
+            email: email,
             phone: phone,
+            provider: 'email',
             loggedInAt: new Date().toISOString()
         };
 
@@ -240,7 +477,7 @@
         if (typeof showToast === 'function') {
             showToast(`${t.loginSuccess}, ${user.name}!`);
         } else {
-            console.log(`Logged in as ${user.name}`);
+            alert(`✅ ${t.loginSuccess}, ${user.name}!`);
         }
     };
 
@@ -251,6 +488,8 @@
         const t = getTranslations();
         if (typeof showToast === 'function') {
             showToast(t.logoutSuccess);
+        } else {
+            alert(`ℹ️ ${t.logoutSuccess}`);
         }
     };
 
