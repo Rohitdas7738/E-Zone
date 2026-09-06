@@ -1830,8 +1830,8 @@ function firstProductButton(kind) {
   const grid = document.getElementById('products-grid-container');
   if (!grid) return null;
   const buttons = [...grid.querySelectorAll('button')];
-  if (kind === 'variant') return buttons.find(b => /SELECT & ADD TO BAG/i.test(b.textContent)) || buttons.find(b => /ADD TO BAG/i.test(b.textContent));
-  return buttons.find(b => /ADD TO BAG/i.test(b.textContent));
+  if (kind === 'variant') return buttons.find(b => /ADD TO CART/i.test(b.textContent)) || buttons.find(b => /ADD TO BAG/i.test(b.textContent)) || buttons.find(b => /BUY NOW/i.test(b.textContent));
+  return buttons.find(b => /ADD TO CART/i.test(b.textContent)) || buttons.find(b => /ADD TO BAG/i.test(b.textContent));
 }
 
 function findTarget(sel) {

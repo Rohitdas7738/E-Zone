@@ -1684,11 +1684,11 @@ footer p{line-height:1.7}
             }
         }
 
-        function handleCardClickForVariants(id, event) {
+        function handleCardClickForVariants(id, event, isBuyNow) {
             const p = products.find(item => item.id === id);
             if(!p) return;
             
-            selectedSubItemData = { id, p };
+            selectedSubItemData = { id, p, isBuyNow: !!isBuyNow };
             const titleEl = document.getElementById('modal-subitem-title');
             const listEl = document.getElementById('customer-variants-list');
             
@@ -1709,21 +1709,32 @@ footer p{line-height:1.7}
                 else keys = ["Standard"];
             }
 
+            const actionText = isBuyNow ? 'Buy Now' : 'Add to Cart';
+            const actionIcon = isBuyNow ? 'fa-bolt' : 'fa-cart-plus';
+            const btnBg = isBuyNow ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-black' : 'bg-teal-700 hover:bg-teal-800 text-white font-bold';
+
             keys.forEach(k => {
                 let price = variantsMap[k] !== undefined ? variantsMap[k] : p.price;
+                let isUnknown = (price === '??' || isNaN(Number(price)));
+                let priceDisplay = isUnknown ? '??' : `₹${price}/-`;
                 let btn = document.createElement('div');
                 btn.className = "flex justify-between items-center bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-600 p-2.5 rounded-lg cursor-pointer transition shadow-sm";
                 btn.innerHTML = `
                     <span class="font-bold text-xs text-cyan-950">${k}</span>
                     <div class="flex items-center gap-3">
-                        <span class="font-black text-xs text-amber-600">₹${price}/-</span>
-                        <span class="bg-teal-700 text-white text-[10px] font-bold px-2.5 py-1 rounded shadow">Add to Cart <i class="fas fa-cart-plus ml-0.5"></i></span>
+                        <span class="font-black text-xs text-amber-600">${priceDisplay}</span>
+                        <span class="${btnBg} text-[10px] px-2.5 py-1 rounded shadow flex items-center gap-1">${actionText} <i class="fas ${actionIcon} ml-0.5"></i></span>
                     </div>
                 `;
                 btn.onclick = (e) => {
                     e.stopPropagation();
                     addToCartWithVariant(id, k, price, event);
                     closeSubItemModal();
+                    if (isBuyNow) {
+                        setTimeout(() => {
+                            openCartWhatsApp();
+                        }, 200);
+                    }
                 };
                 listEl.appendChild(btn);
             });
@@ -1734,6 +1745,13 @@ footer p{line-height:1.7}
         function closeSubItemModal() {
             document.getElementById('subitem-modal').classList.add('hidden');
             selectedSubItemData = null;
+        }
+
+        function buyNow(id, event) {
+            addToCart(id, event);
+            setTimeout(() => {
+                openCartWhatsApp();
+            }, 200);
         }
 
         function addToCart(id, event) {
@@ -4537,9 +4555,14 @@ footer p{line-height:1.7}
                                     </div>
                                 </div>
                             </div>
-                            <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event)` : `addToCart('${p.id}', event)`}" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2 px-2 rounded-md flex items-center justify-center gap-1.5 transition shadow-sm cursor-pointer mb-1.5">
-                                <i class="fas fa-cart-plus"></i> ${hasSubVariants ? 'SELECT & ADD TO BAG' : 'ADD TO BAG'}
-                            </button>
+                            <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, false)` : `addToCart('${p.id}', event)`}" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer active:scale-95" title="Add to Cart">
+                                    <i class="fas fa-cart-plus text-xs"></i> <span>ADD TO CART</span>
+                                </button>
+                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, true)` : `buyNow('${p.id}', event)`}" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-black py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer shadow-amber-500/20 active:scale-95" title="Buy Now & Checkout">
+                                    <i class="fas fa-bolt text-xs"></i> <span>BUY NOW</span>
+                                </button>
+                            </div>
                             <button type="button" onclick="event.stopPropagation(); openRoxProduct('${p.id}')" class="rox-product-btn" title="Ask ROX about this product">
                                 <i class="fas fa-robot"></i> ${roxUiText[currentLang === 'bn' ? 'bn' : (currentLang === 'hi' ? 'hi' : 'en')].ask}
                             </button>

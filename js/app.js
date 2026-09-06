@@ -260,9 +260,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event)` : `addToCart('${p.id}', event)`}" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2 px-2 rounded-md flex items-center justify-center gap-1.5 transition shadow-sm cursor-pointer mb-1.5">
-                                <i class="fas fa-cart-plus"></i> ${hasSubVariants ? 'SELECT & ADD TO BAG' : 'ADD TO BAG'}
-                            </button>
+                            <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, false)` : `addToCart('${p.id}', event)`}" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer active:scale-95" title="Add to Cart">
+                                    <i class="fas fa-cart-plus text-xs"></i> <span>ADD TO CART</span>
+                                </button>
+                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, true)` : `buyNow('${p.id}', event)`}" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-black py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer shadow-amber-500/20 active:scale-95" title="Buy Now & Checkout">
+                                    <i class="fas fa-bolt text-xs"></i> <span>BUY NOW</span>
+                                </button>
+                            </div>
                             <div class="grid grid-cols-2 gap-1.5 mb-1.5">
                                 <button type="button" onclick="event.stopPropagation(); openRoxProduct('${p.id}')" class="rox-product-btn !mt-0 !w-full" title="Ask ROX about this product">
                                     <i class="fas fa-robot"></i> ${(window.roxUiText && window.roxUiText[activeLang]) ? window.roxUiText[activeLang].ask : 'ROX AI'}

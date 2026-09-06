@@ -213,12 +213,15 @@
                     <div class="space-y-2.5 pt-2">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" onclick="addProductToBag()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer">
-                                <i class="fas fa-cart-plus text-base"></i> ADD TO BAG
+                                <i class="fas fa-cart-plus text-base"></i> ADD TO CART
                             </button>
-                            <a id="detail-wa-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition">
-                                <i class="fab fa-whatsapp text-lg"></i> ORDER ON WHATSAPP
-                            </a>
+                            <button type="button" onclick="buyProductNow()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer shadow-amber-500/25">
+                                <i class="fas fa-bolt text-base"></i> BUY NOW
+                            </button>
                         </div>
+                        <a id="detail-wa-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition">
+                            <i class="fab fa-whatsapp text-lg"></i> ORDER ON WHATSAPP
+                        </a>
                         <div class="grid grid-cols-2 gap-2.5">
                             <button type="button" onclick="shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="w-full bg-teal-50/80 hover:bg-teal-100 border border-teal-200 text-teal-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer shadow-sm active:scale-95">
                                 <i class="fas fa-share-alt text-teal-700 text-sm"></i> <span>Share Product</span>
@@ -582,7 +585,7 @@
             }
         }
 
-        function addProductToBag() {
+        function addProductToBag(silent = false) {
             if (!currentProduct) return;
             const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
             
@@ -599,7 +602,20 @@
             }
 
             // Visual Notification
-            alert(`✅ Added ${currentQuantity}x "${currentProduct.name}" to your shopping bag!`);
+            if (!silent) {
+                alert(`✅ Added ${currentQuantity}x "${currentProduct.name}" to your cart!`);
+            }
+        }
+
+        function buyProductNow() {
+            addProductToBag(true);
+            setTimeout(() => {
+                if (typeof openCartWhatsApp === 'function') {
+                    openCartWhatsApp();
+                } else {
+                    window.location.href = 'index.html#cart';
+                }
+            }, 150);
         }
 
         function setupRoxProductAssistant() {

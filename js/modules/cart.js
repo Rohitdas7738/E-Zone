@@ -37,11 +37,11 @@
             }
         }
 
-        function handleCardClickForVariants(id, event) {
+        function handleCardClickForVariants(id, event, isBuyNow) {
             const p = products.find(item => item.id === id);
             if(!p) return;
             
-            selectedSubItemData = { id, p };
+            selectedSubItemData = { id, p, isBuyNow: !!isBuyNow };
             const titleEl = document.getElementById('modal-subitem-title');
             const listEl = document.getElementById('customer-variants-list');
             
@@ -62,6 +62,10 @@
                 else keys = ["Standard"];
             }
 
+            const actionText = isBuyNow ? 'Buy Now' : 'Add to Cart';
+            const actionIcon = isBuyNow ? 'fa-bolt' : 'fa-cart-plus';
+            const btnBg = isBuyNow ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-black' : 'bg-teal-700 hover:bg-teal-800 text-white font-bold';
+
             keys.forEach(k => {
                 let price = variantsMap[k] !== undefined ? variantsMap[k] : p.price;
                 let isUnknown = (price === '??' || isNaN(Number(price)));
@@ -72,13 +76,18 @@
                     <span class="font-bold text-xs text-cyan-950">${k}</span>
                     <div class="flex items-center gap-3">
                         <span class="font-black text-xs text-amber-600">${priceDisplay}</span>
-                        <span class="bg-teal-700 text-white text-[10px] font-bold px-2.5 py-1 rounded shadow">Add to Cart <i class="fas fa-cart-plus ml-0.5"></i></span>
+                        <span class="${btnBg} text-[10px] px-2.5 py-1 rounded shadow flex items-center gap-1">${actionText} <i class="fas ${actionIcon} ml-0.5"></i></span>
                     </div>
                 `;
                 btn.onclick = (e) => {
                     e.stopPropagation();
                     addToCartWithVariant(id, k, price, event);
                     closeSubItemModal();
+                    if (isBuyNow) {
+                        setTimeout(() => {
+                            openCartWhatsApp();
+                        }, 200);
+                    }
                 };
                 listEl.appendChild(btn);
             });
@@ -89,6 +98,13 @@
         function closeSubItemModal() {
             document.getElementById('subitem-modal').classList.add('hidden');
             selectedSubItemData = null;
+        }
+
+        function buyNow(id, event) {
+            addToCart(id, event);
+            setTimeout(() => {
+                openCartWhatsApp();
+            }, 200);
         }
 
         function addToCart(id, event) {
@@ -379,6 +395,7 @@
             window.toggleSubSectionInputs = toggleSubSectionInputs;
             window.handleCardClickForVariants = handleCardClickForVariants;
             window.addToCart = addToCart;
+            window.buyNow = buyNow;
             window.updateCartCount = updateCartCount;
             window.openCartWhatsApp = openCartWhatsApp;
             window.closeCartSummary = closeCartSummary;
