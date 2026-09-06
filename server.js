@@ -42,6 +42,21 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  // Dedicated download endpoint for Aroma Plus New Products PDF
+  if (reqUrl === '/download-aroma-pdf' || reqUrl === '/aroma-pdf') {
+    const pdfFile = path.join(BASE_DIR, 'Aroma_Plus_New_Products_Catalogue.pdf');
+    if (fs.existsSync(pdfFile)) {
+      const stat = fs.statSync(pdfFile);
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': 'attachment; filename="Aroma_Plus_New_Products_Catalogue.pdf"',
+        'Content-Length': stat.size
+      });
+      const readStream = fs.createReadStream(pdfFile);
+      return readStream.pipe(res);
+    }
+  }
+
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
   }

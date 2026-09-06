@@ -394,7 +394,7 @@ let html = `<!DOCTYPE html>
   </div>
   <div class="stat-card">
     <div class="label">Price Range</div>
-    <div class="value">₹${Math.min(...products.map(p => p.price))} - ₹${Math.max(...products.map(p => p.price)).toLocaleString('en-IN')}</div>
+    <div class="value">₹${products.map(p => Number(p.price)).filter(n => !isNaN(n) && n > 0).length ? Math.min(...products.map(p => Number(p.price)).filter(n => !isNaN(n) && n > 0)) : 0} - ₹${products.map(p => Number(p.price)).filter(n => !isNaN(n) && n > 0).length ? Math.max(...products.map(p => Number(p.price)).filter(n => !isNaN(n) && n > 0)).toLocaleString('en-IN') : 0}</div>
   </div>
 </div>
 `;
@@ -426,8 +426,14 @@ for (const [catKey, catProducts] of Object.entries(grouped)) {
     let variantsStr = '-';
     if (p.subVariantPrices && typeof p.subVariantPrices === 'object') {
       const vKeys = Object.keys(p.subVariantPrices);
-      variantsStr = vKeys.map(k => `<span class="variant-tag"><b>${k}:</b> ₹${p.subVariantPrices[k]}</span>`).join(' ');
+      variantsStr = vKeys.map(k => {
+        const vp = p.subVariantPrices[k];
+        const vPriceStr = vp === '??' ? '??' : `₹${vp}`;
+        return `<span class="variant-tag"><b>${k}:</b> ${vPriceStr}</span>`;
+      }).join(' ');
     }
+
+    const basePriceStr = p.price === '??' || isNaN(Number(p.price)) ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}`;
 
     html += `
       <tr>
@@ -441,7 +447,7 @@ for (const [catKey, catProducts] of Object.entries(grouped)) {
           <span class="brand-badge">${p.brand || 'Generic'}</span>
         </td>
         <td class="col-variants">${variantsStr}</td>
-        <td class="col-price">₹${p.price.toLocaleString('en-IN')}</td>
+        <td class="col-price">${basePriceStr}</td>
       </tr>
     `;
   });

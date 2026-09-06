@@ -172,13 +172,15 @@
                 }
 
                 const currentQty = p.qty || 1;
-                const totalCost = p.price * currentQty;
-                const waText = encodeURIComponent(`Hi E-ZONE Electric, I want to check availability and place an order:\nID: ${p.id}\nItem: ${displayName}\nBrand: ${p.brand}\nUnit Price: ₹${p.price}/-\nQuantity: ${p.qty || 1} Pcs\nEstimated Total: ₹${totalCost}/-\n\nUPI ID: 9330507738@ybl (ROHIT DAS)`);
+                const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
+                const totalCost = isUnknownPrice ? '??' : (p.price * currentQty);
+                const waPriceText = isUnknownPrice ? 'Unit Price: ??\n' : `Unit Price: ₹${p.price}/-\nEstimated Total: ₹${totalCost}/-\n`;
+                const waText = encodeURIComponent(`Hi E-ZONE Electric, I want to check availability and place an order:\nID: ${p.id}\nItem: ${displayName}\nBrand: ${p.brand}\n${waPriceText}Quantity: ${p.qty || 1} Pcs\n\nUPI ID: 9330507738@ybl (ROHIT DAS)`);
                 const waLink = `https://wa.me/919330507738?text=${waText}`;
 
                 const discountInfo = getDiscountInfo(p);
                 const discountPercent = discountInfo.discountPercent;
-                const originalEstimatePrice = Math.round(discountInfo.mrp * 100) / 100;
+                const originalEstimatePrice = isUnknownPrice ? '??' : Math.round(discountInfo.mrp * 100) / 100;
 
                 let deleteBadgeOrButton = "";
                 if(deleteModeActive) {
@@ -232,7 +234,7 @@
                             <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="product-share-btn absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer text-gray-600 hover:text-teal-700 hover:scale-110" title="Share this Product" aria-label="Share this Product">
                                 <i class="fas fa-share-alt text-xs"></i>
                             </button>
-                            ${discountPercent > 0 ? `<span class="brand-discount-badge absolute bottom-1 right-1 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-1 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
+                            ${(!isUnknownPrice && discountPercent > 0) ? `<span class="brand-discount-badge absolute bottom-1 right-1 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-1 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
                         </div>
                         <div class="p-2.5 space-y-1">
                             <div class="flex justify-between items-center text-[9px] uppercase font-black tracking-wide text-teal-700">
@@ -250,11 +252,11 @@
                             <div class="rounded-lg bg-gradient-to-r from-yellow-50 via-amber-50 to-yellow-50 px-2.5 py-1.5 border border-amber-200">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1">
-                                        <span class="text-xs sm:text-sm font-black text-emerald-800 tracking-tight">₹${Number(p.price).toLocaleString('en-IN')}/-</span>
+                                        <span class="text-xs sm:text-sm font-black text-emerald-800 tracking-tight">${isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`}</span>
                                     </div>
                                     <div class="text-right leading-tight">
-                                        ${discountPercent > 0 ? `<div class="text-[9px] text-gray-400 line-through">MRP ₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</div>` : ''}
-                                        <div class="text-[9px] font-black text-amber-700">${discountPercent > 0 ? `${discountPercent}% OFF` : 'BEST PRICE'}</div>
+                                        ${(!isUnknownPrice && discountPercent > 0) ? `<div class="text-[9px] text-gray-400 line-through">MRP ₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</div>` : ''}
+                                        <div class="text-[9px] font-black text-amber-700">${isUnknownPrice ? 'PRICE ON ENQUIRY' : (discountPercent > 0 ? `${discountPercent}% OFF` : 'BEST PRICE')}</div>
                                     </div>
                                 </div>
                             </div>

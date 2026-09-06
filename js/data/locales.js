@@ -1,6 +1,6 @@
         const locales = {
             en: {
-                "nav-home": "Home", "nav-products": "Products", "nav-services": "Services", "nav-wishlist": "Wishlist", "nav-cart": "Cart",
+                "nav-home": "Home", "nav-products": "Products", "nav-services": "Services", "nav-wishlist": "Wishlist", "nav-cart": "Cart", "nav-login": "Login",
                 "banner-badge": "Premium Showroom", "banner-desc": "Proprietor: Raju Das. Your ultimate retail and wholesale destination for decorative lights, fans, Finolex & Polycab wires, modern modular fittings, electrical accessories, testers, GI boxes, zip ties, needles, and industrial components at unbeatable market rates.",
                 "srv-1": "Fan Repairing (All Varieties)", "srv-2": "Complete Electrical Wiring",
                 "srv-3": "Pritam & Luxury Lights", "srv-4": "Finolex & Polycab Wires",
@@ -18,7 +18,7 @@
                 "feat-delivery-1": "Fast Delivery", "feat-delivery-2": "Available"
             },
             bn: {
-                "nav-home": "হোম", "nav-products": "প্রোডাক্টসমূহ", "nav-services": "সার্ভিস ও সেবা", "nav-wishlist": "উইশলিস্ট", "nav-cart": "কার্ট / ব্যাগ",
+                "nav-home": "হোম", "nav-products": "প্রোডাক্টসমূহ", "nav-services": "সার্ভিস ও সেবা", "nav-wishlist": "উইশলিস্ট", "nav-cart": "কার্ট / ব্যাগ", "nav-login": "লগইন",
                 "banner-badge": "প্রিমিয়াম শোরুম", "banner-desc": "প্রোপ্রাইটর: রাজু দাস। ডেকোরেটিভ লাইটস, ফ্যান, ফিনোলেক্স ও পলিক্যাব তার, ইলেকট্রিক্যাল অ্যাক্সেসরিজ, টেস্টার, জিআই বক্স, জিপ টাই, নিডেলস, মডিউলার ফিটিংস এবং পাইকারি মূল্যে ইলেকট্রিক যন্ত্রাংশের একমাত্র বিশ্বস্ত প্রতিষ্ঠান।",
                 "srv-1": "সব ধরণের পাখা মেরামত", "srv-2": "সম্পূর্ণ ইলেকট্রিক্যাল ওয়্যারিং",
                 "srv-3": "প্রীতম ও লাক্সারি লাইটস", "srv-4": "ফিনোলেক্স ও পলিক্যাব তার",
@@ -36,7 +36,7 @@
                 "feat-delivery-1": "দ্রুত ডেলিভারি", "feat-delivery-2": "উপলব্ধ"
             },
             hi: {
-                "nav-home": "होम", "nav-products": "उत्पाद", "nav-services": "सेवाएं", "nav-wishlist": "विशलिस्ट", "nav-cart": "कार्ट / बैग",
+                "nav-home": "होम", "nav-products": "उत्पाद", "nav-services": "सेवाएं", "nav-wishlist": "विशलिस्ट", "nav-cart": "कार्ट / बैग", "nav-login": "लॉग इन",
                 "banner-badge": "प्रीमियम शोरूम", "banner-desc": "मालिक: राजू दास। सजावटी लाइट, पंखे, फिनोलेक्स और पॉलीकैब तार, इलेक्ट्रिकल एक्सेसरीज, टेस्टर, आधुनिक मॉड्यूलर फिटिंग, जीआई बॉक्स, ज़िप टाई, सुई, और औद्योगिक घटकों के लिए आपका अंतिम खुदरा और थोक गंतव्य।",
                 "srv-1": "पंखा मरम्मत (सभी प्रकार)", "srv-2": "पूर्ण इलेक्ट्रिकल वायरिंग",
                 "srv-3": "प्रितम और लक्ज़री लाइट्स", "srv-4": "फिनोलेक्स और पॉलीकैब वायर्स",
@@ -320,10 +320,38 @@
             "Computer Multi-Plug Extension Board": "কম্পিউটার মাল্টি-প্লাগ এক্সটেনশন বোর্ড",
             "Pritam Glow LED Par Light": "প্রীতম গ্লো এলইডি পার লাইট",
             "Pritam Beam LED Street Light": "প্রীতম বিম এলইডি স্ট্রিট লাইট",
-            "Generic Pure Copper Earthing Wire": "বিশুদ্ধ তামা আর্থিং তার"
+            "Generic Pure Copper Earthing Wire": "বিশুদ্ধ তামা আর্থিং তার",
+            "Aroma Plus Artica Core Switches (1M)": "অ্যারোমা প্লাস আর্টিকা কোর সুইচ (১এম)",
+            "Aroma Plus Artica Trak Switches (1M)": "অ্যারোমা প্লাস আর্টিকা ট্র্যাক সুইচ (১এম)",
+            "Aroma Plus Artica Flat Switches (1M)": "অ্যারোমা প্লাস আর্টিকা ফ্ল্যাট সুইচ (১এম)",
+            "Aroma Plus Artica Chrome Switches (1M)": "অ্যারোমা প্লাস আর্টিকা ক্রোম সুইচ (১এম)",
+            "Aroma Plus Artica 10 Amp. Switches (2M)": "অ্যারোমা প্লাস আর্টিকা ১০ অ্যাম্পিয়ার সুইচ (২এম)",
+            "Aroma Plus Artica 20/32 Amp. Switches (2M)": "অ্যারোমা প্লাস আর্টিকা ২০/৩২ অ্যাম্পিয়ার সুইচ (২এম)",
+            "Aroma Plus 6 Amp. Sockets (Modular)": "অ্যারোমা প্লাস ৬ অ্যাম্পিয়ার সকেট (মডিউলার)",
+            "Aroma Plus Power & Multi Sockets (6A / 16A / 25A)": "অ্যারোমা প্লাস পাওয়ার ও মাল্টি সকেট (৬এ/১৬এ/২৫এ)",
+            "Aroma Plus Modular Support Modules & Accessories": "অ্যারোমা প্লাস মডিউলার সাপোর্ট ও অ্যাক্সেসরিজ",
+            "Aroma Plus Modular Fan Regulators & Dimmers (Classic)": "অ্যারোমা প্লাস মডিউলার ফ্যান রেগুলেটর ও ডিমার (ক্লাসিক)",
+            "Aroma Plus Designer Fan Regulators & Dimmers (Red Accent)": "অ্যারোমা প্লাস ডিজাইনার ফ্যান রেগুলেটর (রেড স্ট্রাইপ)",
+            "Aroma Plus Motor Starter & Tiny Tripper MCB (Modular)": "অ্যারোমা প্লাস মোটর স্টার্টার ও টাইনি ট্রিপার এমসিবি",
+            "Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)": "অ্যারোমা প্লাস এনজো মডিউলার কভার প্লেটস (১এম - ১৮এম)",
+            "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)": "অ্যারোমা প্লাস ফ্ল্যাট মডিউলার কভার প্লেটস (১এম - ১৮এম)"
         };
 
         const translationsHi = {
+            "Aroma Plus Artica Core Switches (1M)": "अरोमा प्लस आर्टिका कोर स्विच (1M)",
+            "Aroma Plus Artica Trak Switches (1M)": "अरोमा प्लस आर्टिका ट्रैक स्विच (1M)",
+            "Aroma Plus Artica Flat Switches (1M)": "अरोमा प्लस आर्टिका फ्लैट स्विच (1M)",
+            "Aroma Plus Artica Chrome Switches (1M)": "अरोमा प्लस आर्टिका क्रोम स्विच (1M)",
+            "Aroma Plus Artica 10 Amp. Switches (2M)": "अरोमा प्लस आर्टिका 10 एम्पियर स्विच (2M)",
+            "Aroma Plus Artica 20/32 Amp. Switches (2M)": "अरोमा प्लस आर्टिका 20/32 एम्पियर स्विच (2M)",
+            "Aroma Plus 6 Amp. Sockets (Modular)": "अरोमा प्लस 6 एम्पियर सॉकेट (मॉड्यूलर)",
+            "Aroma Plus Power & Multi Sockets (6A / 16A / 25A)": "अरोमा प्लस पावर और मल्टी सॉकेट (6A/16A/25A)",
+            "Aroma Plus Modular Support Modules & Accessories": "अरोमा प्लस मॉड्यूलर सपोर्ट और एक्सेसरीज",
+            "Aroma Plus Modular Fan Regulators & Dimmers (Classic)": "अरोमा प्लस मॉड्यूलर फैन रेगुलेटर व डिमर (क्लासिक)",
+            "Aroma Plus Designer Fan Regulators & Dimmers (Red Accent)": "अरोमा प्लस डिजाइनर फैन रेगुलेटर (रेड स्ट्राइप)",
+            "Aroma Plus Motor Starter & Tiny Tripper MCB (Modular)": "अरोमा प्लस मोटर स्टार्टर और टिनी ट्रिपर MCB",
+            "Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)": "अरोमा प्लस एंजो मॉड्यूलर कवर प्लेट्स (1M - 18M)",
+            "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)": "अरोमा प्लस फ्लैट मॉड्यूलर कवर प्लेट्स (1M - 18M)",
             "COB Light": "COB लाइट",
             "3D Creative Light": "3D क्रिएटिव लाइट",
             "Modern LED Global Wall Lamp": "मॉडर्न एलईडी ग्लोबल वॉल लैंप",

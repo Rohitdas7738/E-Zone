@@ -93,7 +93,6 @@
         <div class="flex items-center gap-3 sm:gap-5 lg:gap-7 text-xs font-bold uppercase tracking-wider text-gray-300 shrink-0">
             <a href="#" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
             <a href="#categories-section" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
-            <a href="/download-pdf" class="hover:text-amber-400 flex flex-col items-center transition" title="Download Product Price List PDF" download="E-Zone_Products_Price_List.pdf"><i class="fas fa-file-pdf text-base mb-0.5 text-red-400"></i> <span>PDF List</span></a>
             <a href="#services-section" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
             <button type="button" id="nav-wishlist-btn" onclick="openWishlistModal()" class="hover:text-rose-400 text-gray-300 flex flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
                 <div class="relative">
@@ -108,6 +107,10 @@
                     <span id="nav-cart-count" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full border border-black shadow">0</span>
                 </div>
                 <span data-key="nav-cart">Cart</span>
+            </button>
+            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex flex-col items-center text-gray-300 transition cursor-pointer relative group" title="Account / Login" aria-label="Login">
+                <i class="fas fa-user-circle text-base mb-0.5 group-hover:scale-110 text-teal-400 transition-transform" id="nav-login-icon"></i>
+                <span id="nav-login-text" data-key="nav-login">Login</span>
             </button>
         </div>
     </nav>
@@ -625,6 +628,7 @@
     <script src="js/modules/state.js"></script>
 
     <!-- Feature Modules -->
+    <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>
     <script src="js/modules/cart.js"></script>

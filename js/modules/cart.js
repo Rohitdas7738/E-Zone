@@ -64,12 +64,14 @@
 
             keys.forEach(k => {
                 let price = variantsMap[k] !== undefined ? variantsMap[k] : p.price;
+                let isUnknown = (price === '??' || isNaN(Number(price)));
+                let priceDisplay = isUnknown ? '??' : `₹${price}/-`;
                 let btn = document.createElement('div');
                 btn.className = "flex justify-between items-center bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-600 p-2.5 rounded-lg cursor-pointer transition shadow-sm";
                 btn.innerHTML = `
                     <span class="font-bold text-xs text-cyan-950">${k}</span>
                     <div class="flex items-center gap-3">
-                        <span class="font-black text-xs text-amber-600">₹${price}/-</span>
+                        <span class="font-black text-xs text-amber-600">${priceDisplay}</span>
                         <span class="bg-teal-700 text-white text-[10px] font-bold px-2.5 py-1 rounded shadow">Add to Cart <i class="fas fa-cart-plus ml-0.5"></i></span>
                     </div>
                 `;
@@ -329,6 +331,15 @@
         }
 
         function getDiscountInfo(item) {
+            if (item?.price === '??' || (typeof item?.price === 'string' && isNaN(Number(item?.price)))) {
+                return {
+                    discountPercent: 0,
+                    salePrice: 0,
+                    mrp: 0,
+                    savings: 0,
+                    isUnknown: true
+                };
+            }
             const d = Number(item?.discountPercent);
             const discountPercent = Number.isFinite(d) ? Math.min(90, Math.max(0, d)) : 20;
             const salePrice = Math.max(0, Number(item?.price) || 0);

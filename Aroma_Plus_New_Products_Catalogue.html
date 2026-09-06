@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aroma Plus - New Products & Official Catalogue</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+  
+  @page {
+    size: A4 portrait;
+    margin: 10mm 10mm 12mm 10mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 10px;
+    line-height: 1.35;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .banner-actions-bar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #dc2626;
+    color: #ffffff;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    margin-bottom: 14px;
+  }
+
+  .banner-text {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .banner-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-download {
+    background: #ffffff;
+    color: #b91c1c;
+  }
+  .btn-download:hover {
+    background: #fef2f2;
+  }
+
+  .btn-print {
+    background: #991b1b;
+    color: #ffffff;
+  }
+  .btn-print:hover {
+    background: #7f1d1d;
+  }
+
+  .btn-home {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+  }
+  .btn-home:hover {
+    color: #ffffff;
+    background: #0f172a;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  .header {
+    background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid #f59e0b;
+  }
+
+  .header-title h1 {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-title p {
+    font-size: 11px;
+    color: #fecaca;
+    font-weight: 600;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-size: 9.5px;
+    color: #fef2f2;
+    line-height: 1.45;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 7px 10px;
+    border-radius: 6px;
+  }
+
+  .stat-card .label {
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #991b1b;
+  }
+
+  .stat-card .value {
+    font-size: 14px;
+    font-weight: 800;
+    color: #7f1d1d;
+    margin-top: 1px;
+  }
+
+  .category-section {
+    margin-bottom: 14px;
+    page-break-inside: auto;
+  }
+
+  .category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-left: 4px solid #dc2626;
+    padding: 5px 9px;
+    border-radius: 0 5px 5px 0;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+
+  .category-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .category-badge {
+    font-size: 9px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 5px;
+    border-bottom: 1.5px solid #cbd5e1;
+    text-align: left;
+  }
+
+  td {
+    padding: 5px 5px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #fafbfc;
+  }
+
+  .col-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+    width: 55px;
+  }
+
+  .col-img {
+    width: 46px;
+    text-align: center;
+  }
+
+  .prod-thumb {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 1px;
+  }
+
+  .col-product {
+    font-weight: 700;
+    color: #0f172a;
+    width: 190px;
+  }
+
+  .col-spec {
+    font-size: 8.5px;
+    color: #64748b;
+    margin-top: 1px;
+    font-weight: 400;
+  }
+
+  .col-brand {
+    width: 75px;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 8px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #991b1b;
+    white-space: nowrap;
+  }
+
+  .col-variants {
+    font-size: 8.5px;
+  }
+
+  .variant-tag {
+    display: inline-block;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin: 1px 1px;
+    white-space: nowrap;
+  }
+
+  .variant-tag b {
+    color: #0f172a;
+  }
+
+  .col-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #b91c1c;
+    text-align: right;
+    white-space: nowrap;
+    width: 65px;
+    font-size: 10px;
+  }
+
+  .footer-note {
+    margin-top: 14px;
+    padding: 8px 12px;
+    background: #fef2f2;
+    border: 1px dashed #fecaca;
+    border-radius: 6px;
+    font-size: 8px;
+    color: #991b1b;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <div class="banner-actions-bar">
+    <div class="banner-text">
+      ⚡ <strong>Aroma Plus – New Products Official Catalogue</strong> (19 Items Listed)
+    </div>
+    <div class="banner-actions">
+      <a href="/download-aroma-pdf" class="btn btn-download" download="Aroma_Plus_New_Products_Catalogue.pdf">
+        ⬇️ Download Aroma Plus PDF
+      </a>
+      <button onclick="window.print()" class="btn btn-print">
+        🖨️ Print / Save As
+      </button>
+      <a href="/" class="btn btn-home">
+        🏠 Return to Store
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-title">
+    <h1>⚡ AROMA PLUS — ELECTRIC SOLUTION</h1>
+    <p>New Products Inventory & Specifications Catalogue</p>
+  </div>
+  <div class="header-meta">
+    <div><strong>Brand:</strong> Aroma Plus Electric</div>
+    <div><strong>Total Series:</strong> 19 Product Lines</div>
+    <div><strong>Pricing Status:</strong> Official Price On Enquiry (??)</div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="label">Brand Items</div>
+    <div class="value">19 Products</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Categories</div>
+    <div class="value">4 Categories</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Certification</div>
+    <div class="value">ISI Certified</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Price Standard</div>
+    <div class="value">Wholesale Ready (??)</div>
+  </div>
+</div>
+
+  <div class="category-section">
+    <div class="category-header">
+      <div class="category-title">Artica Series Modular Switches, Sockets & Protection</div>
+      <div class="category-badge">12 Product Series</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20px;">#</th>
+          <th style="width: 46px;">Image</th>
+          <th style="width: 55px;">ID</th>
+          <th>Product Name & Specifications</th>
+          <th>Codes / Variants / Options</th>
+          <th style="text-align: right; width: 65px;">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+  
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">1</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-core-1m.webp" alt="Aroma Plus Artica Core Switches (1M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-core-1m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica Core Switches (1M)</div>
+          <div class="col-spec">1M Core modular switches with ISI certification (A1001 - A1007)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A1001: 10 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>A1002: 10 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>A1003: 10 Amp. Bell Push:</b> ??</span> <span class="variant-tag"><b>A1004: 10 Amp. Bell Push With Indicator:</b> ??</span> <span class="variant-tag"><b>A1005: 20 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>A1006: 20 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>A1007: 20 Amp. 1 Way Switch With Indicator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">2</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-trak-1m.webp" alt="Aroma Plus Artica Trak Switches (1M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-trak-1m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica Trak Switches (1M)</div>
+          <div class="col-spec">1M Trak modular sleek switches with ISI certification (T1001 - T1007)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>T1001: 10 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>T1002: 10 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>T1003: 10 Amp. Bell Push:</b> ??</span> <span class="variant-tag"><b>T1004: 10 Amp. Bell Push With Indicator:</b> ??</span> <span class="variant-tag"><b>T1005: 20 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>T1006: 20 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>T1007: 20 Amp. 1 Way Switch With Indicator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">3</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-flat-1m.webp" alt="Aroma Plus Artica Flat Switches (1M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-flat-1m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica Flat Switches (1M)</div>
+          <div class="col-spec">1M Flat smooth surface modular switches (B1001 - B1007)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>B1001: 10 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>B1002: 10 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>B1003: 10 Amp. Bell Push:</b> ??</span> <span class="variant-tag"><b>B1004: 10 Amp. Bell Push With Indicator:</b> ??</span> <span class="variant-tag"><b>B1005: 20 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>B1006: 20 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>B1007: 20 Amp. 1 Way Switch With Indicator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">4</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-chrome-1m.webp" alt="Aroma Plus Artica Chrome Switches (1M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-chrome-1m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica Chrome Switches (1M)</div>
+          <div class="col-spec">1M Chrome line premium designer modular switches (C1001 - C1005)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>C1001: 10 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>C1002: 10 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>C1003: 10 Amp. Bell Push:</b> ??</span> <span class="variant-tag"><b>C1004: 20 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>C1005: 20 Amp. 2 Way Switch:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">5</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-10a-2m.webp" alt="Aroma Plus Artica 10 Amp. Switches (2M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-10a-2m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica 10 Amp. Switches (2M)</div>
+          <div class="col-spec">2M Large size 10 Amp. modular switches (A-1015 - A-1018)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1015: 10 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>A-1016: 10 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>A-1017: 10 Amp. Bell Push:</b> ??</span> <span class="variant-tag"><b>A-1018: 10 A. Bell Push With Indicator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">6</td>
+        <td class="col-img">
+          <img src="product-images/aroma-artica-20-32a-2m.webp" alt="Aroma Plus Artica 20/32 Amp. Switches (2M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-artica-20-32a-2m</td>
+        <td class="col-product">
+          <div>Aroma Plus Artica 20/32 Amp. Switches (2M)</div>
+          <div class="col-spec">2M Heavy load 20 Amp. & 32 Amp. DP modular switches with indicator (A-1019 - A-1022)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1019: 20 Amp. 1 Way Switch:</b> ??</span> <span class="variant-tag"><b>A-1020: 20 Amp. 2 Way Switch:</b> ??</span> <span class="variant-tag"><b>A-1021: 20 Amp. 1 Way Switch With Indicator:</b> ??</span> <span class="variant-tag"><b>A-1022: 32 Amp. D. P. Switch With Indicator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">7</td>
+        <td class="col-img">
+          <img src="product-images/aroma-6a-sockets.webp" alt="Aroma Plus 6 Amp. Sockets (Modular)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-6a-sockets</td>
+        <td class="col-product">
+          <div>Aroma Plus 6 Amp. Sockets (Modular)</div>
+          <div class="col-spec">6 Amp modular 2-pin round, 2-in-1, and 3-pin safety sockets with shutter (A-1023 - A-1026)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1023: 6 Amp. 2 Pin Round Socket:</b> ??</span> <span class="variant-tag"><b>A-1024: 6 Amp. 2 in 1 Socket:</b> ??</span> <span class="variant-tag"><b>A-1025: 6 Amp. 3 Pin Socket:</b> ??</span> <span class="variant-tag"><b>A-1026: 6 Amp. 3 Pin Socket with Shutter:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">8</td>
+        <td class="col-img">
+          <img src="product-images/aroma-multi-power-sockets.webp" alt="Aroma Plus Power & Multi Sockets (6A / 16A / 25A)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-multi-power-sockets</td>
+        <td class="col-product">
+          <div>Aroma Plus Power & Multi Sockets (6A / 16A / 25A)</div>
+          <div class="col-spec">Heavy-duty multi, international & universal shuttered sockets for chargers & high power appliances (A-1027 - A-1030)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1027: 6 Amp. Multi Socket With Shutter:</b> ??</span> <span class="variant-tag"><b>A-1028: 6A./13A. International Socket:</b> ??</span> <span class="variant-tag"><b>A-1029: 6&16A. Uni. Socket With Shutter:</b> ??</span> <span class="variant-tag"><b>A-1030: 25 Amp. Uni. Socket With Shutter:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">9</td>
+        <td class="col-img">
+          <img src="product-images/aroma-support-modules.webp" alt="Aroma Plus Modular Support Modules & Accessories" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-support-modules</td>
+        <td class="col-product">
+          <div>Aroma Plus Modular Support Modules & Accessories</div>
+          <div class="col-spec">Neon indicator, blank plate, TV antenna socket, tel jack, USB charger socket, and 10A kit kat fuse (A-1031 - A-1036)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1031: 6 Amp. Neon Indicator:</b> ??</span> <span class="variant-tag"><b>A-1032: Blank Plate:</b> ??</span> <span class="variant-tag"><b>A-1033: T. V. Antenna Socket:</b> ??</span> <span class="variant-tag"><b>A-1034: 2 Line Tel. Jack With Shutter:</b> ??</span> <span class="variant-tag"><b>A-1035: USB Charger Socket:</b> ??</span> <span class="variant-tag"><b>A-1036: 10 Amp. Kit Kat Fuse:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">10</td>
+        <td class="col-img">
+          <img src="product-images/aroma-fan-regulators-std.webp" alt="Aroma Plus Modular Fan Regulators & Dimmers (Classic)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-fan-regulators-std</td>
+        <td class="col-product">
+          <div>Aroma Plus Modular Fan Regulators & Dimmers (Classic)</div>
+          <div class="col-spec">Smooth rotational mini dimmer, medium dimmer, 4 step & 5 step hum-free fan regulators (A-1037 - A-1040)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1037: Mini Dimmer:</b> ??</span> <span class="variant-tag"><b>A-1038: Medium Dimmer:</b> ??</span> <span class="variant-tag"><b>A-1039: 4 Step Fan Regulator:</b> ??</span> <span class="variant-tag"><b>A-1040: 5 Step Fan Regulator:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">11</td>
+        <td class="col-img">
+          <img src="product-images/aroma-fan-regulators-stripe.webp" alt="Aroma Plus Designer Fan Regulators & Dimmers (Red Accent)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-fan-regulators-stripe</td>
+        <td class="col-product">
+          <div>Aroma Plus Designer Fan Regulators & Dimmers (Red Accent)</div>
+          <div class="col-spec">Red indicator line ergonomic mini dimmer, medium dimmer, 4 step & 5 step fan regulators (A-1041 - A-1044)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1041: Mini Dimmer (Red Accent):</b> ??</span> <span class="variant-tag"><b>A-1042: Medium Dimmer (Red Accent):</b> ??</span> <span class="variant-tag"><b>A-1043: 4 Step Fan Regulator (Red Accent):</b> ??</span> <span class="variant-tag"><b>A-1044: 5 Step Fan Regulator (Red Accent):</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">12</td>
+        <td class="col-img">
+          <img src="product-images/aroma-protection-devices.webp" alt="Aroma Plus Motor Starter & Tiny Tripper MCB (Modular)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-protection-devices</td>
+        <td class="col-product">
+          <div>Aroma Plus Motor Starter & Tiny Tripper MCB (Modular)</div>
+          <div class="col-spec">25A-32A 2M Motor Starter, 6A-32A 1M Single Pole (SP) & 2M Double Pole (DP) Tiny Trippers (A-1045 - A-1047)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1045: 25A. to 32 Amp. Motor Starter 2M:</b> ??</span> <span class="variant-tag"><b>A-1046: 6A. to 32 Amp. S. P. Tiny Tripper 1M:</b> ??</span> <span class="variant-tag"><b>A-1047: 6A. to 32 Amp. D. P. Tiny Tripper 2M:</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="category-section">
+    <div class="category-header">
+      <div class="category-title">Enzo & Flat Modular Cover Plates</div>
+      <div class="category-badge">2 Product Series</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20px;">#</th>
+          <th style="width: 46px;">Image</th>
+          <th style="width: 55px;">ID</th>
+          <th>Product Name & Specifications</th>
+          <th>Codes / Variants / Options</th>
+          <th style="text-align: right; width: 65px;">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+  
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">13</td>
+        <td class="col-img">
+          <img src="product-images/aroma-enzo-plate-main.webp" alt="Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-enzo-modular-plates</td>
+        <td class="col-product">
+          <div>Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)</div>
+          <div class="col-spec">Slim athletic design cover plates with base, white accents & multi-finish options (A-1051 to A-1060)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1051: 1 Module (1M):</b> ??</span> <span class="variant-tag"><b>A-1052: 2 Module (2M):</b> ??</span> <span class="variant-tag"><b>A-1053: 3 Module (3M):</b> ??</span> <span class="variant-tag"><b>A-1054: 4 Module (4M):</b> ??</span> <span class="variant-tag"><b>A-1055: 6 Module (6M):</b> ??</span> <span class="variant-tag"><b>A-1056: 8 Module Horizontal (8M Hz):</b> ??</span> <span class="variant-tag"><b>A-1057: 8 Module Square (8M Sq):</b> ??</span> <span class="variant-tag"><b>A-1058: 12 Module (12M):</b> ??</span> <span class="variant-tag"><b>A-1059: 16 Module (16M):</b> ??</span> <span class="variant-tag"><b>A-1060: 18 Module (18M):</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">14</td>
+        <td class="col-img">
+          <img src="product-images/aroma-flat-plate-main.webp" alt="Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-flat-modular-plates</td>
+        <td class="col-product">
+          <div>Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)</div>
+          <div class="col-spec">Ultra-flat modular cover plates with base available in White, Gold, Red, and Wooden texture finishes (A-1061 to A-1070)</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>A-1061: 1 Module (1M):</b> ??</span> <span class="variant-tag"><b>A-1062: 2 Module (2M):</b> ??</span> <span class="variant-tag"><b>A-1063: 3 Module (3M):</b> ??</span> <span class="variant-tag"><b>A-1064: 4 Module (4M):</b> ??</span> <span class="variant-tag"><b>A-1065: 6 Module (6M):</b> ??</span> <span class="variant-tag"><b>A-1066: 8 Module Horizontal (8M Hz):</b> ??</span> <span class="variant-tag"><b>A-1067: 8 Module Square (8M Sq):</b> ??</span> <span class="variant-tag"><b>A-1068: 12 Module (12M):</b> ??</span> <span class="variant-tag"><b>A-1069: 16 Module (16M):</b> ??</span> <span class="variant-tag"><b>A-1070: 18 Module (18M):</b> ??</span></td>
+        <td class="col-price">??</td>
+      </tr>
+    
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="category-section">
+    <div class="category-header">
+      <div class="category-title">Aroma Plus Fans & Ventilation</div>
+      <div class="category-badge">3 Product Series</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20px;">#</th>
+          <th style="width: 46px;">Image</th>
+          <th style="width: 55px;">ID</th>
+          <th>Product Name & Specifications</th>
+          <th>Codes / Variants / Options</th>
+          <th style="text-align: right; width: 65px;">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+  
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">15</td>
+        <td class="col-img">
+          <img src="product-images/fn-7-1.webp" alt="Battery Backup Rechargeable Table Fan" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">fn-7</td>
+        <td class="col-product">
+          <div>Battery Backup Rechargeable Table Fan</div>
+          <div class="col-spec">Dual power battery utility fan for load shedding emergency</div>
+        </td>
+        <td class="col-variants">-</td>
+        <td class="col-price">₹1,999</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">16</td>
+        <td class="col-img">
+          <img src="product-images/fn-13-1.webp" alt="USB Mini Portable Personal Fan" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">fn-13</td>
+        <td class="col-product">
+          <div>USB Mini Portable Personal Fan</div>
+          <div class="col-spec">Pocket sized office table desktop cooling gadget</div>
+        </td>
+        <td class="col-variants">-</td>
+        <td class="col-price">₹399</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">17</td>
+        <td class="col-img">
+          <img src="product-images/new-prod-cooler-fan-1.webp" alt="Rechargeable Cooler Fan" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">new-prod-cooler-fan</td>
+        <td class="col-product">
+          <div>Rechargeable Cooler Fan</div>
+          <div class="col-spec">Portable rechargeable table cooler fan with battery backup.</div>
+        </td>
+        <td class="col-variants">-</td>
+        <td class="col-price">₹699</td>
+      </tr>
+    
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="category-section">
+    <div class="category-header">
+      <div class="category-title">Electrical Accessories</div>
+      <div class="category-badge">2 Product Series</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20px;">#</th>
+          <th style="width: 46px;">Image</th>
+          <th style="width: 55px;">ID</th>
+          <th>Product Name & Specifications</th>
+          <th>Codes / Variants / Options</th>
+          <th style="text-align: right; width: 65px;">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+  
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">18</td>
+        <td class="col-img">
+          <img src="product-images/aroma-plus-extension-cord-5m.webp" alt="5 Meter Round Extension Cord" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-plus-extension-cord-5m</td>
+        <td class="col-product">
+          <div>5 Meter Round Extension Cord</div>
+          <div class="col-spec">5-meter flexible round shape rotary extension cord reel with multi-plug support.</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>Aroma Plus:</b> ₹139</span> <span class="variant-tag"><b>Pritam:</b> ₹169</span></td>
+        <td class="col-price">₹139</td>
+      </tr>
+    
+      <tr>
+        <td style="color: #94a3b8; font-size: 8px;">19</td>
+        <td class="col-img">
+          <img src="product-images/aroma-plus-computer-extension-board.webp" alt="Computer Multi-Plug Extension Board" class="prod-thumb" onerror="this.style.display='none'">
+        </td>
+        <td class="col-id">aroma-plus-computer-extension-board</td>
+        <td class="col-product">
+          <div>Computer Multi-Plug Extension Board</div>
+          <div class="col-spec">Multi-socket surge protected computer extension board with master switch.</div>
+        </td>
+        <td class="col-variants"><span class="variant-tag"><b>Aroma Plus:</b> ₹249</span> <span class="variant-tag"><b>Pritam:</b> ₹299</span></td>
+        <td class="col-price">₹249</td>
+      </tr>
+    
+      </tbody>
+    </table>
+  </div>
+  
+<div class="footer-note">
+  <strong>Aroma Plus Electric Solutions</strong> • Official Product Specifications & Catalogue. All series engineered for superior durability, sleek aesthetics, and safety. Prices available upon request (??).
+</div>
+
+</body>
+</html>

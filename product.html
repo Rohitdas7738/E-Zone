@@ -38,15 +38,12 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-gray-300">
+        <div class="flex items-center gap-3 sm:gap-4 text-xs font-bold uppercase tracking-wider text-gray-300">
             <a href="index.html" class="hover:text-amber-400 flex items-center gap-1.5 transition">
                 <i class="fas fa-arrow-left text-sm"></i> <span>Back to Store</span>
             </a>
             <a href="index.html#categories-section" class="hover:text-amber-400 flex items-center gap-1.5 transition hidden sm:flex">
                 <i class="fas fa-boxes text-sm"></i> <span>Categories</span>
-            </a>
-            <a href="/download-pdf" class="hover:text-amber-400 flex items-center gap-1.5 transition" title="Download Product Catalogue PDF" download="E-Zone_Products_Price_List.pdf">
-                <i class="fas fa-file-pdf text-red-400 text-sm"></i> <span>PDF List</span>
             </a>
             
             <!-- Language Selector -->
@@ -60,6 +57,12 @@
                     <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold text-xs">Hindi (हिंदी)</button>
                 </div>
             </div>
+
+            <!-- Login Trigger -->
+            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex items-center gap-1.5 text-gray-300 transition cursor-pointer bg-teal-950/80 border border-teal-700 px-3 py-1.5 rounded-lg" title="Account / Login" aria-label="Login">
+                <i class="fas fa-user-circle text-base text-teal-400" id="nav-login-icon"></i>
+                <span id="nav-login-text" data-key="nav-login">Login</span>
+            </button>
 
             <!-- Cart Trigger -->
             <button type="button" onclick="openCartWhatsApp()" class="hover:text-amber-400 flex items-center gap-1.5 text-gray-300 transition cursor-pointer relative bg-teal-900/60 border border-teal-700 px-3 py-1.5 rounded-lg">
@@ -356,6 +359,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/filters.js"></script>
     <script src="js/modules/cart.js"></script>
@@ -499,14 +503,17 @@
                 variantsContainer.classList.remove('hidden');
                 selectedVariantName = keys[0];
                 selectedVariantPrice = variantsMap[keys[0]];
-                document.getElementById('selected-variant-label').innerText = `${selectedVariantName} (₹${selectedVariantPrice})`;
+                const firstPriceDisplay = (selectedVariantPrice === '??' || isNaN(Number(selectedVariantPrice))) ? '??' : `₹${selectedVariantPrice}`;
+                document.getElementById('selected-variant-label').innerText = `${selectedVariantName} (${firstPriceDisplay})`;
 
                 keys.forEach(k => {
                     const price = variantsMap[k];
+                    const isUnknown = (price === '??' || isNaN(Number(price)));
+                    const priceText = isUnknown ? '??' : `₹${price}`;
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${k === selectedVariantName ? 'bg-teal-700 text-white border-teal-800 shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}`;
-                    btn.innerHTML = `<span>${k}</span> <span class="font-black text-[11px] opacity-90">₹${price}</span>`;
+                    btn.innerHTML = `<span>${k}</span> <span class="font-black text-[11px] opacity-90">${priceText}</span>`;
                     btn.onclick = () => { selectVariant(k, price); };
                     grid.appendChild(btn);
                 });
@@ -520,7 +527,8 @@
         function selectVariant(variantName, price) {
             selectedVariantName = variantName;
             selectedVariantPrice = price;
-            document.getElementById('selected-variant-label').innerText = `${variantName} (₹${price})`;
+            const priceText = (price === '??' || isNaN(Number(price))) ? '??' : `₹${price}`;
+            document.getElementById('selected-variant-label').innerText = `${variantName} (${priceText})`;
             
             // Re-render buttons active state
             const grid = document.getElementById('variants-buttons-grid');
@@ -549,17 +557,29 @@
 
         function updateProductPriceDisplay() {
             const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
-            const subtotal = unitPrice * currentQuantity;
-            const fakeMrp = Math.round(unitPrice * 1.22);
+            const isUnknownPrice = (unitPrice === '??' || isNaN(Number(unitPrice)));
+            
+            if (isUnknownPrice) {
+                document.getElementById('product-display-price').innerText = `??`;
+                document.getElementById('product-mrp-price').innerText = `MRP: ??`;
+                document.getElementById('detail-subtotal-price').innerText = `?? (${currentQuantity} pcs)`;
+                
+                const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
+                const waMsg = `Hi E-ZONE Electric, I want to check pricing & availability for:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\nPlease share quote!`;
+                document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
+            } else {
+                const subtotal = unitPrice * currentQuantity;
+                const fakeMrp = Math.round(unitPrice * 1.22);
 
-            document.getElementById('product-display-price').innerText = `₹${unitPrice}/-`;
-            document.getElementById('product-mrp-price').innerText = `MRP: ₹${fakeMrp}`;
-            document.getElementById('detail-subtotal-price').innerText = `₹${subtotal}/- (${currentQuantity} pcs)`;
+                document.getElementById('product-display-price').innerText = `₹${unitPrice}/-`;
+                document.getElementById('product-mrp-price').innerText = `MRP: ₹${fakeMrp}`;
+                document.getElementById('detail-subtotal-price').innerText = `₹${subtotal}/- (${currentQuantity} pcs)`;
 
-            // Update WhatsApp Link
-            const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
-            const waMsg = `Hi E-ZONE Electric, I want to order:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\n- Total Price: ₹${subtotal}/-\nPlease confirm availability!`;
-            document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
+                // Update WhatsApp Link
+                const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
+                const waMsg = `Hi E-ZONE Electric, I want to order:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\n- Total Price: ₹${subtotal}/-\nPlease confirm availability!`;
+                document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
+            }
         }
 
         function addProductToBag() {
