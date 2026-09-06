@@ -1,5 +1,1844 @@
                 const originalProducts = [
     {
+        "id": "aroma-crystal-modular-plates",
+        "name": "Aroma Plus Crystal Series - Luxury Glass Modular Cover Plates (with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 46,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Ultra-Luxury Toughened Glass Modular Cover Plates with heavy base frame. Precision chamfered diamond-cut bevel borders with brushed silver inner bezel.",
+        "features": [
+            "Ultra-Clear Toughened Diamond-Cut Glass",
+            "CRYSTAL Polished Chamfered Bevel Outer Border",
+            "Sleek Brushed Silver Inner Bezel Ring",
+            "Shatterproof & Scratch Resistant Surface",
+            "Compatible with Standard Modular Gang Boxes (1M to 18M)"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Material": "Toughened Crystal Glass & Metallic Inlay",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-crystal-hero-white.webp",
+            "product-images/aroma-crystal-hero-blue.webp",
+            "product-images/aroma-crystal-a1193.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module Crystal Glass Plate": "??",
+            "A 1192: 2 Module Crystal Glass Plate (White Silver)": "??",
+            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": "??",
+            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": "??",
+            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": "??",
+            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": "??",
+            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": "??",
+            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": "??",
+            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": "??",
+            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": "??"
+        },
+        "variantImages": {
+            "A 1191: 1 Module Crystal Glass Plate": "product-images/aroma-crystal-a1191.webp",
+            "A 1192: 2 Module Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-a1192.webp",
+            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1193.webp",
+            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1194.webp",
+            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1195.webp",
+            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1196.webp",
+            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1197.webp",
+            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1198.webp",
+            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-a1199.webp",
+            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-a1200.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-color-plates",
+        "name": "Aroma Plus Crystal Series - Designer Color Glass Cover Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 49,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Designer Glass Plates. Available in White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, and Matt Black Silver.",
+        "features": [
+            "Deep Jewel Glass Reflection & Contrast Silver Bezel",
+            "CRYSTAL High-Gloss Chamfered Finish",
+            "Impervious to Water, Dust, & Scratches",
+            "Includes Heavy Galvanized Base Grid",
+            "Supreme Aesthetic for Master Bedrooms & Living Rooms"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL Designer Colors",
+            "Color Options": "White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, Matt Black Silver",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-crystal-hero-blue.webp",
+            "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "product-images/aroma-crystal-plate-copper-silver.webp"
+        ],
+        "subVariantPrices": {
+            "Crystal Glass Plate: White Silver Glass": "??",
+            "Crystal Glass Plate: Pure Red Silver Glass": "??",
+            "Crystal Glass Plate: Peacock Blue Silver Glass": "??",
+            "Crystal Glass Plate: Copper Silver Glass": "??",
+            "Crystal Glass Plate: Metallic Grey Silver Glass": "??",
+            "Crystal Glass Plate: Matt Black Silver Glass": "??"
+        },
+        "variantImages": {
+            "Crystal Glass Plate: White Silver Glass": "product-images/aroma-crystal-plate-white-silver.webp",
+            "Crystal Glass Plate: Pure Red Silver Glass": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "Crystal Glass Plate: Peacock Blue Silver Glass": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "Crystal Glass Plate: Copper Silver Glass": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "Crystal Glass Plate: Metallic Grey Silver Glass": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "Crystal Glass Plate: Matt Black Silver Glass": "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-pure-red-plate",
+        "name": "Aroma Plus Crystal Series - Pure Red Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 31,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Pure Red Toughened Glass plate with silver inner bezel.",
+        "features": [
+            "Vibrant Pure Red Toughened Glass",
+            "Silver Inner Accent Border",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Pure Red Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-pure-red-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Crystal Glass Plate (Pure Red Silver)": "??",
+            "3M / 4M Crystal Glass Plate (Pure Red Silver)": "??",
+            "6M / 8M Crystal Glass Plate (Pure Red Silver)": "??",
+            "12M / 18M Crystal Glass Plate (Pure Red Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "3M / 4M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "6M / 8M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "12M / 18M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-peacock-blue-plate",
+        "name": "Aroma Plus Crystal Series - Peacock Blue Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 35,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Peacock Blue Glass plate with ocean luster and silver frame.",
+        "features": [
+            "Luminous Peacock Blue Glass",
+            "Diamond-Polished Beveled Glass",
+            "Supplied with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Peacock Blue Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "??",
+            "3M / 4M Crystal Glass Plate (Peacock Blue Silver)": "??",
+            "6M / 8M Crystal Glass Plate (Peacock Blue Silver)": "??",
+            "12M / 18M Crystal Glass Plate (Peacock Blue Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "3M / 4M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "6M / 8M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "12M / 18M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-copper-silver-plate",
+        "name": "Aroma Plus Crystal Series - Copper Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Copper / Bronze Glass plate with silver inner bezel.",
+        "features": [
+            "Warm Metallic Copper Amber Glass",
+            "CRYSTAL Chamfered Edges",
+            "Heavy Duty Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Copper Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-copper-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Crystal Glass Plate (Copper Silver)": "??",
+            "3M / 4M Crystal Glass Plate (Copper Silver)": "??",
+            "6M / 8M Crystal Glass Plate (Copper Silver)": "??",
+            "12M / 18M Crystal Glass Plate (Copper Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "3M / 4M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "6M / 8M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "12M / 18M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-metallic-grey-plate",
+        "name": "Aroma Plus Crystal Series - Metallic Grey Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 37,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Grey (Gunmetal) Glass plate with silver inner bezel.",
+        "features": [
+            "Gunmetal Grey Glass Lustre",
+            "Sleek Silver Inner Frame Inlay",
+            "Toughened Glass Core"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Metallic Grey Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "??",
+            "3M / 4M Crystal Glass Plate (Metallic Grey Silver)": "??",
+            "6M / 8M Crystal Glass Plate (Metallic Grey Silver)": "??",
+            "12M / 18M Crystal Glass Plate (Metallic Grey Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "3M / 4M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "6M / 8M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "12M / 18M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-crystal-matt-black-plate",
+        "name": "Aroma Plus Crystal Series - Matt Black Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 44,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Deep Black Glass plate with silver accent border.",
+        "features": [
+            "Midnight Black Toughened Glass",
+            "Silver Inner Bezel Contrast",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Matt Black Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Crystal Glass Plate (Matt Black Silver)": "??",
+            "3M / 4M Crystal Glass Plate (Matt Black Silver)": "??",
+            "6M / 8M Crystal Glass Plate (Matt Black Silver)": "??",
+            "12M / 18M Crystal Glass Plate (Matt Black Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "3M / 4M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "6M / 8M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "12M / 18M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-modular-plates",
+        "name": "Aroma Plus Creon Series - Modular Cover Plates (White with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 38,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Series Modular Cover Plates with high-durability inner mounting base. Features a clean squared surround in brilliant gloss white, providing effortless snap-fit switch alignment.",
+        "features": [
+            "CREON Contemporary Squared Minimalist Profile",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized Anti-Discoloration Polymer",
+            "Universal Standard Box Compatibility (1M to 18M)",
+            "Smooth Dust-Free High Gloss Surface"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Finish": "Gloss White with Inner Base",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-creon-a1183.webp",
+            "product-images/aroma-creon-a1181.webp",
+            "product-images/aroma-creon-a1186.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module Creon Plate (White)": "??",
+            "A 1182: 2 Module Creon Plate (White)": "??",
+            "A 1183: 3 Module Creon Plate (White)": "??",
+            "A 1184: 4 Module Creon Plate (White)": "??",
+            "A 1185: 6 Module Creon Plate (White)": "??",
+            "A 1186: 8 Module Horizontal Creon Plate (White)": "??",
+            "A 1187: 8 Module Square Creon Plate (White)": "??",
+            "A 1188: 12 Module Creon Plate (White)": "??",
+            "A 1189: 16 Module Creon Plate (White)": "??",
+            "A 1190: 18 Module Creon Plate (White)": "??"
+        },
+        "variantImages": {
+            "A 1181: 1 Module Creon Plate (White)": "product-images/aroma-creon-a1181.webp",
+            "A 1182: 2 Module Creon Plate (White)": "product-images/aroma-creon-a1182.webp",
+            "A 1183: 3 Module Creon Plate (White)": "product-images/aroma-creon-a1183.webp",
+            "A 1184: 4 Module Creon Plate (White)": "product-images/aroma-creon-a1184.webp",
+            "A 1185: 6 Module Creon Plate (White)": "product-images/aroma-creon-a1185.webp",
+            "A 1186: 8 Module Horizontal Creon Plate (White)": "product-images/aroma-creon-a1186.webp",
+            "A 1187: 8 Module Square Creon Plate (White)": "product-images/aroma-creon-a1187.webp",
+            "A 1188: 12 Module Creon Plate (White)": "product-images/aroma-creon-a1188.webp",
+            "A 1189: 16 Module Creon Plate (White)": "product-images/aroma-creon-a1189.webp",
+            "A 1190: 18 Module Creon Plate (White)": "product-images/aroma-creon-a1190.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-color-plates",
+        "name": "Aroma Plus Creon Series - Designer Color & Metallic Cover Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 45,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Series Designer Accent Plates. Available in rich luxury colors: White Black, White Silver, Pure Red, Peacock Blue, Metallic Grey, and Carbon Black.",
+        "features": [
+            "Rich Metallic Lustre & Textured Accents",
+            "CREON Modern Squared Outer Edge Profile",
+            "Scratch & Smudge Resistant Nano-Coating",
+            "Includes High Strength Base Grid",
+            "Instant Visual Upgrade for Luxury Walls"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON Designer Colors",
+            "Finish Options": "Pure Red, Peacock Blue, Metallic Grey, Carbon Black, White Silver, White Black",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-white-silver.webp",
+            "product-images/aroma-creon-plate-pure-red.webp",
+            "product-images/aroma-creon-plate-peacock-blue.webp"
+        ],
+        "subVariantPrices": {
+            "Creon Plate: White Black Accent": "??",
+            "Creon Plate: White Silver Accent": "??",
+            "Creon Plate: Pure Red Metallic": "??",
+            "Creon Plate: Peacock Blue Metallic": "??",
+            "Creon Plate: Metallic Grey (Gunmetal)": "??",
+            "Creon Plate: Carbon Black Gloss": "??"
+        },
+        "variantImages": {
+            "Creon Plate: White Black Accent": "product-images/aroma-creon-plate-white-black.webp",
+            "Creon Plate: White Silver Accent": "product-images/aroma-creon-plate-white-silver.webp",
+            "Creon Plate: Pure Red Metallic": "product-images/aroma-creon-plate-pure-red.webp",
+            "Creon Plate: Peacock Blue Metallic": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "Creon Plate: Metallic Grey (Gunmetal)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "Creon Plate: Carbon Black Gloss": "product-images/aroma-creon-plate-carbon-black.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-white-silver-plate",
+        "name": "Aroma Plus Creon Series - White Silver Modular Cover Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 22,
+        "badge": "CREON Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ CREON White Silver plate with elegant metallic silver inner bezel.",
+        "features": [
+            "CREON Dual-Tone Silver Bezel",
+            "High Gloss White Polycarbonate",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "White Silver",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-white-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Creon Plate (White Silver)": "??",
+            "3M / 4M Creon Plate (White Silver)": "??",
+            "6M / 8M Creon Plate (White Silver)": "??",
+            "12M / 18M Creon Plate (White Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "3M / 4M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "6M / 8M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "12M / 18M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-pure-red-plate",
+        "name": "Aroma Plus Creon Series - Pure Red Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Pure Red metallic gloss plate for bold, vibrant feature walls.",
+        "features": [
+            "Vibrant Pure Red Metallic Gloss",
+            "CREON Squared Edge Profile",
+            "Scratch Resistant Coating"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Pure Red Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-pure-red.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Creon Plate (Pure Red)": "??",
+            "3M / 4M Creon Plate (Pure Red)": "??",
+            "6M / 8M Creon Plate (Pure Red)": "??",
+            "12M / 18M Creon Plate (Pure Red)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "3M / 4M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "6M / 8M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "12M / 18M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-peacock-blue-plate",
+        "name": "Aroma Plus Creon Series - Peacock Blue Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 27,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Peacock Blue plate with deep ocean metallic shimmer.",
+        "features": [
+            "Deep Peacock Blue Metallic Shimmer",
+            "CREON Modern Bevel",
+            "Supplied with Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Peacock Blue Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-peacock-blue.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Creon Plate (Peacock Blue)": "??",
+            "3M / 4M Creon Plate (Peacock Blue)": "??",
+            "6M / 8M Creon Plate (Peacock Blue)": "??",
+            "12M / 18M Creon Plate (Peacock Blue)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "3M / 4M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "6M / 8M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "12M / 18M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-metallic-grey-plate",
+        "name": "Aroma Plus Creon Series - Metallic Grey Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 33,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Metallic Grey (Gunmetal) plate, perfectly matching the Grey & Black series switches.",
+        "features": [
+            "Gunmetal Metallic Grey Finish",
+            "Architectural Modern Styling",
+            "High Impact Polycarbonate"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Metallic Grey",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-metallic-grey.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Creon Plate (Metallic Grey)": "??",
+            "3M / 4M Creon Plate (Metallic Grey)": "??",
+            "6M / 8M Creon Plate (Metallic Grey)": "??",
+            "12M / 18M Creon Plate (Metallic Grey)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "3M / 4M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "6M / 8M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "12M / 18M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-carbon-black-plate",
+        "name": "Aroma Plus Creon Series - Carbon Black Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 41,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Carbon Black glossy plate for ultra-modern dark interior themes.",
+        "features": [
+            "Deep Carbon Black Gloss Finish",
+            "CREON Flush Contour",
+            "Snap-Fit Alignment"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Carbon Black",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-carbon-black.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Creon Plate (Carbon Black)": "??",
+            "3M / 4M Creon Plate (Carbon Black)": "??",
+            "6M / 8M Creon Plate (Carbon Black)": "??",
+            "12M / 18M Creon Plate (Carbon Black)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "3M / 4M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "6M / 8M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "12M / 18M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-modular-plates",
+        "name": "Aroma Plus Smarto Series - Modular Cover Plates (White with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 34,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Series Modular Cover Plates with high-durability inner mounting base. Features a clean beveled surround in brilliant gloss white, providing effortless snap-fit switch alignment.",
+        "features": [
+            "SMARTO Contemporary Beveled Contour Styling",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized Anti-Discoloration Polymer",
+            "Universal Standard Box Compatibility (1M to 18M)",
+            "Smooth Dust-Free High Gloss Surface"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Finish": "Gloss White with Inner Grid",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-smarto-a1173.webp",
+            "product-images/aroma-smarto-a1171.webp",
+            "product-images/aroma-smarto-a1176.webp"
+        ],
+        "subVariantPrices": {
+            "A 1171: 1 Module Smarto Plate (White)": "??",
+            "A 1172: 2 Module Smarto Plate (White)": "??",
+            "A 1173: 3 Module Smarto Plate (White)": "??",
+            "A 1174: 4 Module Smarto Plate (White)": "??",
+            "A 1175: 6 Module Smarto Plate (White)": "??",
+            "A 1176: 8 Module Horizontal Smarto Plate (White)": "??",
+            "A 1177: 8 Module Square Smarto Plate (White)": "??",
+            "A 1178: 12 Module Smarto Plate (White)": "??",
+            "A 1179: 16 Module Smarto Plate (White)": "??",
+            "A 1180: 18 Module Smarto Plate (White)": "??"
+        },
+        "variantImages": {
+            "A 1171: 1 Module Smarto Plate (White)": "product-images/aroma-smarto-a1171.webp",
+            "A 1172: 2 Module Smarto Plate (White)": "product-images/aroma-smarto-a1172.webp",
+            "A 1173: 3 Module Smarto Plate (White)": "product-images/aroma-smarto-a1173.webp",
+            "A 1174: 4 Module Smarto Plate (White)": "product-images/aroma-smarto-a1174.webp",
+            "A 1175: 6 Module Smarto Plate (White)": "product-images/aroma-smarto-a1175.webp",
+            "A 1176: 8 Module Horizontal Smarto Plate (White)": "product-images/aroma-smarto-a1176.webp",
+            "A 1177: 8 Module Square Smarto Plate (White)": "product-images/aroma-smarto-a1177.webp",
+            "A 1178: 12 Module Smarto Plate (White)": "product-images/aroma-smarto-a1178.webp",
+            "A 1179: 16 Module Smarto Plate (White)": "product-images/aroma-smarto-a1179.webp",
+            "A 1180: 18 Module Smarto Plate (White)": "product-images/aroma-smarto-a1180.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-color-plates",
+        "name": "Aroma Plus Smarto Series - Designer Color & Metallic Cover Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 42,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Series Designer Accent Plates. Available in captivating luxury colors: White Black, White Silver, Pure Red, Peacock Blue, Metallic Grey, and Carbon Black.",
+        "features": [
+            "Rich Metallic Lustre & Textured Accents",
+            "SMARTO Modern Beveled Profile",
+            "Scratch & Smudge Resistant Nano-Coating",
+            "Includes High Strength Base Grid",
+            "Instant Visual Upgrade for Luxury Walls"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO Designer Colors",
+            "Finish Options": "Pure Red, Peacock Blue, Metallic Grey, Carbon Black, White Silver, White Black",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-white-silver.webp",
+            "product-images/aroma-smarto-plate-pure-red.webp",
+            "product-images/aroma-smarto-plate-peacock-blue.webp"
+        ],
+        "subVariantPrices": {
+            "Smarto Plate: White Black Accent": "??",
+            "Smarto Plate: White Silver Accent": "??",
+            "Smarto Plate: Pure Red Metallic": "??",
+            "Smarto Plate: Peacock Blue Metallic": "??",
+            "Smarto Plate: Metallic Grey (Gunmetal)": "??",
+            "Smarto Plate: Carbon Black Gloss": "??"
+        },
+        "variantImages": {
+            "Smarto Plate: White Black Accent": "product-images/aroma-smarto-plate-white-black.webp",
+            "Smarto Plate: White Silver Accent": "product-images/aroma-smarto-plate-white-silver.webp",
+            "Smarto Plate: Pure Red Metallic": "product-images/aroma-smarto-plate-pure-red.webp",
+            "Smarto Plate: Peacock Blue Metallic": "product-images/aroma-smarto-plate-peacock-blue.webp",
+            "Smarto Plate: Metallic Grey (Gunmetal)": "product-images/aroma-smarto-plate-metallic-grey.webp",
+            "Smarto Plate: Carbon Black Gloss": "product-images/aroma-smarto-plate-carbon-black.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-white-silver-plate",
+        "name": "Aroma Plus Smarto Series - White Silver Modular Cover Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 21,
+        "badge": "SMARTO Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ SMARTO White Silver plate with elegant metallic silver inner bezel.",
+        "features": [
+            "SMARTO Dual-Tone Silver Bezel",
+            "High Gloss White Polycarbonate",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "White Silver",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-white-silver.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Smarto Plate (White Silver)": "??",
+            "3M / 4M Smarto Plate (White Silver)": "??",
+            "6M / 8M Smarto Plate (White Silver)": "??",
+            "12M / 18M Smarto Plate (White Silver)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
+            "3M / 4M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
+            "6M / 8M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
+            "12M / 18M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-pure-red-plate",
+        "name": "Aroma Plus Smarto Series - Pure Red Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 28,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Pure Red metallic gloss plate for bold, vibrant feature walls.",
+        "features": [
+            "Vibrant Pure Red Metallic Gloss",
+            "SMARTO Beveled Edge Profile",
+            "Scratch Resistant Coating"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "Pure Red Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-pure-red.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Smarto Plate (Pure Red)": "??",
+            "3M / 4M Smarto Plate (Pure Red)": "??",
+            "6M / 8M Smarto Plate (Pure Red)": "??",
+            "12M / 18M Smarto Plate (Pure Red)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
+            "3M / 4M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
+            "6M / 8M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
+            "12M / 18M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-peacock-blue-plate",
+        "name": "Aroma Plus Smarto Series - Peacock Blue Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 25,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Peacock Blue plate with deep ocean metallic shimmer.",
+        "features": [
+            "Deep Peacock Blue Metallic Shimmer",
+            "SMARTO Modern Bevel",
+            "Supplied with Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "Peacock Blue Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-peacock-blue.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Smarto Plate (Peacock Blue)": "??",
+            "3M / 4M Smarto Plate (Peacock Blue)": "??",
+            "6M / 8M Smarto Plate (Peacock Blue)": "??",
+            "12M / 18M Smarto Plate (Peacock Blue)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
+            "3M / 4M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
+            "6M / 8M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
+            "12M / 18M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-metallic-grey-plate",
+        "name": "Aroma Plus Smarto Series - Metallic Grey Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 30,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Metallic Grey (Gunmetal) plate, perfectly matching the Grey & Black series switches.",
+        "features": [
+            "Gunmetal Metallic Grey Finish",
+            "Architectural Modern Styling",
+            "High Impact Polycarbonate"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "Metallic Grey",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-metallic-grey.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Smarto Plate (Metallic Grey)": "??",
+            "3M / 4M Smarto Plate (Metallic Grey)": "??",
+            "6M / 8M Smarto Plate (Metallic Grey)": "??",
+            "12M / 18M Smarto Plate (Metallic Grey)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
+            "3M / 4M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
+            "6M / 8M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
+            "12M / 18M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp"
+        }
+    },
+    {
+        "id": "aroma-smarto-carbon-black-plate",
+        "name": "Aroma Plus Smarto Series - Carbon Black Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 36,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO Carbon Black glossy plate for ultra-modern dark interior themes.",
+        "features": [
+            "Deep Carbon Black Gloss Finish",
+            "SMARTO Flush Contour",
+            "Snap-Fit Alignment"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "Carbon Black",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-carbon-black.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Smarto Plate (Carbon Black)": "??",
+            "3M / 4M Smarto Plate (Carbon Black)": "??",
+            "6M / 8M Smarto Plate (Carbon Black)": "??",
+            "12M / 18M Smarto Plate (Carbon Black)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
+            "3M / 4M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
+            "6M / 8M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
+            "12M / 18M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp"
+        }
+    },
+    {
+        "id": "aroma-black-master-switches-1m",
+        "name": "Aroma Plus Black Series - Master Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 32,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Master 1 Module Switches in sleek Matt Black finish. IS:3854 ISI certified with heavy-duty silver inlay contacts for arcless switching and extended mechanical endurance.",
+        "features": [
+            "Matt Black Executive Aesthetic Finish",
+            "IS:3854 ISI Certified Assurance",
+            "High Conductivity Silver Inlay Contacts",
+            "Flame Retardant UV-Stabilized Polycarbonate",
+            "Smooth Feather-Touch Rocker Operation",
+            "Available in Master, Solo, 2-Way & Bell Push variants"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Standard": "IS:3854 ISI",
+            "Rated Voltage": "240V AC ~ 50Hz",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1101-master.webp",
+            "product-images/aroma-black-a1101-solo.webp",
+            "product-images/aroma-black-a1102.webp",
+            "product-images/aroma-black-a1103.webp"
+        ],
+        "subVariantPrices": {
+            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "??",
+            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "??",
+            "A 1102: 10A. 2 Way Switch (Matt Black)": "??",
+            "A 1103: 10A. Bell Push (Matt Black)": "??",
+            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "??",
+            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-master.webp",
+            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-solo.webp",
+            "A 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1102.webp",
+            "A 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-a1103.webp",
+            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "product-images/aroma-black-a1104.webp",
+            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1105.webp"
+        }
+    },
+    {
+        "id": "aroma-black-master-20a-switches-1m",
+        "name": "Aroma Plus Black Series - Master 20A Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 24,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Master 20 Amp Heavy Duty 1 Module Switches. Engineered for heavy electrical loads like geysers and air conditioners.",
+        "features": [
+            "20A Heavy Duty Load Rating",
+            "IS:3854 ISI Certified Quality",
+            "Premium Matt Black Anti-Smudge Finish",
+            "Heavy Gauge Brass Terminals",
+            "Available in 1-Way, 2-Way & Indicator variants"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "20 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1106.webp",
+            "product-images/aroma-black-a1107.webp",
+            "product-images/aroma-black-a1108.webp"
+        ],
+        "subVariantPrices": {
+            "A 1106: 20A. 1 Way Switch (Matt Black)": "??",
+            "A 1107: 20A. 2 Way Switch (Matt Black)": "??",
+            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1106.webp",
+            "A 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1107.webp",
+            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-a1108.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-switches-1m",
+        "name": "Aroma Plus Black Series - Decent Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 1 Module Switches. Contemporary sharp geometric lines in matt black for modern architectural interiors.",
+        "features": [
+            "Contemporary Decent & Rock Geometric Profiles",
+            "IS:3854 ISI Marked Robust Performance",
+            "High Grade Engineering Thermoplastic",
+            "Soft Responsive Click Mechanism",
+            "Laser Marked Identification Symbols"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "10 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-b1101-decent.webp",
+            "product-images/aroma-black-b1101-rock.webp",
+            "product-images/aroma-black-b1102.webp",
+            "product-images/aroma-black-b1103.webp"
+        ],
+        "subVariantPrices": {
+            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "??",
+            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "??",
+            "B 1102: 10A. 2 Way Switch (Matt Black)": "??",
+            "B 1103: 10A. Bell Push (Matt Black)": "??",
+            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "??",
+            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-decent.webp",
+            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-rock.webp",
+            "B 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1102.webp",
+            "B 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-b1103.webp",
+            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1104.webp",
+            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-b1105.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-20a-switches-1m",
+        "name": "Aroma Plus Black Series - Decent 20A Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 21,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A High Power 1 Module Switches in Matt Black finish. Built for heavy appliance switching with high spark suppression.",
+        "features": [
+            "20A High Current Load Endurance",
+            "IS:3854 ISI Quality Certification",
+            "Deep Matt Black Velvet Texture",
+            "Reinforced Captive Screws & Terminal Blocks"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "20 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-b1106.webp",
+            "product-images/aroma-black-b1107.webp",
+            "product-images/aroma-black-b1108.webp"
+        ],
+        "subVariantPrices": {
+            "B 1106: 20A. 1 Way Switch (Matt Black)": "??",
+            "B 1107: 20A. 2 Way Switch (Matt Black)": "??",
+            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-b1106.webp",
+            "B 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1107.webp",
+            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1108.webp"
+        }
+    },
+    {
+        "id": "aroma-black-chrome-switches-1m",
+        "name": "Aroma Plus Black Series - Chrome Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 38,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Chrome Switches (1 Module). Stunning contrast of matt black body accented with a vertical mirror chrome insert stripe.",
+        "features": [
+            "Distinctive Vertical Chrome Stripe Inlay",
+            "IS:3854 ISI Marked Performance",
+            "Ultra Luxury Visual Appeal for Premium Spaces",
+            "Smooth Quiet Actuation",
+            "Available in 10A & 20A (1-Way, 2-Way & Bell Push)"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series Chrome Accent",
+            "Module Size": "1 Module",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-c1101.webp",
+            "product-images/aroma-black-c1102.webp",
+            "product-images/aroma-black-c1103.webp",
+            "product-images/aroma-black-c1106.webp"
+        ],
+        "subVariantPrices": {
+            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "??",
+            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "??",
+            "C 1103: 10A. Bell Push (Matt Black Chrome)": "??",
+            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "??",
+            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "??"
+        },
+        "variantImages": {
+            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1101.webp",
+            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1102.webp",
+            "C 1103: 10A. Bell Push (Matt Black Chrome)": "product-images/aroma-black-c1103.webp",
+            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1106.webp",
+            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1107.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-10a-switches-2m",
+        "name": "Aroma Plus Black Series - Decent 10A Switches (2M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 19,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 10A Wide 2 Module Switches in Matt Black finish. Broad rocker plate for effortless operation and bold aesthetics.",
+        "features": [
+            "Wide 2-Module Double Width Rocker",
+            "IS:3854 ISI Certified Standard",
+            "Heavy Duty Spring Return Mechanism",
+            "Smooth Matt Black Texture",
+            "Ideal for Main Entrance & Luxury Switchboards"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "2 Module (Double Width)",
+            "Current Rating": "10 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-b1114.webp",
+            "product-images/aroma-black-b1118.webp"
+        ],
+        "subVariantPrices": {
+            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "??",
+            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1114.webp",
+            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1118.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-switches-2m",
+        "name": "Aroma Plus Black Series - Decent 20A / 32A Switches (2M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 27,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A & 32A Double Pole 2 Module Switches in Matt Black. Heavy power control with glowing neon indicator.",
+        "features": [
+            "High Power 20A & 32A D.P. Ratings",
+            "IS:3854 ISI Certified Assurance",
+            "32A DP Dual Pole Total Circuit Isolation",
+            "Clear Glow Neon Pilot Lamp",
+            "Reinforced Arc Chute Design for Heavy Loads"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "2 Module",
+            "Current Rating": "20A / 32A DP",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-b1119.webp",
+            "product-images/aroma-black-b1120.webp",
+            "product-images/aroma-black-b1121.webp",
+            "product-images/aroma-black-b1122.webp"
+        ],
+        "subVariantPrices": {
+            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "??",
+            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "??",
+            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "??",
+            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1119.webp",
+            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1120.webp",
+            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1121.webp",
+            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1122.webp"
+        }
+    },
+    {
+        "id": "aroma-black-sparkle-switches-2m",
+        "name": "Aroma Plus Black Series - Sparkle Switches (2M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 26,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Sparkle 2 Module Switches in Matt Black finish. Modern wide plate design with high endurance silver alloy contacts and luminous indicator lamps.",
+        "features": [
+            "2-Module Wide Rocker Ergonomics",
+            "Matt Black Executive Finish",
+            "IS:3854 ISI Quality Certified",
+            "Heavy Duty 20A & 32A DP Options",
+            "Dual Glow Indicator Windows"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "2 Module",
+            "Standard": "IS:3854 ISI",
+            "Rated Voltage": "240V AC ~ 50Hz",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1118.webp",
+            "product-images/aroma-black-a1119.webp",
+            "product-images/aroma-black-a1120.webp",
+            "product-images/aroma-black-a1121.webp"
+        ],
+        "subVariantPrices": {
+            "A 1118: 10A. Bell Push With Indicator (Matt Black)": "??",
+            "A 1119: 20A. 1 Way Switch (Matt Black)": "??",
+            "A 1120: 20A. 2 Way Switch (Matt Black)": "??",
+            "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": "??",
+            "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1118: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1118.webp",
+            "A 1119: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1119.webp",
+            "A 1120: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1120.webp",
+            "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-a1121.webp",
+            "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": "product-images/aroma-black-a1122.webp"
+        }
+    },
+    {
+        "id": "aroma-black-6a-sockets",
+        "name": "Aroma Plus Black Series - 6 Amp. Sockets (Modular)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 31,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series 6A Modular Sockets in Matt Black. Features phosphor bronze spring contacts and integrated child safety shutters for maximum protection.",
+        "features": [
+            "Child Safety Shutter Mechanism",
+            "High Elasticity Phosphor Bronze Terminals",
+            "Flame Retardant Engineering Polycarbonate",
+            "Firm Plug Grip Preventing Loose Contacts"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Rated Current": "6 Amp",
+            "Module Size": "1 Module / 2 Module",
+            "Packaging": "10 - 20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1123.webp",
+            "product-images/aroma-black-a1123a.webp",
+            "product-images/aroma-black-a1124a.webp",
+            "product-images/aroma-black-a1125.webp"
+        ],
+        "subVariantPrices": {
+            "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": "??",
+            "A 1123A: 2 Pin Socket (Matt Black)": "??",
+            "A 1124A: 6A. 3 Pin Socket (Matt Black)": "??",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": "product-images/aroma-black-a1123.webp",
+            "A 1123A: 2 Pin Socket (Matt Black)": "product-images/aroma-black-a1123a.webp",
+            "A 1124A: 6A. 3 Pin Socket (Matt Black)": "product-images/aroma-black-a1124a.webp",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1125.webp"
+        }
+    },
+    {
+        "id": "aroma-black-multi-power-sockets",
+        "name": "Aroma Plus Black Series - Power & Multi Sockets (6A / 16A / 25A)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Heavy Power & International Modular Sockets in Matt Black. Designed for high power appliances including microwaves, refrigerators, and ACs.",
+        "features": [
+            "Heavy Duty 16A & 25A Load Capacity",
+            "IS:1293 ISI Certified Standard",
+            "Universal Socket Accepts International & Indian Plugs",
+            "Integrated Safety Shutters",
+            "Heavy Brass Binding Terminals"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Standard": "IS:1293 ISI",
+            "Current Rating": "6A, 16A, 25A & 13A Int.",
+            "Module Size": "2 Module",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1126.webp",
+            "product-images/aroma-black-a1127.webp",
+            "product-images/aroma-black-a1127a.webp",
+            "product-images/aroma-black-a1128.webp"
+        ],
+        "subVariantPrices": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "??",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": "??",
+            "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "??",
+            "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1126.webp",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": "product-images/aroma-black-a1127.webp",
+            "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1127a.webp",
+            "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1128.webp"
+        }
+    },
+    {
+        "id": "aroma-black-fan-regulators",
+        "name": "Aroma Plus Black Series - Dimmers & Fan Regulators",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 23,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Fan Step Regulators & Light Dimmers in Matt Black finish. 360-degree hum-free step rotary controls for precise ceiling fan speed regulation.",
+        "features": [
+            "Hum-Free Capacitive Speed Regulation",
+            "Precision 4-Step & 5-Step Rotary Control",
+            "450W Resistive Dimming Circuit",
+            "Ergonomic Textured Rotary Knob with Clear Step Marking"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Wattage": "450 Watts / Step Speed Control",
+            "Module Size": "1 Module / 2 Module",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1129.webp",
+            "product-images/aroma-black-a1130.webp",
+            "product-images/aroma-black-a1131.webp",
+            "product-images/aroma-black-a1132.webp"
+        ],
+        "subVariantPrices": {
+            "A 1129: Mini Dimmer 450 Watts (Matt Black)": "??",
+            "A 1130: 4 Step Fan Regulator (Matt Black)": "??",
+            "A 1131: Medium Dimmer 450 Watts (Matt Black)": "??",
+            "A 1132: 5 Step Fan Regulator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1129: Mini Dimmer 450 Watts (Matt Black)": "product-images/aroma-black-a1129.webp",
+            "A 1130: 4 Step Fan Regulator (Matt Black)": "product-images/aroma-black-a1130.webp",
+            "A 1131: Medium Dimmer 450 Watts (Matt Black)": "product-images/aroma-black-a1131.webp",
+            "A 1132: 5 Step Fan Regulator (Matt Black)": "product-images/aroma-black-a1132.webp"
+        }
+    },
+    {
+        "id": "aroma-black-support-modules",
+        "name": "Aroma Plus Black Series - Modular Support Modules (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.7,
+        "reviews": 18,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Modular Support Modules. Full suite of communication, power protection, and utility inserts in matching Matt Black styling.",
+        "features": [
+            "Complete Range: USB Charger, TV Socket, Tel RJ11, Indicators & Kit-Kat Fuse",
+            "Fast Charging USB Module with LED Status",
+            "High-Frequency Shielded TV Coaxial Socket",
+            "High Surge Rupturing Kit-Kat Protection Fuse"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Packaging": "10 - 50 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1133.webp",
+            "product-images/aroma-black-a1134.webp",
+            "product-images/aroma-black-a1134a.webp",
+            "product-images/aroma-black-a1135.webp"
+        ],
+        "subVariantPrices": {
+            "A 1133: Blank Plate (Matt Black)": "??",
+            "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": "??",
+            "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": "??",
+            "A 1135: T. V. Antenna Socket (Matt Black)": "??",
+            "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": "??",
+            "A 1138A: USB Charger Socket (Matt Black)": "??",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1133: Blank Plate (Matt Black)": "product-images/aroma-black-a1133.webp",
+            "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": "product-images/aroma-black-a1134.webp",
+            "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": "product-images/aroma-black-a1134a.webp",
+            "A 1135: T. V. Antenna Socket (Matt Black)": "product-images/aroma-black-a1135.webp",
+            "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": "product-images/aroma-black-a1136.webp",
+            "A 1138A: USB Charger Socket (Matt Black)": "product-images/aroma-black-a1138a.webp",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": "product-images/aroma-black-a1139.webp"
+        }
+    },
+    {
+        "id": "aroma-black-motor-starter-mcb",
+        "name": "Aroma Plus Black Series - Motor Starter & Tiny Trip MCB",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Heavy Duty Motor Starters & Tiny Trip Miniature Circuit Breakers (SP & DP) in Matt Black for high protection and motor switching.",
+        "features": [
+            "Direct On-Line (DOL) Push-Button Motor Starter (25A / 32A)",
+            "Miniature Circuit Breaker (SP & DP) 6A to 32A",
+            "Thermal-Magnetic Overload & Short Circuit Trip Protection",
+            "High Breaking Capacity for Heavy Inductive Motor Loads"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Current Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
+            "Poles": "Single Pole (SP) / Double Pole (DP)",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-a1147.webp",
+            "product-images/aroma-black-a1148.webp",
+            "product-images/aroma-black-a1149.webp"
+        ],
+        "subVariantPrices": {
+            "A 1147: Motor Starter (25A./32A., Matt Black)": "??",
+            "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": "??",
+            "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1147: Motor Starter (25A./32A., Matt Black)": "product-images/aroma-black-a1147.webp",
+            "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": "product-images/aroma-black-a1148.webp",
+            "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": "product-images/aroma-black-a1149.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-master-switches-1m",
+        "name": "Aroma Plus Grey Series - Master Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 1M Master modular switches with ISI certification (A1101 - A1105)",
+        "images": [
+            "product-images/aroma-grey-a1101-master.webp",
+            "product-images/aroma-grey-a1101-solo.webp",
+            "product-images/aroma-grey-a1102.webp",
+            "product-images/aroma-grey-a1105.webp"
+        ],
+        "subVariantPrices": {
+            "A 1101: 10A. Master 1 Way Switch (Grey)": "??",
+            "A 1101: 10A. Solo 1 Way Switch (Grey)": "??",
+            "A 1102: 10A. 2 Way Switch (Grey)": "??",
+            "A 1103: 10A. Bell Push (Grey)": "??",
+            "A 1104: 10A. 1 Way With Indicator (Grey)": "??",
+            "A 1105: 10A. Bell Push With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1101: 10A. Master 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-master.webp",
+            "A 1101: 10A. Solo 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-solo.webp",
+            "A 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1102.webp",
+            "A 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-a1105.webp",
+            "A 1104: 10A. 1 Way With Indicator (Grey)": "product-images/aroma-grey-a1104.webp",
+            "A 1105: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1105.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-master-20a-switches-1m",
+        "name": "Aroma Plus Grey Series - Master 20A Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 1M Heavy duty 20A Master switches (A1106 - A1108)",
+        "images": [
+            "product-images/aroma-grey-a1106.webp",
+            "product-images/aroma-grey-a1107.webp",
+            "product-images/aroma-grey-a1108.webp"
+        ],
+        "subVariantPrices": {
+            "A 1106: 20A. 1 Way Switch (Grey)": "??",
+            "A 1107: 20A. 2 Way Switch (Grey)": "??",
+            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1106.webp",
+            "A 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1107.webp",
+            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-a1108.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-decent-switches-1m",
+        "name": "Aroma Plus Grey Series - Decent Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 1M Decent smooth surface modular switches (B1101 - B1105)",
+        "images": [
+            "product-images/aroma-grey-b1101-decent.webp",
+            "product-images/aroma-grey-b1101-rock.webp",
+            "product-images/aroma-grey-b1102.webp",
+            "product-images/aroma-grey-b1103.webp"
+        ],
+        "subVariantPrices": {
+            "B 1101: 10A. Decent 1 Way Switch (Grey)": "??",
+            "B 1101: 10A. Rock 1 Way Switch (Grey)": "??",
+            "B 1102: 10A. 2 Way Switch (Grey)": "??",
+            "B 1103: 10A. Bell Push (Grey)": "??",
+            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": "??",
+            "B 1105: 10A. Bell Push With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "B 1101: 10A. Decent 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-decent.webp",
+            "B 1101: 10A. Rock 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-rock.webp",
+            "B 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-b1102.webp",
+            "B 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-b1103.webp",
+            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-b1105.webp",
+            "B 1105: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-b1105.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-decent-20a-switches-1m",
+        "name": "Aroma Plus Grey Series - Decent 20A Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 1M Decent 20A heavy load switches with indicator (B1106 - B1108)",
+        "images": [
+            "product-images/aroma-grey-b1106.webp",
+            "product-images/aroma-grey-b1107.webp",
+            "product-images/aroma-grey-b1108.webp"
+        ],
+        "subVariantPrices": {
+            "B 1106: 20A. 1 Way Switch (Grey)": "??",
+            "B 1107: 20A. 2 Way Switch (Grey)": "??",
+            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "B 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-b1106.webp",
+            "B 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-b1107.webp",
+            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-b1108.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-chrome-switches-1m",
+        "name": "Aroma Plus Grey Series - Chrome Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 1M Chrome line premium designer modular switches (C1101 - C1107)",
+        "images": [
+            "product-images/aroma-grey-c1101.webp",
+            "product-images/aroma-grey-c1102.webp",
+            "product-images/aroma-grey-c1103.webp",
+            "product-images/aroma-grey-c1106.webp"
+        ],
+        "subVariantPrices": {
+            "C 1101: 10A. 1 Way Switch (Grey)": "??",
+            "C 1102: 10A. 2 Way Switch (Grey)": "??",
+            "C 1103: 10A. Bell Push (Grey)": "??",
+            "C 1106: 20A. 1 Way Switch (Grey)": "??",
+            "C 1107: 20A. 2 Way Switch (Grey)": "??"
+        },
+        "variantImages": {
+            "C 1101: 10A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1101.webp",
+            "C 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-c1102.webp",
+            "C 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-c1103.webp",
+            "C 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1106.webp",
+            "C 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-c1107.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-decent-10a-switches-2m",
+        "name": "Aroma Plus Grey Series - Decent 10A Switches (2M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 2M Large size 10A Decent modular switches (B1114 - B1118)",
+        "images": [
+            "product-images/aroma-grey-b1114.webp",
+            "product-images/aroma-grey-b1118.webp"
+        ],
+        "subVariantPrices": {
+            "B 1114: 10A. 1 Way Switch 2M (Grey)": "??",
+            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": "??"
+        },
+        "variantImages": {
+            "B 1114: 10A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1114.webp",
+            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": "product-images/aroma-grey-b1118.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-decent-switches-2m",
+        "name": "Aroma Plus Grey Series - Decent 20A / 32A Switches (2M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 2M Heavy load 20A & 32A DP switches with indicator (B1119 - B1122)",
+        "images": [
+            "product-images/aroma-grey-b1119.webp",
+            "product-images/aroma-grey-b1120.webp",
+            "product-images/aroma-grey-b1120.webp",
+            "product-images/aroma-grey-b1122.webp"
+        ],
+        "subVariantPrices": {
+            "B 1119: 20A. 1 Way Switch 2M (Grey)": "??",
+            "B 1120: 20A. 2 Way Switch 2M (Grey)": "??",
+            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": "??",
+            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": "??"
+        },
+        "variantImages": {
+            "B 1119: 20A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1119.webp",
+            "B 1120: 20A. 2 Way Switch 2M (Grey)": "product-images/aroma-grey-b1120.webp",
+            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": "product-images/aroma-grey-b1120.webp",
+            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": "product-images/aroma-grey-b1122.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-sparkle-switches-2m",
+        "name": "Aroma Plus Grey Series - Sparkle Switches (2M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 2M Sparkle modular switches with indicator (A1118 - A1122)",
+        "images": [
+            "product-images/aroma-grey-a1118.webp",
+            "product-images/aroma-grey-a1119.webp",
+            "product-images/aroma-grey-a1119.webp",
+            "product-images/aroma-grey-a1121.webp"
+        ],
+        "subVariantPrices": {
+            "A 1118: 10A. Bell Push With Indicator (Grey)": "??",
+            "A 1119: 20A. 1 Way Switch (Grey)": "??",
+            "A 1120: 20A. 2 Way Switch (Grey)": "??",
+            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "??",
+            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1118: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1118.webp",
+            "A 1119: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
+            "A 1120: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
+            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-a1121.webp",
+            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "product-images/aroma-grey-a1122.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-6a-sockets",
+        "name": "Aroma Plus Grey Series - 6 Amp. Sockets (Modular)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series 6A modular 2-pin F/R, 2-pin safety, 3-pin and multi shutter sockets (A1123 - A1125)",
+        "images": [
+            "product-images/aroma-grey-a1123.webp",
+            "product-images/aroma-grey-a1123a.webp",
+            "product-images/aroma-grey-a1124a.webp",
+            "product-images/aroma-grey-a1125.webp"
+        ],
+        "subVariantPrices": {
+            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "??",
+            "A 1123A: 2 Pin Socket (Grey)": "??",
+            "A 1124A: 6A. 3 Pin Socket (Grey)": "??",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "product-images/aroma-grey-a1123.webp",
+            "A 1123A: 2 Pin Socket (Grey)": "product-images/aroma-grey-a1123a.webp",
+            "A 1124A: 6A. 3 Pin Socket (Grey)": "product-images/aroma-grey-a1124a.webp",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1125.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-multi-power-sockets",
+        "name": "Aroma Plus Grey Series - Power & Multi Sockets (6A / 16A / 25A)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series heavy duty 6A, 16A, 25A universal safety sockets & 13A international socket (A1126 - A1128)",
+        "images": [
+            "product-images/aroma-grey-a1126.webp",
+            "product-images/aroma-grey-a1127.webp",
+            "product-images/aroma-grey-a1127a.webp",
+            "product-images/aroma-grey-a1128.webp"
+        ],
+        "subVariantPrices": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "??",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "??",
+            "A 1127A: 6&16 A. Universal Socket (Grey)": "??",
+            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1126.webp",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "product-images/aroma-grey-a1127.webp",
+            "A 1127A: 6&16 A. Universal Socket (Grey)": "product-images/aroma-grey-a1127a.webp",
+            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1128.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-fan-regulators",
+        "name": "Aroma Plus Grey Series - Dimmers & Fan Regulators",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "⚡",
+        "spec": "Grey Series 450W rotary dimmers & 4-step/5-step modular fan regulators (A1129 - A1132)",
+        "images": [
+            "product-images/aroma-grey-a1129.webp",
+            "product-images/aroma-grey-a1130.webp",
+            "product-images/aroma-grey-a1131.webp",
+            "product-images/aroma-grey-a1132.webp"
+        ],
+        "subVariantPrices": {
+            "A 1129: Mini Dimmer 450 Watts (Grey)": "??",
+            "A 1130: 4 Step Fan Regulator (Grey)": "??",
+            "A 1131: Medium Dimmer 450 Watts (Grey)": "??",
+            "A 1132: 5 Step Fan Regulator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1129: Mini Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1129.webp",
+            "A 1130: 4 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1130.webp",
+            "A 1131: Medium Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1131.webp",
+            "A 1132: 5 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1132.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-support-modules",
+        "name": "Aroma Plus Grey Series - Modular Support Modules (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series 1M Blank plate, neon indicators, TV socket, tel jack, USB charger & fuse (A1133 - A1139)",
+        "images": [
+            "product-images/aroma-grey-a1133.webp",
+            "product-images/aroma-grey-a1134.webp",
+            "product-images/aroma-grey-a1134a.webp",
+            "product-images/aroma-grey-a1135.webp"
+        ],
+        "subVariantPrices": {
+            "A 1133: Blank Plate (Grey)": "??",
+            "A 1134: 6 Amp. Neon Indicator (Grey)": "??",
+            "A 1134A: 6 Amp. Neon Indicator (Grey)": "??",
+            "A 1135: T. V. Antenna Socket (Grey)": "??",
+            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "??",
+            "A 1138A: USB Charger Socket (Grey)": "??",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1133: Blank Plate (Grey)": "product-images/aroma-grey-a1133.webp",
+            "A 1134: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134.webp",
+            "A 1134A: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134a.webp",
+            "A 1135: T. V. Antenna Socket (Grey)": "product-images/aroma-grey-a1135.webp",
+            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "product-images/aroma-grey-a1136.webp",
+            "A 1138A: USB Charger Socket (Grey)": "product-images/aroma-grey-a1138a.webp",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "product-images/aroma-grey-a1139.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-motor-starter-mcb",
+        "name": "Aroma Plus Grey Series - Motor Starter & Tiny Trip MCB",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🛡️",
+        "spec": "Grey Series Motor starter switch & SP/DP Tiny Trip modular MCBs (A1147 - A1149)",
+        "images": [
+            "product-images/aroma-grey-a1147.webp",
+            "product-images/aroma-grey-a1148.webp",
+            "product-images/aroma-grey-a1149.webp"
+        ],
+        "subVariantPrices": {
+            "A 1147: Motor Starter (25A./32A.) (Grey)": "??",
+            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "??",
+            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1147: Motor Starter (25A./32A.) (Grey)": "product-images/aroma-grey-a1147.webp",
+            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1148.webp",
+            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1149.webp"
+        }
+    },
+    {
         "id": "aroma-rocker-switches-1m",
         "name": "Aroma Plus Rocker Switches (1M)",
         "category": "switch and sockets",
@@ -225,378 +2064,6 @@
             "B1120: 20A. 2 Way Switch": "product-images/aroma-b1121.webp",
             "B1121: 20A. 1 Way Switch With Indicator": "product-images/aroma-b1121.webp",
             "B1122: 32A. D. P. Switch With Indicator": "product-images/aroma-b1122.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-master-switches-1m",
-        "name": "Aroma Plus Grey Series - Master Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 1M Master modular switches with ISI certification (A1101 - A1105)",
-        "images": [
-            "product-images/aroma-grey-master-switches-1m.webp",
-            "product-images/aroma-grey-a1101-master.webp",
-            "product-images/aroma-grey-a1101-solo.webp",
-            "product-images/aroma-grey-a1102.webp",
-            "product-images/aroma-grey-a1104.webp",
-            "product-images/aroma-grey-a1105.webp"
-        ],
-        "subVariantPrices": {
-            "A 1101: 10A. Master 1 Way Switch (Grey)": "??",
-            "A 1101: 10A. Solo 1 Way Switch (Grey)": "??",
-            "A 1102: 10A. 2 Way Switch (Grey)": "??",
-            "A 1103: 10A. Bell Push (Grey)": "??",
-            "A 1104: 10A. 1 Way With Indicator (Grey)": "??",
-            "A 1105: 10A. Bell Push With Indicator (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1101: 10A. Master 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-master.webp",
-            "A 1101: 10A. Solo 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-solo.webp",
-            "A 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1102.webp",
-            "A 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-a1105.webp",
-            "A 1104: 10A. 1 Way With Indicator (Grey)": "product-images/aroma-grey-a1104.webp",
-            "A 1105: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1105.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-master-20a-switches-1m",
-        "name": "Aroma Plus Grey Series - Master 20A Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 1M Heavy duty 20A Master switches (A1106 - A1108)",
-        "images": [
-            "product-images/aroma-grey-master-20a-switches-1m.webp",
-            "product-images/aroma-grey-a1106.webp",
-            "product-images/aroma-grey-a1107.webp",
-            "product-images/aroma-grey-a1108.webp"
-        ],
-        "subVariantPrices": {
-            "A 1106: 20A. 1 Way Switch (Grey)": "??",
-            "A 1107: 20A. 2 Way Switch (Grey)": "??",
-            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1106.webp",
-            "A 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1107.webp",
-            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-a1108.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-decent-switches-1m",
-        "name": "Aroma Plus Grey Series - Decent Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 1M Decent smooth surface modular switches (B1101 - B1105)",
-        "images": [
-            "product-images/aroma-grey-decent-switches-1m.webp",
-            "product-images/aroma-grey-b1101-decent.webp",
-            "product-images/aroma-grey-b1101-rock.webp",
-            "product-images/aroma-grey-b1102.webp",
-            "product-images/aroma-grey-b1103.webp",
-            "product-images/aroma-grey-b1105.webp"
-        ],
-        "subVariantPrices": {
-            "B 1101: 10A. Decent 1 Way Switch (Grey)": "??",
-            "B 1101: 10A. Rock 1 Way Switch (Grey)": "??",
-            "B 1102: 10A. 2 Way Switch (Grey)": "??",
-            "B 1103: 10A. Bell Push (Grey)": "??",
-            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": "??",
-            "B 1105: 10A. Bell Push With Indicator (Grey)": "??"
-        },
-        "variantImages": {
-            "B 1101: 10A. Decent 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-decent.webp",
-            "B 1101: 10A. Rock 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-rock.webp",
-            "B 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-b1102.webp",
-            "B 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-b1103.webp",
-            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-b1105.webp",
-            "B 1105: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-b1105.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-decent-20a-switches-1m",
-        "name": "Aroma Plus Grey Series - Decent 20A Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 1M Decent 20A heavy load switches with indicator (B1106 - B1108)",
-        "images": [
-            "product-images/aroma-grey-decent-20a-switches-1m.webp",
-            "product-images/aroma-grey-b1106.webp",
-            "product-images/aroma-grey-b1107.webp",
-            "product-images/aroma-grey-b1108.webp"
-        ],
-        "subVariantPrices": {
-            "B 1106: 20A. 1 Way Switch (Grey)": "??",
-            "B 1107: 20A. 2 Way Switch (Grey)": "??",
-            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
-        },
-        "variantImages": {
-            "B 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-b1106.webp",
-            "B 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-b1107.webp",
-            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-b1108.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-chrome-switches-1m",
-        "name": "Aroma Plus Grey Series - Chrome Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 1M Chrome line premium designer modular switches (C1101 - C1107)",
-        "images": [
-            "product-images/aroma-grey-chrome-switches-1m.webp",
-            "product-images/aroma-grey-c1101.webp",
-            "product-images/aroma-grey-c1102.webp",
-            "product-images/aroma-grey-c1103.webp",
-            "product-images/aroma-grey-c1106.webp",
-            "product-images/aroma-grey-c1107.webp"
-        ],
-        "subVariantPrices": {
-            "C 1101: 10A. 1 Way Switch (Grey)": "??",
-            "C 1102: 10A. 2 Way Switch (Grey)": "??",
-            "C 1103: 10A. Bell Push (Grey)": "??",
-            "C 1106: 20A. 1 Way Switch (Grey)": "??",
-            "C 1107: 20A. 2 Way Switch (Grey)": "??"
-        },
-        "variantImages": {
-            "C 1101: 10A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1101.webp",
-            "C 1102: 10A. 2 Way Switch (Grey)": "product-images/aroma-grey-c1102.webp",
-            "C 1103: 10A. Bell Push (Grey)": "product-images/aroma-grey-c1103.webp",
-            "C 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1106.webp",
-            "C 1107: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-c1107.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-decent-10a-switches-2m",
-        "name": "Aroma Plus Grey Series - Decent 10A Switches (2M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 2M Large size 10A Decent modular switches (B1114 - B1118)",
-        "images": [
-            "product-images/aroma-grey-decent-10a-switches-2m.webp",
-            "product-images/aroma-grey-b1114.webp",
-            "product-images/aroma-grey-b1118.webp"
-        ],
-        "subVariantPrices": {
-            "B 1114: 10A. 1 Way Switch 2M (Grey)": "??",
-            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": "??"
-        },
-        "variantImages": {
-            "B 1114: 10A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1114.webp",
-            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": "product-images/aroma-grey-b1118.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-decent-switches-2m",
-        "name": "Aroma Plus Grey Series - Decent 20A / 32A Switches (2M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 2M Heavy load 20A & 32A DP switches with indicator (B1119 - B1122)",
-        "images": [
-            "product-images/aroma-grey-decent-switches-2m.webp",
-            "product-images/aroma-grey-b1119.webp",
-            "product-images/aroma-grey-b1120.webp",
-            "product-images/aroma-grey-b1122.webp"
-        ],
-        "subVariantPrices": {
-            "B 1119: 20A. 1 Way Switch 2M (Grey)": "??",
-            "B 1120: 20A. 2 Way Switch 2M (Grey)": "??",
-            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": "??",
-            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": "??"
-        },
-        "variantImages": {
-            "B 1119: 20A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1119.webp",
-            "B 1120: 20A. 2 Way Switch 2M (Grey)": "product-images/aroma-grey-b1120.webp",
-            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": "product-images/aroma-grey-b1120.webp",
-            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": "product-images/aroma-grey-b1122.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-sparkle-switches-2m",
-        "name": "Aroma Plus Grey Series - Sparkle Switches (2M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🎛️",
-        "spec": "Grey Series 2M Sparkle modular switches with indicator (A1118 - A1122)",
-        "images": [
-            "product-images/aroma-grey-sparkle-switches-2m.webp",
-            "product-images/aroma-grey-a1118.webp",
-            "product-images/aroma-grey-a1119.webp",
-            "product-images/aroma-grey-a1121.webp",
-            "product-images/aroma-grey-a1122.webp"
-        ],
-        "subVariantPrices": {
-            "A 1118: 10A. Bell Push With Indicator (Grey)": "??",
-            "A 1119: 20A. 1 Way Switch (Grey)": "??",
-            "A 1120: 20A. 2 Way Switch (Grey)": "??",
-            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "??",
-            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1118: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1118.webp",
-            "A 1119: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
-            "A 1120: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
-            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-a1121.webp",
-            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "product-images/aroma-grey-a1122.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-6a-sockets",
-        "name": "Aroma Plus Grey Series - 6 Amp. Sockets (Modular)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🔌",
-        "spec": "Grey Series 6A modular 2-pin F/R, 2-pin safety, 3-pin and multi shutter sockets (A1123 - A1125)",
-        "images": [
-            "product-images/aroma-grey-6a-sockets.webp",
-            "product-images/aroma-grey-a1123.webp",
-            "product-images/aroma-grey-a1123a.webp",
-            "product-images/aroma-grey-a1124a.webp",
-            "product-images/aroma-grey-a1125.webp"
-        ],
-        "subVariantPrices": {
-            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "??",
-            "A 1123A: 2 Pin Socket (Grey)": "??",
-            "A 1124A: 6A. 3 Pin Socket (Grey)": "??",
-            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "product-images/aroma-grey-a1123.webp",
-            "A 1123A: 2 Pin Socket (Grey)": "product-images/aroma-grey-a1123a.webp",
-            "A 1124A: 6A. 3 Pin Socket (Grey)": "product-images/aroma-grey-a1124a.webp",
-            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1125.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-multi-power-sockets",
-        "name": "Aroma Plus Grey Series - Power & Multi Sockets (6A / 16A / 25A)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🔌",
-        "spec": "Grey Series heavy duty 6A, 16A, 25A universal safety sockets & 13A international socket (A1126 - A1128)",
-        "images": [
-            "product-images/aroma-grey-multi-power-sockets.webp",
-            "product-images/aroma-grey-a1126.webp",
-            "product-images/aroma-grey-a1127.webp",
-            "product-images/aroma-grey-a1127a.webp",
-            "product-images/aroma-grey-a1128.webp"
-        ],
-        "subVariantPrices": {
-            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "??",
-            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "??",
-            "A 1127A: 6&16 A. Universal Socket (Grey)": "??",
-            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1126.webp",
-            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "product-images/aroma-grey-a1127.webp",
-            "A 1127A: 6&16 A. Universal Socket (Grey)": "product-images/aroma-grey-a1127a.webp",
-            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1128.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-fan-regulators",
-        "name": "Aroma Plus Grey Series - Dimmers & Fan Regulators",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "⚡",
-        "spec": "Grey Series 450W rotary dimmers & 4-step/5-step modular fan regulators (A1129 - A1132)",
-        "images": [
-            "product-images/aroma-grey-fan-regulators.webp",
-            "product-images/aroma-grey-a1129.webp",
-            "product-images/aroma-grey-a1130.webp",
-            "product-images/aroma-grey-a1131.webp",
-            "product-images/aroma-grey-a1132.webp"
-        ],
-        "subVariantPrices": {
-            "A 1129: Mini Dimmer 450 Watts (Grey)": "??",
-            "A 1130: 4 Step Fan Regulator (Grey)": "??",
-            "A 1131: Medium Dimmer 450 Watts (Grey)": "??",
-            "A 1132: 5 Step Fan Regulator (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1129: Mini Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1129.webp",
-            "A 1130: 4 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1130.webp",
-            "A 1131: Medium Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1131.webp",
-            "A 1132: 5 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1132.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-support-modules",
-        "name": "Aroma Plus Grey Series - Modular Support Modules (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🔌",
-        "spec": "Grey Series 1M Blank plate, neon indicators, TV socket, tel jack, USB charger & fuse (A1133 - A1139)",
-        "images": [
-            "product-images/aroma-grey-support-modules.webp",
-            "product-images/aroma-grey-a1133.webp",
-            "product-images/aroma-grey-a1134.webp",
-            "product-images/aroma-grey-a1134a.webp",
-            "product-images/aroma-grey-a1135.webp",
-            "product-images/aroma-grey-a1136.webp",
-            "product-images/aroma-grey-a1138a.webp",
-            "product-images/aroma-grey-a1139.webp"
-        ],
-        "subVariantPrices": {
-            "A 1133: Blank Plate (Grey)": "??",
-            "A 1134: 6 Amp. Neon Indicator (Grey)": "??",
-            "A 1134A: 6 Amp. Neon Indicator (Grey)": "??",
-            "A 1135: T. V. Antenna Socket (Grey)": "??",
-            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "??",
-            "A 1138A: USB Charger Socket (Grey)": "??",
-            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1133: Blank Plate (Grey)": "product-images/aroma-grey-a1133.webp",
-            "A 1134: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134.webp",
-            "A 1134A: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134a.webp",
-            "A 1135: T. V. Antenna Socket (Grey)": "product-images/aroma-grey-a1135.webp",
-            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "product-images/aroma-grey-a1136.webp",
-            "A 1138A: USB Charger Socket (Grey)": "product-images/aroma-grey-a1138a.webp",
-            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "product-images/aroma-grey-a1139.webp"
-        }
-    },
-    {
-        "id": "aroma-grey-motor-starter-mcb",
-        "name": "Aroma Plus Grey Series - Motor Starter & Tiny Trip MCB",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": "??",
-        "emoji": "🛡️",
-        "spec": "Grey Series Motor starter switch & SP/DP Tiny Trip modular MCBs (A1147 - A1149)",
-        "images": [
-            "product-images/aroma-grey-motor-starter-mcb.webp",
-            "product-images/aroma-grey-a1147.webp",
-            "product-images/aroma-grey-a1148.webp",
-            "product-images/aroma-grey-a1149.webp"
-        ],
-        "subVariantPrices": {
-            "A 1147: Motor Starter (25A./32A.) (Grey)": "??",
-            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "??",
-            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "??"
-        },
-        "variantImages": {
-            "A 1147: Motor Starter (25A./32A.) (Grey)": "product-images/aroma-grey-a1147.webp",
-            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1148.webp",
-            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1149.webp"
         }
     },
     {
@@ -1123,6 +2590,71 @@
         }
     },
     {
+        "id": "fn-7",
+        "name": "Battery Backup Rechargeable Table Fan",
+        "category": "Fans",
+        "brand": "Aroma plus",
+        "price": 1999,
+        "emoji": "🔋",
+        "spec": "Dual power battery utility fan for load shedding emergency",
+        "images": [
+            "product-images/fn-7-1.webp",
+            "product-images/fn-7-2.webp"
+        ]
+    },
+    {
+        "id": "fn-13",
+        "name": "USB Mini Portable Personal Fan",
+        "category": "Fans",
+        "brand": "Aroma plus",
+        "price": 399,
+        "emoji": "💻",
+        "spec": "Pocket sized office table desktop cooling gadget",
+        "images": [
+            "product-images/fn-13-1.webp",
+            "product-images/fn-13-2.webp"
+        ]
+    },
+    {
+        "id": "new-prod-cooler-fan",
+        "name": "Rechargeable Cooler Fan",
+        "category": "Fans",
+        "brand": "Aroma plus",
+        "price": 699,
+        "emoji": "🔋",
+        "spec": "Portable rechargeable table cooler fan with battery backup.",
+        "images": [
+            "product-images/new-prod-cooler-fan-1.webp",
+            "product-images/new-prod-cooler-fan-2.webp"
+        ]
+    },
+    {
+        "id": "aroma-plus-extension-cord-5m",
+        "name": "5 Meter Round Extension Cord",
+        "category": "Electrical Accessories",
+        "brand": "Aroma plus",
+        "price": 139,
+        "emoji": "🔌",
+        "spec": "5-meter flexible round shape rotary extension cord reel with multi-plug support.",
+        "subVariantPrices": {
+            "Aroma Plus": 139,
+            "Pritam": 169
+        }
+    },
+    {
+        "id": "aroma-plus-computer-extension-board",
+        "name": "Computer Multi-Plug Extension Board",
+        "category": "Electrical Accessories",
+        "brand": "Aroma plus",
+        "price": 249,
+        "emoji": "🔌",
+        "spec": "Multi-socket surge protected computer extension board with master switch.",
+        "subVariantPrices": {
+            "Aroma Plus": 249,
+            "Pritam": 299
+        }
+    },
+    {
         "id": "new-cob-light",
         "name": "COB Light",
         "category": "lights and decoratives light",
@@ -1540,19 +3072,6 @@
         ]
     },
     {
-        "id": "fn-7",
-        "name": "Battery Backup Rechargeable Table Fan",
-        "category": "Fans",
-        "brand": "Aroma plus",
-        "price": 1999,
-        "emoji": "🔋",
-        "spec": "Dual power battery utility fan for load shedding emergency",
-        "images": [
-            "product-images/fn-7-1.webp",
-            "product-images/fn-7-2.webp"
-        ]
-    },
-    {
         "id": "fn-8",
         "name": "Heavy Weight Stand Farata Fan",
         "category": "Fans",
@@ -1615,19 +3134,6 @@
         "images": [
             "product-images/fn-12-1.webp",
             "product-images/fn-12-2.webp"
-        ]
-    },
-    {
-        "id": "fn-13",
-        "name": "USB Mini Portable Personal Fan",
-        "category": "Fans",
-        "brand": "Aroma plus",
-        "price": 399,
-        "emoji": "💻",
-        "spec": "Pocket sized office table desktop cooling gadget",
-        "images": [
-            "product-images/fn-13-1.webp",
-            "product-images/fn-13-2.webp"
         ]
     },
     {
@@ -1764,19 +3270,6 @@
         "images": [
             "product-images/new-prod-tower-fan-1.webp",
             "product-images/new-prod-tower-fan-2.webp"
-        ]
-    },
-    {
-        "id": "new-prod-cooler-fan",
-        "name": "Rechargeable Cooler Fan",
-        "category": "Fans",
-        "brand": "Aroma plus",
-        "price": 699,
-        "emoji": "🔋",
-        "spec": "Portable rechargeable table cooler fan with battery backup.",
-        "images": [
-            "product-images/new-prod-cooler-fan-1.webp",
-            "product-images/new-prod-cooler-fan-2.webp"
         ]
     },
     {
@@ -5004,32 +6497,6 @@
         }
     },
     {
-        "id": "aroma-plus-extension-cord-5m",
-        "name": "5 Meter Round Extension Cord",
-        "category": "Electrical Accessories",
-        "brand": "Aroma plus",
-        "price": 139,
-        "emoji": "🔌",
-        "spec": "5-meter flexible round shape rotary extension cord reel with multi-plug support.",
-        "subVariantPrices": {
-            "Aroma Plus": 139,
-            "Pritam": 169
-        }
-    },
-    {
-        "id": "aroma-plus-computer-extension-board",
-        "name": "Computer Multi-Plug Extension Board",
-        "category": "Electrical Accessories",
-        "brand": "Aroma plus",
-        "price": 249,
-        "emoji": "🔌",
-        "spec": "Multi-socket surge protected computer extension board with master switch.",
-        "subVariantPrices": {
-            "Aroma Plus": 249,
-            "Pritam": 299
-        }
-    },
-    {
         "id": "pritam-glow-led-par-light",
         "name": "Pritam Glow LED Par Light",
         "category": "lights and decoratives light",
@@ -5072,308 +6539,6 @@
             "250g": 325,
             "500g": 649,
             "1 Kg": 1299
-        }
-    },
-    {
-        "id": "aroma-black-master-switches-1m",
-        "name": "Aroma Plus Black Series - Master Switches (1M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.9,
-        "reviews": 32,
-        "badge": "Black Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ Black Series Master 1 Module Switches in sleek Matt Black finish. IS:3854 ISI certified with heavy-duty silver inlay contacts for arcless switching and extended mechanical endurance.",
-        "features": [
-            "Matt Black Executive Aesthetic Finish",
-            "IS:3854 ISI Certified Assurance",
-            "High Conductivity Silver Inlay Contacts",
-            "Flame Retardant UV-Stabilized Polycarbonate",
-            "Smooth Feather-Touch Rocker Operation",
-            "Available in Master, Solo, 2-Way & Bell Push variants"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "1 Module",
-            "Standard": "IS:3854 ISI",
-            "Rated Voltage": "240V AC ~ 50Hz",
-            "Packaging": "20 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-master-switches-1m.webp"
-        ],
-        "subVariantPrices": {
-            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "??",
-            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "??",
-            "A 1102: 10A. 2 Way Switch (Matt Black)": "??",
-            "A 1103: 10A. Bell Push (Matt Black)": "??",
-            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "??",
-            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
-        },
-        "variantImages": {
-            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-master.webp",
-            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-solo.webp",
-            "A 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1102.webp",
-            "A 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-a1103.webp",
-            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "product-images/aroma-black-a1104.webp",
-            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1105.webp"
-        }
-    },
-    {
-        "id": "aroma-black-master-20a-switches-1m",
-        "name": "Aroma Plus Black Series - Master 20A Switches (1M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.8,
-        "reviews": 24,
-        "badge": "Black Series",
-        "isBestSeller": false,
-        "description": "Aroma Plus ELEVE11+ Black Series Master 20 Amp Heavy Duty 1 Module Switches. Engineered for heavy electrical loads like geysers and air conditioners.",
-        "features": [
-            "20A Heavy Duty Load Rating",
-            "IS:3854 ISI Certified Quality",
-            "Premium Matt Black Anti-Smudge Finish",
-            "Heavy Gauge Brass Terminals",
-            "Available in 1-Way, 2-Way & Indicator variants"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "1 Module",
-            "Current Rating": "20 Amp",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "20 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-master-20a-switches-1m.webp"
-        ],
-        "subVariantPrices": {
-            "A 1106: 20A. 1 Way Switch (Matt Black)": "??",
-            "A 1107: 20A. 2 Way Switch (Matt Black)": "??",
-            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
-        },
-        "variantImages": {
-            "A 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1106.webp",
-            "A 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1107.webp",
-            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-a1108.webp"
-        }
-    },
-    {
-        "id": "aroma-black-decent-switches-1m",
-        "name": "Aroma Plus Black Series - Decent Switches (1M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.9,
-        "reviews": 29,
-        "badge": "Black Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ Black Series Decent 1 Module Switches. Contemporary sharp geometric lines in matt black for modern architectural interiors.",
-        "features": [
-            "Contemporary Decent & Rock Geometric Profiles",
-            "IS:3854 ISI Marked Robust Performance",
-            "High Grade Engineering Thermoplastic",
-            "Soft Responsive Click Mechanism",
-            "Laser Marked Identification Symbols"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "1 Module",
-            "Current Rating": "10 Amp",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "20 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-decent-switches-1m.webp"
-        ],
-        "subVariantPrices": {
-            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "??",
-            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "??",
-            "B 1102: 10A. 2 Way Switch (Matt Black)": "??",
-            "B 1103: 10A. Bell Push (Matt Black)": "??",
-            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "??",
-            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
-        },
-        "variantImages": {
-            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-decent.webp",
-            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-rock.webp",
-            "B 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1102.webp",
-            "B 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-b1103.webp",
-            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1104.webp",
-            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-b1105.webp"
-        }
-    },
-    {
-        "id": "aroma-black-decent-20a-switches-1m",
-        "name": "Aroma Plus Black Series - Decent 20A Switches (1M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.8,
-        "reviews": 21,
-        "badge": "Black Series",
-        "isBestSeller": false,
-        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A High Power 1 Module Switches in Matt Black finish. Built for heavy appliance switching with high spark suppression.",
-        "features": [
-            "20A High Current Load Endurance",
-            "IS:3854 ISI Quality Certification",
-            "Deep Matt Black Velvet Texture",
-            "Reinforced Captive Screws & Terminal Blocks"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "1 Module",
-            "Current Rating": "20 Amp",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "20 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-decent-20a-switches-1m.webp"
-        ],
-        "subVariantPrices": {
-            "B 1106: 20A. 1 Way Switch (Matt Black)": "??",
-            "B 1107: 20A. 2 Way Switch (Matt Black)": "??",
-            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
-        },
-        "variantImages": {
-            "B 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-b1106.webp",
-            "B 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1107.webp",
-            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1108.webp"
-        }
-    },
-    {
-        "id": "aroma-black-chrome-switches-1m",
-        "name": "Aroma Plus Black Series - Chrome Switches (1M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 5,
-        "reviews": 38,
-        "badge": "Black Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ Black Series Chrome Switches (1 Module). Stunning contrast of matt black body accented with a vertical mirror chrome insert stripe.",
-        "features": [
-            "Distinctive Vertical Chrome Stripe Inlay",
-            "IS:3854 ISI Marked Performance",
-            "Ultra Luxury Visual Appeal for Premium Spaces",
-            "Smooth Quiet Actuation",
-            "Available in 10A & 20A (1-Way, 2-Way & Bell Push)"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series Chrome Accent",
-            "Module Size": "1 Module",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "20 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-chrome-switches-1m.webp"
-        ],
-        "subVariantPrices": {
-            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "??",
-            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "??",
-            "C 1103: 10A. Bell Push (Matt Black Chrome)": "??",
-            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "??",
-            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "??"
-        },
-        "variantImages": {
-            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1101.webp",
-            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1102.webp",
-            "C 1103: 10A. Bell Push (Matt Black Chrome)": "product-images/aroma-black-c1103.webp",
-            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1106.webp",
-            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1107.webp"
-        }
-    },
-    {
-        "id": "aroma-black-decent-10a-switches-2m",
-        "name": "Aroma Plus Black Series - Decent 10A Switches (2M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.9,
-        "reviews": 19,
-        "badge": "Black Series",
-        "isBestSeller": false,
-        "description": "Aroma Plus ELEVE11+ Black Series Decent 10A Wide 2 Module Switches in Matt Black finish. Broad rocker plate for effortless operation and bold aesthetics.",
-        "features": [
-            "Wide 2-Module Double Width Rocker",
-            "IS:3854 ISI Certified Standard",
-            "Heavy Duty Spring Return Mechanism",
-            "Smooth Matt Black Texture",
-            "Ideal for Main Entrance & Luxury Switchboards"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "2 Module (Double Width)",
-            "Current Rating": "10 Amp",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-decent-10a-switches-2m.webp"
-        ],
-        "subVariantPrices": {
-            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "??",
-            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "??"
-        },
-        "variantImages": {
-            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1114.webp",
-            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1118.webp"
-        }
-    },
-    {
-        "id": "aroma-black-decent-switches-2m",
-        "name": "Aroma Plus Black Series - Decent 20A / 32A Switches (2M)",
-        "brand": "Aroma plus",
-        "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
-        "rating": 4.9,
-        "reviews": 27,
-        "badge": "Black Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A & 32A Double Pole 2 Module Switches in Matt Black. Heavy power control with glowing neon indicator.",
-        "features": [
-            "High Power 20A & 32A D.P. Ratings",
-            "IS:3854 ISI Certified Assurance",
-            "32A DP Dual Pole Total Circuit Isolation",
-            "Clear Glow Neon Pilot Lamp",
-            "Reinforced Arc Chute Design for Heavy Loads"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "Black Series (Matt Black)",
-            "Module Size": "2 Module",
-            "Current Rating": "20A / 32A DP",
-            "Standard": "IS:3854 ISI",
-            "Packaging": "10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-black-decent-switches-2m.webp"
-        ],
-        "subVariantPrices": {
-            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "??",
-            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "??",
-            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "??",
-            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "??"
-        },
-        "variantImages": {
-            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1119.webp",
-            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1120.webp",
-            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1121.webp",
-            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1122.webp"
         }
     }
 ];
@@ -5659,13 +6824,53 @@
     "aroma-flat-texture-grey-wood-plate": "aroma-flat-texture-grey-wood",
     "aroma-flat-texture-dark-walnut-plate": "aroma-flat-texture-dark-walnut",
     "aroma-flat-texture-light-oak-plate": "aroma-flat-texture-light-oak",
-    "aroma-black-master-switches-1m": "aroma-black-master-switches-1m.webp",
-    "aroma-black-master-20a-switches-1m": "aroma-black-master-20a-switches-1m.webp",
-    "aroma-black-decent-switches-1m": "aroma-black-decent-switches-1m.webp",
-    "aroma-black-decent-20a-switches-1m": "aroma-black-decent-20a-switches-1m.webp",
-    "aroma-black-chrome-switches-1m": "aroma-black-chrome-switches-1m.webp",
-    "aroma-black-decent-10a-switches-2m": "aroma-black-decent-10a-switches-2m.webp",
-    "aroma-black-decent-switches-2m": "aroma-black-decent-switches-2m.webp"
+    "aroma-black-master-switches-1m": "aroma-black-a1101-master.webp",
+    "aroma-black-master-20a-switches-1m": "aroma-black-a1106.webp",
+    "aroma-black-decent-switches-1m": "aroma-black-b1101-decent.webp",
+    "aroma-black-decent-20a-switches-1m": "aroma-black-b1106.webp",
+    "aroma-black-chrome-switches-1m": "aroma-black-c1101.webp",
+    "aroma-black-decent-10a-switches-2m": "aroma-black-b1114.webp",
+    "aroma-black-decent-switches-2m": "aroma-black-b1119.webp",
+    "aroma-black-sparkle-switches-2m": "aroma-black-a1118.webp",
+    "aroma-black-6a-sockets": "aroma-black-a1123.webp",
+    "aroma-black-multi-power-sockets": "aroma-black-a1126.webp",
+    "aroma-black-fan-regulators": "aroma-black-a1129.webp",
+    "aroma-black-support-modules": "aroma-black-a1133.webp",
+    "aroma-black-motor-starter-mcb": "aroma-black-a1147.webp",
+    "aroma-grey-master-switches-1m": "aroma-grey-a1101-master.webp",
+    "aroma-grey-master-20a-switches-1m": "aroma-grey-a1106.webp",
+    "aroma-grey-decent-switches-1m": "aroma-grey-b1101-decent.webp",
+    "aroma-grey-decent-20a-switches-1m": "aroma-grey-b1106.webp",
+    "aroma-grey-chrome-switches-1m": "aroma-grey-c1101.webp",
+    "aroma-grey-decent-10a-switches-2m": "aroma-grey-b1114.webp",
+    "aroma-grey-decent-switches-2m": "aroma-grey-b1119.webp",
+    "aroma-grey-sparkle-switches-2m": "aroma-grey-a1118.webp",
+    "aroma-grey-6a-sockets": "aroma-grey-a1123.webp",
+    "aroma-grey-multi-power-sockets": "aroma-grey-a1126.webp",
+    "aroma-grey-fan-regulators": "aroma-grey-a1129.webp",
+    "aroma-grey-support-modules": "aroma-grey-a1133.webp",
+    "aroma-grey-motor-starter-mcb": "aroma-grey-a1147.webp",
+    "aroma-smarto-modular-plates": "aroma-smarto-a1173.webp",
+    "aroma-smarto-color-plates": "aroma-smarto-plate-white-silver.webp",
+    "aroma-smarto-white-silver-plate": "aroma-smarto-plate-white-silver.webp",
+    "aroma-smarto-pure-red-plate": "aroma-smarto-plate-pure-red.webp",
+    "aroma-smarto-peacock-blue-plate": "aroma-smarto-plate-peacock-blue.webp",
+    "aroma-smarto-metallic-grey-plate": "aroma-smarto-plate-metallic-grey.webp",
+    "aroma-smarto-carbon-black-plate": "aroma-smarto-plate-carbon-black.webp",
+    "aroma-creon-modular-plates": "aroma-creon-a1183.webp",
+    "aroma-creon-color-plates": "aroma-creon-plate-white-silver.webp",
+    "aroma-creon-white-silver-plate": "aroma-creon-plate-white-silver.webp",
+    "aroma-creon-pure-red-plate": "aroma-creon-plate-pure-red.webp",
+    "aroma-creon-peacock-blue-plate": "aroma-creon-plate-peacock-blue.webp",
+    "aroma-creon-metallic-grey-plate": "aroma-creon-plate-metallic-grey.webp",
+    "aroma-creon-carbon-black-plate": "aroma-creon-plate-carbon-black.webp",
+    "aroma-crystal-modular-plates": "aroma-crystal-hero-white.webp",
+    "aroma-crystal-color-plates": "aroma-crystal-hero-blue.webp",
+    "aroma-crystal-pure-red-plate": "aroma-crystal-plate-pure-red-silver.webp",
+    "aroma-crystal-peacock-blue-plate": "aroma-crystal-plate-peacock-blue-silver.webp",
+    "aroma-crystal-copper-silver-plate": "aroma-crystal-plate-copper-silver.webp",
+    "aroma-crystal-metallic-grey-plate": "aroma-crystal-plate-metallic-grey-silver.webp",
+    "aroma-crystal-matt-black-plate": "aroma-crystal-plate-matt-black-silver.webp"
 };
 
         /**

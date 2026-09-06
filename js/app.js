@@ -65,7 +65,39 @@
             window.changeLanguage = changeLanguage;
             window.getLocalizedProductName = getLocalizedProductName;
             window.renderProducts = renderProducts;
+            window.setProductSort = setProductSort;
             window.openProductPage = openProductPage;
+        }
+
+        function setProductSort(sortType) {
+            window.currentSort = sortType || 'default';
+            
+            // Sync dropdown
+            const selectEl = document.getElementById('product-sort-select');
+            if (selectEl) {
+                selectEl.value = (sortType === 'alpha-asc' || sortType === 'alphabetical') ? 'alphabetical' : sortType;
+            }
+
+            // Sync button styles
+            const btnPills = [
+                { id: 'sort-btn-recently-added', match: 'recently-added' },
+                { id: 'sort-btn-date', match: 'date' },
+                { id: 'sort-btn-alphabetical', match: ['alphabetical', 'alpha-asc'] }
+            ];
+
+            btnPills.forEach(item => {
+                const btn = document.getElementById(item.id);
+                if (btn) {
+                    const isMatch = Array.isArray(item.match) ? item.match.includes(window.currentSort) : window.currentSort === item.match;
+                    if (isMatch) {
+                        btn.className = "sort-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 bg-teal-700 text-white border border-teal-800 shadow-sm cursor-pointer";
+                    } else {
+                        btn.className = "sort-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 hover:border-teal-500 cursor-pointer shadow-2xs";
+                    }
+                }
+            });
+
+            renderProducts();
         }
 
         function renderProducts() {
@@ -95,8 +127,6 @@
             } else {
                 baseFiltered.forEach((p, index) => {
                     const meta = (typeof getSearchMeta === 'function') ? getSearchMeta(p, query) : { direct: p.name.toLowerCase().includes(query), score: 1000 };
-                    // Ignore genuinely unrelated products. Keep a generous threshold
-                    // so misspellings and closely related items still appear as Similar.
                     if (meta.direct || meta.score >= 700) {
                         const entry = { product: p, meta, index };
                         if (meta.direct) directResults.push(entry);
@@ -111,6 +141,20 @@
                 };
                 directResults.sort(sorter);
                 similarResults.sort(sorter);
+            }
+
+            // Apply selected Sorting Mode
+            const sortMode = window.currentSort || 'default';
+            if (sortMode === 'recently-added' || sortMode === 'date') {
+                // Newest additions first (higher original index in catalog)
+                directResults.sort((a, b) => b.index - a.index);
+                if (similarResults.length) similarResults.sort((a, b) => b.index - a.index);
+            } else if (sortMode === 'alphabetical' || sortMode === 'alpha-asc') {
+                directResults.sort((a, b) => a.product.name.localeCompare(b.product.name, undefined, { numeric: true, sensitivity: 'base' }));
+                if (similarResults.length) similarResults.sort((a, b) => a.product.name.localeCompare(b.product.name, undefined, { numeric: true, sensitivity: 'base' }));
+            } else if (sortMode === 'alpha-desc') {
+                directResults.sort((a, b) => b.product.name.localeCompare(a.product.name, undefined, { numeric: true, sensitivity: 'base' }));
+                if (similarResults.length) similarResults.sort((a, b) => b.product.name.localeCompare(a.product.name, undefined, { numeric: true, sensitivity: 'base' }));
             }
 
             const orderedResults = [...directResults, ...similarResults];

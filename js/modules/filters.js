@@ -247,7 +247,21 @@
         function resetFilters() {
             selectedCategory = "All";
             selectedBrand = "All";
-            document.getElementById('search-input').value = "";
+            window.currentSort = "default";
+            
+            const selectEl = document.getElementById('product-sort-select');
+            if (selectEl) selectEl.value = 'default';
+
+            ['recently-added', 'date', 'alphabetical'].forEach(id => {
+                const btn = document.getElementById(`sort-btn-${id}`);
+                if (btn) {
+                    btn.className = "sort-filter-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 hover:border-teal-500 cursor-pointer shadow-2xs";
+                }
+            });
+
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = "";
+            
             updateFilterButtonsHighlight();
             renderCategoryCards();
             renderProducts();
