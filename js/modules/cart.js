@@ -70,13 +70,19 @@
                 let price = variantsMap[k] !== undefined ? variantsMap[k] : p.price;
                 let isUnknown = (price === '??' || isNaN(Number(price)));
                 let priceDisplay = isUnknown ? '??' : `₹${price}/-`;
+                let variantImg = (p.variantImages && p.variantImages[k]) || (p.subVariantImages && p.subVariantImages[k]) || '';
+                let thumbHtml = variantImg ? `<img src="${variantImg}" class="w-10 h-10 object-contain bg-white rounded-lg border border-gray-200 p-0.5 shrink-0 shadow-xs" alt="${k}" onerror="this.style.display='none'">` : '';
+
                 let btn = document.createElement('div');
-                btn.className = "flex justify-between items-center bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-600 p-2.5 rounded-lg cursor-pointer transition shadow-sm";
+                btn.className = "flex justify-between items-center bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-600 p-2 rounded-xl cursor-pointer transition shadow-sm gap-2.5";
                 btn.innerHTML = `
-                    <span class="font-bold text-xs text-cyan-950">${k}</span>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${thumbHtml}
+                        <span class="font-bold text-xs text-cyan-950 truncate">${k}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
                         <span class="font-black text-xs text-amber-600">${priceDisplay}</span>
-                        <span class="${btnBg} text-[10px] px-2.5 py-1 rounded shadow flex items-center gap-1">${actionText} <i class="fas ${actionIcon} ml-0.5"></i></span>
+                        <span class="${btnBg} text-[10px] px-2.5 py-1 rounded-lg shadow flex items-center gap-1">${actionText} <i class="fas ${actionIcon} ml-0.5"></i></span>
                     </div>
                 `;
                 btn.onclick = (e) => {

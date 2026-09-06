@@ -509,6 +509,14 @@
                 const firstPriceDisplay = (selectedVariantPrice === '??' || isNaN(Number(selectedVariantPrice))) ? '??' : `₹${selectedVariantPrice}`;
                 document.getElementById('selected-variant-label').innerText = `${selectedVariantName} (${firstPriceDisplay})`;
 
+                const variantImgMap = currentProduct.variantImages || currentProduct.subVariantImages;
+                if (variantImgMap && variantImgMap[keys[0]]) {
+                    const mainImg = document.getElementById('product-main-image');
+                    if (mainImg) {
+                        mainImg.src = variantImgMap[keys[0]];
+                    }
+                }
+
                 keys.forEach(k => {
                     const price = variantsMap[k];
                     const isUnknown = (price === '??' || isNaN(Number(price)));
@@ -533,6 +541,27 @@
             const priceText = (price === '??' || isNaN(Number(price))) ? '??' : `₹${price}`;
             document.getElementById('selected-variant-label').innerText = `${variantName} (${priceText})`;
             
+            // Dynamically change photo to match the variant customer switched to
+            const variantImgMap = currentProduct.variantImages || currentProduct.subVariantImages;
+            if (variantImgMap && variantImgMap[variantName]) {
+                const targetImg = variantImgMap[variantName];
+                const mainImg = document.getElementById('product-main-image');
+                if (mainImg) {
+                    mainImg.src = targetImg;
+                }
+                const container = document.getElementById('gallery-thumbnails-container');
+                if (container) {
+                    Array.from(container.children).forEach(btn => {
+                        const img = btn.querySelector('img');
+                        if (img && img.src.includes(targetImg)) {
+                            btn.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-teal-700 ring-2 ring-teal-500/40 scale-105';
+                        } else {
+                            btn.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-slate-200 hover:border-teal-400 opacity-75 hover:opacity-100';
+                        }
+                    });
+                }
+            }
+
             // Re-render buttons active state
             const grid = document.getElementById('variants-buttons-grid');
             Array.from(grid.children).forEach(btn => {
