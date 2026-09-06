@@ -5,7 +5,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 45,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Rocker modular switches with ISI certification (A1101 - A1105)",
         "images": [
             "product-images/aroma-rocker-switches-1m.webp",
@@ -38,7 +38,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 62,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Heavy duty 20A / 25A Rocker switches & porcelain variants (A1106 - A1110)",
         "images": [
             "product-images/aroma-rocker-20-25a-switches-1m.webp",
@@ -69,7 +69,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 45,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Decent smooth surface modular switches with ISI certification (B1101 - B1105)",
         "images": [
             "product-images/aroma-decent-switches-1m.webp",
@@ -102,7 +102,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 62,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Decent 20A heavy load switches with indicator option (B1106 - B1108)",
         "images": [
             "product-images/aroma-decent-20a-switches-1m.webp",
@@ -127,7 +127,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 60,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Namo modern curved step switches (N1101 - N1108)",
         "images": [
             "product-images/aroma-namo-switches-1m.webp",
@@ -164,7 +164,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 60,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "1M Chrome line premium designer modular switches (C1101 - C1107)",
         "images": [
             "product-images/aroma-chrome-switches-1m.webp",
@@ -195,7 +195,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 75,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "2M Large size Decent modular switches & 32A DP switch (B1114 - B1122)",
         "images": [
             "product-images/aroma-decent-switches-2m.webp",
@@ -233,7 +233,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 1M Master modular switches with ISI certification (A1101 - A1105)",
         "images": [
             "product-images/aroma-grey-master-switches-1m.webp",
@@ -266,7 +266,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 1M Heavy duty 20A Master switches (A1106 - A1108)",
         "images": [
             "product-images/aroma-grey-master-20a-switches-1m.webp",
@@ -291,7 +291,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 1M Decent smooth surface modular switches (B1101 - B1105)",
         "images": [
             "product-images/aroma-grey-decent-switches-1m.webp",
@@ -324,7 +324,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 1M Decent 20A heavy load switches with indicator (B1106 - B1108)",
         "images": [
             "product-images/aroma-grey-decent-20a-switches-1m.webp",
@@ -349,7 +349,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 1M Chrome line premium designer modular switches (C1101 - C1107)",
         "images": [
             "product-images/aroma-grey-chrome-switches-1m.webp",
@@ -380,7 +380,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 2M Large size 10A Decent modular switches (B1114 - B1118)",
         "images": [
             "product-images/aroma-grey-decent-10a-switches-2m.webp",
@@ -402,7 +402,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Grey Series 2M Heavy load 20A & 32A DP switches with indicator (B1119 - B1122)",
         "images": [
             "product-images/aroma-grey-decent-switches-2m.webp",
@@ -424,12 +424,188 @@
         }
     },
     {
+        "id": "aroma-grey-sparkle-switches-2m",
+        "name": "Aroma Plus Grey Series - Sparkle Switches (2M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🎛️",
+        "spec": "Grey Series 2M Sparkle modular switches with indicator (A1118 - A1122)",
+        "images": [
+            "product-images/aroma-grey-sparkle-switches-2m.webp",
+            "product-images/aroma-grey-a1118.webp",
+            "product-images/aroma-grey-a1119.webp",
+            "product-images/aroma-grey-a1121.webp",
+            "product-images/aroma-grey-a1122.webp"
+        ],
+        "subVariantPrices": {
+            "A 1118: 10A. Bell Push With Indicator (Grey)": "??",
+            "A 1119: 20A. 1 Way Switch (Grey)": "??",
+            "A 1120: 20A. 2 Way Switch (Grey)": "??",
+            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "??",
+            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1118: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1118.webp",
+            "A 1119: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
+            "A 1120: 20A. 2 Way Switch (Grey)": "product-images/aroma-grey-a1119.webp",
+            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "product-images/aroma-grey-a1121.webp",
+            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "product-images/aroma-grey-a1122.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-6a-sockets",
+        "name": "Aroma Plus Grey Series - 6 Amp. Sockets (Modular)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series 6A modular 2-pin F/R, 2-pin safety, 3-pin and multi shutter sockets (A1123 - A1125)",
+        "images": [
+            "product-images/aroma-grey-6a-sockets.webp",
+            "product-images/aroma-grey-a1123.webp",
+            "product-images/aroma-grey-a1123a.webp",
+            "product-images/aroma-grey-a1124a.webp",
+            "product-images/aroma-grey-a1125.webp"
+        ],
+        "subVariantPrices": {
+            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "??",
+            "A 1123A: 2 Pin Socket (Grey)": "??",
+            "A 1124A: 6A. 3 Pin Socket (Grey)": "??",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "product-images/aroma-grey-a1123.webp",
+            "A 1123A: 2 Pin Socket (Grey)": "product-images/aroma-grey-a1123a.webp",
+            "A 1124A: 6A. 3 Pin Socket (Grey)": "product-images/aroma-grey-a1124a.webp",
+            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1125.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-multi-power-sockets",
+        "name": "Aroma Plus Grey Series - Power & Multi Sockets (6A / 16A / 25A)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series heavy duty 6A, 16A, 25A universal safety sockets & 13A international socket (A1126 - A1128)",
+        "images": [
+            "product-images/aroma-grey-multi-power-sockets.webp",
+            "product-images/aroma-grey-a1126.webp",
+            "product-images/aroma-grey-a1127.webp",
+            "product-images/aroma-grey-a1127a.webp",
+            "product-images/aroma-grey-a1128.webp"
+        ],
+        "subVariantPrices": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "??",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "??",
+            "A 1127A: 6&16 A. Universal Socket (Grey)": "??",
+            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1126.webp",
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "product-images/aroma-grey-a1127.webp",
+            "A 1127A: 6&16 A. Universal Socket (Grey)": "product-images/aroma-grey-a1127a.webp",
+            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1128.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-fan-regulators",
+        "name": "Aroma Plus Grey Series - Dimmers & Fan Regulators",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "⚡",
+        "spec": "Grey Series 450W rotary dimmers & 4-step/5-step modular fan regulators (A1129 - A1132)",
+        "images": [
+            "product-images/aroma-grey-fan-regulators.webp",
+            "product-images/aroma-grey-a1129.webp",
+            "product-images/aroma-grey-a1130.webp",
+            "product-images/aroma-grey-a1131.webp",
+            "product-images/aroma-grey-a1132.webp"
+        ],
+        "subVariantPrices": {
+            "A 1129: Mini Dimmer 450 Watts (Grey)": "??",
+            "A 1130: 4 Step Fan Regulator (Grey)": "??",
+            "A 1131: Medium Dimmer 450 Watts (Grey)": "??",
+            "A 1132: 5 Step Fan Regulator (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1129: Mini Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1129.webp",
+            "A 1130: 4 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1130.webp",
+            "A 1131: Medium Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1131.webp",
+            "A 1132: 5 Step Fan Regulator (Grey)": "product-images/aroma-grey-a1132.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-support-modules",
+        "name": "Aroma Plus Grey Series - Modular Support Modules (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🔌",
+        "spec": "Grey Series 1M Blank plate, neon indicators, TV socket, tel jack, USB charger & fuse (A1133 - A1139)",
+        "images": [
+            "product-images/aroma-grey-support-modules.webp",
+            "product-images/aroma-grey-a1133.webp",
+            "product-images/aroma-grey-a1134.webp",
+            "product-images/aroma-grey-a1134a.webp",
+            "product-images/aroma-grey-a1135.webp",
+            "product-images/aroma-grey-a1136.webp",
+            "product-images/aroma-grey-a1138a.webp",
+            "product-images/aroma-grey-a1139.webp"
+        ],
+        "subVariantPrices": {
+            "A 1133: Blank Plate (Grey)": "??",
+            "A 1134: 6 Amp. Neon Indicator (Grey)": "??",
+            "A 1134A: 6 Amp. Neon Indicator (Grey)": "??",
+            "A 1135: T. V. Antenna Socket (Grey)": "??",
+            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "??",
+            "A 1138A: USB Charger Socket (Grey)": "??",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1133: Blank Plate (Grey)": "product-images/aroma-grey-a1133.webp",
+            "A 1134: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134.webp",
+            "A 1134A: 6 Amp. Neon Indicator (Grey)": "product-images/aroma-grey-a1134a.webp",
+            "A 1135: T. V. Antenna Socket (Grey)": "product-images/aroma-grey-a1135.webp",
+            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "product-images/aroma-grey-a1136.webp",
+            "A 1138A: USB Charger Socket (Grey)": "product-images/aroma-grey-a1138a.webp",
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "product-images/aroma-grey-a1139.webp"
+        }
+    },
+    {
+        "id": "aroma-grey-motor-starter-mcb",
+        "name": "Aroma Plus Grey Series - Motor Starter & Tiny Trip MCB",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": "??",
+        "emoji": "🛡️",
+        "spec": "Grey Series Motor starter switch & SP/DP Tiny Trip modular MCBs (A1147 - A1149)",
+        "images": [
+            "product-images/aroma-grey-motor-starter-mcb.webp",
+            "product-images/aroma-grey-a1147.webp",
+            "product-images/aroma-grey-a1148.webp",
+            "product-images/aroma-grey-a1149.webp"
+        ],
+        "subVariantPrices": {
+            "A 1147: Motor Starter (25A./32A.) (Grey)": "??",
+            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "??",
+            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "??"
+        },
+        "variantImages": {
+            "A 1147: Motor Starter (25A./32A.) (Grey)": "product-images/aroma-grey-a1147.webp",
+            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1148.webp",
+            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "product-images/aroma-grey-a1149.webp"
+        }
+    },
+    {
         "id": "aroma-sparkle-20a-switches-2m",
         "name": "Aroma Plus Sparkle 20A / 32A Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 95,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "2M Heavy load 20A & 32A DP Sparkle modular switches with indicator (A1119 - A1122)",
         "images": [
             "product-images/aroma-sparkle-20a-switches-2m.webp",
@@ -456,7 +632,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 78,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "2M Large size 10 Amp. Sparkle modular switches with ISI certification (A1117 - A1118)",
         "images": [
             "product-images/aroma-sparkle-10a-switches-2m.webp",
@@ -478,7 +654,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 52,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "6 Amp modular 2-pin F/R, 2-pin safety, 3-pin and multi safety shutter sockets (A1123 - A1125)",
         "images": [
             "product-images/aroma-6a-sockets.webp",
@@ -506,7 +682,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 116,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy duty 6A, 16A, 25A universal safety shutter sockets & 13A international intel socket (A1126 - A1128)",
         "images": [
             "product-images/aroma-multi-power-sockets.webp",
@@ -533,7 +709,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 16,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "1M Blank plate, neon indicators, TV socket, tel jack & USB charger (A1133 - A1138A)",
         "images": [
             "product-images/aroma-support-modules.webp",
@@ -567,7 +743,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 165,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Classic rotary modular dimmers 450W/650W & 4-step/5-step hum-free fan regulators (A1129 - A1132)",
         "images": [
             "product-images/aroma-fan-regulators-std.webp",
@@ -595,7 +771,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 50,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "Modular baby angle and baby batten lamp holders with heavy brass threads (A1160 - A1161)",
         "images": [
             "product-images/aroma-modular-lamp-holder.webp",
@@ -617,7 +793,7 @@
         "category": "lightings",
         "brand": "Aroma plus",
         "price": 340,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "3M & 4M Premium curved hood & louver grille architectural LED foot lights (A1157 - A1159)",
         "images": [
             "product-images/aroma-designer-foot-light.webp",
@@ -642,7 +818,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 150,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "40A Double pole isolator & 2M/3M flush modular LED foot lights (A1149A - A1153)",
         "images": [
             "product-images/aroma-isolator-foot-light.webp",
@@ -667,7 +843,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 105,
-        "emoji": "\ud83d\udd14",
+        "emoji": "🔔",
         "spec": "2M Kit kat fuse, combined SS socket, electronic buzzer, bulbul bell & night lamp (A1139 - A1144)",
         "images": [
             "product-images/aroma-support-modules-2m.webp",
@@ -697,7 +873,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 175,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Gold designer series modular dimmers 450W/650W & 4-step/5-step fan regulators with red indicator line (A1129A - A1132A)",
         "images": [
             "product-images/aroma-fan-regulators-stripe.webp",
@@ -725,7 +901,7 @@
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 140,
-        "emoji": "\ud83d\udee1\ufe0f",
+        "emoji": "🛡️",
         "spec": "RJ45 modem jack, motor starter switch & SP/DP Tiny Trip modular MCBs (A1145 - A1149)",
         "images": [
             "product-images/aroma-communication-mcb.webp",
@@ -753,7 +929,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Slim athletic design cover plates with base, white accents & multi-finish options (A-1051 to A-1060)",
         "images": [
             "product-images/aroma-enzo-plate-main.webp",
@@ -778,7 +954,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Ultra-flat modular cover plates with base. Available in Pure White, Metallic (Gold / Red), and Wooden Textures (Grey Wood, Dark Walnut, Light Oak) (A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-plates-showcase.webp",
@@ -808,7 +984,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Pure Glossy White finish. Slim profile aesthetic (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-white.webp"
@@ -832,7 +1008,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Royal Metallic Gold finish. Modern premium styling (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-metallic-gold.webp"
@@ -856,7 +1032,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Crimson Metallic Red finish. Distinctive luxury accent (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-metallic-red.webp"
@@ -880,7 +1056,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Natural Textured Grey Slate Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-grey-wood.webp"
@@ -904,7 +1080,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Rich Textured Dark Walnut / Wenge Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-dark-walnut.webp"
@@ -928,7 +1104,7 @@
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": "??",
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Warm Textured Light Oak / Natural Teak Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-light-oak.webp"
@@ -952,7 +1128,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 130,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "High focus bright light, perfect for interior design.",
         "isWattBulb": true,
         "images": [
@@ -978,7 +1154,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 350,
-        "emoji": "\ud83d\udc8e",
+        "emoji": "💎",
         "spec": "Advanced 3D design that multiplies room aesthetics.",
         "isColorBulb": true,
         "images": [
@@ -1000,7 +1176,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 890,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Global shape wall lamp tailored for modern rooms.",
         "images": [
             "product-images/new-modern-glob-wall-lamp.webp"
@@ -1012,7 +1188,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 2199,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "Royal and elegant LED chandelier for living rooms.",
         "images": [
             "product-images/new-modern-chandalier-light.webp"
@@ -1024,7 +1200,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 2099,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Attractive ceiling hanging modern pendant light.",
         "images": [
             "product-images/new-modern-pendant-light-1.webp",
@@ -1037,7 +1213,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 1099,
-        "emoji": "\u2728",
+        "emoji": "✨",
         "spec": "Gold-finish rich wall light reflecting luxury.",
         "images": [
             "product-images/new-modern-gold-wall-light-1.webp",
@@ -1050,7 +1226,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 1199,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "12W bright sconce light, ideal for passages or bedrooms.",
         "isWattBulb": true,
         "images": [
@@ -1076,7 +1252,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 999,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Unique mesh design producing wonderful light shades.",
         "images": [
             "product-images/new-modern-mesh-wall-lamp-1.webp",
@@ -1089,7 +1265,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 999,
-        "emoji": "\ud83d\udc8e",
+        "emoji": "💎",
         "spec": "Oval crystal light enhancing room glamour.",
         "images": [
             "product-images/new-oval-crystal-light-1.webp",
@@ -1102,7 +1278,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 249,
-        "emoji": "\ud83c\udfaf",
+        "emoji": "🎯",
         "spec": "Ceiling panel light equipped with crystal finishing.",
         "isWattBulb": true,
         "images": [
@@ -1128,7 +1304,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 399,
-        "emoji": "\ud83e\udd8c",
+        "emoji": "🦌",
         "spec": "Golden deer-head styling wall light, absolutely stunning.",
         "images": [
             "product-images/new-golden-deer-wall-light-1.webp",
@@ -1141,7 +1317,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 1199,
-        "emoji": "\ud83c\udf33",
+        "emoji": "🌳",
         "spec": "Artistic tree leaf styled wall light.",
         "images": [
             "product-images/new-tree-design-wall-light-1.webp",
@@ -1154,7 +1330,7 @@
         "category": "lights and decoratives light",
         "brand": "Zubbix",
         "price": 349,
-        "emoji": "\ud83c\udf3f",
+        "emoji": "🌿",
         "spec": "Hanging leaf-shaped LED curtain light.",
         "isColorBulb": true,
         "images": [
@@ -1177,7 +1353,7 @@
         "category": "lights and decoratives light",
         "brand": "Lexton",
         "price": 399,
-        "emoji": "\u2728",
+        "emoji": "✨",
         "spec": "Twinkling star LED curtain light.",
         "isColorBulb": true,
         "images": [
@@ -1200,7 +1376,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 599,
-        "emoji": "\ud83c\udfa8",
+        "emoji": "🎨",
         "spec": "Modern light casting beautiful wall shadows.",
         "images": [
             "product-images/new-led-33-shadow-light-1.webp",
@@ -1213,7 +1389,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 449,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "All-direction shadow cast light.",
         "images": [
             "product-images/new-led-quad-shadow-light-1.webp",
@@ -1226,7 +1402,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 699,
-        "emoji": "\ud83c\udf19",
+        "emoji": "🌙",
         "spec": "Special shadow light to create comfortable bedroom ambiance.",
         "images": [
             "product-images/new-bedroom-shadow-light-1.webp",
@@ -1239,7 +1415,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 999,
-        "emoji": "\u2600\ufe0f",
+        "emoji": "☀️",
         "spec": "Weather-resistant rugged gate lamp for home entrances.",
         "images": [
             "product-images/new-outdoor-gate-lamp-1.webp",
@@ -1252,7 +1428,7 @@
         "category": "lights and decoratives light",
         "brand": "Crompton",
         "price": 399,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Stylish table lamp for desks or side tables.",
         "images": [
             "product-images/new-modern-table-lamp-1.webp",
@@ -1265,7 +1441,7 @@
         "category": "lights and decoratives light",
         "brand": "Havells",
         "price": 499,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "Modern LED table lamp with touch sensor.",
         "images": [
             "product-images/new-touch-table-lamp-1.webp",
@@ -1278,7 +1454,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 1299,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Glass-finished decorative ceiling pendant light.",
         "images": [
             "product-images/new-dec-glass-pendant-1.webp",
@@ -1291,7 +1467,7 @@
         "category": "Fans",
         "brand": "Atomberg",
         "price": 3299,
-        "emoji": "\ud83c\udf00",
+        "emoji": "🌀",
         "spec": "28W Low power dynamic motor with smart remote control",
         "images": [
             "product-images/fn-1-1.webp",
@@ -1304,7 +1480,7 @@
         "category": "Fans",
         "brand": "Orient",
         "price": 2499,
-        "emoji": "\ud83d\udef8",
+        "emoji": "🛸",
         "spec": "380 RPM 100% pure copper winding gloss trim",
         "images": [
             "product-images/fn-2-1.webp",
@@ -1317,7 +1493,7 @@
         "category": "Fans",
         "brand": "Crompton",
         "price": 2299,
-        "emoji": "\ud83d\udef8",
+        "emoji": "🛸",
         "spec": "High thrust custom blade angle air distribution",
         "images": [
             "product-images/fn-3-1.webp",
@@ -1330,7 +1506,7 @@
         "category": "Fans",
         "brand": "Havells",
         "price": 2899,
-        "emoji": "\ud83c\udff5\ufe0f",
+        "emoji": "🏵️",
         "spec": "Lustre finish dust resistant metallic accent fan",
         "images": [
             "product-images/fn-4-1.webp",
@@ -1343,7 +1519,7 @@
         "category": "Fans",
         "brand": "Crompton",
         "price": 3599,
-        "emoji": "\u2694\ufe0f",
+        "emoji": "⚔️",
         "spec": "4-Blade maximum broad sweep low noise premium variant",
         "images": [
             "product-images/fn-5-1.webp",
@@ -1356,7 +1532,7 @@
         "category": "Fans",
         "brand": "Orient",
         "price": 1899,
-        "emoji": "\ud83e\udead",
+        "emoji": "🪭",
         "spec": "100% copper motor durable mesh guard table top",
         "images": [
             "product-images/fn-6-1.webp",
@@ -1369,7 +1545,7 @@
         "category": "Fans",
         "brand": "Aroma plus",
         "price": 1999,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "Dual power battery utility fan for load shedding emergency",
         "images": [
             "product-images/fn-7-1.webp",
@@ -1382,7 +1558,7 @@
         "category": "Fans",
         "brand": "Arish",
         "price": 3299,
-        "emoji": "\ud83d\ude80",
+        "emoji": "🚀",
         "spec": "High stability base heavy iron blade strong farata",
         "images": [
             "product-images/fn-8-1.webp",
@@ -1395,7 +1571,7 @@
         "category": "Fans",
         "brand": "Arish",
         "price": 2999,
-        "emoji": "\ud83d\udd2b",
+        "emoji": "🔫",
         "spec": "Hyper RPM breeze production heavy copper core bullet",
         "images": [
             "product-images/fn-9-1.webp",
@@ -1408,7 +1584,7 @@
         "category": "Fans",
         "brand": "Crompton",
         "price": 1899,
-        "emoji": "\ud83d\udca8",
+        "emoji": "💨",
         "spec": "Metal blade high ventilation exhaust for kitchen",
         "images": [
             "product-images/fn-10-1.webp",
@@ -1421,7 +1597,7 @@
         "category": "Fans",
         "brand": "Havells",
         "price": 2299,
-        "emoji": "\ud83d\udca8",
+        "emoji": "💨",
         "spec": "Large size airflow removal unit for stores/offices",
         "images": [
             "product-images/fn-11-1.webp",
@@ -1434,7 +1610,7 @@
         "category": "Fans",
         "brand": "Orient",
         "price": 3599,
-        "emoji": "\ud83e\uddf1",
+        "emoji": "🧱",
         "spec": "Space saving wall clamp rhythmic swing rotation fan",
         "images": [
             "product-images/fn-12-1.webp",
@@ -1447,7 +1623,7 @@
         "category": "Fans",
         "brand": "Aroma plus",
         "price": 399,
-        "emoji": "\ud83d\udcbb",
+        "emoji": "💻",
         "spec": "Pocket sized office table desktop cooling gadget",
         "images": [
             "product-images/fn-13-1.webp",
@@ -1460,7 +1636,7 @@
         "category": "Pvc plastic items",
         "brand": "Pritam",
         "price": 129,
-        "emoji": "\ud83d\udce6",
+        "emoji": "📦",
         "spec": "Durable PVC distribution board enclosure boxes for MCB setup.",
         "isDbBox": true,
         "images": [
@@ -1483,7 +1659,7 @@
         "category": "Electrical Accessories",
         "brand": "Duracell",
         "price": 19,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "Long lasting high energy alkaline cells.",
         "isBattery": true,
         "images": [
@@ -1505,7 +1681,7 @@
         "category": "lights and decoratives light",
         "brand": "Ecolink",
         "price": 249,
-        "emoji": "\u2600\ufe0f",
+        "emoji": "☀️",
         "spec": "Eco-friendly solar powered emergency light fixture.",
         "isWattBulb": true,
         "images": [
@@ -1531,7 +1707,7 @@
         "category": "Fans",
         "brand": "Crompton",
         "price": 1999,
-        "emoji": "\ud83c\udf00",
+        "emoji": "🌀",
         "spec": "Compact 36-inch high speed copper winding ceiling fan.",
         "images": [
             "product-images/new-prod-fan-36-1.webp",
@@ -1544,7 +1720,7 @@
         "category": "Fans",
         "brand": "Orient",
         "price": 1899,
-        "emoji": "\ud83c\udf00",
+        "emoji": "🌀",
         "spec": "Small room 24-inch high performance orient fan.",
         "images": [
             "product-images/new-prod-fan-24-1.webp",
@@ -1557,7 +1733,7 @@
         "category": "Appliances",
         "brand": "Arish",
         "price": 5699,
-        "emoji": "\u2744\ufe0f",
+        "emoji": "❄️",
         "spec": "High airflow desert air cooler with heavy pump.",
         "images": [
             "product-images/new-prod-cooler-1.webp",
@@ -1570,7 +1746,7 @@
         "category": "Appliances",
         "brand": "Havells",
         "price": 2899,
-        "emoji": "\ud83d\udd25",
+        "emoji": "🔥",
         "spec": "Instant heating dual rod electric room heater.",
         "images": [
             "product-images/new-prod-heater-1.webp",
@@ -1583,7 +1759,7 @@
         "category": "Fans",
         "brand": "Crompton",
         "price": 3899,
-        "emoji": "\ud83d\uddfc",
+        "emoji": "🗼",
         "spec": "Sleek high capacity oscillating tower cooling fan.",
         "images": [
             "product-images/new-prod-tower-fan-1.webp",
@@ -1596,7 +1772,7 @@
         "category": "Fans",
         "brand": "Aroma plus",
         "price": 699,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "Portable rechargeable table cooler fan with battery backup.",
         "images": [
             "product-images/new-prod-cooler-fan-1.webp",
@@ -1609,7 +1785,7 @@
         "category": "Fans",
         "brand": "Orient",
         "price": 1499,
-        "emoji": "\ud83e\udead",
+        "emoji": "🪭",
         "spec": "12-inch adjustable tilt high speed table fan.",
         "images": [
             "product-images/new-prod-table-fan-12-1.webp",
@@ -1622,7 +1798,7 @@
         "category": "Appliances",
         "brand": "Havells",
         "price": 2999,
-        "emoji": "\ud83d\udebf",
+        "emoji": "🚿",
         "spec": "Fast heating high pressure safe storage water geyser.",
         "images": [
             "product-images/new-prod-geyser-1.webp",
@@ -1642,7 +1818,7 @@
         "category": "wires and cabiles",
         "brand": "Finolex",
         "price": 1299,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Finolex high conductivity 0.75 sq mm copper wire for household lighting.",
         "images": [
             "product-images/finolex-wire-075-1.webp",
@@ -1658,7 +1834,7 @@
         "category": "wires and cabiles",
         "brand": "Finolex",
         "price": 1999,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Finolex high moisture defense multi core internal conduit wire.",
         "images": [
             "product-images/finolex-wire-series-1.webp",
@@ -1677,7 +1853,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 299,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Modern modular MCB best for electrical safety.",
         "isMcb": true,
         "images": [
@@ -1700,7 +1876,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 169,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "MCB with switch convenience, effective for small circuit protection.",
         "isMcb": true,
         "images": [
@@ -1723,7 +1899,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 399,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "10 Ampere heavy duty power supply for LED strips",
         "images": [
             "product-images/smps-pritam-1.webp",
@@ -1740,7 +1916,7 @@
         "category": "Electrical Accessories",
         "brand": "Taparia",
         "price": 55,
-        "emoji": "\ud83e\ude9b",
+        "emoji": "🪛",
         "spec": "High quality insulated spark-plug line voltage testing screwdriver"
     },
     {
@@ -1749,7 +1925,7 @@
         "category": "GI Boxes",
         "brand": "Pritam",
         "price": 49,
-        "emoji": "\ud83d\udce6",
+        "emoji": "📦",
         "spec": "Heavy gauge zinc galvanized iron anti-rust flush mounting switch box",
         "isGiBox": true,
         "subVariantPrices": {
@@ -1766,7 +1942,7 @@
         "category": "Zip Tie",
         "brand": "Generic",
         "price": 25,
-        "emoji": "\ud83d\udd17",
+        "emoji": "🔗",
         "spec": "High tensile strength nylon self-locking wire harness zip ties",
         "isZipTie": true,
         "subVariantPrices": {
@@ -1784,7 +1960,7 @@
         "category": "wiring items",
         "brand": "star flowrus",
         "price": 10,
-        "emoji": "\ud83d\udccc",
+        "emoji": "📌",
         "spec": "Plastic shuttle clips boxes for secure wiring layout",
         "isShuttleClips": true,
         "subVariantPrices": {
@@ -1805,7 +1981,7 @@
         "category": "Screw and Nuts",
         "brand": "Generic",
         "price": 89,
-        "emoji": "\ud83e\udea1",
+        "emoji": "🪡",
         "spec": "Precision steel threading & lacing needles for electrical motor rewinding"
     },
     {
@@ -1814,7 +1990,7 @@
         "category": "Screw and Nuts",
         "brand": "Generic",
         "price": 25,
-        "emoji": "\ud83d\udd18",
+        "emoji": "🔘",
         "spec": "Durable PVC screw cap washers for clean and insulated screw fastening",
         "subVariantPrices": {
             "Pack of 50": 25,
@@ -1828,7 +2004,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 349,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Heavy-duty AC starter for safe appliance power regulation"
     },
     {
@@ -1837,7 +2013,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 269,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "32A Double pole master isolation switch"
     },
     {
@@ -1846,7 +2022,7 @@
         "category": "accesories",
         "brand": "Generic",
         "price": 379,
-        "emoji": "\ud83d\udcca",
+        "emoji": "📊",
         "spec": "Digital sub-meter for precise electricity consumption tracking"
     },
     {
@@ -1855,7 +2031,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 49,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "High-quality 6A 3-pin power plug for household appliances"
     },
     {
@@ -1864,7 +2040,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 79,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy-duty 16A 3-pin plug for high-load appliances"
     },
     {
@@ -1873,7 +2049,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 49,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "High-quality 6A 3-pin power plug for household appliances"
     },
     {
@@ -1882,7 +2058,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 79,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy-duty 16A 3-pin plug for high-load appliances"
     },
     {
@@ -1891,7 +2067,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 17,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Compact sturdy electrical 2 pin top plug for household appliances"
     },
     {
@@ -1900,7 +2076,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 79,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "Mini compact high lumen crystal clear capsule lamp fitting",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -1922,7 +2098,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 50,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "10W High glow base line home lighting lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -1945,7 +2121,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 50,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "10W Crystal clear eye protection everyday bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -1968,7 +2144,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 50,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "10W Heavy duty backup component driver bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -1991,7 +2167,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 79,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "12W Standard power saving compact bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2014,7 +2190,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 79,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "12W High lumen efficiency distribution lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2037,7 +2213,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 79,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "12W Premium heat sink housing bulb module",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2060,7 +2236,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 129,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "14W Mid-range balanced illumination bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2083,7 +2259,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 129,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "14W Durable voltage surge proof indoor lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2106,7 +2282,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 129,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "14W Elegant white architectural core light",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2129,7 +2305,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 149,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "15W Commercial light point fitting lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2152,7 +2328,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 149,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "15W Constant glare protection premium bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2175,7 +2351,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 149,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "15W Polycarbonate anti-shatter safe casing",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2198,7 +2374,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 189,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "16W Intermediate load bright workspace bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2221,7 +2397,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 189,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "16W Broad dispersion home ceiling lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2244,7 +2420,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 189,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "16W Premium internal circuitry surge safe lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2267,7 +2443,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 219,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "18W Deep light spreading store room bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2290,7 +2466,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 219,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "18W Heavy duty utility ambient light source",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2313,7 +2489,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 219,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "18W High grade aluminum body base heat sink",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2336,7 +2512,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 249,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "20W Multi strand protection daylight bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2359,7 +2535,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 249,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "20W Wide dispersion high power structural light",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2382,7 +2558,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 269,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "20W Maximum crystal flow stable residential bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2405,7 +2581,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 299,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "22W High efficiency commercial line lamp",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2428,7 +2604,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 249,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "20W Balanced heavy current long usage light",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2451,7 +2627,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 299,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "22W Structural heavy component driver base bulb",
         "isWattBulb": true,
         "isColorBulb": true,
@@ -2474,7 +2650,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 689,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "30W Large wide angle angle adjustment bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2496,7 +2672,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 689,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "30W Shop front and outdoor commercial hammer lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2518,7 +2694,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 689,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "30W Premium large profile modular dome lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2540,7 +2716,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 989,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "42W High voltage capacity workshop hammer bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2562,7 +2738,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 989,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "42W High-lumen industrial grade master bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2584,7 +2760,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 989,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "42W Thick shield commercial yard premium lighting",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2606,7 +2782,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 999,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "50W High area coverage wide beam master bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2628,7 +2804,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 999,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "50W Hyper throw industrial warehouse light pack",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2650,7 +2826,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 999,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "50W Constant cool flow performance terminal bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2672,7 +2848,7 @@
         "category": "lights and decoratives light",
         "brand": "star flowrus",
         "price": 1199,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "52W Highest capacity raw brightness market lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2694,7 +2870,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 1199,
-        "emoji": "\ud83d\udc51",
+        "emoji": "👑",
         "spec": "52W Deep structure architectural high-throw bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2716,7 +2892,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 130,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "20W High efficiency original slim linear batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2739,7 +2915,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 120,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "20W Shockproof polycarbonate housing layout batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2762,7 +2938,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 110,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "20W Low power consumption flicker free tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2785,7 +2961,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 129,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "22W Specialized eye protection premium batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2807,7 +2983,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 129,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "22W Solid driver system long running batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2829,7 +3005,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 111,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "22W Wide angle refraction high throw batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2851,7 +3027,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 189,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "24W Hyper brightness premium structural batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2873,7 +3049,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 199,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "24W Advanced surge protection white batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2895,7 +3071,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 179,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "24W Balanced load industrial corridor light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2917,7 +3093,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 249,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "25W Specialized luxury segment slim profile tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2939,7 +3115,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 279,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "25W Pure copper channel integrated tube batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2961,7 +3137,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 269,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "25W High throw showroom accent lighting line",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -2983,7 +3159,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 311,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "26W Extra brightness office configuration batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3006,7 +3182,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 319,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "26W Heavy choke long life internal module tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3029,7 +3205,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 239,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "26W Premium high throw distribution wall light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3052,7 +3228,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 389,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "30W Extra long high visibility drawing room batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3075,7 +3251,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 399,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "30W Factory floor open hall distribution tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3098,7 +3274,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 379,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "30W Premium dual band architectural glow tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3121,7 +3297,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 439,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "32W Commercial display board intense white batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3144,7 +3320,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 449,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "32W Extended life driver heavy baseline batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3167,7 +3343,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 429,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "32W Ultra vibrant clear indoor task light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3190,7 +3366,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 539,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "35W Elite segment large throw performance batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3213,7 +3389,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 499,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "35W Broad span light distribution layout tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3236,7 +3412,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 499,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "35W Deep reach hall wiring accent tube line",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3259,7 +3435,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 399,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "40W Maximum power double line wide scale tube light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3282,7 +3458,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 369,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "40W Commercial warehouse heavy scale long batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3305,7 +3481,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 389,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "40W Toughened PVC and aluminium finish profile continuous run batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3328,7 +3504,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 369,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "9W Auto charge up to 4 hours backup lithium battery",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3345,7 +3521,7 @@
         "category": "lights and decoratives light",
         "brand": "Ecolink",
         "price": 339,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "9W Budget friendly deep backup automatic charging bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3362,7 +3538,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 449,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "12W Powerful backup intensity safe automatic light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3379,7 +3555,7 @@
         "category": "lights and decoratives light",
         "brand": "Ecolink",
         "price": 419,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "12W Reliable high capacity load shedding defense lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3396,7 +3572,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 539,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "14W Highest bright index rechargeable battery backup lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3413,7 +3589,7 @@
         "category": "lights and decoratives light",
         "brand": "Ecolink",
         "price": 489,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "14W Maximum current scale smart battery load bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -3430,7 +3606,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 799,
-        "emoji": "\ud83c\udf08",
+        "emoji": "🌈",
         "spec": "Multi-color switching remote controlled flexible strip tape",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3449,7 +3625,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 349,
-        "emoji": "\ud83c\udf97\ufe0f",
+        "emoji": "🎗️",
         "spec": "5M Premium uniform bright shade flex strip roll",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3467,7 +3643,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 349,
-        "emoji": "\ud83c\udf97\ufe0f",
+        "emoji": "🎗️",
         "spec": "Premium uniform dotless neon profile accent light line",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3485,7 +3661,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 349,
-        "emoji": "\ud83c\udf97\ufe0f",
+        "emoji": "🎗️",
         "spec": "Vibrant custom solid pink flexible sign outline strip",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3503,7 +3679,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 349,
-        "emoji": "\ud83c\udf97\ufe0f",
+        "emoji": "🎗️",
         "spec": "Warm luxurious golden glow water resistant neon strip",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3521,7 +3697,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 349,
-        "emoji": "\ud83c\udf97\ufe0f",
+        "emoji": "🎗️",
         "spec": "Ultra bright aesthetic modern interior neon flex wire",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3539,7 +3715,7 @@
         "category": "lights and decoratives light",
         "brand": "Kabyo",
         "price": 80,
-        "emoji": "\u2728",
+        "emoji": "✨",
         "spec": "Per piece price heavy wire festive decorative solid shade light",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -3558,7 +3734,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 439,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Long decorative cable run package complete with stable safe adapter"
     },
     {
@@ -3567,7 +3743,7 @@
         "category": "wiring items",
         "brand": "priti plast",
         "price": 8,
-        "emoji": "\ud83e\uddfb",
+        "emoji": "🧻",
         "spec": "Standard tight grip electrical joints application tape"
     },
     {
@@ -3576,7 +3752,7 @@
         "category": "wiring items",
         "brand": "priti plast",
         "price": 10,
-        "emoji": "\ud83e\uddfb",
+        "emoji": "🧻",
         "spec": "Heavy duty medium wrap flame retardant black tape"
     },
     {
@@ -3585,7 +3761,7 @@
         "category": "wiring items",
         "brand": "priti plast",
         "price": 15,
-        "emoji": "\ud83e\uddfb",
+        "emoji": "🧻",
         "spec": "Heavy grip flame retardant black electrical joint tape"
     },
     {
@@ -3594,7 +3770,7 @@
         "category": "wiring items",
         "brand": "star flowrus",
         "price": 189,
-        "emoji": "\ud83e\uddfb",
+        "emoji": "🧻",
         "spec": "Premium high voltage resistance adhesive black insulation wrap"
     },
     {
@@ -3603,7 +3779,7 @@
         "category": "wiring items",
         "brand": "priti plast",
         "price": 20,
-        "emoji": "\ud83e\udde9",
+        "emoji": "🧩",
         "spec": "Coupler corners, elbow paths matching components"
     },
     {
@@ -3612,7 +3788,7 @@
         "category": "wiring items",
         "brand": "priti plast",
         "price": 25,
-        "emoji": "\ud83e\ude99",
+        "emoji": "🪙",
         "spec": "Deep circular ceiling/wall wiring intersection point"
     },
     {
@@ -3621,8 +3797,8 @@
         "category": "wiring items",
         "brand": "star flowrus",
         "price": 10,
-        "emoji": "\ud83e\udeb5",
-        "spec": "\u20b910/Meter heavy duty bendable pipe for false ceilings and corners"
+        "emoji": "🪵",
+        "spec": "₹10/Meter heavy duty bendable pipe for false ceilings and corners"
     },
     {
         "id": "wr-fx-2340",
@@ -3630,7 +3806,7 @@
         "category": "wires and cabiles",
         "brand": "Generic",
         "price": 449,
-        "emoji": "\u27b0",
+        "emoji": "➰",
         "spec": "Standard internal home appliance power transmission loop wire"
     },
     {
@@ -3639,7 +3815,7 @@
         "category": "wires and cabiles",
         "brand": "Generic",
         "price": 749,
-        "emoji": "\u27b0",
+        "emoji": "➰",
         "spec": "Heavy application commercial flexible layout load cord"
     },
     {
@@ -3648,7 +3824,7 @@
         "category": "wires and cabiles",
         "brand": "Generic",
         "price": 589,
-        "emoji": "\u27b0",
+        "emoji": "➰",
         "spec": "Highly reliable high-conductivity baseline flexible power wire"
     },
     {
@@ -3657,7 +3833,7 @@
         "category": "wires and cabiles",
         "brand": "star flowrus",
         "price": 569,
-        "emoji": "\u27b0",
+        "emoji": "➰",
         "spec": "Per-meter pricing loose multi wire home appliance cord"
     },
     {
@@ -3666,7 +3842,7 @@
         "category": "wires and cabiles",
         "brand": "star flowrus",
         "price": 989,
-        "emoji": "\u27b0",
+        "emoji": "➰",
         "spec": "Heavy application commercial flexible hanging cord"
     },
     {
@@ -3675,7 +3851,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 599,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "16A Double pole secure cutout outer security metal enclosure"
     },
     {
@@ -3684,7 +3860,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 899,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "32A Heavy industrial structural master breaker panel case"
     },
     {
@@ -3693,7 +3869,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 15,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Traditional 6A single pole switch control"
     },
     {
@@ -3702,7 +3878,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 85,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy duty non-modular socket switch line"
     },
     {
@@ -3711,7 +3887,7 @@
         "category": "switch and sockets",
         "brand": "JJ Ultra",
         "price": 25,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Smooth click premium piano modular module"
     },
     {
@@ -3720,7 +3896,7 @@
         "category": "switch and sockets",
         "brand": "Havells",
         "price": 45,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "Silver contact power line modular controller"
     },
     {
@@ -3729,7 +3905,7 @@
         "category": "switch and sockets",
         "brand": "JJ Ultra",
         "price": 45,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Safety shuttered modular socket insert"
     },
     {
@@ -3738,7 +3914,7 @@
         "category": "switch and sockets",
         "brand": "Havells",
         "price": 95,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy load multi socket for refrigerators & microwaves"
     },
     {
@@ -3747,7 +3923,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 20,
-        "emoji": "\ud83c\udf9a\ufe0f",
+        "emoji": "🎚️",
         "spec": "Handy dynamic control hanging clicker switch"
     },
     {
@@ -3756,7 +3932,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 50,
-        "emoji": "\ud83d\udd22",
+        "emoji": "🔢",
         "spec": "Hum-free 4-step/5-step rotary module regulator",
         "subVariantPrices": {
             "Standard 4-Step": 50,
@@ -3769,7 +3945,7 @@
         "category": "switch and sockets",
         "brand": "Crompton",
         "price": 80,
-        "emoji": "\ud83d\udd22",
+        "emoji": "🔢",
         "spec": "5 Step click controller smooth operational speed",
         "subVariantPrices": {
             "Economy Dimmer": 80,
@@ -3782,7 +3958,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 649,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Double pole security cutout outer enclosure"
     },
     {
@@ -3791,7 +3967,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 39,
-        "emoji": "\ud83e\udeb5",
+        "emoji": "🪵",
         "spec": "Porcelain body safe top grip security fuse"
     },
     {
@@ -3800,7 +3976,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 69,
-        "emoji": "\ud83e\udeb5",
+        "emoji": "🪵",
         "spec": "Heavy industrial terminal safety porcelain block"
     },
     {
@@ -3809,7 +3985,7 @@
         "category": "switch and sockets",
         "brand": "priti plast",
         "price": 189,
-        "emoji": "\ud83d\udce6",
+        "emoji": "📦",
         "spec": "Integrated 6A/16A multi point point with fuse"
     },
     {
@@ -3818,7 +3994,7 @@
         "category": "switch and sockets",
         "brand": "JJ Ultra",
         "price": 299,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Dual combination box modular high safety shutter"
     },
     {
@@ -3827,7 +4003,7 @@
         "category": "switch and sockets",
         "brand": "Havells",
         "price": 189,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "6Amp to 40Amp",
         "isMcb": true,
         "subVariantPrices": {
@@ -3846,7 +4022,7 @@
         "category": "switch and sockets",
         "brand": "Havells",
         "price": 139,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "6Amp to 40Amp",
         "isMcb": true,
         "subVariantPrices": {
@@ -3865,7 +4041,7 @@
         "category": "switch and sockets",
         "brand": "Havells",
         "price": 129,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "6Amp to 40Amp",
         "isMcb": true,
         "subVariantPrices": {
@@ -3884,7 +4060,7 @@
         "category": "switch and sockets",
         "brand": "Philips",
         "price": 289,
-        "emoji": "\ud83c\udf9b\ufe0f",
+        "emoji": "🎛️",
         "spec": "6Amp to 40Amp double pole isolation MCB",
         "isMcb": true,
         "subVariantPrices": {
@@ -3903,7 +4079,7 @@
         "category": "switch and sockets",
         "brand": "Kinato",
         "price": 239,
-        "emoji": "\ud83d\udc41\ufe0f",
+        "emoji": "👁️",
         "spec": "Auto street light on/off photocell sensor unit"
     },
     {
@@ -3912,7 +4088,7 @@
         "category": "Pvc plastic items",
         "brand": "JJ Ultra",
         "price": 65,
-        "emoji": "\u2796",
+        "emoji": "➖",
         "spec": "Premium grade lock layout wall casing channel patti"
     },
     {
@@ -3921,7 +4097,7 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 49,
-        "emoji": "\ud83e\udd62",
+        "emoji": "🥢",
         "spec": "6-Feet architectural grade rigid wall pipeline conduit"
     },
     {
@@ -3930,7 +4106,7 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 59,
-        "emoji": "\ud83e\udd62",
+        "emoji": "🥢",
         "spec": "10-Feet heavy wall strength open structural pipeline pipe"
     },
     {
@@ -3939,7 +4115,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 20,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "Single slot non-modular shockproof plastic enclosure"
     },
     {
@@ -3948,7 +4124,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 25,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "2 Switch combination layout out-wall surface case"
     },
     {
@@ -3957,7 +4133,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 30,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "3 Way row distribution classic surface board"
     },
     {
@@ -3966,7 +4142,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 35,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "4 Cutting clear space square toggle housing box"
     },
     {
@@ -3975,7 +4151,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 45,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "5 Switch/Socket allocation multi point box"
     },
     {
@@ -3984,7 +4160,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 55,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "6 Cutting cross space rectangular modular setup"
     },
     {
@@ -3993,7 +4169,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 79,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "8 Cutting broad terminal electrical distribution panel"
     },
     {
@@ -4002,7 +4178,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 129,
-        "emoji": "\ud83d\udd33",
+        "emoji": "🔳",
         "spec": "Maximum 12 position terminal structural gang block"
     },
     {
@@ -4011,7 +4187,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 69,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "2M layout heavy PVC high gloss finish border"
     },
     {
@@ -4020,7 +4196,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 89,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "3M terminal alignment hidden brass screw track"
     },
     {
@@ -4029,7 +4205,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 115,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "4M space matching square distribution base case"
     },
     {
@@ -4038,7 +4214,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 135,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "6M horizontal standard heavy structural box"
     },
     {
@@ -4047,7 +4223,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 159,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "8M square layout spacious wiring grid block"
     },
     {
@@ -4056,7 +4232,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 189,
-        "emoji": "\ud83d\udd32",
+        "emoji": "🔲",
         "spec": "12M double row primary control master wall panel"
     },
     {
@@ -4065,7 +4241,7 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 239,
-        "emoji": "\u2796",
+        "emoji": "➖",
         "spec": "6-Feet fire resistant tight lock layout patti"
     },
     {
@@ -4074,8 +4250,8 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 149,
-        "emoji": "\ud83e\udd62",
-        "spec": "Heavy wall strength open/concealed pipeline conduit (\u20b9149/kg)"
+        "emoji": "🥢",
+        "spec": "Heavy wall strength open/concealed pipeline conduit (₹149/kg)"
     },
     {
         "id": "pv-db",
@@ -4083,7 +4259,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 244,
-        "emoji": "\ud83d\udee1\ufe0f",
+        "emoji": "🛡️",
         "spec": "Distribution board casing window protection cover",
         "isDbBox": true,
         "subVariantPrices": {
@@ -4097,7 +4273,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 45,
-        "emoji": "\u2716\ufe0f",
+        "emoji": "✖️",
         "spec": "Square connection intersection wall box with top"
     },
     {
@@ -4106,7 +4282,7 @@
         "category": "Pvc plastic items",
         "brand": "priti plast",
         "price": 59,
-        "emoji": "\u2716\ufe0f",
+        "emoji": "✖️",
         "spec": "Extended broad splice terminal joint wall piece"
     },
     {
@@ -4115,8 +4291,8 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 3,
-        "emoji": "\ud83d\udcd0",
-        "spec": "90-degree smooth layout turn bend connector (\u20b93/piece)"
+        "emoji": "📐",
+        "spec": "90-degree smooth layout turn bend connector (₹3/piece)"
     },
     {
         "id": "pv-te",
@@ -4124,8 +4300,8 @@
         "category": "Pvc plastic items",
         "brand": "star flowrus",
         "price": 5,
-        "emoji": "\ud83c\udf3f",
-        "spec": "3-way routing pathway intersection connector (\u20b95/piece)"
+        "emoji": "🌿",
+        "spec": "3-way routing pathway intersection connector (₹5/piece)"
     },
     {
         "id": "lt-t20",
@@ -4133,7 +4309,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 65,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "Linear crystal daylight slim base wall batten",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4155,7 +4331,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 169,
-        "emoji": "\ud83e\uddea",
+        "emoji": "🧪",
         "spec": "Max lumen double power long strip lighting tube",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4173,7 +4349,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 135,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "Economic home lighting long run stable line",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4186,7 +4362,7 @@
         "category": "lights and decoratives light",
         "brand": "Starlightx",
         "price": 110,
-        "emoji": "\u2728",
+        "emoji": "✨",
         "spec": "Highly highlighted ultra attractive pricing option",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4201,7 +4377,7 @@
         "category": "lights and decoratives light",
         "brand": "Kinato",
         "price": 65,
-        "emoji": "\ud83d\udd2e",
+        "emoji": "🔮",
         "spec": "Energy saver night guide round profile bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4223,7 +4399,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 69,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "Glare free soft eye comfort home ambient light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4245,7 +4421,7 @@
         "category": "lights and decoratives light",
         "brand": "Philips",
         "price": 689,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Wide angle rotatable anchor head hammer bulb",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4260,7 +4436,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 99,
-        "emoji": "\ud83c\udfaf",
+        "emoji": "🎯",
         "spec": "Recessed ceiling slim fitting ceiling spotlight",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4277,7 +4453,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 129,
-        "emoji": "\ud83c\udfaf",
+        "emoji": "🎯",
         "spec": "Wide distribution frosted cover indoor ceiling panel",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4294,7 +4470,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 289,
-        "emoji": "\ud83d\udc8e",
+        "emoji": "💎",
         "spec": "Dual transition color edge glowing luxury panel",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -4313,7 +4489,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 179,
-        "emoji": "\ud83d\udea8",
+        "emoji": "🚨",
         "spec": "Compact surface mount circular outer light case",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4328,7 +4504,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 129,
-        "emoji": "\ud83d\udea8",
+        "emoji": "🚨",
         "spec": "Sleek profile directional surface plate device"
     },
     {
@@ -4337,7 +4513,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 489,
-        "emoji": "\u269b\ufe0f",
+        "emoji": "⚛️",
         "spec": "High beam target light core modular architecture"
     },
     {
@@ -4346,7 +4522,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 199,
-        "emoji": "\ud83d\udef8",
+        "emoji": "🛸",
         "spec": "Thick diffusion high glow surface fitting disk"
     },
     {
@@ -4355,7 +4531,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 189,
-        "emoji": "\ud83c\udf00",
+        "emoji": "🌀",
         "spec": "Helical refractive interior pattern edge design"
     },
     {
@@ -4364,7 +4540,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 189,
-        "emoji": "\ud83e\ude90",
+        "emoji": "🪐",
         "spec": "Polycarbonate insulated direct outer surface housing",
         "subVariantPrices": {
             "Standard": 189,
@@ -4377,7 +4553,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 199,
-        "emoji": "\ud83d\udcd0",
+        "emoji": "📐",
         "spec": "Sharp cubic minimal outline interior surface light"
     },
     {
@@ -4386,7 +4562,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 99,
-        "emoji": "\ud83e\udead",
+        "emoji": "🪭",
         "spec": "Adjustable 3-blade wide angles transformation lamp",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4401,7 +4577,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 279,
-        "emoji": "\ud83c\udfa8",
+        "emoji": "🎨",
         "spec": "Beautiful artistic ambient wall shadow projections"
     },
     {
@@ -4410,7 +4586,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 249,
-        "emoji": "\u2600\ufe0f",
+        "emoji": "☀️",
         "spec": "IP66 Waterproof dust resistant billboard outdoor light",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4430,7 +4606,7 @@
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 29,
-        "emoji": "\ud83c\udf19",
+        "emoji": "🌙",
         "spec": "Ultra low draw sleeping room comfort light point",
         "isColorBulb": true,
         "subVariantPrices": {
@@ -4449,7 +4625,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 139,
-        "emoji": "\ud83d\udc63",
+        "emoji": "👣",
         "spec": "Low level nighttime steps navigation floor lighting"
     },
     {
@@ -4458,7 +4634,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 29,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Direct roof flat layout solid copper pin holder"
     },
     {
@@ -4467,7 +4643,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 25,
-        "emoji": "\ud83d\udcd0",
+        "emoji": "📐",
         "spec": "Slanted bracket view wall installation holder",
         "subVariantPrices": {
             "Angle": 25,
@@ -4480,7 +4656,7 @@
         "category": "accesories",
         "brand": "star flowrus",
         "price": 25,
-        "emoji": "\ud83d\udcd0",
+        "emoji": "📐",
         "spec": "Slanted bracket view wall installation holder",
         "subVariantPrices": {
             "Angle": 25,
@@ -4493,7 +4669,7 @@
         "category": "accesories",
         "brand": "priti plast",
         "price": 25,
-        "emoji": "\ud83d\udcd0",
+        "emoji": "📐",
         "spec": "Slanted bracket view wall installation holder",
         "subVariantPrices": {
             "Angle": 25,
@@ -4506,7 +4682,7 @@
         "category": "accesories",
         "brand": "JJ Ultra",
         "price": 29,
-        "emoji": "\ud83e\udd5a",
+        "emoji": "🥚",
         "spec": "Aesthetic back guard casing contemporary holder"
     },
     {
@@ -4515,7 +4691,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 17,
-        "emoji": "\ud83d\udcff",
+        "emoji": "📿",
         "spec": "Flexible drop down wire ceiling hanging terminal"
     },
     {
@@ -4524,7 +4700,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 59,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy current multi point socket conversion plug"
     },
     {
@@ -4533,7 +4709,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 20,
-        "emoji": "\ud83c\udf39",
+        "emoji": "🌹",
         "spec": "Dual part classic roof wiring junction cap"
     },
     {
@@ -4542,7 +4718,7 @@
         "category": "accesories",
         "brand": "Kabyo",
         "price": 69,
-        "emoji": "\u2b1c",
+        "emoji": "⬜",
         "spec": "Square profile modular box flush fitting holder"
     },
     {
@@ -4551,7 +4727,7 @@
         "category": "accesories",
         "brand": "Kabyo",
         "price": 55,
-        "emoji": "\u2b1c",
+        "emoji": "⬜",
         "spec": "Sleek look square layout roof cable cover outlet"
     },
     {
@@ -4560,7 +4736,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 249,
-        "emoji": "\ud83d\udd14",
+        "emoji": "🔔",
         "spec": "Sweet musical tones loud clear audio chime bell"
     },
     {
@@ -4569,7 +4745,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 30,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "Genuine Tibcon stable velocity long life run cell"
     },
     {
@@ -4578,7 +4754,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 30,
-        "emoji": "\ud83d\udd0b",
+        "emoji": "🔋",
         "spec": "High speed drop correction capacitive motor part"
     },
     {
@@ -4587,7 +4763,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 30,
-        "emoji": "\u2699\ufe0f",
+        "emoji": "⚙️",
         "spec": "Frictionless heavy rolling steel shaft ring pack",
         "subVariantPrices": {
             "1 No": 30,
@@ -4600,7 +4776,7 @@
         "category": "switch and sockets",
         "brand": "Pritam",
         "price": 20,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "6A and 16A heavy duty male power plug top",
         "subVariantPrices": {
             "6 Amp": 20,
@@ -4613,7 +4789,7 @@
         "category": "wires and cabiles",
         "brand": "Polycab",
         "price": 1269,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "FR PVC flame retardant multi strand copper cable"
     },
     {
@@ -4622,7 +4798,7 @@
         "category": "wires and cabiles",
         "brand": "Polycab",
         "price": 1879,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Ideal load line for general house lighting loops"
     },
     {
@@ -4631,7 +4807,7 @@
         "category": "wires and cabiles",
         "brand": "Polycab",
         "price": 2789,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Power line distribution wire for modern rooms"
     },
     {
@@ -4640,7 +4816,7 @@
         "category": "wires and cabiles",
         "brand": "Polycab",
         "price": 3689,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "AC, geyser & kitchen heavy current safe copper"
     },
     {
@@ -4649,7 +4825,7 @@
         "category": "wires and cabiles",
         "brand": "Finolex",
         "price": 3789,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Low resistance maximum efficiency core house wiring"
     },
     {
@@ -4658,7 +4834,7 @@
         "category": "wires and cabiles",
         "brand": "Havells",
         "price": 2999,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Eco-friendly anti termite outer insulation wire roll"
     },
     {
@@ -4667,7 +4843,7 @@
         "category": "wires and cabiles",
         "brand": "Fire Flex",
         "price": 1689,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Budget segment 1.00 mm wire manufactured by Fire Flex.",
         "subVariantPrices": {
             "1.00 mm": 1689
@@ -4679,7 +4855,7 @@
         "category": "wires and cabiles",
         "brand": "Fire Flex",
         "price": 2439,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Budget segment 1.5 mm wire manufactured by Fire Flex.",
         "subVariantPrices": {
             "1.5 mm": 2439
@@ -4691,7 +4867,7 @@
         "category": "wires and cabiles",
         "brand": "Fire Flex",
         "price": 3199,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "Budget segment 2.5 mm wire manufactured by Fire Flex.",
         "subVariantPrices": {
             "2.5 mm": 3199
@@ -4703,7 +4879,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 39,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy-duty 2-pin male and female plug connector set.",
         "subVariantPrices": {
             "Set (Male + Female)": 39
@@ -4715,7 +4891,7 @@
         "category": "accesories",
         "brand": "Pritam",
         "price": 49,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Premium quality 2-pin male and female plug connector set.",
         "subVariantPrices": {
             "Set (Male + Female)": 49
@@ -4727,7 +4903,7 @@
         "category": "accesories",
         "brand": "JJ Ultra",
         "price": 29,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy-duty 2-pin parallel multi-adapter plug for dual connectivity."
     },
     {
@@ -4736,7 +4912,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 39,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Heavy-duty jumbo multi-socket adapter plug for multiple appliance connections."
     },
     {
@@ -4745,7 +4921,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 49,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Jumbo multi-way pendant hanging bulb holder with heavy heat-resistant body."
     },
     {
@@ -4754,7 +4930,7 @@
         "category": "accesories",
         "brand": "Zubbix",
         "price": 49,
-        "emoji": "\ud83c\udfee",
+        "emoji": "🏮",
         "spec": "Heavy brass contact threaded bulb holder for durable and heat-resistant lighting installation."
     },
     {
@@ -4763,7 +4939,7 @@
         "category": "wiring items",
         "brand": "Generic",
         "price": 119,
-        "emoji": "\u26a1",
+        "emoji": "⚡",
         "spec": "Heavy-duty copper-bonded grounding earthing rod for building safety.",
         "subVariantPrices": {
             "3 Feet": 119,
@@ -4777,7 +4953,7 @@
         "category": "Screw and Nuts",
         "brand": "Nitcap",
         "price": 89,
-        "emoji": "\ud83d\udd29",
+        "emoji": "🔩",
         "spec": "High-tensile zinc plated Gems precision screws for electrical and wooden fitting.",
         "subVariantPrices": {
             "1/2 Inch (Box)": 89,
@@ -4792,7 +4968,7 @@
         "category": "Screw and Nuts",
         "brand": "Paramarsh",
         "price": 3,
-        "emoji": "\ud83d\udd29",
+        "emoji": "🔩",
         "spec": "Solid brass screws for switchboards and electrical fittings (144 pcs per box).",
         "subVariantPrices": {
             "1/2 Inch (Per Piece)": 3,
@@ -4807,7 +4983,7 @@
         "category": "Modular Plates",
         "brand": "Generic",
         "price": 10,
-        "emoji": "\u2b1c",
+        "emoji": "⬜",
         "spec": "Standard modular blank dummy plate inserts for covering unused switch slots (2 pcs pack).",
         "subVariantPrices": {
             "2 Pcs Pack": 10
@@ -4819,7 +4995,7 @@
         "category": "Screw and Nuts",
         "brand": "Generic",
         "price": 5,
-        "emoji": "\ud83d\udd18",
+        "emoji": "🔘",
         "spec": "Insulating PVC screw cap washers for clean and protected screw fastening (Per pack).",
         "subVariantPrices": {
             "Per Pack": 5,
@@ -4833,7 +5009,7 @@
         "category": "Electrical Accessories",
         "brand": "Aroma plus",
         "price": 139,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "5-meter flexible round shape rotary extension cord reel with multi-plug support.",
         "subVariantPrices": {
             "Aroma Plus": 139,
@@ -4846,7 +5022,7 @@
         "category": "Electrical Accessories",
         "brand": "Aroma plus",
         "price": 249,
-        "emoji": "\ud83d\udd0c",
+        "emoji": "🔌",
         "spec": "Multi-socket surge protected computer extension board with master switch.",
         "subVariantPrices": {
             "Aroma Plus": 249,
@@ -4859,7 +5035,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 799,
-        "emoji": "\ud83d\udca1",
+        "emoji": "💡",
         "spec": "High lumen stage and decorative RGB/White Par light fixture with wide flood throw.",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4874,7 +5050,7 @@
         "category": "lights and decoratives light",
         "brand": "Pritam",
         "price": 999,
-        "emoji": "\ud83d\udee3\ufe0f",
+        "emoji": "🛣️",
         "spec": "Heavy-duty waterproof IP66 outdoor roadway and highway LED beam street light.",
         "isWattBulb": true,
         "subVariantPrices": {
@@ -4889,7 +5065,7 @@
         "category": "wires and cabiles",
         "brand": "Generic",
         "price": 129,
-        "emoji": "\ud83e\uddf5",
+        "emoji": "🧵",
         "spec": "100% pure high-conductivity bare copper wire for electrical grounding and earthing installation.",
         "subVariantPrices": {
             "100g": 129,
@@ -4897,315 +5073,612 @@
             "500g": 649,
             "1 Kg": 1299
         }
+    },
+    {
+        "id": "aroma-black-master-switches-1m",
+        "name": "Aroma Plus Black Series - Master Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 32,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Master 1 Module Switches in sleek Matt Black finish. IS:3854 ISI certified with heavy-duty silver inlay contacts for arcless switching and extended mechanical endurance.",
+        "features": [
+            "Matt Black Executive Aesthetic Finish",
+            "IS:3854 ISI Certified Assurance",
+            "High Conductivity Silver Inlay Contacts",
+            "Flame Retardant UV-Stabilized Polycarbonate",
+            "Smooth Feather-Touch Rocker Operation",
+            "Available in Master, Solo, 2-Way & Bell Push variants"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Standard": "IS:3854 ISI",
+            "Rated Voltage": "240V AC ~ 50Hz",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-master-switches-1m.webp"
+        ],
+        "subVariantPrices": {
+            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "??",
+            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "??",
+            "A 1102: 10A. 2 Way Switch (Matt Black)": "??",
+            "A 1103: 10A. Bell Push (Matt Black)": "??",
+            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "??",
+            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-master.webp",
+            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-solo.webp",
+            "A 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1102.webp",
+            "A 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-a1103.webp",
+            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "product-images/aroma-black-a1104.webp",
+            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1105.webp"
+        }
+    },
+    {
+        "id": "aroma-black-master-20a-switches-1m",
+        "name": "Aroma Plus Black Series - Master 20A Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 24,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Master 20 Amp Heavy Duty 1 Module Switches. Engineered for heavy electrical loads like geysers and air conditioners.",
+        "features": [
+            "20A Heavy Duty Load Rating",
+            "IS:3854 ISI Certified Quality",
+            "Premium Matt Black Anti-Smudge Finish",
+            "Heavy Gauge Brass Terminals",
+            "Available in 1-Way, 2-Way & Indicator variants"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "20 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-master-20a-switches-1m.webp"
+        ],
+        "subVariantPrices": {
+            "A 1106: 20A. 1 Way Switch (Matt Black)": "??",
+            "A 1107: 20A. 2 Way Switch (Matt Black)": "??",
+            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "A 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1106.webp",
+            "A 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-a1107.webp",
+            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-a1108.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-switches-1m",
+        "name": "Aroma Plus Black Series - Decent Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 1 Module Switches. Contemporary sharp geometric lines in matt black for modern architectural interiors.",
+        "features": [
+            "Contemporary Decent & Rock Geometric Profiles",
+            "IS:3854 ISI Marked Robust Performance",
+            "High Grade Engineering Thermoplastic",
+            "Soft Responsive Click Mechanism",
+            "Laser Marked Identification Symbols"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "10 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-decent-switches-1m.webp"
+        ],
+        "subVariantPrices": {
+            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "??",
+            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "??",
+            "B 1102: 10A. 2 Way Switch (Matt Black)": "??",
+            "B 1103: 10A. Bell Push (Matt Black)": "??",
+            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "??",
+            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-decent.webp",
+            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-rock.webp",
+            "B 1102: 10A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1102.webp",
+            "B 1103: 10A. Bell Push (Matt Black)": "product-images/aroma-black-b1103.webp",
+            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1104.webp",
+            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-b1105.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-20a-switches-1m",
+        "name": "Aroma Plus Black Series - Decent 20A Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 21,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A High Power 1 Module Switches in Matt Black finish. Built for heavy appliance switching with high spark suppression.",
+        "features": [
+            "20A High Current Load Endurance",
+            "IS:3854 ISI Quality Certification",
+            "Deep Matt Black Velvet Texture",
+            "Reinforced Captive Screws & Terminal Blocks"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "1 Module",
+            "Current Rating": "20 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-decent-20a-switches-1m.webp"
+        ],
+        "subVariantPrices": {
+            "B 1106: 20A. 1 Way Switch (Matt Black)": "??",
+            "B 1107: 20A. 2 Way Switch (Matt Black)": "??",
+            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-b1106.webp",
+            "B 1107: 20A. 2 Way Switch (Matt Black)": "product-images/aroma-black-b1107.webp",
+            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "product-images/aroma-black-b1108.webp"
+        }
+    },
+    {
+        "id": "aroma-black-chrome-switches-1m",
+        "name": "Aroma Plus Black Series - Chrome Switches (1M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 38,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Chrome Switches (1 Module). Stunning contrast of matt black body accented with a vertical mirror chrome insert stripe.",
+        "features": [
+            "Distinctive Vertical Chrome Stripe Inlay",
+            "IS:3854 ISI Marked Performance",
+            "Ultra Luxury Visual Appeal for Premium Spaces",
+            "Smooth Quiet Actuation",
+            "Available in 10A & 20A (1-Way, 2-Way & Bell Push)"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series Chrome Accent",
+            "Module Size": "1 Module",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-chrome-switches-1m.webp"
+        ],
+        "subVariantPrices": {
+            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "??",
+            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "??",
+            "C 1103: 10A. Bell Push (Matt Black Chrome)": "??",
+            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "??",
+            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "??"
+        },
+        "variantImages": {
+            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1101.webp",
+            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1102.webp",
+            "C 1103: 10A. Bell Push (Matt Black Chrome)": "product-images/aroma-black-c1103.webp",
+            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1106.webp",
+            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1107.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-10a-switches-2m",
+        "name": "Aroma Plus Black Series - Decent 10A Switches (2M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 19,
+        "badge": "Black Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 10A Wide 2 Module Switches in Matt Black finish. Broad rocker plate for effortless operation and bold aesthetics.",
+        "features": [
+            "Wide 2-Module Double Width Rocker",
+            "IS:3854 ISI Certified Standard",
+            "Heavy Duty Spring Return Mechanism",
+            "Smooth Matt Black Texture",
+            "Ideal for Main Entrance & Luxury Switchboards"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "2 Module (Double Width)",
+            "Current Rating": "10 Amp",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-decent-10a-switches-2m.webp"
+        ],
+        "subVariantPrices": {
+            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "??",
+            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1114.webp",
+            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1118.webp"
+        }
+    },
+    {
+        "id": "aroma-black-decent-switches-2m",
+        "name": "Aroma Plus Black Series - Decent 20A / 32A Switches (2M)",
+        "brand": "Aroma plus",
+        "category": "Switches & Sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 27,
+        "badge": "Black Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ Black Series Decent 20A & 32A Double Pole 2 Module Switches in Matt Black. Heavy power control with glowing neon indicator.",
+        "features": [
+            "High Power 20A & 32A D.P. Ratings",
+            "IS:3854 ISI Certified Assurance",
+            "32A DP Dual Pole Total Circuit Isolation",
+            "Clear Glow Neon Pilot Lamp",
+            "Reinforced Arc Chute Design for Heavy Loads"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (Matt Black)",
+            "Module Size": "2 Module",
+            "Current Rating": "20A / 32A DP",
+            "Standard": "IS:3854 ISI",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-black-decent-switches-2m.webp"
+        ],
+        "subVariantPrices": {
+            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "??",
+            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "??",
+            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "??",
+            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "??"
+        },
+        "variantImages": {
+            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1119.webp",
+            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1120.webp",
+            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1121.webp",
+            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "product-images/aroma-black-b1122.webp"
+        }
     }
 ];
 
-        /*
-         * ================================================================
-         * E-ZONE ELECTRIC — PRODUCT IMAGE FILE LIBRARY (240 SLOTS)
-         * ================================================================
-         * Save product photos in a folder named "product-images" beside this HTML file.
-         * Use the product ID as the photo name, for example:
-         *     new-cob-light.jpg
-         * Then write ONLY the base name below:
-         *     "new-cob-light": "new-cob-light"
-         * The code automatically tries .jpg, .jpeg, .png, .webp and .avif.
-         * You can also write an exact filename such as "new-cob-light.png".
-         * The matching existing product card automatically receives that image.
-         * ================================================================
-         */
         const PRODUCT_IMAGES = {
-            "new-cob-light": "new-cob-light",
-            "new-3d-creative-light": "new-3d-creative-light",
-            "new-modern-glob-wall-lamp": "new-modern-glob-wall-lamp",
-            "new-modern-chandalier-light": "new-modern-chandalier-light",
-            "new-modern-pendant-light": "new-modern-pendant-light",
-            "new-modern-gold-wall-light": "new-modern-gold-wall-light",
-            "new-12w-sconce-lamp": "new-12w-sconce-lamp",
-            "new-modern-mesh-wall-lamp": "new-modern-mesh-wall-lamp",
-            "new-oval-crystal-light": "new-oval-crystal-light",
-            "new-crystal-led-panel": "new-crystal-led-panel",
-            "new-golden-deer-wall-light": "new-golden-deer-wall-light",
-            "new-tree-design-wall-light": "new-tree-design-wall-light",
-            "new-techpride-leaf-curtain": "new-techpride-leaf-curtain",
-            "new-lexton-star-curtain": "new-lexton-star-curtain",
-            "new-led-33-shadow-light": "new-led-33-shadow-light",
-            "new-led-quad-shadow-light": "new-led-quad-shadow-light",
-            "new-bedroom-shadow-light": "new-bedroom-shadow-light",
-            "new-outdoor-gate-lamp": "new-outdoor-gate-lamp",
-            "new-modern-table-lamp": "new-modern-table-lamp",
-            "new-touch-table-lamp": "new-touch-table-lamp",
-            "new-dec-glass-pendant": "new-dec-glass-pendant",
-            "fn-1": "fn-1",
-            "fn-2": "fn-2",
-            "fn-3": "fn-3",
-            "fn-4": "fn-4",
-            "fn-5": "fn-5",
-            "fn-6": "fn-6",
-            "fn-7": "fn-7",
-            "fn-8": "fn-8",
-            "fn-9": "fn-9",
-            "fn-10": "fn-10",
-            "fn-11": "fn-11",
-            "fn-12": "fn-12",
-            "fn-13": "fn-13",
-            "new-prod-mcb-db": "new-prod-mcb-db",
-            "new-prod-duracell": "new-prod-duracell",
-            "new-prod-solor-light": "new-prod-solor-light",
-            "new-prod-fan-36": "new-prod-fan-36",
-            "new-prod-fan-24": "new-prod-fan-24",
-            "new-prod-cooler": "new-prod-cooler",
-            "new-prod-heater": "new-prod-heater",
-            "new-prod-tower-fan": "new-prod-tower-fan",
-            "new-prod-cooler-fan": "new-prod-cooler-fan",
-            "new-prod-table-fan-12": "new-prod-table-fan-12",
-            "new-prod-geyser": "new-prod-geyser",
-            "finolex-wire-075": "finolex-wire-075",
-            "finolex-wire-series": "finolex-wire-series",
-            "new-modular-mcb": "new-modular-mcb",
-            "new-switch-mcb": "new-switch-mcb",
-            "smps-pritam": "smps-pritam",
-            "taparia-tester": "taparia-tester",
-            "gi-box-sec": "gi-box-sec",
-            "zip-tie-sec": "zip-tie-sec",
-            "shuttle-clips-sec": "shuttle-clips-sec",
-            "needles-sec": "needles-sec",
-            "capwasher-sec": "capwasher-sec",
-            "ac-starter": "ac-starter",
-            "dp-switch": "dp-switch",
-            "sub-meter": "sub-meter",
-            "6a-3pin-top": "6a-3pin-top",
-            "16a-3pin-top": "16a-3pin-top",
-            "6a-3pin-top-zubbix": "6a-3pin-top",
-            "16a-3pin-top-zubbix": "16a-3pin-top",
-            "sw-2pin-top": "sw-2pin-top",
-            "lt-capsule": "lt-capsule",
-            "bl-10w-sf": "bl-10w-sf",
-            "bl-10w-pr": "bl-10w-pr",
-            "bl-10w-jj": "bl-10w-jj",
-            "bl-12w-sf": "bl-12w-sf",
-            "bl-12w-pr": "bl-12w-pr",
-            "bl-12w-jj": "bl-12w-jj",
-            "bl-14w-sf": "bl-14w-sf",
-            "bl-14w-pr": "bl-14w-pr",
-            "bl-14w-jj": "bl-14w-jj",
-            "bl-15w-sf": "bl-15w-sf",
-            "bl-15w-pr": "bl-15w-pr",
-            "bl-15w-jj": "bl-15w-jj",
-            "bl-16w-sf": "bl-16w-sf",
-            "bl-16w-pr": "bl-16w-pr",
-            "bl-16w-jj": "bl-16w-jj",
-            "bl-18w-sf": "bl-18w-sf",
-            "bl-18w-pr": "bl-18w-pr",
-            "bl-18w-jj": "bl-18w-jj",
-            "bl-20w-sf": "bl-20w-sf",
-            "bl-20w-pr": "bl-20w-pr",
-            "bl-20w-jj": "bl-20w-jj",
-            "bl-22w-sf": "bl-22w-sf",
-            "bl-22w-pr": "bl-22w-pr",
-            "bl-22w-jj": "bl-22w-jj",
-            "bl-30w-sf": "bl-30w-sf",
-            "bl-30w-pr": "bl-30w-pr",
-            "bl-30w-jj": "bl-30w-jj",
-            "bl-42w-sf": "bl-42w-sf",
-            "bl-42w-pr": "bl-42w-pr",
-            "bl-42w-jj": "bl-42w-jj",
-            "bl-50w-sf": "bl-50w-sf",
-            "bl-50w-pr": "bl-50w-pr",
-            "bl-50w-jj": "bl-50w-jj",
-            "bl-52w-sf": "bl-52w-sf",
-            "bl-52w-pr": "bl-52w-pr",
-            "tl-20w-ph": "tl-20w-ph",
-            "tl-20w-jj": "tl-20w-jj",
-            "tl-20w-pr": "tl-20w-pr",
-            "tl-22w-ph": "tl-22w-ph",
-            "tl-22w-jj": "tl-22w-jj",
-            "tl-22w-pr": "tl-22w-pr",
-            "tl-24w-ph": "tl-24w-ph",
-            "tl-24w-jj": "tl-24w-jj",
-            "tl-24w-pr": "tl-24w-pr",
-            "tl-25w-ph": "tl-25w-ph",
-            "tl-25w-jj": "tl-25w-jj",
-            "tl-25w-pr": "tl-25w-pr",
-            "tl-26w-ph": "tl-26w-ph",
-            "tl-26w-jj": "tl-26w-jj",
-            "tl-26w-pr": "tl-26w-pr",
-            "tl-30w-ph": "tl-30w-ph",
-            "tl-30w-jj": "tl-30w-jj",
-            "tl-30w-pr": "tl-30w-pr",
-            "tl-32w-ph": "tl-32w-ph",
-            "tl-32w-jj": "tl-32w-jj",
-            "tl-32w-pr": "tl-32w-pr",
-            "tl-35w-ph": "tl-35w-ph",
-            "tl-35w-jj": "tl-35w-jj",
-            "tl-35w-pr": "tl-35w-pr",
-            "tl-40w-ph": "tl-40w-ph",
-            "tl-40w-jj": "tl-40w-jj",
-            "tl-40w-pr": "tl-40w-pr",
-            "acdc-9w-ph": "acdc-9w-ph",
-            "acdc-9w-el": "acdc-9w-el",
-            "acdc-12w-ph": "acdc-12w-ph",
-            "acdc-12w-el": "acdc-12w-el",
-            "acdc-14w-ph": "acdc-14w-ph",
-            "acdc-14w-el": "acdc-14w-el",
-            "st-rgb-800": "st-rgb-800",
-            "st-5m-single": "st-5m-single",
-            "st-neon-sc1": "st-neon-sc1",
-            "st-neon-sc2": "st-neon-sc2",
-            "st-neon-sc3": "st-neon-sc3",
-            "st-neon-sc4": "st-neon-sc4",
-            "rc-single-80": "rc-single-80",
-            "rc-flex-350": "rc-flex-350",
-            "wr-bt-08": "wr-bt-08",
-            "wr-bt-10": "wr-bt-10",
-            "wr-bt-1": "wr-bt-1",
-            "wr-bt-2": "wr-bt-2",
-            "wr-cn": "wr-cn",
-            "wr-jc": "wr-jc",
-            "wr-fl": "wr-fl",
-            "wr-fx-2340": "wr-fx-2340",
-            "wr-fx-4076": "wr-fx-4076",
-            "wr-fx-4040": "wr-fx-4040",
-            "wr-fx1": "wr-fx1",
-            "wr-fx2": "wr-fx2",
-            "sw-ms16": "sw-ms16",
-            "sw-ms32": "sw-ms32",
-            "sw-1": "sw-1",
-            "sw-2": "sw-2",
-            "sw-3": "sw-3",
-            "sw-4": "sw-4",
-            "sw-so1": "sw-so1",
-            "sw-so2": "sw-so2",
-            "sw-bs": "sw-bs",
-            "sw-5": "sw-5",
-            "sw-6": "sw-6",
-            "sw-7": "sw-7",
-            "sw-9": "sw-9",
-            "sw-10": "sw-10",
-            "sw-11": "sw-11",
-            "sw-12": "sw-12",
-            "in-mcb1": "in-mcb1",
-            "in-mcb2": "in-mcb2",
-            "in-mcb3": "in-mcb3",
-            "in-mcb4": "in-mcb4",
-            "in-ldr": "in-ldr",
-            "pv-cp-jj": "pv-cp-jj",
-            "pv-pp-6ft": "pv-pp-6ft",
-            "pv-pp-10ft": "pv-pp-10ft",
-            "gb-1": "gb-1",
-            "gb-2": "gb-2",
-            "gb-3": "gb-3",
-            "gb-4": "gb-4",
-            "gb-5": "gb-5",
-            "gb-6": "gb-6",
-            "gb-8": "gb-8",
-            "gb-12": "gb-12",
-            "sb-2": "sb-2",
-            "sb-3": "sb-3",
-            "sb-4": "sb-4",
-            "sb-6": "sb-6",
-            "sb-8": "sb-8",
-            "sb-12": "sb-12",
-            "pv-cp": "pv-cp",
-            "pv-pp": "pv-pp",
-            "pv-db": "pv-db",
-            "pv-j4": "pv-j4",
-            "pv-j6": "pv-j6",
-            "pv-el": "pv-el",
-            "pv-te": "pv-te",
-            "lt-t20": "lt-t20",
-            "lt-t40": "lt-t40",
-            "lt-tk": "lt-tk",
-            "lt-ts": "lt-ts",
-            "lt-l3": "lt-l3",
-            "lt-l9": "lt-l9",
-            "lt-l30": "lt-l30",
-            "lt-p3": "lt-p3",
-            "lt-p6": "lt-p6",
-            "lt-3d": "lt-3d",
-            "pr-ty": "pr-ty",
-            "pr-mn": "pr-mn",
-            "pr-at": "pr-at",
-            "pr-dl": "pr-dl",
-            "pr-tw": "pr-tw",
-            "pr-rp": "pr-rp",
-            "pr-es": "pr-es",
-            "lt-fs": "lt-fs",
-            "lt-sd": "lt-sd",
-            "lt-fc": "lt-fc",
-            "lt-nl": "lt-nl",
-            "lt-ft": "lt-ft",
-            "ac-bh": "ac-bh",
-            "ac-ah": "ac-ah",
-            "ac-ah-sf": "ac-ah",
-            "ac-ah-pp": "ac-ah",
-            "ac-oh": "ac-oh",
-            "ac-ph": "ac-ph",
-            "ac-ja": "ac-ja",
-            "ac-cr": "ac-cr",
-            "ac-m5": "ac-m5",
-            "ac-mr": "ac-mr",
-            "ac-cb": "ac-cb",
-            "ac-t1": "ac-t1",
-            "ac-t2": "ac-t2",
-            "ac-br": "ac-br",
-            "sw-3pin-top": "sw-3pin-top",
-            "wr-p075": "wr-p075",
-            "wr-p10": "wr-p10",
-            "wr-p15": "wr-p15",
-            "wr-p25": "wr-p25",
-            "wr-f25": "wr-f25",
-            "wr-h15": "wr-h15",
-            "fireflex-wire-100": "fireflex-wire-100",
-            "fireflex-wire-150": "fireflex-wire-150",
-            "fireflex-wire-250": "fireflex-wire-250",
-            "zubbix-male-female": "zubbix-male-female",
-            "pritam-male-female": "pritam-male-female",
-            "jj-ultra-two-pin-parallel-adapter": "jj-ultra-two-pin-parallel-adapter",
-            "zubbix-jumbo-multi-adapter": "zubbix-jumbo-multi-adapter",
-            "zubbix-jumbo-multi-pendant-holder": "zubbix-jumbo-multi-pendant-holder",
-            "zubbix-brass-holder": "zubbix-brass-holder",
-            "generic-earthing-rod": "generic-earthing-rod",
-            "nitcap-gems-screws": "nitcap-gems-screws",
-            "paramarsh-brass-screw": "paramarsh-brass-screw",
-            "generic-modular-blank-covers": "generic-modular-blank-covers",
-            "generic-capwasher-pack": "generic-capwasher-pack",
-            "aroma-plus-extension-cord-5m": "aroma-plus-extension-cord-5m",
-            "aroma-plus-computer-extension-board": "aroma-plus-computer-extension-board",
-            "pritam-glow-led-par-light": "pritam-glow-led-par-light",
-            "pritam-beam-street-light": "pritam-beam-street-light",
-            "generic-earthing-copper-wire": "generic-earthing-copper-wire",
-            "aroma-artica-core-1m": "aroma-artica-core-1m",
-            "aroma-artica-trak-1m": "aroma-artica-trak-1m",
-            "aroma-artica-flat-1m": "aroma-artica-flat-1m",
-            "aroma-artica-chrome-1m": "aroma-artica-chrome-1m",
-            "aroma-artica-10a-2m": "aroma-artica-10a-2m",
-            "aroma-artica-20-32a-2m": "aroma-artica-20-32a-2m",
-            "aroma-6a-sockets": "aroma-6a-sockets",
-            "aroma-multi-power-sockets": "aroma-multi-power-sockets",
-            "aroma-support-modules": "aroma-support-modules",
-            "aroma-fan-regulators-std": "aroma-fan-regulators-std",
-            "aroma-fan-regulators-stripe": "aroma-fan-regulators-stripe",
-            "aroma-protection-devices": "aroma-protection-devices",
-            "aroma-enzo-modular-plates": "aroma-enzo-plate-main",
-                        "aroma-flat-modular-plates": "aroma-flat-plates-showcase",
-            "aroma-flat-white-plate": "aroma-flat-white",
-            "aroma-flat-metallic-gold-plate": "aroma-flat-metallic-gold",
-            "aroma-flat-metallic-red-plate": "aroma-flat-metallic-red",
-            "aroma-flat-texture-grey-wood-plate": "aroma-flat-texture-grey-wood",
-            "aroma-flat-texture-dark-walnut-plate": "aroma-flat-texture-dark-walnut",
-            "aroma-flat-texture-light-oak-plate": "aroma-flat-texture-light-oak",
-        };
+    "new-cob-light": "new-cob-light",
+    "new-3d-creative-light": "new-3d-creative-light",
+    "new-modern-glob-wall-lamp": "new-modern-glob-wall-lamp",
+    "new-modern-chandalier-light": "new-modern-chandalier-light",
+    "new-modern-pendant-light": "new-modern-pendant-light",
+    "new-modern-gold-wall-light": "new-modern-gold-wall-light",
+    "new-12w-sconce-lamp": "new-12w-sconce-lamp",
+    "new-modern-mesh-wall-lamp": "new-modern-mesh-wall-lamp",
+    "new-oval-crystal-light": "new-oval-crystal-light",
+    "new-crystal-led-panel": "new-crystal-led-panel",
+    "new-golden-deer-wall-light": "new-golden-deer-wall-light",
+    "new-tree-design-wall-light": "new-tree-design-wall-light",
+    "new-techpride-leaf-curtain": "new-techpride-leaf-curtain",
+    "new-lexton-star-curtain": "new-lexton-star-curtain",
+    "new-led-33-shadow-light": "new-led-33-shadow-light",
+    "new-led-quad-shadow-light": "new-led-quad-shadow-light",
+    "new-bedroom-shadow-light": "new-bedroom-shadow-light",
+    "new-outdoor-gate-lamp": "new-outdoor-gate-lamp",
+    "new-modern-table-lamp": "new-modern-table-lamp",
+    "new-touch-table-lamp": "new-touch-table-lamp",
+    "new-dec-glass-pendant": "new-dec-glass-pendant",
+    "fn-1": "fn-1",
+    "fn-2": "fn-2",
+    "fn-3": "fn-3",
+    "fn-4": "fn-4",
+    "fn-5": "fn-5",
+    "fn-6": "fn-6",
+    "fn-7": "fn-7",
+    "fn-8": "fn-8",
+    "fn-9": "fn-9",
+    "fn-10": "fn-10",
+    "fn-11": "fn-11",
+    "fn-12": "fn-12",
+    "fn-13": "fn-13",
+    "new-prod-mcb-db": "new-prod-mcb-db",
+    "new-prod-duracell": "new-prod-duracell",
+    "new-prod-solor-light": "new-prod-solor-light",
+    "new-prod-fan-36": "new-prod-fan-36",
+    "new-prod-fan-24": "new-prod-fan-24",
+    "new-prod-cooler": "new-prod-cooler",
+    "new-prod-heater": "new-prod-heater",
+    "new-prod-tower-fan": "new-prod-tower-fan",
+    "new-prod-cooler-fan": "new-prod-cooler-fan",
+    "new-prod-table-fan-12": "new-prod-table-fan-12",
+    "new-prod-geyser": "new-prod-geyser",
+    "finolex-wire-075": "finolex-wire-075",
+    "finolex-wire-series": "finolex-wire-series",
+    "new-modular-mcb": "new-modular-mcb",
+    "new-switch-mcb": "new-switch-mcb",
+    "smps-pritam": "smps-pritam",
+    "taparia-tester": "taparia-tester",
+    "gi-box-sec": "gi-box-sec",
+    "zip-tie-sec": "zip-tie-sec",
+    "shuttle-clips-sec": "shuttle-clips-sec",
+    "needles-sec": "needles-sec",
+    "capwasher-sec": "capwasher-sec",
+    "ac-starter": "ac-starter",
+    "dp-switch": "dp-switch",
+    "sub-meter": "sub-meter",
+    "6a-3pin-top": "6a-3pin-top",
+    "16a-3pin-top": "16a-3pin-top",
+    "6a-3pin-top-zubbix": "6a-3pin-top",
+    "16a-3pin-top-zubbix": "16a-3pin-top",
+    "sw-2pin-top": "sw-2pin-top",
+    "lt-capsule": "lt-capsule",
+    "bl-10w-sf": "bl-10w-sf",
+    "bl-10w-pr": "bl-10w-pr",
+    "bl-10w-jj": "bl-10w-jj",
+    "bl-12w-sf": "bl-12w-sf",
+    "bl-12w-pr": "bl-12w-pr",
+    "bl-12w-jj": "bl-12w-jj",
+    "bl-14w-sf": "bl-14w-sf",
+    "bl-14w-pr": "bl-14w-pr",
+    "bl-14w-jj": "bl-14w-jj",
+    "bl-15w-sf": "bl-15w-sf",
+    "bl-15w-pr": "bl-15w-pr",
+    "bl-15w-jj": "bl-15w-jj",
+    "bl-16w-sf": "bl-16w-sf",
+    "bl-16w-pr": "bl-16w-pr",
+    "bl-16w-jj": "bl-16w-jj",
+    "bl-18w-sf": "bl-18w-sf",
+    "bl-18w-pr": "bl-18w-pr",
+    "bl-18w-jj": "bl-18w-jj",
+    "bl-20w-sf": "bl-20w-sf",
+    "bl-20w-pr": "bl-20w-pr",
+    "bl-20w-jj": "bl-20w-jj",
+    "bl-22w-sf": "bl-22w-sf",
+    "bl-22w-pr": "bl-22w-pr",
+    "bl-22w-jj": "bl-22w-jj",
+    "bl-30w-sf": "bl-30w-sf",
+    "bl-30w-pr": "bl-30w-pr",
+    "bl-30w-jj": "bl-30w-jj",
+    "bl-42w-sf": "bl-42w-sf",
+    "bl-42w-pr": "bl-42w-pr",
+    "bl-42w-jj": "bl-42w-jj",
+    "bl-50w-sf": "bl-50w-sf",
+    "bl-50w-pr": "bl-50w-pr",
+    "bl-50w-jj": "bl-50w-jj",
+    "bl-52w-sf": "bl-52w-sf",
+    "bl-52w-pr": "bl-52w-pr",
+    "tl-20w-ph": "tl-20w-ph",
+    "tl-20w-jj": "tl-20w-jj",
+    "tl-20w-pr": "tl-20w-pr",
+    "tl-22w-ph": "tl-22w-ph",
+    "tl-22w-jj": "tl-22w-jj",
+    "tl-22w-pr": "tl-22w-pr",
+    "tl-24w-ph": "tl-24w-ph",
+    "tl-24w-jj": "tl-24w-jj",
+    "tl-24w-pr": "tl-24w-pr",
+    "tl-25w-ph": "tl-25w-ph",
+    "tl-25w-jj": "tl-25w-jj",
+    "tl-25w-pr": "tl-25w-pr",
+    "tl-26w-ph": "tl-26w-ph",
+    "tl-26w-jj": "tl-26w-jj",
+    "tl-26w-pr": "tl-26w-pr",
+    "tl-30w-ph": "tl-30w-ph",
+    "tl-30w-jj": "tl-30w-jj",
+    "tl-30w-pr": "tl-30w-pr",
+    "tl-32w-ph": "tl-32w-ph",
+    "tl-32w-jj": "tl-32w-jj",
+    "tl-32w-pr": "tl-32w-pr",
+    "tl-35w-ph": "tl-35w-ph",
+    "tl-35w-jj": "tl-35w-jj",
+    "tl-35w-pr": "tl-35w-pr",
+    "tl-40w-ph": "tl-40w-ph",
+    "tl-40w-jj": "tl-40w-jj",
+    "tl-40w-pr": "tl-40w-pr",
+    "acdc-9w-ph": "acdc-9w-ph",
+    "acdc-9w-el": "acdc-9w-el",
+    "acdc-12w-ph": "acdc-12w-ph",
+    "acdc-12w-el": "acdc-12w-el",
+    "acdc-14w-ph": "acdc-14w-ph",
+    "acdc-14w-el": "acdc-14w-el",
+    "st-rgb-800": "st-rgb-800",
+    "st-5m-single": "st-5m-single",
+    "st-neon-sc1": "st-neon-sc1",
+    "st-neon-sc2": "st-neon-sc2",
+    "st-neon-sc3": "st-neon-sc3",
+    "st-neon-sc4": "st-neon-sc4",
+    "rc-single-80": "rc-single-80",
+    "rc-flex-350": "rc-flex-350",
+    "wr-bt-08": "wr-bt-08",
+    "wr-bt-10": "wr-bt-10",
+    "wr-bt-1": "wr-bt-1",
+    "wr-bt-2": "wr-bt-2",
+    "wr-cn": "wr-cn",
+    "wr-jc": "wr-jc",
+    "wr-fl": "wr-fl",
+    "wr-fx-2340": "wr-fx-2340",
+    "wr-fx-4076": "wr-fx-4076",
+    "wr-fx-4040": "wr-fx-4040",
+    "wr-fx1": "wr-fx1",
+    "wr-fx2": "wr-fx2",
+    "sw-ms16": "sw-ms16",
+    "sw-ms32": "sw-ms32",
+    "sw-1": "sw-1",
+    "sw-2": "sw-2",
+    "sw-3": "sw-3",
+    "sw-4": "sw-4",
+    "sw-so1": "sw-so1",
+    "sw-so2": "sw-so2",
+    "sw-bs": "sw-bs",
+    "sw-5": "sw-5",
+    "sw-6": "sw-6",
+    "sw-7": "sw-7",
+    "sw-9": "sw-9",
+    "sw-10": "sw-10",
+    "sw-11": "sw-11",
+    "sw-12": "sw-12",
+    "in-mcb1": "in-mcb1",
+    "in-mcb2": "in-mcb2",
+    "in-mcb3": "in-mcb3",
+    "in-mcb4": "in-mcb4",
+    "in-ldr": "in-ldr",
+    "pv-cp-jj": "pv-cp-jj",
+    "pv-pp-6ft": "pv-pp-6ft",
+    "pv-pp-10ft": "pv-pp-10ft",
+    "gb-1": "gb-1",
+    "gb-2": "gb-2",
+    "gb-3": "gb-3",
+    "gb-4": "gb-4",
+    "gb-5": "gb-5",
+    "gb-6": "gb-6",
+    "gb-8": "gb-8",
+    "gb-12": "gb-12",
+    "sb-2": "sb-2",
+    "sb-3": "sb-3",
+    "sb-4": "sb-4",
+    "sb-6": "sb-6",
+    "sb-8": "sb-8",
+    "sb-12": "sb-12",
+    "pv-cp": "pv-cp",
+    "pv-pp": "pv-pp",
+    "pv-db": "pv-db",
+    "pv-j4": "pv-j4",
+    "pv-j6": "pv-j6",
+    "pv-el": "pv-el",
+    "pv-te": "pv-te",
+    "lt-t20": "lt-t20",
+    "lt-t40": "lt-t40",
+    "lt-tk": "lt-tk",
+    "lt-ts": "lt-ts",
+    "lt-l3": "lt-l3",
+    "lt-l9": "lt-l9",
+    "lt-l30": "lt-l30",
+    "lt-p3": "lt-p3",
+    "lt-p6": "lt-p6",
+    "lt-3d": "lt-3d",
+    "pr-ty": "pr-ty",
+    "pr-mn": "pr-mn",
+    "pr-at": "pr-at",
+    "pr-dl": "pr-dl",
+    "pr-tw": "pr-tw",
+    "pr-rp": "pr-rp",
+    "pr-es": "pr-es",
+    "lt-fs": "lt-fs",
+    "lt-sd": "lt-sd",
+    "lt-fc": "lt-fc",
+    "lt-nl": "lt-nl",
+    "lt-ft": "lt-ft",
+    "ac-bh": "ac-bh",
+    "ac-ah": "ac-ah",
+    "ac-ah-sf": "ac-ah",
+    "ac-ah-pp": "ac-ah",
+    "ac-oh": "ac-oh",
+    "ac-ph": "ac-ph",
+    "ac-ja": "ac-ja",
+    "ac-cr": "ac-cr",
+    "ac-m5": "ac-m5",
+    "ac-mr": "ac-mr",
+    "ac-cb": "ac-cb",
+    "ac-t1": "ac-t1",
+    "ac-t2": "ac-t2",
+    "ac-br": "ac-br",
+    "sw-3pin-top": "sw-3pin-top",
+    "wr-p075": "wr-p075",
+    "wr-p10": "wr-p10",
+    "wr-p15": "wr-p15",
+    "wr-p25": "wr-p25",
+    "wr-f25": "wr-f25",
+    "wr-h15": "wr-h15",
+    "fireflex-wire-100": "fireflex-wire-100",
+    "fireflex-wire-150": "fireflex-wire-150",
+    "fireflex-wire-250": "fireflex-wire-250",
+    "zubbix-male-female": "zubbix-male-female",
+    "pritam-male-female": "pritam-male-female",
+    "jj-ultra-two-pin-parallel-adapter": "jj-ultra-two-pin-parallel-adapter",
+    "zubbix-jumbo-multi-adapter": "zubbix-jumbo-multi-adapter",
+    "zubbix-jumbo-multi-pendant-holder": "zubbix-jumbo-multi-pendant-holder",
+    "zubbix-brass-holder": "zubbix-brass-holder",
+    "generic-earthing-rod": "generic-earthing-rod",
+    "nitcap-gems-screws": "nitcap-gems-screws",
+    "paramarsh-brass-screw": "paramarsh-brass-screw",
+    "generic-modular-blank-covers": "generic-modular-blank-covers",
+    "generic-capwasher-pack": "generic-capwasher-pack",
+    "aroma-plus-extension-cord-5m": "aroma-plus-extension-cord-5m",
+    "aroma-plus-computer-extension-board": "aroma-plus-computer-extension-board",
+    "pritam-glow-led-par-light": "pritam-glow-led-par-light",
+    "pritam-beam-street-light": "pritam-beam-street-light",
+    "generic-earthing-copper-wire": "generic-earthing-copper-wire",
+    "aroma-artica-core-1m": "aroma-artica-core-1m",
+    "aroma-artica-trak-1m": "aroma-artica-trak-1m",
+    "aroma-artica-flat-1m": "aroma-artica-flat-1m",
+    "aroma-artica-chrome-1m": "aroma-artica-chrome-1m",
+    "aroma-artica-10a-2m": "aroma-artica-10a-2m",
+    "aroma-artica-20-32a-2m": "aroma-artica-20-32a-2m",
+    "aroma-6a-sockets": "aroma-6a-sockets",
+    "aroma-multi-power-sockets": "aroma-multi-power-sockets",
+    "aroma-support-modules": "aroma-support-modules",
+    "aroma-fan-regulators-std": "aroma-fan-regulators-std",
+    "aroma-fan-regulators-stripe": "aroma-fan-regulators-stripe",
+    "aroma-protection-devices": "aroma-protection-devices",
+    "aroma-enzo-modular-plates": "aroma-enzo-plate-main",
+    "aroma-flat-modular-plates": "aroma-flat-plates-showcase",
+    "aroma-flat-white-plate": "aroma-flat-white",
+    "aroma-flat-metallic-gold-plate": "aroma-flat-metallic-gold",
+    "aroma-flat-metallic-red-plate": "aroma-flat-metallic-red",
+    "aroma-flat-texture-grey-wood-plate": "aroma-flat-texture-grey-wood",
+    "aroma-flat-texture-dark-walnut-plate": "aroma-flat-texture-dark-walnut",
+    "aroma-flat-texture-light-oak-plate": "aroma-flat-texture-light-oak",
+    "aroma-black-master-switches-1m": "aroma-black-master-switches-1m.webp",
+    "aroma-black-master-20a-switches-1m": "aroma-black-master-20a-switches-1m.webp",
+    "aroma-black-decent-switches-1m": "aroma-black-decent-switches-1m.webp",
+    "aroma-black-decent-20a-switches-1m": "aroma-black-decent-20a-switches-1m.webp",
+    "aroma-black-chrome-switches-1m": "aroma-black-chrome-switches-1m.webp",
+    "aroma-black-decent-10a-switches-2m": "aroma-black-decent-10a-switches-2m.webp",
+    "aroma-black-decent-switches-2m": "aroma-black-decent-switches-2m.webp"
+};
 
-        /*
-         * PRODUCT IMAGE FILE SETUP
-         * ---------------------------------------------------------------
-         * Keep a folder named `product-images` beside this HTML file.
-         * Set the filename/base-name in PRODUCT_IMAGES above.
-         * Example: PRODUCT_IMAGES['fn-1'] = 'fn-1.jpg';
-         * Put the image at: product-images/fn-1.jpg
-         * The website will load it automatically after deployment.
-         * If no extension is written, .jpg/.jpeg/.png/.webp/.avif are tried.
+        /**
+         * How to configure images:
+         * 1) Preferred: Put image paths inside the product definition:
+         *    images: ["product-images/my-image.webp"]
+         *
+         * 2) Backward compatible / external map:
+         *    Set the filename/base-name in PRODUCT_IMAGES above.
+         *    Example: PRODUCT_IMAGES['fn-1'] = 'fn-1.jpg';
+         *    Put the image at: product-images/fn-1.jpg
+         *    The website will load it automatically after deployment.
+         *    If no extension is written, .jpg/.jpeg/.png/.webp/.avif are tried.
          */
         const PRODUCT_IMAGE_FOLDER = "product-images/";
         const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
@@ -5216,7 +5689,7 @@
             const configured = PRODUCT_IMAGES[product.id];
             if (typeof configured !== "string" || !configured.trim()) return "";
             const fileName = configured.trim();
-            if (/^(data:|https?:|blob:|\.\.\/|\/)/i.test(fileName)) return fileName;
+            if (/^(data:|https?:|blob:|\.\.|\/)/i.test(fileName)) return fileName;
             if (/\.(webp|jpe?g|png|avif)$/i.test(fileName)) return PRODUCT_IMAGE_FOLDER + fileName;
             return PRODUCT_IMAGE_FOLDER + fileName + ".webp";
         }
