@@ -1,5 +1,388 @@
 const originalProducts = [
     {
+        "id": "aroma-ceiling-rose-pilot-jumbo",
+        "name": "Aroma Plus Pilot & Jumbo Ceiling Rose",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 36,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Pilot and Jumbo domed Ceiling Rose fixtures. Made with heavy brass connection terminals and high-grade flame-retardant urea/polycarbonate housing for ceiling fans and hanging lights.",
+        "features": [
+                "Solid Brass Connecting Terminals with Heavy Screws",
+                "Available in Compact Pilot and High-Capacity Jumbo Sizes",
+                "Pristine Gloss White Anti-Dust Surface",
+                "Easy-Thread Top Locking Ring"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Ceiling Rose",
+                "Rating": "6A, 240V AC",
+                "Packaging": "20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-rose-2583.webp",
+                "product-images/aroma-rose-2584.webp"
+        ],
+        "subVariantPrices": {
+                "2583: Pilot Ceiling Rose": "??",
+                "2584: Jumbo Ceiling Rose": "??"
+        },
+        "variantImages": {
+                "2583: Pilot Ceiling Rose": "product-images/aroma-rose-2583.webp",
+                "2584: Jumbo Ceiling Rose": "product-images/aroma-rose-2584.webp"
+        }
+},
+    {
+        "id": "aroma-3pin-tops-urea-orange",
+        "name": "Aroma Plus 3 Pin Power Tops (Urea & Designer Orange)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5.0,
+        "reviews": 48,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus 6A & 16A 3 Pin Tops in high-grade heat-proof Urea and Designer Orange Dual-Tone styles. Solid nickel-plated brass pins with firm screw clamps and internal cord grip.",
+        "features": [
+                "Solid Extruded Brass Pins with Heavy Clamping Sleeves",
+                "Available in Heavy Urea and Designer Orange Dual-Tone",
+                "6A & 16A High-Power Rating for Domestic and Commercial Loads",
+                "IS:1293 ISI Certified"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "3 Pin Tops",
+                "Rating": "6A / 16A, 240V AC",
+                "Standard": "IS:1293 ISI Certified",
+                "Packaging": "20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-plug-2585.webp",
+                "product-images/aroma-plug-2586.webp",
+                "product-images/aroma-plug-2587.webp",
+                "product-images/aroma-plug-2588.webp"
+        ],
+        "subVariantPrices": {
+                "2585: Urea 6 Amp 3 Pin Top": "??",
+                "2586: Urea 16 Amp 3 Pin Top": "??",
+                "2587: Orange 6 Amp 3 Pin Top": "??",
+                "2588: Orange 16 Amp 3 Pin Top": "??"
+        },
+        "variantImages": {
+                "2585: Urea 6 Amp 3 Pin Top": "product-images/aroma-plug-2585.webp",
+                "2586: Urea 16 Amp 3 Pin Top": "product-images/aroma-plug-2586.webp",
+                "2587: Orange 6 Amp 3 Pin Top": "product-images/aroma-plug-2587.webp",
+                "2588: Orange 16 Amp 3 Pin Top": "product-images/aroma-plug-2588.webp"
+        }
+},
+    {
+        "id": "aroma-multi-conversion-plugs",
+        "name": "Aroma Plus Multi Conversion Plugs & Adapters (6A to 16A)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 44,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Multi Conversion Plugs and Power Adapters. Includes 2 Pin to 3 Pin conversion, 6A to 16A heavy power conversion, and 5-way multi-socket outlet adapters with phosphor bronze contacts.",
+        "features": [
+                "Multi-Plug Conversion for International and Indian Plugs",
+                "High Power 6A to 16A Stepped Appliance Adaptation",
+                "5-Way Multi-Pin Power Expansion Capabilities",
+                "Flame Retardant Heavy Duty Polycarbonate Shell"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Multi Plugs",
+                "Rating": "6A to 16A, 240V AC",
+                "Packaging": "20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-multi-2591.webp",
+                "product-images/aroma-multi-2592.webp",
+                "product-images/aroma-multi-2593.webp",
+                "product-images/aroma-multi-2594.webp",
+                "product-images/aroma-multi-2595.webp",
+                "product-images/aroma-multi-2596.webp"
+        ],
+        "subVariantPrices": {
+                "2591: 6 Amp Mini Conversion Plug": "??",
+                "2592: 6 to 16 Amp 3 Pin Multi Plug": "??",
+                "2593: 6 Amp 3 Pin Multi Plug": "??",
+                "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "??",
+                "2595: 2 Pin Conversion Multi Plug": "??",
+                "2596: 6 Amp 3 Pin Multi Plug": "??"
+        },
+        "variantImages": {
+                "2591: 6 Amp Mini Conversion Plug": "product-images/aroma-multi-2591.webp",
+                "2592: 6 to 16 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2592.webp",
+                "2593: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2593.webp",
+                "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "product-images/aroma-multi-2594.webp",
+                "2595: 2 Pin Conversion Multi Plug": "product-images/aroma-multi-2595.webp",
+                "2596: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2596.webp"
+        }
+},
+    {
+        "id": "aroma-universal-travel-multi-plugs",
+        "name": "Aroma Plus 3 Pin Universal Travel Multi Plugs (with Indicator)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5.0,
+        "reviews": 52,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus 3 Pin Travel Universal Multi Plugs in vibrant amber-orange and white dual-tone housing. Universal receptacle accepts all international pin configurations, with optional neon power indicator.",
+        "features": [
+                "Universal Socket Matrix Compatible with US, UK, EU, and Indian Plugs",
+                "Built-in Power Neon Indicator Option",
+                "Compact Lightweight Form Factor for Travel and Office Desks",
+                "Heavy Phosphor Bronze Elastic Contacts"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Travel Multi Plugs",
+                "Rating": "6A, 240V AC",
+                "Packaging": "20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-multi-2597.webp",
+                "product-images/aroma-multi-2598.webp"
+        ],
+        "subVariantPrices": {
+                "2597: 3 Pin Travel Universal Multi Plug": "??",
+                "2598: 3 Pin Travel Universal Multi Plug with Indicator": "??"
+        },
+        "variantImages": {
+                "2597: 3 Pin Travel Universal Multi Plug": "product-images/aroma-multi-2597.webp",
+                "2598: 3 Pin Travel Universal Multi Plug with Indicator": "product-images/aroma-multi-2598.webp"
+        }
+},
+
+    {
+        "id": "aroma-aero-2pin-tops-male-female",
+        "name": "Aroma Plus Aero+ Series - 2 Pin Tops & Male Female Connectors",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 38,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series 2 Pin Tops and Male-Female In-Line Extension Connectors. Engineered with solid brass pins and high impact flame-retardant polycarbonate enclosures. Available in standard PC, fancy amber, and heavy industrial formats.",
+        "features": [
+                "Solid Brass Extruded Contact Pins with High Current Conductivity",
+                "Available in Standard PC, Fancy Amber, and Heavy Orange Models",
+                "Strong Strain-Relief Internal Cord Grip Clamps",
+                "High Thermal and Impact Flame Resistance"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Plugs & Sockets",
+                "Rating": "6A, 240V AC",
+                "Packaging": "30 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-plug-2561.webp",
+                "product-images/aroma-plug-2562.webp",
+                "product-images/aroma-plug-2563.webp",
+                "product-images/aroma-plug-2565a.webp"
+        ],
+        "subVariantPrices": {
+                "2561: 2 Pin Top (PC)": "??",
+                "2562: Male Female Connector (PC)": "??",
+                "2563: Fancy 2 Pin Top (Amber)": "??",
+                "2564: Fancy Male Female Connector": "??",
+                "2565: 2 Pin Top (White)": "??",
+                "2566: Male Female Connector (White)": "??",
+                "2565A: 2 Pin Top Heavy (Orange)": "??",
+                "2566A: Male Female Heavy (Orange)": "??"
+        },
+        "variantImages": {
+                "2561: 2 Pin Top (PC)": "product-images/aroma-plug-2561.webp",
+                "2562: Male Female Connector (PC)": "product-images/aroma-plug-2562.webp",
+                "2563: Fancy 2 Pin Top (Amber)": "product-images/aroma-plug-2563.webp",
+                "2564: Fancy Male Female Connector": "product-images/aroma-plug-2564.webp",
+                "2565: 2 Pin Top (White)": "product-images/aroma-plug-2565.webp",
+                "2566: Male Female Connector (White)": "product-images/aroma-plug-2566.webp",
+                "2565A: 2 Pin Top Heavy (Orange)": "product-images/aroma-plug-2565a.webp",
+                "2566A: Male Female Heavy (Orange)": "product-images/aroma-plug-2566a.webp"
+        }
+},
+    {
+        "id": "aroma-aero-pendent-lamp-holders",
+        "name": "Aroma Plus Aero+ Series - Pendent Lamp Holders (PC & Skirt)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 34,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series Pendent Lamp Holders with secure screw ring and decorative skirt designs. Robust internal brass contact plungers with heavy springs.",
+        "features": [
+                "Heavy Duty Solid Brass Plunger Mechanism with Phosphor Springs",
+                "Available in White, Black, and Amber Skirt Models",
+                "Heat-Resistant Polycarbonate Enclosure Body"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Pendent Holders",
+                "Rating": "B22 240V AC",
+                "Packaging": "20 - 30 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-holder-2567.webp",
+                "product-images/aroma-holder-2568.webp",
+                "product-images/aroma-holder-2569.webp"
+        ],
+        "subVariantPrices": {
+                "2567: PC White Pendent Holder (Ring)": "??",
+                "2568: PC Black Pendent Holder (Ring)": "??",
+                "2569: Skirt Pendent Holder (White & Amber)": "??"
+        },
+        "variantImages": {
+                "2567: PC White Pendent Holder (Ring)": "product-images/aroma-holder-2567.webp",
+                "2568: PC Black Pendent Holder (Ring)": "product-images/aroma-holder-2568.webp",
+                "2569: Skirt Pendent Holder (White & Amber)": "product-images/aroma-holder-2569.webp"
+        }
+},
+    {
+        "id": "aroma-aero-angle-batten-lamp-holders",
+        "name": "Aroma Plus Aero+ Series - Angle & Batten Lamp Holders (Ring & Aexo)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5.0,
+        "reviews": 45,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series Angle and Batten Wall Lamp Holders. Features precision heavy brass threaded ring liners and durable base housing for domestic and commercial lighting fixtures.",
+        "features": [
+                "Heavy Gauge Brass Threaded Core Liner",
+                "Available in Classic Ring and Aexo Aerodynamic Base Profiles",
+                "High Thermal Stability & UV Resistant Surface"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Lamp Holders",
+                "Cap Type": "B22 Pin Cap",
+                "Packaging": "20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-holder-2570.webp",
+                "product-images/aroma-holder-2571.webp",
+                "product-images/aroma-holder-2572.webp",
+                "product-images/aroma-holder-2573.webp"
+        ],
+        "subVariantPrices": {
+                "2570: Angle Holder (Ring)": "??",
+                "2571: Batten Holder (Ring)": "??",
+                "2572: Aexo Angle Holder (Ring)": "??",
+                "2573: Aexo Batten Holder (Ring)": "??"
+        },
+        "variantImages": {
+                "2570: Angle Holder (Ring)": "product-images/aroma-holder-2570.webp",
+                "2571: Batten Holder (Ring)": "product-images/aroma-holder-2571.webp",
+                "2572: Aexo Angle Holder (Ring)": "product-images/aroma-holder-2572.webp",
+                "2573: Aexo Batten Holder (Ring)": "product-images/aroma-holder-2573.webp"
+        }
+},
+    {
+        "id": "aroma-aero-designer-plate-lamp-holders",
+        "name": "Aroma Plus Aero+ Series - Designer Orange & Square Plate Lamp Holders",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5.0,
+        "reviews": 39,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series Designer Lamp Holders featuring Vibrant Orange Accents and 4.5x4.5 Inch Square Base Integrated Cover Plates for flush aesthetic wall installations.",
+        "features": [
+                "Vibrant Designer Orange Base Collar",
+                "Integrated 4.5x4.5 Inch Flush Square Plate Holders",
+                "Solid Brass Lamp Terminals with Spring Contacts"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Designer Holders",
+                "Cap Type": "B22 Pin Cap",
+                "Packaging": "12 - 20 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-holder-2576.webp",
+                "product-images/aroma-holder-2577.webp",
+                "product-images/aroma-holder-2578.webp",
+                "product-images/aroma-holder-2579.webp"
+        ],
+        "subVariantPrices": {
+                "2576: Orange Angle Holder": "??",
+                "2577: Orange Batten Holder": "??",
+                "2578: 4.5 x 4.5 Inch Angle Holder Plate": "??",
+                "2579: 4.5 x 4.5 Inch Batten Holder Plate": "??"
+        },
+        "variantImages": {
+                "2576: Orange Angle Holder": "product-images/aroma-holder-2576.webp",
+                "2577: Orange Batten Holder": "product-images/aroma-holder-2577.webp",
+                "2578: 4.5 x 4.5 Inch Angle Holder Plate": "product-images/aroma-holder-2578.webp",
+                "2579: 4.5 x 4.5 Inch Batten Holder Plate": "product-images/aroma-holder-2579.webp"
+        }
+},
+    {
+        "id": "aroma-aero-modular-lamp-holders-ceiling-rose",
+        "name": "Aroma Plus Aero+ Series - Modular Lamp Holders & Ceiling Rose",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5.0,
+        "reviews": 47,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series Modular Angle Holder, Batten Holder, and Modular Ceiling Rose. Engineered to match contemporary modular switchboard grids and ceiling wiring outlets with seamless snap-fit base plates.",
+        "features": [
+                "Modular Grid Compatible Base Frame Architecture",
+                "Heavy Brass Internal Lamp Terminals & Wiring Pillars",
+                "High Gloss UV-Stabilized Polycarbonate Profile",
+                "Matching Modular Ceiling Rose for Pendant Fixtures"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Modular Holders",
+                "Cap Type": "B22 Pin Cap / Ceiling Terminal",
+                "Packaging": "12 Units / Box"
+        },
+        "images": [
+                "product-images/aroma-holder-2580.webp",
+                "product-images/aroma-holder-2581.webp",
+                "product-images/aroma-holder-2582.webp"
+        ],
+        "subVariantPrices": {
+                "2580: Modular Angle Holder": "??",
+                "2581: Modular Batten Holder": "??",
+                "2582: Modular Ceiling Rose": "??"
+        },
+        "variantImages": {
+                "2580: Modular Angle Holder": "product-images/aroma-holder-2580.webp",
+                "2581: Modular Batten Holder": "product-images/aroma-holder-2581.webp",
+                "2582: Modular Ceiling Rose": "product-images/aroma-holder-2582.webp"
+        }
+},
+
+    {
         "id": "aroma-aero-mini-surface-gang-box",
         "name": "Aroma Plus Aero+ Series - Mini Surface Gang Box (1 Way to 8 Way)",
         "brand": "Aroma plus",
