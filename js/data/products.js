@@ -1,5 +1,201 @@
                 const originalProducts = [
     {
+        "id": "aroma-axon-modular-plates",
+        "name": "Aroma Plus Axon Series - Modular Cover Plates (White with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 37,
+        "badge": "AXON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ AXON Series Modular Cover Plates with high-durability inner mounting base. Ultra-slim geometric border design in glossy white with clean rectangular switch frame lines.",
+        "features": [
+            "AXON Ultra-Slim Precision Border Styling",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized Anti-Discoloration Polymer",
+            "Universal Standard Gang Box Compatibility (1M to 18M)",
+            "Smooth Dust-Free High Gloss Surface"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AXON",
+            "Finish": "Gloss White with Inner Grid",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-axon-a1213.webp",
+            "product-images/aroma-axon-hero-white.webp",
+            "product-images/aroma-axon-hero-wood.webp"
+        ],
+        "subVariantPrices": {
+            "A 1211: 1 Module Axon Plate (White)": "??",
+            "A 1212: 2 Module Axon Plate (White)": "??",
+            "A 1213: 3 Module Axon Plate (White)": "??",
+            "A 1214: 4 Module Axon Plate (White)": "??",
+            "A 1215: 6 Module Axon Plate (White)": "??",
+            "A 1216: 8 Module Horizontal Axon Plate (White)": "??",
+            "A 1217: 8 Module Square Axon Plate (White)": "??",
+            "A 1218: 12 Module Axon Plate (White)": "??",
+            "A 1219: 16 Module Axon Plate (White)": "??",
+            "A 1220: 18 Module Axon Plate (White)": "??"
+        },
+        "variantImages": {
+            "A 1211: 1 Module Axon Plate (White)": "product-images/aroma-axon-a1211.webp",
+            "A 1212: 2 Module Axon Plate (White)": "product-images/aroma-axon-a1212.webp",
+            "A 1213: 3 Module Axon Plate (White)": "product-images/aroma-axon-a1213.webp",
+            "A 1214: 4 Module Axon Plate (White)": "product-images/aroma-axon-a1214.webp",
+            "A 1215: 6 Module Axon Plate (White)": "product-images/aroma-axon-a1215.webp",
+            "A 1216: 8 Module Horizontal Axon Plate (White)": "product-images/aroma-axon-a1216.webp",
+            "A 1217: 8 Module Square Axon Plate (White)": "product-images/aroma-axon-a1217.webp",
+            "A 1218: 12 Module Axon Plate (White)": "product-images/aroma-axon-a1218.webp",
+            "A 1219: 16 Module Axon Plate (White)": "product-images/aroma-axon-a1219.webp",
+            "A 1220: 18 Module Axon Plate (White)": "product-images/aroma-axon-a1220.webp"
+        }
+    },
+    {
+        "id": "aroma-axon-wood-texture-plate",
+        "name": "Aroma Plus Axon Series - Luxury Wood Texture Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 43,
+        "badge": "AXON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ AXON Luxury Natural Woodgrain Texture Cover Plates. Natural deep timber grain finish for classic and rustic luxury interior switchboards.",
+        "features": [
+            "Rich Natural Walnut & Oak Timber Grain Texture",
+            "AXON Precision Edge Chamfer Profile",
+            "Complete with Heavy Galvanized Inner Grid Frame",
+            "High Thermal and Flame Retardant Resistance"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AXON Woodgrain Texture",
+            "Finish": "Dark Walnut / Wood Texture",
+            "Sizes": "1M to 18M Modular Plates",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-axon-hero-wood.webp",
+            "product-images/aroma-axon-a1213.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Axon Plate (Wood Texture)": "??",
+            "3M / 4M Axon Plate (Wood Texture)": "??",
+            "6M / 8M Axon Plate (Wood Texture)": "??",
+            "12M / 18M Axon Plate (Wood Texture)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Axon Plate (Wood Texture)": "product-images/aroma-axon-hero-wood.webp",
+            "3M / 4M Axon Plate (Wood Texture)": "product-images/aroma-axon-hero-wood.webp",
+            "6M / 8M Axon Plate (Wood Texture)": "product-images/aroma-axon-hero-wood.webp",
+            "12M / 18M Axon Plate (Wood Texture)": "product-images/aroma-axon-hero-wood.webp"
+        }
+    },
+    {
+        "id": "aroma-kroma-modular-plates",
+        "name": "Aroma Plus Kroma Series - Modular Cover Plates (White with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "KROMA Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ KROMA Series Modular Cover Plates with high-durability inner mounting base. Signature sensuous aerodynamic curved profile in glossy white, offering seamless harmony of sleek looks and cutting-edge design.",
+        "features": [
+            "KROMA Sensuous Aerodynamic Curved Plate Profile",
+            "Wider & Longer Contour for Superior Wall Coverage",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized Anti-Discoloration Polymer",
+            "Smooth Dust-Free High Gloss Surface",
+            "Compatible with Standard Modular Gang Boxes (1M to 18M)"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "KROMA",
+            "Finish": "Gloss White with Inner Base Grid",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-kroma-a1203.webp",
+            "product-images/aroma-kroma-hero-3d.webp",
+            "product-images/aroma-kroma-a1206.webp"
+        ],
+        "subVariantPrices": {
+            "A 1201: 1 Module Kroma Plate (White)": "??",
+            "A 1202: 2 Module Kroma Plate (White)": "??",
+            "A 1203: 3 Module Kroma Plate (White)": "??",
+            "A 1204: 4 Module Kroma Plate (White)": "??",
+            "A 1205: 6 Module Kroma Plate (White)": "??",
+            "A 1206: 8 Module Horizontal Kroma Plate (White)": "??",
+            "A 1207: 8 Module Square Kroma Plate (White)": "??",
+            "A 1208: 12 Module Kroma Plate (White)": "??",
+            "A 1209: 16 Module Kroma Plate (White)": "??",
+            "A 1210: 18 Module Kroma Plate (White)": "??"
+        },
+        "variantImages": {
+            "A 1201: 1 Module Kroma Plate (White)": "product-images/aroma-kroma-a1201.webp",
+            "A 1202: 2 Module Kroma Plate (White)": "product-images/aroma-kroma-a1202.webp",
+            "A 1203: 3 Module Kroma Plate (White)": "product-images/aroma-kroma-a1203.webp",
+            "A 1204: 4 Module Kroma Plate (White)": "product-images/aroma-kroma-a1204.webp",
+            "A 1205: 6 Module Kroma Plate (White)": "product-images/aroma-kroma-a1205.webp",
+            "A 1206: 8 Module Horizontal Kroma Plate (White)": "product-images/aroma-kroma-a1206.webp",
+            "A 1207: 8 Module Square Kroma Plate (White)": "product-images/aroma-kroma-a1207.webp",
+            "A 1208: 12 Module Kroma Plate (White)": "product-images/aroma-kroma-a1208.webp",
+            "A 1209: 16 Module Kroma Plate (White)": "product-images/aroma-kroma-a1209.webp",
+            "A 1210: 18 Module Kroma Plate (White)": "product-images/aroma-kroma-a1210.webp"
+        }
+    },
+    {
+        "id": "aroma-kroma-curved-plates-showcase",
+        "name": "Aroma Plus Kroma Series - Premium Aerodynamic Curved Modular Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 41,
+        "badge": "KROMA Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ KROMA Aerodynamic Curved Architectural Cover Plates. Crafted for seamless tactile operation and contemporary wall elevation.",
+        "features": [
+            "Sculpted Curved Bevel for Modern Architectural Spaces",
+            "High Impact Thermoplastic Outer Body",
+            "Snap-Lock Modular Inner Grid",
+            "Pure Velvet White Lustre"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "KROMA Curved Series",
+            "Sizes": "1M to 18M Modular Plates",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-kroma-hero-3d.webp",
+            "product-images/aroma-kroma-a1203.webp"
+        ],
+        "subVariantPrices": {
+            "1M / 2M Kroma Curved Plate (White)": "??",
+            "3M / 4M Kroma Curved Plate (White)": "??",
+            "6M / 8M Kroma Curved Plate (White)": "??",
+            "12M / 18M Kroma Curved Plate (White)": "??"
+        },
+        "variantImages": {
+            "1M / 2M Kroma Curved Plate (White)": "product-images/aroma-kroma-a1201.webp",
+            "3M / 4M Kroma Curved Plate (White)": "product-images/aroma-kroma-a1203.webp",
+            "6M / 8M Kroma Curved Plate (White)": "product-images/aroma-kroma-a1205.webp",
+            "12M / 18M Kroma Curved Plate (White)": "product-images/aroma-kroma-a1208.webp"
+        }
+    },
+    {
         "id": "aroma-crystal-modular-plates",
         "name": "Aroma Plus Crystal Series - Luxury Glass Modular Cover Plates (with Base)",
         "brand": "Aroma plus",
@@ -6870,7 +7066,11 @@
     "aroma-crystal-peacock-blue-plate": "aroma-crystal-plate-peacock-blue-silver.webp",
     "aroma-crystal-copper-silver-plate": "aroma-crystal-plate-copper-silver.webp",
     "aroma-crystal-metallic-grey-plate": "aroma-crystal-plate-metallic-grey-silver.webp",
-    "aroma-crystal-matt-black-plate": "aroma-crystal-plate-matt-black-silver.webp"
+    "aroma-crystal-matt-black-plate": "aroma-crystal-plate-matt-black-silver.webp",
+    "aroma-kroma-modular-plates": "aroma-kroma-a1203.webp",
+    "aroma-kroma-curved-plates-showcase": "aroma-kroma-hero-3d.webp",
+    "aroma-axon-modular-plates": "aroma-axon-a1213.webp",
+    "aroma-axon-wood-texture-plate": "aroma-axon-hero-wood.webp"
 };
 
         /**
