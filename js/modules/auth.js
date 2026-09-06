@@ -259,10 +259,8 @@
                     </button>
 
                     <!-- Header with Logo -->
-                    <div class="flex items-center justify-center gap-2 mb-2">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-950 to-teal-800 text-amber-400 flex items-center justify-center text-lg font-black shadow-md">
-                            <i class="fas fa-bolt"></i>
-                        </div>
+                    <div class="flex items-center justify-center gap-2.5 mb-2">
+                        <img src="images/brand-emblem-gold.webp" alt="E-Zone Gold Emblem" class="h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(245,158,11,0.35)]" onerror="this.src='images/brand-emblem-gold.png'">
                         <div class="text-left">
                             <h2 class="text-base font-black tracking-widest leading-none text-slate-900">E-Z<span class="text-amber-500">•</span>NE</h2>
                             <p class="text-[8.5px] tracking-wider text-teal-700 uppercase font-bold">Electric Zone Account</p>
