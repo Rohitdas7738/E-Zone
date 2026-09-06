@@ -1,5 +1,1284 @@
 const originalProducts = [
     {
+        "id": "aroma-surface-ac-box-mcb-socket",
+        "name": "Aroma Plus Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 47,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Surface AC Box unit equipped with Single Pole MCB overload protection, high-grade universal power socket, protective transparent blue flip cover, and matching 16A 3-Pin Heavy Duty Top Plug.",
+        "features": [
+            "Complete Integrated AC Power Protection Box Set",
+            "Includes S.P. MCB + Universal Multi Socket + 16A 3-Pin Plug Top",
+            "Transparent Blue Flip-Down Protective Weather & Dust Cover",
+            "Flame retardant high-impact polycarbonate construction"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Includes": "Surface Box, S.P. MCB, Universal Socket, 16A Plug Top",
+            "Voltage Rating": "240V AC, 50 Hz",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-acbox-2802.webp"
+        ],
+        "subVariantPrices": {
+            "2802: Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Top (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2802: Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Top (Pkg 6)": "product-images/aroma-acbox-2802.webp"
+        }
+    },
+    {
+        "id": "aroma-heavy-mcb-distribution-box",
+        "name": "Aroma Plus Heavy MCB Distribution Box with Tinted Door",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Heavy-Duty Surface/Flush Modular MCB Distribution Enclosure Box with stylish blue-tinted protective door for organized, safe circuit breaker installations.",
+        "features": [
+            "Heavy-Duty High Impact Polycarbonate / ABS Construction",
+            "Aesthetic Cyan-Tinted Transparent Protection Door Window",
+            "Standard DIN Rail Track for Quick Snap-In MCB Mounting",
+            "Available in 2x4 Way, 6x8 Way, 10x12 Way, and 16x18 Way Configurations"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Heavy DB Series",
+            "Mounting": "Surface / Concealed Modular Box",
+            "Packaging": "1 Unit / Box"
+        },
+        "images": [
+            "product-images/aroma-db-heavy-2804.webp",
+            "product-images/aroma-db-heavy-2805.webp"
+        ],
+        "subVariantPrices": {
+            "2804: 2 X 4 Way Heavy MCB Distribution Box": "??",
+            "2805: 6 X 8 Way Heavy MCB Distribution Box": "??",
+            "2806: 10 X 12 Way Heavy MCB Distribution Box": "??",
+            "2807: 16 X 18 Way Heavy MCB Distribution Box": "??"
+        },
+        "variantImages": {
+            "2804: 2 X 4 Way Heavy MCB Distribution Box": "product-images/aroma-db-heavy-2804.webp",
+            "2805: 6 X 8 Way Heavy MCB Distribution Box": "product-images/aroma-db-heavy-2805.webp",
+            "2806: 10 X 12 Way Heavy MCB Distribution Box": "product-images/aroma-db-heavy-2805.webp",
+            "2807: 16 X 18 Way Heavy MCB Distribution Box": "product-images/aroma-db-heavy-2805.webp"
+        }
+    },
+    {
+        "id": "aroma-modular-mcb-enclosure-box",
+        "name": "Aroma Plus Modular MCB Enclosure Distribution Box",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.8,
+        "reviews": 31,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Compact MCB Enclosure Boxes with transparent inspection windows, available with Heavy Metal Patti or Premium Silver Foil Border with Metal Box.",
+        "features": [
+            "Compact 1/2 Pole and 3/4 Pole Modular Profile",
+            "Clear View Transparent Front Inspection Window",
+            "Available in Standard Metal Patti and Silver Foil with Metal Box models",
+            "Shock-proof insulated housing with strong wall mounting ears"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Enclosure Box Series",
+            "Options": "1/2 Pole & 3/4 Pole",
+            "Packaging": "1 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-db-enclosure-2808.webp",
+            "product-images/aroma-db-enclosure-2809.webp",
+            "product-images/aroma-db-silverfoil-2808a.webp"
+        ],
+        "subVariantPrices": {
+            "2808: 1/2 Pole MCB Box with Metal Patti (Pkg 10)": "??",
+            "2809: 3/4 Pole MCB Box with Metal Patti (Pkg 10)": "??",
+            "2808A: 1/2 Pole MCB Silver Foil with Metal Box": "??",
+            "2809A: 3/4 Pole MCB Silver Foil with Metal Box": "??"
+        },
+        "variantImages": {
+            "2808: 1/2 Pole MCB Box with Metal Patti (Pkg 10)": "product-images/aroma-db-enclosure-2808.webp",
+            "2809: 3/4 Pole MCB Box with Metal Patti (Pkg 10)": "product-images/aroma-db-enclosure-2809.webp",
+            "2808A: 1/2 Pole MCB Silver Foil with Metal Box": "product-images/aroma-db-silverfoil-2808a.webp",
+            "2809A: 3/4 Pole MCB Silver Foil with Metal Box": "product-images/aroma-db-silverfoil-2808a.webp"
+        }
+    },
+    {
+        "id": "aroma-ac-metal-box-mcb-metal-boxes",
+        "name": "Aroma Plus AC Metal Box & Sheet Metal MCB Boxes",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 40,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Industrial Heavy-Gauge Metal AC Box with 3-Pin Socket & Plug, along with Powder-Coated Sheet Metal 1/2/3/4 Way MCB Boxes.",
+        "features": [
+            "Heavy-Gauge Powder-Coated Sheet Steel Enclosure",
+            "AC Metal Box equipped with heavy-duty round socket and protective cover cap",
+            "Standard DIN Rail mounting inside metal MCB box",
+            "Superior corrosion resistance and fireproof protection"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Metal Box Series",
+            "Material": "Heavy-Duty Sheet Metal",
+            "Packaging": "1 Unit / Box"
+        },
+        "images": [
+            "product-images/aroma-acmetal-2810.webp",
+            "product-images/aroma-mcbmetal-2812.webp"
+        ],
+        "subVariantPrices": {
+            "2810: AC Metal Box with 3 Pin Top & Socket": "??",
+            "2811: 1 Way MCB Metal Box": "??",
+            "2812: 2 Way MCB Metal Box": "??",
+            "2813: 3 Way MCB Metal Box": "??",
+            "2814: 4 Way MCB Metal Box": "??"
+        },
+        "variantImages": {
+            "2810: AC Metal Box with 3 Pin Top & Socket": "product-images/aroma-acmetal-2810.webp",
+            "2811: 1 Way MCB Metal Box": "product-images/aroma-mcbmetal-2812.webp",
+            "2812: 2 Way MCB Metal Box": "product-images/aroma-mcbmetal-2812.webp",
+            "2813: 3 Way MCB Metal Box": "product-images/aroma-mcbmetal-2812.webp",
+            "2814: 4 Way MCB Metal Box": "product-images/aroma-mcbmetal-2812.webp"
+        }
+    },
+    {
+        "id": "aroma-spn-mcb-distribution-board-single-door",
+        "name": "Aroma Plus SPN MCB Distribution Board (Single Door)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 38,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating for residential and light commercial circuit distribution.",
+        "features": [
+            "Single Door Design with Transparent / Solid Inspection Opening",
+            "Corrosion Resistant Gloss Powder Coating",
+            "Standard Busbar with insulated neutral link & earth terminals",
+            "Available from 4 Way up to 16 Way configurations"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SPN DB (Single Door)",
+            "Material": "CRCA Sheet Steel / Epoxy Coated",
+            "Packaging": "1 Unit / Box"
+        },
+        "images": [
+            "product-images/aroma-spn-singledoor-2815.webp",
+            "product-images/aroma-spn-singledoor-2818.webp"
+        ],
+        "subVariantPrices": {
+            "2815: 4 Way SPN Single Door DB": "??",
+            "2816: 6 Way SPN Single Door DB": "??",
+            "2817: 8 Way SPN Single Door DB": "??",
+            "2818: 10 Way SPN Single Door DB": "??",
+            "2819: 12 Way SPN Single Door DB": "??",
+            "2820: 16 Way SPN Single Door DB": "??"
+        },
+        "variantImages": {
+            "2815: 4 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2815.webp",
+            "2816: 6 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2815.webp",
+            "2817: 8 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2818.webp",
+            "2818: 10 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2818.webp",
+            "2819: 12 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2818.webp",
+            "2820: 16 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2818.webp"
+        }
+    },
+    {
+        "id": "aroma-spn-mcb-distribution-board-double-door",
+        "name": "Aroma Plus SPN MCB Distribution Board (Double Door)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 43,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Premium Double Door SPN MCB Distribution Board featuring a full protective outer door with ergonomic handle latch and sleek dark grey side accents for premium interior aesthetics.",
+        "features": [
+            "Double Door Protection for IP42 / IP43 dust and safety shielding",
+            "Elegant Two-Tone Finish with Charcoal Grey Side Trims",
+            "Detachable Gland Plates and Removable Chassis for easy wiring",
+            "Available in 4 Way, 6 Way, 8 Way, 10 Way, 12 Way, and 16 Way models"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SPN DB (Double Door)",
+            "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+            "Packaging": "1 Unit / Box"
+        },
+        "images": [
+            "product-images/aroma-spn-doubledoor-2821.webp",
+            "product-images/aroma-spn-doubledoor-2823.webp"
+        ],
+        "subVariantPrices": {
+            "2821: 4 Way SPN Double Door DB": "??",
+            "2822: 6 Way SPN Double Door DB": "??",
+            "2823: 8 Way SPN Double Door DB": "??",
+            "2824: 10 Way SPN Double Door DB": "??",
+            "2825: 12 Way SPN Double Door DB": "??",
+            "2826: 16 Way SPN Double Door DB": "??"
+        },
+        "variantImages": {
+            "2821: 4 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2821.webp",
+            "2822: 6 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2821.webp",
+            "2823: 8 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2823.webp",
+            "2824: 10 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2823.webp",
+            "2825: 12 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2823.webp",
+            "2826: 16 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2823.webp"
+        }
+    },
+    {
+        "id": "aroma-double-pole-dp-changeover-switch",
+        "name": "Aroma Plus Double Pole (DP) Changeover Switch 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 32,
+        "badge": "AROMA PLUS CHANGEOVER",
+        "isBestSeller": true,
+        "description": "Aroma Plus Double Pole (DP) 2-Pole Manual Changeover Switch with center-off position designed for seamless manual switching between mains utility power and generator/inverter backup power supplies.",
+        "features": [
+            "IS/IEC-60898-PART-1 ISI Certified (CM/L-2657770)",
+            "Center-Off (I-O-II) position for safe dual power source transition",
+            "Heavy-duty copper contact terminals with robust black toggle mechanism",
+            "Available in 40A and 63A ratings"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / Changeover Series",
+            "Poles": "Double Pole (DP / 2P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-changeover-2755.webp"
+        ],
+        "subVariantPrices": {
+            "2755: 40 Amp Double Pole (DP) Changeover (Pkg 6)": "??",
+            "2756: 63 Amp Double Pole (DP) Changeover (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2755: 40 Amp Double Pole (DP) Changeover (Pkg 6)": "product-images/aroma-changeover-2755.webp",
+            "2756: 63 Amp Double Pole (DP) Changeover (Pkg 6)": "product-images/aroma-changeover-2755.webp"
+        }
+    },
+    {
+        "id": "aroma-four-pole-fp-changeover-switch",
+        "name": "Aroma Plus Four Pole (FP) Changeover Switch 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 29,
+        "badge": "AROMA PLUS CHANGEOVER",
+        "isBestSeller": true,
+        "description": "Aroma Plus Four Pole (FP) 4-Pole Manual Changeover Switch designed for commercial and industrial 3-phase and neutral mains/generator changeover transfer.",
+        "features": [
+            "IS/IEC-60898-PART-1 ISI Certified (CM/L-2657770)",
+            "Synchronized 4-Pole (3-Phase + Neutral) Dual Power Transfer",
+            "Center-Off (I-O-II) position preventing power overlap",
+            "Available in 40A and 63A ratings"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / Changeover Series",
+            "Poles": "Four Pole (FP / 4P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+            "Packaging": "3 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-changeover-2757.webp"
+        ],
+        "subVariantPrices": {
+            "2757: 40 Amp Four Pole (FP) Changeover (Pkg 3)": "??",
+            "2758: 63 Amp Four Pole (FP) Changeover (Pkg 3)": "??"
+        },
+        "variantImages": {
+            "2757: 40 Amp Four Pole (FP) Changeover (Pkg 3)": "product-images/aroma-changeover-2757.webp",
+            "2758: 63 Amp Four Pole (FP) Changeover (Pkg 3)": "product-images/aroma-changeover-2757.webp"
+        }
+    },
+    {
+        "id": "aroma-double-pole-dp-rccb",
+        "name": "Aroma Plus Double Pole (DP) Residual Current Circuit Breaker (RCCB)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 44,
+        "badge": "AROMA PLUS RCCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Double Pole (DP) 2-Pole Residual Current Circuit Breaker (RCCB / ELCB) designed for superior protection against electric shock and earth leakage currents in domestic and commercial circuits.",
+        "features": [
+            "IS/IEC-12640-PART-1-2016 ISI Certified (CM/L-8530017114)",
+            "High sensitivity residual current detection (30mA, 100mA, 300mA)",
+            "Integrated test 'T' button for routine operational verification",
+            "Available in 25A, 40A, and 63A current ratings"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / RCCB Series",
+            "Poles": "Double Pole (DP / 2P)",
+            "Voltage Rating": "240V AC, 50 Hz",
+            "Sensitivities": "30mA / 100mA / 300mA",
+            "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-rccb-2759.webp"
+        ],
+        "subVariantPrices": {
+            "2759: 25 Amp 30mA DP RCCB (Pkg 6)": "??",
+            "2760: 40 Amp 30mA DP RCCB (Pkg 6)": "??",
+            "2761: 63 Amp 30mA DP RCCB (Pkg 6)": "??",
+            "2762: 25 Amp 100mA DP RCCB (Pkg 6)": "??",
+            "2763: 40 Amp 100mA DP RCCB (Pkg 6)": "??",
+            "2764: 63 Amp 100mA DP RCCB (Pkg 6)": "??",
+            "2765: 25 Amp 300mA DP RCCB (Pkg 6)": "??",
+            "2766: 40 Amp 300mA DP RCCB (Pkg 6)": "??",
+            "2767: 63 Amp 300mA DP RCCB (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2759: 25 Amp 30mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2760: 40 Amp 30mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2761: 63 Amp 30mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2762: 25 Amp 100mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2763: 40 Amp 100mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2764: 63 Amp 100mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2765: 25 Amp 300mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2766: 40 Amp 300mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
+            "2767: 63 Amp 300mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp"
+        }
+    },
+    {
+        "id": "aroma-four-pole-fp-rccb",
+        "name": "Aroma Plus Four Pole (FP) Residual Current Circuit Breaker (RCCB)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 36,
+        "badge": "AROMA PLUS RCCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Four Pole (FP) 4-Pole Residual Current Circuit Breaker (RCCB) engineered for 3-Phase + Neutral earth fault and shock hazard protection in modern industrial and commercial panels.",
+        "features": [
+            "IS/IEC-12640-PART-1-2016 ISI Certified (CM/L-8530017114)",
+            "Simultaneous 4-Pole Earth Leakage Detection across all 3 Phases + Neutral",
+            "High reliability core balance current transformer (CBCT) mechanism",
+            "Available in 25A, 40A, and 63A with 30mA, 100mA, and 300mA sensitivities"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / RCCB Series",
+            "Poles": "Four Pole (FP / 4P)",
+            "Voltage Rating": "415V AC, 50 Hz",
+            "Sensitivities": "30mA / 100mA / 300mA",
+            "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+            "Packaging": "3 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-rccb-2768.webp"
+        ],
+        "subVariantPrices": {
+            "2768: 25 Amp 30mA FP RCCB (Pkg 3)": "??",
+            "2769: 40 Amp 30mA FP RCCB (Pkg 3)": "??",
+            "2770: 63 Amp 30mA FP RCCB (Pkg 3)": "??",
+            "2771: 25 Amp 100mA FP RCCB (Pkg 3)": "??",
+            "2772: 40 Amp 100mA FP RCCB (Pkg 3)": "??",
+            "2773: 63 Amp 100mA FP RCCB (Pkg 3)": "??",
+            "2774: 25 Amp 300mA FP RCCB (Pkg 3)": "??",
+            "2775: 40 Amp 300mA FP RCCB (Pkg 3)": "??",
+            "2776: 63 Amp 300mA FP RCCB (Pkg 3)": "??"
+        },
+        "variantImages": {
+            "2768: 25 Amp 30mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2769: 40 Amp 30mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2770: 63 Amp 30mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2771: 25 Amp 100mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2772: 40 Amp 100mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2773: 63 Amp 100mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2774: 25 Amp 300mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2775: 40 Amp 300mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
+            "2776: 63 Amp 300mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp"
+        }
+    },
+    {
+        "id": "aroma-three-pole-neutral-tpn-mcb",
+        "name": "Aroma Plus Three Pole with Neutral (TPN) 'C' Series MCB",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 26,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Three Pole with Neutral (TPN) 4-Pole Miniature Circuit Breaker designed for 3-Phase + Neutral power networks, providing simultaneous multi-pole trip protection for balanced and unbalanced loads.",
+        "features": [
+            "Simultaneous 3-Phase and Neutral Line Disconnection (3P+N)",
+            "IS/IEC-60898-PART-1 ISI Certified (CM/L-2657770)",
+            "Heavy-duty arc splitters with quick-make quick-break mechanism",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Three Pole + Neutral (TPN / 3P+N)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+            "Packaging": "3 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2733.webp"
+        ],
+        "subVariantPrices": {
+            "2733: 6 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2734: 10 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2735: 16 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2736: 20 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2737: 25 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2738: 32 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2739: 40 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
+            "2740: 63 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??"
+        },
+        "variantImages": {
+            "2733: 6 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2734: 10 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2735: 16 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2736: 20 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2737: 25 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2738: 32 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2739: 40 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
+            "2740: 63 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp"
+        }
+    },
+    {
+        "id": "aroma-four-pole-fp-c-series-mcb",
+        "name": "Aroma Plus Four Pole (FP) 'C' Series MCB 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 34,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Four Pole (FP) 4-Pole Miniature Circuit Breaker engineered for full protection on 4 active conductors in commercial and industrial 3-phase power distribution setups.",
+        "features": [
+            "Complete 4-Pole Protected Circuit Interruption (4P)",
+            "IS/IEC-60898-PART-1 ISI Certified (CM/L-2657770)",
+            "High breaking capacity and bi-connect terminal arrangement",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Four Pole (FP / 4P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+            "Packaging": "3 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2741.webp"
+        ],
+        "subVariantPrices": {
+            "2741: 6 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2742: 10 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2743: 16 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2744: 20 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2745: 25 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2746: 32 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2747: 40 Amp Four Pole (FP) MCB (Pkg 3)": "??",
+            "2748: 63 Amp Four Pole (FP) MCB (Pkg 3)": "??"
+        },
+        "variantImages": {
+            "2741: 6 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2742: 10 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2743: 16 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2744: 20 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2745: 25 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2746: 32 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2747: 40 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
+            "2748: 63 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp"
+        }
+    },
+    {
+        "id": "aroma-double-pole-dp-isolator",
+        "name": "Aroma Plus Double Pole (DP) Isolator Switch 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 28,
+        "badge": "AROMA PLUS ISOLATOR",
+        "isBestSeller": true,
+        "description": "Aroma Plus Heavy-Duty Double Pole (DP) Main Switch Isolator with prominent red toggle handles designed for reliable manual power disconnection and isolation of domestic single-phase installations.",
+        "features": [
+            "Positive Contact Indication with Red Isolation Levers",
+            "High current carrying capacity with silver alloy contacts",
+            "Standard 2-Module DIN-Rail switchboard profile",
+            "Available in 40A, 63A, and 100A heavy-duty ratings"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / Isolator Series",
+            "Poles": "Double Pole (DP / 2P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-isolator-2749.webp"
+        ],
+        "subVariantPrices": {
+            "2749: 40 Amp Double Pole (DP) Isolator (Pkg 6)": "??",
+            "2750: 63 Amp Double Pole (DP) Isolator (Pkg 6)": "??",
+            "2751: 100 Amp Double Pole (DP) Isolator (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2749: 40 Amp Double Pole (DP) Isolator (Pkg 6)": "product-images/aroma-isolator-2749.webp",
+            "2750: 63 Amp Double Pole (DP) Isolator (Pkg 6)": "product-images/aroma-isolator-2749.webp",
+            "2751: 100 Amp Double Pole (DP) Isolator (Pkg 6)": "product-images/aroma-isolator-2749.webp"
+        }
+    },
+    {
+        "id": "aroma-four-pole-fp-isolator",
+        "name": "Aroma Plus Four Pole (FP) Isolator Switch 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 32,
+        "badge": "AROMA PLUS ISOLATOR",
+        "isBestSeller": true,
+        "description": "Aroma Plus Four Pole (FP) Main Switch Isolator with red toggles for complete manual isolation of 3-phase and 4-wire commercial and industrial distribution networks.",
+        "features": [
+            "Synchronized 4-Pole Manual Disconnection with Red Levers",
+            "Robust flame-retardant casing with low power loss design",
+            "Heavy duty load break isolation for main distribution panels",
+            "Available in 40A, 63A, and 100A heavy-duty ratings"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / Isolator Series",
+            "Poles": "Four Pole (FP / 4P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Packaging": "3 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-isolator-2752.webp"
+        ],
+        "subVariantPrices": {
+            "2752: 40 Amp Four Pole (FP) Isolator (Pkg 3)": "??",
+            "2753: 63 Amp Four Pole (FP) Isolator (Pkg 3)": "??",
+            "2754: 100 Amp Four Pole (FP) Isolator (Pkg 3)": "??"
+        },
+        "variantImages": {
+            "2752: 40 Amp Four Pole (FP) Isolator (Pkg 3)": "product-images/aroma-isolator-2752.webp",
+            "2753: 63 Amp Four Pole (FP) Isolator (Pkg 3)": "product-images/aroma-isolator-2752.webp",
+            "2754: 100 Amp Four Pole (FP) Isolator (Pkg 3)": "product-images/aroma-isolator-2752.webp"
+        }
+    },
+    {
+        "id": "aroma-single-pole-c-series-mcb",
+        "name": "Aroma Plus Single Pole 'C' Series MCB 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 38,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus High-Performance Single Pole 'C' Series Miniature Circuit Breaker (MCB) engineered for reliable overload and short-circuit protection in residential and commercial electrical circuits.",
+        "features": [
+            "C-Curve Trip Characteristics (5-10 In) for domestic and inductive loads",
+            "10kA High Breaking Capacity with heavy-duty arc quenching",
+            "Bi-Connect terminal design with flame-retardant casing",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Single Pole (1P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Packaging": "12 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2703.webp"
+        ],
+        "subVariantPrices": {
+            "2701: 6 Amp Single Pole MCB (Pkg 12)": "??",
+            "2702: 10 Amp Single Pole MCB (Pkg 12)": "??",
+            "2703: 16 Amp Single Pole MCB (Pkg 12)": "??",
+            "2704: 20 Amp Single Pole MCB (Pkg 12)": "??",
+            "2705: 25 Amp Single Pole MCB (Pkg 12)": "??",
+            "2706: 32 Amp Single Pole MCB (Pkg 12)": "??",
+            "2707: 40 Amp Single Pole MCB (Pkg 12)": "??",
+            "2708: 63 Amp Single Pole MCB (Pkg 12)": "??"
+        },
+        "variantImages": {
+            "2701: 6 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2702: 10 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2703: 16 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2704: 20 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2705: 25 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2706: 32 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2707: 40 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
+            "2708: 63 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp"
+        }
+    },
+    {
+        "id": "aroma-single-pole-neutral-spn-mcb",
+        "name": "Aroma Plus Single Pole with Neutral (SPN) 'C' Series MCB",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Single Pole with Neutral (SPN) 2-Module Miniature Circuit Breaker designed for simultaneous phase and neutral isolation for maximum safety against short circuits and ground faults.",
+        "features": [
+            "Simultaneous Phase and Neutral Line Disconnection",
+            "Standard 2-Module DIN-Rail snap-on mounting profile",
+            "Instantaneous magnetic short-circuit response",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Single Pole + Neutral (SPN / 1P+N)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2709.webp"
+        ],
+        "subVariantPrices": {
+            "2709: 6 Amp SPN MCB (Pkg 6)": "??",
+            "2710: 10 Amp SPN MCB (Pkg 6)": "??",
+            "2711: 16 Amp SPN MCB (Pkg 6)": "??",
+            "2712: 20 Amp SPN MCB (Pkg 6)": "??",
+            "2713: 25 Amp SPN MCB (Pkg 6)": "??",
+            "2714: 32 Amp SPN MCB (Pkg 6)": "??",
+            "2715: 40 Amp SPN MCB (Pkg 6)": "??",
+            "2716: 63 Amp SPN MCB (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2709: 6 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2710: 10 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2711: 16 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2712: 20 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2713: 25 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2714: 32 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2715: 40 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
+            "2716: 63 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp"
+        }
+    },
+    {
+        "id": "aroma-double-pole-dp-c-series-mcb",
+        "name": "Aroma Plus Double Pole (DP) 'C' Series MCB 240/415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 42,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Double Pole (DP) 2-Pole Miniature Circuit Breaker for master incoming supply control and complete dual-line electrical fault isolation.",
+        "features": [
+            "Dual Protected Poles with synchronized trip handle",
+            "Robust arc quenching chamber with high breaking capacity",
+            "Ideal for main incoming supply control and heavy appliance isolation",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Double Pole (DP / 2P)",
+            "Voltage Rating": "240 / 415V AC, 50 Hz",
+            "Packaging": "6 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2717.webp"
+        ],
+        "subVariantPrices": {
+            "2717: 6 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2718: 10 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2719: 16 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2720: 20 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2721: 25 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2722: 32 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2723: 40 Amp Double Pole (DP) MCB (Pkg 6)": "??",
+            "2724: 63 Amp Double Pole (DP) MCB (Pkg 6)": "??"
+        },
+        "variantImages": {
+            "2717: 6 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2718: 10 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2719: 16 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2720: 20 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2721: 25 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2722: 32 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2723: 40 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
+            "2724: 63 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp"
+        }
+    },
+    {
+        "id": "aroma-three-pole-tp-c-series-mcb",
+        "name": "Aroma Plus Three Pole (TP) 'C' Series MCB 415V",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 31,
+        "badge": "AROMA PLUS MCB",
+        "isBestSeller": true,
+        "description": "Aroma Plus Three Pole (TP) 3-Pole 415V Miniature Circuit Breaker designed for 3-phase industrial motors, commercial distribution boards, and heavy power equipment protection.",
+        "features": [
+            "Triple Pole Synchronized Interlocked Tripping Mechanism",
+            "Suitable for 415V AC 3-Phase Industrial & Commercial Distribution",
+            "Superior thermal-magnetic trip unit with high endurance contacts",
+            "Available in current ratings from 6A to 63A"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AEON MAX / C Series",
+            "Poles": "Three Pole (TP / 3P)",
+            "Voltage Rating": "415V AC, 50 Hz",
+            "Packaging": "4 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-mcb-2725.webp"
+        ],
+        "subVariantPrices": {
+            "2725: 6 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2726: 10 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2727: 16 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2728: 20 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2729: 25 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2730: 32 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2731: 40 Amp Three Pole (TP) MCB (Pkg 4)": "??",
+            "2732: 63 Amp Three Pole (TP) MCB (Pkg 4)": "??"
+        },
+        "variantImages": {
+            "2725: 6 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2726: 10 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2727: 16 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2728: 20 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2729: 25 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2730: 32 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2731: 40 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
+            "2732: 63 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp"
+        }
+    },
+    {
+        "id": "aroma-ceiling-round-plates-insulation-tape",
+        "name": "Aroma Plus Round Ceiling Plates & PVC Insulation Tape",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus High-Impact Round Ceiling Cover Plates and Heavy-Duty ISI Marked PVC Electrical Insulation Tape. Essential accessories for neat electrical fan installations and wire joints.",
+        "features": [
+            "UV-Stabilized High Impact Gloss White Polymer",
+            "Available in 3.5 Inch, 4 Inch, and 6x6 Inch Round Profiles",
+            "IS:7809 ISI Certified Electrical Insulation Tape"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Ceiling Plates & Tape",
+            "Standard": "IS:7809 Certified Tape",
+            "Packaging": "30 - 50 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-plate-2620.webp",
+            "product-images/aroma-plate-2621.webp",
+            "product-images/aroma-plate-2622.webp",
+            "product-images/aroma-tape-2623.webp"
+        ],
+        "subVariantPrices": {
+            "2620: 3.5 Inch Round Ceiling Plate": "??",
+            "2621: 4 Inch Round Ceiling Plate": "??",
+            "2622: 6x6 Inch Round Ceiling Plate": "??",
+            "2623: PVC Insulation Tape": "??"
+        },
+        "variantImages": {
+            "2620: 3.5 Inch Round Ceiling Plate": "product-images/aroma-plate-2620.webp",
+            "2621: 4 Inch Round Ceiling Plate": "product-images/aroma-plate-2621.webp",
+            "2622: 6x6 Inch Round Ceiling Plate": "product-images/aroma-plate-2622.webp",
+            "2623: PVC Insulation Tape": "product-images/aroma-tape-2623.webp"
+        }
+    },
+    {
+        "id": "aroma-ding-dong-door-bells-alarm",
+        "name": "Aroma Plus Ding Dong Door Bells & Water Tank Overflow Alarm",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 49,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Melodious Ding Dong Electronic Door Bells and Intelligent Water Tank Overflow Voice Alarm. Crisp acoustic sound projection with modern aesthetic wall enclosure styling.",
+        "features": [
+            "Pleasant Dual-Tone Ding Dong Mechanical Acoustic Chime",
+            "High Decibel Clear Audio Projection",
+            "Water Tank Voice Warning Alarm System Option",
+            "High Impact Flame Retardant Plastic Enclosure"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Door Bells & Alarms",
+            "Operating Voltage": "240V AC, 50Hz",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-bell-2624.webp",
+            "product-images/aroma-bell-2625.webp",
+            "product-images/aroma-bell-2626.webp",
+            "product-images/aroma-bell-2627.webp",
+            "product-images/aroma-bell-2628.webp"
+        ],
+        "subVariantPrices": {
+            "2624: Smart Ding Dong Door Bell": "??",
+            "2625: Cozy Silver Ding Dong Door Bell": "??",
+            "2626: Cozy Red Ding Dong Door Bell": "??",
+            "2627: Eco Ding Dong Door Bell": "??",
+            "2628: Water Tank Over Flow Alarm": "??"
+        },
+        "variantImages": {
+            "2624: Smart Ding Dong Door Bell": "product-images/aroma-bell-2624.webp",
+            "2625: Cozy Silver Ding Dong Door Bell": "product-images/aroma-bell-2625.webp",
+            "2626: Cozy Red Ding Dong Door Bell": "product-images/aroma-bell-2626.webp",
+            "2627: Eco Ding Dong Door Bell": "product-images/aroma-bell-2627.webp",
+            "2628: Water Tank Over Flow Alarm": "product-images/aroma-bell-2628.webp"
+        }
+    },
+    {
+        "id": "aroma-musical-parrot-door-bells",
+        "name": "Aroma Plus Multi-Tune Musical & Parrot Door Bells",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 54,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus 18-Melody Multi-Tune Musical Door Bell and Classic Handcrafted Parrot Birds Musical Bells. Realistic whistling tones and high-fidelity melody sound synthesizers.",
+        "features": [
+            "18 Selectable Melodious Polyphonic Tunes",
+            "Handcrafted Colorful Decorative Parrot Design",
+            "Clear Acoustic Resonance Speaker",
+            "Easy Wall Mounting Bracket"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Musical Bells",
+            "Operating Voltage": "240V AC / Battery Operated",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-bell-2628a.webp",
+            "product-images/aroma-bell-2629.webp",
+            "product-images/aroma-bell-2630.webp",
+            "product-images/aroma-bell-2631.webp"
+        ],
+        "subVariantPrices": {
+            "2628A: Multi Tune Musical Door Bell (18 Melodies)": "??",
+            "2629: Traditional Parrot Bell": "??",
+            "2630: Neo Parrot Bell": "??",
+            "2631: Wave Parrot Bell": "??"
+        },
+        "variantImages": {
+            "2628A: Multi Tune Musical Door Bell (18 Melodies)": "product-images/aroma-bell-2628a.webp",
+            "2629: Traditional Parrot Bell": "product-images/aroma-bell-2629.webp",
+            "2630: Neo Parrot Bell": "product-images/aroma-bell-2630.webp",
+            "2631: Wave Parrot Bell": "product-images/aroma-bell-2631.webp"
+        }
+    },
+    {
+        "id": "aroma-quba-axon-flex-boxes",
+        "name": "Aroma Plus Quba & Axon Extension Flex Boxes (4M & 8M)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 47,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Quba Round and Axon Square Extension Flex Cord Boxes with smooth retractable cord winding mechanism. Available in 4-meter and 8-meter length cords in 2-Pin and 3-Pin configurations.",
+        "features": [
+            "Ultra-Smooth Cord Retraction & Winding Mechanism",
+            "Heavy-Duty Pure Copper Flexible Extension Wire",
+            "Multi-Plug Socket Outlet Matrix with Power Indicator",
+            "Compact Ergonomic Carry Handle"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Quba & Axon Flex Box",
+            "Cord Length": "4 Mtrs / 8 Mtrs",
+            "Packaging": "05 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-flex-2632.webp",
+            "product-images/aroma-flex-2635.webp",
+            "product-images/aroma-flex-2636.webp"
+        ],
+        "subVariantPrices": {
+            "2632: Quba 2 Pin X 4 Mtrs. Flex Box": "??",
+            "2633: Quba 2 Pin X 8 Mtrs. Flex Box": "??",
+            "2634: Quba 3 Pin X 4 Mtrs. Flex Box": "??",
+            "2635: Axon 2 Pin X 4 Mtrs. Flex Box": "??",
+            "2636: Axon 2 Pin X 8 Mtrs. Flex Box": "??",
+            "2637: Axon 3 Pin X 4 Mtrs. Flex Box": "??"
+        },
+        "variantImages": {
+            "2632: Quba 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2632.webp",
+            "2633: Quba 2 Pin X 8 Mtrs. Flex Box": "product-images/aroma-flex-2632.webp",
+            "2634: Quba 3 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2632.webp",
+            "2635: Axon 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2635.webp",
+            "2636: Axon 2 Pin X 8 Mtrs. Flex Box": "product-images/aroma-flex-2636.webp",
+            "2637: Axon 3 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2635.webp"
+        }
+    },
+    {
+        "id": "aroma-quanta-orio-flex-boxes",
+        "name": "Aroma Plus Quanta & Orio Handle Extension Flex Boxes (4M & 8M)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 43,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Quanta and Orio Upright Stand Flex Cord Boxes with integrated carry handles. Dual-tone red and white housing with high conductivity copper flexible lead.",
+        "features": [
+            "Upright Stable Stand Profile with Integrated Grip Handle",
+            "Heavy Duty 4M and 8M Flexible Insulated Wire",
+            "Master Power Neon Indicator Lamp",
+            "Multi-Country Universal Socket Matrix"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Quanta & Orio Flex Box",
+            "Cord Length": "4 Mtrs / 8 Mtrs",
+            "Packaging": "05 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-flex-2638.webp",
+            "product-images/aroma-flex-2641.webp"
+        ],
+        "subVariantPrices": {
+            "2638: Quanta 2 Pin X 4 Mtrs. Flex Box": "??",
+            "2639: Quanta 2 Pin X 8 Mtrs. Flex Box": "??",
+            "2640: Quanta 3 Pin X 4 Mtrs. Flex Box": "??",
+            "2641: Orio 2 Pin X 4 Mtrs. Flex Box": "??",
+            "2642: Orio 2 Pin X 8 Mtrs. Flex Box": "??",
+            "2643: Orio 3 Pin X 4 Mtrs. Flex Box": "??"
+        },
+        "variantImages": {
+            "2638: Quanta 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2638.webp",
+            "2639: Quanta 2 Pin X 8 Mtrs. Flex Box": "product-images/aroma-flex-2638.webp",
+            "2640: Quanta 3 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2638.webp",
+            "2641: Orio 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2641.webp",
+            "2642: Orio 2 Pin X 8 Mtrs. Flex Box": "product-images/aroma-flex-2641.webp",
+            "2643: Orio 3 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2641.webp"
+        }
+    },
+    {
+        "id": "aroma-power-strips-kolite",
+        "name": "Aroma Plus Multi-Plug Power Strips (Standard & Kolite Series)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 58,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus 4-Outlet Multi-Plug Spike Guard Power Strips with master safety switch and power indicator. Available in Standard Red-White and Kolite All-White series with 1.5M, 3M, and 5M heavy copper cords.",
+        "features": [
+            "4 Universal Multi-Sockets with Individual / Master Switch Control",
+            "Overload Surge Spike Protection for Sensitive Electronics",
+            "Available in 1.5 Meter, 3 Meter, and 5 Meter Cord Lengths",
+            "Flame Retardant Engineering Polycarbonate Housing"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Power Strips / Spike Guards",
+            "Cord Lengths": "1.5M / 3M / 5M",
+            "Packaging": "05 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-strip-2647.webp",
+            "product-images/aroma-strip-2650.webp"
+        ],
+        "subVariantPrices": {
+            "2647: 1 Switch 4 Socket 1.5 Mtrs.": "??",
+            "2648: 1 Switch 4 Socket 3 Mtrs.": "??",
+            "2649: 1 Switch 4 Socket 5 Mtrs.": "??",
+            "2650: Kolite 1 Switch 4 Socket 1.5 Mtrs.": "??",
+            "2651: Kolite 1 Switch 4 Socket 3 Mtrs.": "??",
+            "2652: Kolite 1 Switch 4 Socket 5 Mtrs.": "??"
+        },
+        "variantImages": {
+            "2647: 1 Switch 4 Socket 1.5 Mtrs.": "product-images/aroma-strip-2647.webp",
+            "2648: 1 Switch 4 Socket 3 Mtrs.": "product-images/aroma-strip-2647.webp",
+            "2649: 1 Switch 4 Socket 5 Mtrs.": "product-images/aroma-strip-2647.webp",
+            "2650: Kolite 1 Switch 4 Socket 1.5 Mtrs.": "product-images/aroma-strip-2650.webp",
+            "2651: Kolite 1 Switch 4 Socket 3 Mtrs.": "product-images/aroma-strip-2650.webp",
+            "2652: Kolite 1 Switch 4 Socket 5 Mtrs.": "product-images/aroma-strip-2650.webp"
+        }
+    },
+    {
+        "id": "aroma-aero-international-conversion-plugs",
+        "name": "Aroma Plus Aero+ Series - Conversion & International Multi Plugs",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 41,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series 3 Pin Conversion Multi Plugs, International Round Adapters, and Heavy 6A to 16A Universal Power Multi Plugs with sturdy brass grip contacts.",
+        "features": [
+            "Universal Worldwide Plug Socket Compatibility",
+            "Heavy Duty 16A Industrial Power Multi Plug Option",
+            "Phosphor Bronze Elastic Grip Sleeves",
+            "Flame-Retardant Polycarbonate Body"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Multi Plugs",
+            "Rating": "6A to 16A, 240V AC",
+            "Packaging": "10 - 20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-multi-2600.webp",
+            "product-images/aroma-multi-2601.webp",
+            "product-images/aroma-multi-2602.webp",
+            "product-images/aroma-multi-2604.webp"
+        ],
+        "subVariantPrices": {
+            "2599: 3 Pin Conversion Multi Plug": "??",
+            "2600: 3 Pin Conversion Multi Plug": "??",
+            "2601: 6 Amp 3 Pin Conv. Multi Plug": "??",
+            "2602: International Multi Plug (Round)": "??",
+            "2603: 6 to 16 Amp Multi Plug": "??",
+            "2604: 16 Amp Universal Multi Plug": "??"
+        },
+        "variantImages": {
+            "2599: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2600.webp",
+            "2600: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2600.webp",
+            "2601: 6 Amp 3 Pin Conv. Multi Plug": "product-images/aroma-multi-2601.webp",
+            "2602: International Multi Plug (Round)": "product-images/aroma-multi-2602.webp",
+            "2603: 6 to 16 Amp Multi Plug": "product-images/aroma-multi-2603.webp",
+            "2604: 16 Amp Universal Multi Plug": "product-images/aroma-multi-2604.webp"
+        }
+    },
+    {
+        "id": "aroma-aero-adaptors-parallel-holders",
+        "name": "Aroma Plus Aero+ Series - Multi Adaptors & Parallel Lamp Holders",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series Multi Adapters, B22 Bayonet Parallel Adapter Holders, and 2-Pin Parallel Sockets for dual power and light tapping from a single lamp socket.",
+        "features": [
+            "Simultaneous Dual Lamp & 2-Pin Plug Power Tapping",
+            "Solid Brass Bayonet Pins and Screw Shells",
+            "Heat-Resistant High-Grade Bakelite/Polycarbonate Housing"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Parallel Adapters",
+            "Rating": "B22 / 6A, 240V AC",
+            "Packaging": "30 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-adaptor-2605.webp",
+            "product-images/aroma-adaptor-2609.webp",
+            "product-images/aroma-adaptor-2610.webp",
+            "product-images/aroma-adaptor-2611.webp"
+        ],
+        "subVariantPrices": {
+            "2605: Adaptor": "??",
+            "2609: BC Parallel Adapter Holder": "??",
+            "2610: 2 Pin Parallel Adapter Holder": "??",
+            "2611: Multi Pendent Holder": "??"
+        },
+        "variantImages": {
+            "2605: Adaptor": "product-images/aroma-adaptor-2605.webp",
+            "2609: BC Parallel Adapter Holder": "product-images/aroma-adaptor-2609.webp",
+            "2610: 2 Pin Parallel Adapter Holder": "product-images/aroma-adaptor-2610.webp",
+            "2611: Multi Pendent Holder": "product-images/aroma-adaptor-2611.webp"
+        }
+    },
+    {
+        "id": "aroma-aero-electrical-line-testers",
+        "name": "Aroma Plus Line Testers (Greeno, Saathi & Pritam)",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 56,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Professional Voltage Line Testers with high-glow neon indicators. Ergonomically insulated handles with pocket clips and hardened alloy steel screwdriver blades.",
+        "features": [
+            "High Sensitivity Bright Neon Glow Indicator Bulb",
+            "Hardened Heat-Treated Chrome Vanadium Steel Tip",
+            "Full Length Transparent Safety Insulated Handle",
+            "Available in Greeno, Saathi Single/Double Light, and Pritam models"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Line Testers",
+            "Voltage Range": "100V - 500V AC",
+            "Packaging": "10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-tester-2612.webp",
+            "product-images/aroma-tester-2613.webp",
+            "product-images/aroma-tester-2614.webp",
+            "product-images/aroma-tester-2615.webp"
+        ],
+        "subVariantPrices": {
+            "2612: Greeno Line Tester": "??",
+            "2613: Saathi Line Tester": "??",
+            "2614: Saathi Double Light Line Tester": "??",
+            "2615: Pritam Line Tester": "??"
+        },
+        "variantImages": {
+            "2612: Greeno Line Tester": "product-images/aroma-tester-2612.webp",
+            "2613: Saathi Line Tester": "product-images/aroma-tester-2613.webp",
+            "2614: Saathi Double Light Line Tester": "product-images/aroma-tester-2614.webp",
+            "2615: Pritam Line Tester": "product-images/aroma-tester-2615.webp"
+        }
+    },
+    {
+        "id": "aroma-aero-bed-switches",
+        "name": "Aroma Plus Aero+ Series - Bed Switches (1 Way & Bell Push)",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 4.9,
+        "reviews": 38,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus AERO+ Series In-Line Bed Switches and Bed Bell Push switches. Ergonomically contoured oval handheld body with smooth tactile button action and internal cord grips.",
+        "features": [
+            "Ergonomic Lightweight Handheld Oval Contour",
+            "Heavy Silver Plated Contact Mechanism",
+            "Internal Cord Gripping Clamps for Safety"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Bed Switches",
+            "Rating": "6A, 240V AC",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-bedswitch-2616.webp",
+            "product-images/aroma-bedswitch-2617.webp"
+        ],
+        "subVariantPrices": {
+            "2616: 1 Way Bed Switch": "??",
+            "2617: Bell Push Bed Switch": "??"
+        },
+        "variantImages": {
+            "2616: 1 Way Bed Switch": "product-images/aroma-bedswitch-2616.webp",
+            "2617: Bell Push Bed Switch": "product-images/aroma-bedswitch-2617.webp"
+        }
+    },
+    {
+        "id": "aroma-aero-metal-clad-protected-plug-socket",
+        "name": "Aroma Plus Industrial Metal Clad Protected Plug & Socket",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": "??",
+        "originalPrice": "??",
+        "rating": 5,
+        "reviews": 49,
+        "badge": "AERO+ Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus Heavy Industrial Metal Clad Protected Plug and Protected Socket with spring-loaded weatherproof cap. Solid die-cast metal enclosure for high mechanical impact endurance.",
+        "features": [
+            "Heavy Duty Die-Cast Metal Alloy Protective Enclosure",
+            "Spring-Loaded Weather & Dust Protective Cap",
+            "High Power Rating for Heavy Machinery & Construction Sites",
+            "Superior Grounding / Earthing Terminal Connection"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Metal Clad Industrial",
+            "Rating": "20A / 32A Industrial Rating",
+            "Packaging": "20 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-metalclad-2618.webp",
+            "product-images/aroma-metalclad-2619.webp"
+        ],
+        "subVariantPrices": {
+            "2618: Metal Clad Protected Plug": "??",
+            "2619: Metal Clad Protected Socket": "??"
+        },
+        "variantImages": {
+            "2618: Metal Clad Protected Plug": "product-images/aroma-metalclad-2618.webp",
+            "2619: Metal Clad Protected Socket": "product-images/aroma-metalclad-2619.webp"
+        }
+    },
+    {
         "id": "aroma-ceiling-rose-pilot-jumbo",
         "name": "Aroma Plus Pilot & Jumbo Ceiling Rose",
         "brand": "Aroma plus",
@@ -12,30 +1291,30 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus Pilot and Jumbo domed Ceiling Rose fixtures. Made with heavy brass connection terminals and high-grade flame-retardant urea/polycarbonate housing for ceiling fans and hanging lights.",
         "features": [
-                "Solid Brass Connecting Terminals with Heavy Screws",
-                "Available in Compact Pilot and High-Capacity Jumbo Sizes",
-                "Pristine Gloss White Anti-Dust Surface",
-                "Easy-Thread Top Locking Ring"
+            "Solid Brass Connecting Terminals with Heavy Screws",
+            "Available in Compact Pilot and High-Capacity Jumbo Sizes",
+            "Pristine Gloss White Anti-Dust Surface",
+            "Easy-Thread Top Locking Ring"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "Ceiling Rose",
-                "Rating": "6A, 240V AC",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "Ceiling Rose",
+            "Rating": "6A, 240V AC",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-rose-2583.webp",
-                "product-images/aroma-rose-2584.webp"
+            "product-images/aroma-rose-2583.webp",
+            "product-images/aroma-rose-2584.webp"
         ],
         "subVariantPrices": {
-                "2583: Pilot Ceiling Rose": "??",
-                "2584: Jumbo Ceiling Rose": "??"
+            "2583: Pilot Ceiling Rose": "??",
+            "2584: Jumbo Ceiling Rose": "??"
         },
         "variantImages": {
-                "2583: Pilot Ceiling Rose": "product-images/aroma-rose-2583.webp",
-                "2584: Jumbo Ceiling Rose": "product-images/aroma-rose-2584.webp"
+            "2583: Pilot Ceiling Rose": "product-images/aroma-rose-2583.webp",
+            "2584: Jumbo Ceiling Rose": "product-images/aroma-rose-2584.webp"
         }
-},
+    },
     {
         "id": "aroma-3pin-tops-urea-orange",
         "name": "Aroma Plus 3 Pin Power Tops (Urea & Designer Orange)",
@@ -43,43 +1322,43 @@ const originalProducts = [
         "category": "accesories",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 48,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus 6A & 16A 3 Pin Tops in high-grade heat-proof Urea and Designer Orange Dual-Tone styles. Solid nickel-plated brass pins with firm screw clamps and internal cord grip.",
         "features": [
-                "Solid Extruded Brass Pins with Heavy Clamping Sleeves",
-                "Available in Heavy Urea and Designer Orange Dual-Tone",
-                "6A & 16A High-Power Rating for Domestic and Commercial Loads",
-                "IS:1293 ISI Certified"
+            "Solid Extruded Brass Pins with Heavy Clamping Sleeves",
+            "Available in Heavy Urea and Designer Orange Dual-Tone",
+            "6A & 16A High-Power Rating for Domestic and Commercial Loads",
+            "IS:1293 ISI Certified"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "3 Pin Tops",
-                "Rating": "6A / 16A, 240V AC",
-                "Standard": "IS:1293 ISI Certified",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "3 Pin Tops",
+            "Rating": "6A / 16A, 240V AC",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-plug-2585.webp",
-                "product-images/aroma-plug-2586.webp",
-                "product-images/aroma-plug-2587.webp",
-                "product-images/aroma-plug-2588.webp"
+            "product-images/aroma-plug-2585.webp",
+            "product-images/aroma-plug-2586.webp",
+            "product-images/aroma-plug-2587.webp",
+            "product-images/aroma-plug-2588.webp"
         ],
         "subVariantPrices": {
-                "2585: Urea 6 Amp 3 Pin Top": "??",
-                "2586: Urea 16 Amp 3 Pin Top": "??",
-                "2587: Orange 6 Amp 3 Pin Top": "??",
-                "2588: Orange 16 Amp 3 Pin Top": "??"
+            "2585: Urea 6 Amp 3 Pin Top": "??",
+            "2586: Urea 16 Amp 3 Pin Top": "??",
+            "2587: Orange 6 Amp 3 Pin Top": "??",
+            "2588: Orange 16 Amp 3 Pin Top": "??"
         },
         "variantImages": {
-                "2585: Urea 6 Amp 3 Pin Top": "product-images/aroma-plug-2585.webp",
-                "2586: Urea 16 Amp 3 Pin Top": "product-images/aroma-plug-2586.webp",
-                "2587: Orange 6 Amp 3 Pin Top": "product-images/aroma-plug-2587.webp",
-                "2588: Orange 16 Amp 3 Pin Top": "product-images/aroma-plug-2588.webp"
+            "2585: Urea 6 Amp 3 Pin Top": "product-images/aroma-plug-2585.webp",
+            "2586: Urea 16 Amp 3 Pin Top": "product-images/aroma-plug-2586.webp",
+            "2587: Orange 6 Amp 3 Pin Top": "product-images/aroma-plug-2587.webp",
+            "2588: Orange 16 Amp 3 Pin Top": "product-images/aroma-plug-2588.webp"
         }
-},
+    },
     {
         "id": "aroma-multi-conversion-plugs",
         "name": "Aroma Plus Multi Conversion Plugs & Adapters (6A to 16A)",
@@ -93,42 +1372,42 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus Multi Conversion Plugs and Power Adapters. Includes 2 Pin to 3 Pin conversion, 6A to 16A heavy power conversion, and 5-way multi-socket outlet adapters with phosphor bronze contacts.",
         "features": [
-                "Multi-Plug Conversion for International and Indian Plugs",
-                "High Power 6A to 16A Stepped Appliance Adaptation",
-                "5-Way Multi-Pin Power Expansion Capabilities",
-                "Flame Retardant Heavy Duty Polycarbonate Shell"
+            "Multi-Plug Conversion for International and Indian Plugs",
+            "High Power 6A to 16A Stepped Appliance Adaptation",
+            "5-Way Multi-Pin Power Expansion Capabilities",
+            "Flame Retardant Heavy Duty Polycarbonate Shell"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "Multi Plugs",
-                "Rating": "6A to 16A, 240V AC",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "Multi Plugs",
+            "Rating": "6A to 16A, 240V AC",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-multi-2591.webp",
-                "product-images/aroma-multi-2592.webp",
-                "product-images/aroma-multi-2593.webp",
-                "product-images/aroma-multi-2594.webp",
-                "product-images/aroma-multi-2595.webp",
-                "product-images/aroma-multi-2596.webp"
+            "product-images/aroma-multi-2591.webp",
+            "product-images/aroma-multi-2592.webp",
+            "product-images/aroma-multi-2593.webp",
+            "product-images/aroma-multi-2594.webp",
+            "product-images/aroma-multi-2595.webp",
+            "product-images/aroma-multi-2596.webp"
         ],
         "subVariantPrices": {
-                "2591: 6 Amp Mini Conversion Plug": "??",
-                "2592: 6 to 16 Amp 3 Pin Multi Plug": "??",
-                "2593: 6 Amp 3 Pin Multi Plug": "??",
-                "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "??",
-                "2595: 2 Pin Conversion Multi Plug": "??",
-                "2596: 6 Amp 3 Pin Multi Plug": "??"
+            "2591: 6 Amp Mini Conversion Plug": "??",
+            "2592: 6 to 16 Amp 3 Pin Multi Plug": "??",
+            "2593: 6 Amp 3 Pin Multi Plug": "??",
+            "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "??",
+            "2595: 2 Pin Conversion Multi Plug": "??",
+            "2596: 6 Amp 3 Pin Multi Plug": "??"
         },
         "variantImages": {
-                "2591: 6 Amp Mini Conversion Plug": "product-images/aroma-multi-2591.webp",
-                "2592: 6 to 16 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2592.webp",
-                "2593: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2593.webp",
-                "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "product-images/aroma-multi-2594.webp",
-                "2595: 2 Pin Conversion Multi Plug": "product-images/aroma-multi-2595.webp",
-                "2596: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2596.webp"
+            "2591: 6 Amp Mini Conversion Plug": "product-images/aroma-multi-2591.webp",
+            "2592: 6 to 16 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2592.webp",
+            "2593: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2593.webp",
+            "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "product-images/aroma-multi-2594.webp",
+            "2595: 2 Pin Conversion Multi Plug": "product-images/aroma-multi-2595.webp",
+            "2596: 6 Amp 3 Pin Multi Plug": "product-images/aroma-multi-2596.webp"
         }
-},
+    },
     {
         "id": "aroma-universal-travel-multi-plugs",
         "name": "Aroma Plus 3 Pin Universal Travel Multi Plugs (with Indicator)",
@@ -136,37 +1415,36 @@ const originalProducts = [
         "category": "accesories",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 52,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus 3 Pin Travel Universal Multi Plugs in vibrant amber-orange and white dual-tone housing. Universal receptacle accepts all international pin configurations, with optional neon power indicator.",
         "features": [
-                "Universal Socket Matrix Compatible with US, UK, EU, and Indian Plugs",
-                "Built-in Power Neon Indicator Option",
-                "Compact Lightweight Form Factor for Travel and Office Desks",
-                "Heavy Phosphor Bronze Elastic Contacts"
+            "Universal Socket Matrix Compatible with US, UK, EU, and Indian Plugs",
+            "Built-in Power Neon Indicator Option",
+            "Compact Lightweight Form Factor for Travel and Office Desks",
+            "Heavy Phosphor Bronze Elastic Contacts"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "Travel Multi Plugs",
-                "Rating": "6A, 240V AC",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "Travel Multi Plugs",
+            "Rating": "6A, 240V AC",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-multi-2597.webp",
-                "product-images/aroma-multi-2598.webp"
+            "product-images/aroma-multi-2597.webp",
+            "product-images/aroma-multi-2598.webp"
         ],
         "subVariantPrices": {
-                "2597: 3 Pin Travel Universal Multi Plug": "??",
-                "2598: 3 Pin Travel Universal Multi Plug with Indicator": "??"
+            "2597: 3 Pin Travel Universal Multi Plug": "??",
+            "2598: 3 Pin Travel Universal Multi Plug with Indicator": "??"
         },
         "variantImages": {
-                "2597: 3 Pin Travel Universal Multi Plug": "product-images/aroma-multi-2597.webp",
-                "2598: 3 Pin Travel Universal Multi Plug with Indicator": "product-images/aroma-multi-2598.webp"
+            "2597: 3 Pin Travel Universal Multi Plug": "product-images/aroma-multi-2597.webp",
+            "2598: 3 Pin Travel Universal Multi Plug with Indicator": "product-images/aroma-multi-2598.webp"
         }
-},
-
+    },
     {
         "id": "aroma-aero-2pin-tops-male-female",
         "name": "Aroma Plus Aero+ Series - 2 Pin Tops & Male Female Connectors",
@@ -180,44 +1458,44 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series 2 Pin Tops and Male-Female In-Line Extension Connectors. Engineered with solid brass pins and high impact flame-retardant polycarbonate enclosures. Available in standard PC, fancy amber, and heavy industrial formats.",
         "features": [
-                "Solid Brass Extruded Contact Pins with High Current Conductivity",
-                "Available in Standard PC, Fancy Amber, and Heavy Orange Models",
-                "Strong Strain-Relief Internal Cord Grip Clamps",
-                "High Thermal and Impact Flame Resistance"
+            "Solid Brass Extruded Contact Pins with High Current Conductivity",
+            "Available in Standard PC, Fancy Amber, and Heavy Orange Models",
+            "Strong Strain-Relief Internal Cord Grip Clamps",
+            "High Thermal and Impact Flame Resistance"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Plugs & Sockets",
-                "Rating": "6A, 240V AC",
-                "Packaging": "30 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Plugs & Sockets",
+            "Rating": "6A, 240V AC",
+            "Packaging": "30 Units / Box"
         },
         "images": [
-                "product-images/aroma-plug-2561.webp",
-                "product-images/aroma-plug-2562.webp",
-                "product-images/aroma-plug-2563.webp",
-                "product-images/aroma-plug-2565a.webp"
+            "product-images/aroma-plug-2561.webp",
+            "product-images/aroma-plug-2562.webp",
+            "product-images/aroma-plug-2563.webp",
+            "product-images/aroma-plug-2565a.webp"
         ],
         "subVariantPrices": {
-                "2561: 2 Pin Top (PC)": "??",
-                "2562: Male Female Connector (PC)": "??",
-                "2563: Fancy 2 Pin Top (Amber)": "??",
-                "2564: Fancy Male Female Connector": "??",
-                "2565: 2 Pin Top (White)": "??",
-                "2566: Male Female Connector (White)": "??",
-                "2565A: 2 Pin Top Heavy (Orange)": "??",
-                "2566A: Male Female Heavy (Orange)": "??"
+            "2561: 2 Pin Top (PC)": "??",
+            "2562: Male Female Connector (PC)": "??",
+            "2563: Fancy 2 Pin Top (Amber)": "??",
+            "2564: Fancy Male Female Connector": "??",
+            "2565: 2 Pin Top (White)": "??",
+            "2566: Male Female Connector (White)": "??",
+            "2565A: 2 Pin Top Heavy (Orange)": "??",
+            "2566A: Male Female Heavy (Orange)": "??"
         },
         "variantImages": {
-                "2561: 2 Pin Top (PC)": "product-images/aroma-plug-2561.webp",
-                "2562: Male Female Connector (PC)": "product-images/aroma-plug-2562.webp",
-                "2563: Fancy 2 Pin Top (Amber)": "product-images/aroma-plug-2563.webp",
-                "2564: Fancy Male Female Connector": "product-images/aroma-plug-2564.webp",
-                "2565: 2 Pin Top (White)": "product-images/aroma-plug-2565.webp",
-                "2566: Male Female Connector (White)": "product-images/aroma-plug-2566.webp",
-                "2565A: 2 Pin Top Heavy (Orange)": "product-images/aroma-plug-2565a.webp",
-                "2566A: Male Female Heavy (Orange)": "product-images/aroma-plug-2566a.webp"
+            "2561: 2 Pin Top (PC)": "product-images/aroma-plug-2561.webp",
+            "2562: Male Female Connector (PC)": "product-images/aroma-plug-2562.webp",
+            "2563: Fancy 2 Pin Top (Amber)": "product-images/aroma-plug-2563.webp",
+            "2564: Fancy Male Female Connector": "product-images/aroma-plug-2564.webp",
+            "2565: 2 Pin Top (White)": "product-images/aroma-plug-2565.webp",
+            "2566: Male Female Connector (White)": "product-images/aroma-plug-2566.webp",
+            "2565A: 2 Pin Top Heavy (Orange)": "product-images/aroma-plug-2565a.webp",
+            "2566A: Male Female Heavy (Orange)": "product-images/aroma-plug-2566a.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-pendent-lamp-holders",
         "name": "Aroma Plus Aero+ Series - Pendent Lamp Holders (PC & Skirt)",
@@ -231,32 +1509,32 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Pendent Lamp Holders with secure screw ring and decorative skirt designs. Robust internal brass contact plungers with heavy springs.",
         "features": [
-                "Heavy Duty Solid Brass Plunger Mechanism with Phosphor Springs",
-                "Available in White, Black, and Amber Skirt Models",
-                "Heat-Resistant Polycarbonate Enclosure Body"
+            "Heavy Duty Solid Brass Plunger Mechanism with Phosphor Springs",
+            "Available in White, Black, and Amber Skirt Models",
+            "Heat-Resistant Polycarbonate Enclosure Body"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Pendent Holders",
-                "Rating": "B22 240V AC",
-                "Packaging": "20 - 30 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Pendent Holders",
+            "Rating": "B22 240V AC",
+            "Packaging": "20 - 30 Units / Box"
         },
         "images": [
-                "product-images/aroma-holder-2567.webp",
-                "product-images/aroma-holder-2568.webp",
-                "product-images/aroma-holder-2569.webp"
+            "product-images/aroma-holder-2567.webp",
+            "product-images/aroma-holder-2568.webp",
+            "product-images/aroma-holder-2569.webp"
         ],
         "subVariantPrices": {
-                "2567: PC White Pendent Holder (Ring)": "??",
-                "2568: PC Black Pendent Holder (Ring)": "??",
-                "2569: Skirt Pendent Holder (White & Amber)": "??"
+            "2567: PC White Pendent Holder (Ring)": "??",
+            "2568: PC Black Pendent Holder (Ring)": "??",
+            "2569: Skirt Pendent Holder (White & Amber)": "??"
         },
         "variantImages": {
-                "2567: PC White Pendent Holder (Ring)": "product-images/aroma-holder-2567.webp",
-                "2568: PC Black Pendent Holder (Ring)": "product-images/aroma-holder-2568.webp",
-                "2569: Skirt Pendent Holder (White & Amber)": "product-images/aroma-holder-2569.webp"
+            "2567: PC White Pendent Holder (Ring)": "product-images/aroma-holder-2567.webp",
+            "2568: PC Black Pendent Holder (Ring)": "product-images/aroma-holder-2568.webp",
+            "2569: Skirt Pendent Holder (White & Amber)": "product-images/aroma-holder-2569.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-angle-batten-lamp-holders",
         "name": "Aroma Plus Aero+ Series - Angle & Batten Lamp Holders (Ring & Aexo)",
@@ -264,41 +1542,41 @@ const originalProducts = [
         "category": "accesories",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 45,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Angle and Batten Wall Lamp Holders. Features precision heavy brass threaded ring liners and durable base housing for domestic and commercial lighting fixtures.",
         "features": [
-                "Heavy Gauge Brass Threaded Core Liner",
-                "Available in Classic Ring and Aexo Aerodynamic Base Profiles",
-                "High Thermal Stability & UV Resistant Surface"
+            "Heavy Gauge Brass Threaded Core Liner",
+            "Available in Classic Ring and Aexo Aerodynamic Base Profiles",
+            "High Thermal Stability & UV Resistant Surface"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Lamp Holders",
-                "Cap Type": "B22 Pin Cap",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Lamp Holders",
+            "Cap Type": "B22 Pin Cap",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-holder-2570.webp",
-                "product-images/aroma-holder-2571.webp",
-                "product-images/aroma-holder-2572.webp",
-                "product-images/aroma-holder-2573.webp"
+            "product-images/aroma-holder-2570.webp",
+            "product-images/aroma-holder-2571.webp",
+            "product-images/aroma-holder-2572.webp",
+            "product-images/aroma-holder-2573.webp"
         ],
         "subVariantPrices": {
-                "2570: Angle Holder (Ring)": "??",
-                "2571: Batten Holder (Ring)": "??",
-                "2572: Aexo Angle Holder (Ring)": "??",
-                "2573: Aexo Batten Holder (Ring)": "??"
+            "2570: Angle Holder (Ring)": "??",
+            "2571: Batten Holder (Ring)": "??",
+            "2572: Aexo Angle Holder (Ring)": "??",
+            "2573: Aexo Batten Holder (Ring)": "??"
         },
         "variantImages": {
-                "2570: Angle Holder (Ring)": "product-images/aroma-holder-2570.webp",
-                "2571: Batten Holder (Ring)": "product-images/aroma-holder-2571.webp",
-                "2572: Aexo Angle Holder (Ring)": "product-images/aroma-holder-2572.webp",
-                "2573: Aexo Batten Holder (Ring)": "product-images/aroma-holder-2573.webp"
+            "2570: Angle Holder (Ring)": "product-images/aroma-holder-2570.webp",
+            "2571: Batten Holder (Ring)": "product-images/aroma-holder-2571.webp",
+            "2572: Aexo Angle Holder (Ring)": "product-images/aroma-holder-2572.webp",
+            "2573: Aexo Batten Holder (Ring)": "product-images/aroma-holder-2573.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-designer-plate-lamp-holders",
         "name": "Aroma Plus Aero+ Series - Designer Orange & Square Plate Lamp Holders",
@@ -306,41 +1584,41 @@ const originalProducts = [
         "category": "accesories",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 39,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Designer Lamp Holders featuring Vibrant Orange Accents and 4.5x4.5 Inch Square Base Integrated Cover Plates for flush aesthetic wall installations.",
         "features": [
-                "Vibrant Designer Orange Base Collar",
-                "Integrated 4.5x4.5 Inch Flush Square Plate Holders",
-                "Solid Brass Lamp Terminals with Spring Contacts"
+            "Vibrant Designer Orange Base Collar",
+            "Integrated 4.5x4.5 Inch Flush Square Plate Holders",
+            "Solid Brass Lamp Terminals with Spring Contacts"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Designer Holders",
-                "Cap Type": "B22 Pin Cap",
-                "Packaging": "12 - 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Designer Holders",
+            "Cap Type": "B22 Pin Cap",
+            "Packaging": "12 - 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-holder-2576.webp",
-                "product-images/aroma-holder-2577.webp",
-                "product-images/aroma-holder-2578.webp",
-                "product-images/aroma-holder-2579.webp"
+            "product-images/aroma-holder-2576.webp",
+            "product-images/aroma-holder-2577.webp",
+            "product-images/aroma-holder-2578.webp",
+            "product-images/aroma-holder-2579.webp"
         ],
         "subVariantPrices": {
-                "2576: Orange Angle Holder": "??",
-                "2577: Orange Batten Holder": "??",
-                "2578: 4.5 x 4.5 Inch Angle Holder Plate": "??",
-                "2579: 4.5 x 4.5 Inch Batten Holder Plate": "??"
+            "2576: Orange Angle Holder": "??",
+            "2577: Orange Batten Holder": "??",
+            "2578: 4.5 x 4.5 Inch Angle Holder Plate": "??",
+            "2579: 4.5 x 4.5 Inch Batten Holder Plate": "??"
         },
         "variantImages": {
-                "2576: Orange Angle Holder": "product-images/aroma-holder-2576.webp",
-                "2577: Orange Batten Holder": "product-images/aroma-holder-2577.webp",
-                "2578: 4.5 x 4.5 Inch Angle Holder Plate": "product-images/aroma-holder-2578.webp",
-                "2579: 4.5 x 4.5 Inch Batten Holder Plate": "product-images/aroma-holder-2579.webp"
+            "2576: Orange Angle Holder": "product-images/aroma-holder-2576.webp",
+            "2577: Orange Batten Holder": "product-images/aroma-holder-2577.webp",
+            "2578: 4.5 x 4.5 Inch Angle Holder Plate": "product-images/aroma-holder-2578.webp",
+            "2579: 4.5 x 4.5 Inch Batten Holder Plate": "product-images/aroma-holder-2579.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-modular-lamp-holders-ceiling-rose",
         "name": "Aroma Plus Aero+ Series - Modular Lamp Holders & Ceiling Rose",
@@ -348,40 +1626,39 @@ const originalProducts = [
         "category": "Modular Plates",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 47,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Modular Angle Holder, Batten Holder, and Modular Ceiling Rose. Engineered to match contemporary modular switchboard grids and ceiling wiring outlets with seamless snap-fit base plates.",
         "features": [
-                "Modular Grid Compatible Base Frame Architecture",
-                "Heavy Brass Internal Lamp Terminals & Wiring Pillars",
-                "High Gloss UV-Stabilized Polycarbonate Profile",
-                "Matching Modular Ceiling Rose for Pendant Fixtures"
+            "Modular Grid Compatible Base Frame Architecture",
+            "Heavy Brass Internal Lamp Terminals & Wiring Pillars",
+            "High Gloss UV-Stabilized Polycarbonate Profile",
+            "Matching Modular Ceiling Rose for Pendant Fixtures"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Modular Holders",
-                "Cap Type": "B22 Pin Cap / Ceiling Terminal",
-                "Packaging": "12 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Modular Holders",
+            "Cap Type": "B22 Pin Cap / Ceiling Terminal",
+            "Packaging": "12 Units / Box"
         },
         "images": [
-                "product-images/aroma-holder-2580.webp",
-                "product-images/aroma-holder-2581.webp",
-                "product-images/aroma-holder-2582.webp"
+            "product-images/aroma-holder-2580.webp",
+            "product-images/aroma-holder-2581.webp",
+            "product-images/aroma-holder-2582.webp"
         ],
         "subVariantPrices": {
-                "2580: Modular Angle Holder": "??",
-                "2581: Modular Batten Holder": "??",
-                "2582: Modular Ceiling Rose": "??"
+            "2580: Modular Angle Holder": "??",
+            "2581: Modular Batten Holder": "??",
+            "2582: Modular Ceiling Rose": "??"
         },
         "variantImages": {
-                "2580: Modular Angle Holder": "product-images/aroma-holder-2580.webp",
-                "2581: Modular Batten Holder": "product-images/aroma-holder-2581.webp",
-                "2582: Modular Ceiling Rose": "product-images/aroma-holder-2582.webp"
+            "2580: Modular Angle Holder": "product-images/aroma-holder-2580.webp",
+            "2581: Modular Batten Holder": "product-images/aroma-holder-2581.webp",
+            "2582: Modular Ceiling Rose": "product-images/aroma-holder-2582.webp"
         }
-},
-
+    },
     {
         "id": "aroma-aero-mini-surface-gang-box",
         "name": "Aroma Plus Aero+ Series - Mini Surface Gang Box (1 Way to 8 Way)",
@@ -395,45 +1672,45 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Mini Surface Gang Box enclosures. High impact strength virgin plastic body with brass screw inserts, clean rounded edge corners, and easy cable knockouts for surface switch installations.",
         "features": [
-                "Virgin Engineering Polymer Unbreakable Body",
-                "Solid Brass Threaded Bush Inserts",
-                "Clean Gloss White Surface Finish",
-                "Available in 1 Way to 8 Way Sizes"
+            "Virgin Engineering Polymer Unbreakable Body",
+            "Solid Brass Threaded Bush Inserts",
+            "Clean Gloss White Surface Finish",
+            "Available in 1 Way to 8 Way Sizes"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Gang Box",
-                "Material": "High Grade Thermoplastic with Brass Parts",
-                "Color": "Gloss White",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-gangbox-2533.webp",
-                "product-images/aroma-gangbox-2534.webp",
-                "product-images/aroma-gangbox-2536.webp",
-                "product-images/aroma-gangbox-2538.webp"
+            "product-images/aroma-gangbox-2533.webp",
+            "product-images/aroma-gangbox-2534.webp",
+            "product-images/aroma-gangbox-2536.webp",
+            "product-images/aroma-gangbox-2538.webp"
         ],
         "subVariantPrices": {
-                "2531: 1 Way Surface Gang Box": "??",
-                "2532: 2 Way Surface Gang Box": "??",
-                "2533: 3 Way Surface Gang Box": "??",
-                "2534: 4 Way Surface Gang Box": "??",
-                "2535: 5 Way Surface Gang Box": "??",
-                "2536: 6 Way Surface Gang Box": "??",
-                "2537: 7 Way Surface Gang Box": "??",
-                "2538: 8 Way Surface Gang Box": "??"
+            "2531: 1 Way Surface Gang Box": "??",
+            "2532: 2 Way Surface Gang Box": "??",
+            "2533: 3 Way Surface Gang Box": "??",
+            "2534: 4 Way Surface Gang Box": "??",
+            "2535: 5 Way Surface Gang Box": "??",
+            "2536: 6 Way Surface Gang Box": "??",
+            "2537: 7 Way Surface Gang Box": "??",
+            "2538: 8 Way Surface Gang Box": "??"
         },
         "variantImages": {
-                "2531: 1 Way Surface Gang Box": "product-images/aroma-gangbox-2531.webp",
-                "2532: 2 Way Surface Gang Box": "product-images/aroma-gangbox-2532.webp",
-                "2533: 3 Way Surface Gang Box": "product-images/aroma-gangbox-2533.webp",
-                "2534: 4 Way Surface Gang Box": "product-images/aroma-gangbox-2534.webp",
-                "2535: 5 Way Surface Gang Box": "product-images/aroma-gangbox-2535.webp",
-                "2536: 6 Way Surface Gang Box": "product-images/aroma-gangbox-2536.webp",
-                "2537: 7 Way Surface Gang Box": "product-images/aroma-gangbox-2537.webp",
-                "2538: 8 Way Surface Gang Box": "product-images/aroma-gangbox-2538.webp"
+            "2531: 1 Way Surface Gang Box": "product-images/aroma-gangbox-2531.webp",
+            "2532: 2 Way Surface Gang Box": "product-images/aroma-gangbox-2532.webp",
+            "2533: 3 Way Surface Gang Box": "product-images/aroma-gangbox-2533.webp",
+            "2534: 4 Way Surface Gang Box": "product-images/aroma-gangbox-2534.webp",
+            "2535: 5 Way Surface Gang Box": "product-images/aroma-gangbox-2535.webp",
+            "2536: 6 Way Surface Gang Box": "product-images/aroma-gangbox-2536.webp",
+            "2537: 7 Way Surface Gang Box": "product-images/aroma-gangbox-2537.webp",
+            "2538: 8 Way Surface Gang Box": "product-images/aroma-gangbox-2538.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-square-block-camera-box",
         "name": "Aroma Plus Aero+ Series - 4x4 Inch Square Block & Camera Junction Box",
@@ -447,32 +1724,32 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series 4x4 Square Ceiling Block and CCTV Camera Junction Enclosure Box. Heavy duty construction with brass threading for ceiling rose, batten holder, and camera mounting.",
         "features": [
-                "Equipped with Heavy Brass Threaded Insert Parts",
-                "Dedicated 4x4 Waterproof Camera Junction Box Option",
-                "UV-Stabilized High-Durability Polycarbonate",
-                "Universal Mounting Holes"
+            "Equipped with Heavy Brass Threaded Insert Parts",
+            "Dedicated 4x4 Waterproof Camera Junction Box Option",
+            "UV-Stabilized High-Durability Polycarbonate",
+            "Universal Mounting Holes"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Blocks",
-                "Size": "4 x 4 Inch",
-                "Packaging": "10 - 50 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Blocks",
+            "Size": "4 x 4 Inch",
+            "Packaging": "10 - 50 Units / Box"
         },
         "images": [
-                "product-images/aroma-block-2539.webp",
-                "product-images/aroma-block-2541.webp"
+            "product-images/aroma-block-2539.webp",
+            "product-images/aroma-block-2541.webp"
         ],
         "subVariantPrices": {
-                "2539: 4x4 Square Block with Brass Part": "??",
-                "2540: 4x4 Square Block": "??",
-                "2541: 4x4 Camera Box": "??"
+            "2539: 4x4 Square Block with Brass Part": "??",
+            "2540: 4x4 Square Block": "??",
+            "2541: 4x4 Camera Box": "??"
         },
         "variantImages": {
-                "2539: 4x4 Square Block with Brass Part": "product-images/aroma-block-2539.webp",
-                "2540: 4x4 Square Block": "product-images/aroma-block-2539.webp",
-                "2541: 4x4 Camera Box": "product-images/aroma-block-2541.webp"
+            "2539: 4x4 Square Block with Brass Part": "product-images/aroma-block-2539.webp",
+            "2540: 4x4 Square Block": "product-images/aroma-block-2539.webp",
+            "2541: 4x4 Camera Box": "product-images/aroma-block-2541.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-cutting-switch-board",
         "name": "Aroma Plus Aero+ Series - Cutting Switch Board (Pure White)",
@@ -480,42 +1757,42 @@ const originalProducts = [
         "category": "accesories",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 42,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Customizable Cutting Switch Boards in glossy pure white. High impact sheet with reinforced base box, easily cut to fit any configuration of switches, sockets, and regulators.",
         "features": [
-                "High Structural Rigidity Heavy-Duty Base & Cover Board",
-                "Easy-to-Cut Sheet for Customized Switch Formats",
-                "Pristine Gloss Pure White Aesthetic",
-                "Multiple Industry-Standard Sizes"
+            "High Structural Rigidity Heavy-Duty Base & Cover Board",
+            "Easy-to-Cut Sheet for Customized Switch Formats",
+            "Pristine Gloss Pure White Aesthetic",
+            "Multiple Industry-Standard Sizes"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Switch Board",
-                "Color": "Pure White",
-                "Packaging": "05 - 10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Switch Board",
+            "Color": "Pure White",
+            "Packaging": "05 - 10 Units / Box"
         },
         "images": [
-                "product-images/aroma-board-2542.webp",
-                "product-images/aroma-board-2543.webp"
+            "product-images/aroma-board-2542.webp",
+            "product-images/aroma-board-2543.webp"
         ],
         "subVariantPrices": {
-                "2542: 4.5 x 4.5 Inch Cutting Switch Board": "??",
-                "2543: 4.5 x 7.5 Inch Cutting Switch Board": "??",
-                "2544: 6.5 x 8.5 Inch Cutting Switch Board": "??",
-                "2545: 8.5 x 10.5 Inch Cutting Switch Board": "??",
-                "2546: 10.5 x 12.5 Inch Cutting Switch Board": "??"
+            "2542: 4.5 x 4.5 Inch Cutting Switch Board": "??",
+            "2543: 4.5 x 7.5 Inch Cutting Switch Board": "??",
+            "2544: 6.5 x 8.5 Inch Cutting Switch Board": "??",
+            "2545: 8.5 x 10.5 Inch Cutting Switch Board": "??",
+            "2546: 10.5 x 12.5 Inch Cutting Switch Board": "??"
         },
         "variantImages": {
-                "2542: 4.5 x 4.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp",
-                "2543: 4.5 x 7.5 Inch Cutting Switch Board": "product-images/aroma-board-2543.webp",
-                "2544: 6.5 x 8.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp",
-                "2545: 8.5 x 10.5 Inch Cutting Switch Board": "product-images/aroma-board-2543.webp",
-                "2546: 10.5 x 12.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp"
+            "2542: 4.5 x 4.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp",
+            "2543: 4.5 x 7.5 Inch Cutting Switch Board": "product-images/aroma-board-2543.webp",
+            "2544: 6.5 x 8.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp",
+            "2545: 8.5 x 10.5 Inch Cutting Switch Board": "product-images/aroma-board-2543.webp",
+            "2546: 10.5 x 12.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-abs-plates-wooden-boxes",
         "name": "Aroma Plus Aero+ Series - ABS Plates Suitable for Wooden Boxes",
@@ -529,32 +1806,31 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series ABS Cover Plates specially designed to overlay directly on wooden flush wall boxes. Features curved bevel edges and high tensile impact resistance.",
         "features": [
-                "Specially Engineered for Wooden Flush Gang Boxes",
-                "High Impact Gloss White ABS Formulation",
-                "Chamfered Edge Contour with Dust-Resistant Finish"
+            "Specially Engineered for Wooden Flush Gang Boxes",
+            "High Impact Gloss White ABS Formulation",
+            "Chamfered Edge Contour with Dust-Resistant Finish"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ ABS Plates",
-                "Material": "High-Impact ABS Plastic",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ ABS Plates",
+            "Material": "High-Impact ABS Plastic",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-absplate-2551.webp",
-                "product-images/aroma-absplate-2553.webp"
+            "product-images/aroma-absplate-2551.webp",
+            "product-images/aroma-absplate-2553.webp"
         ],
         "subVariantPrices": {
-                "2551: 4.5 x 4.5 Inch ABS Plate": "??",
-                "2552: 4.5 x 6.5 Inch ABS Plate": "??",
-                "2553: 4.5 x 7.5 Inch ABS Plate": "??"
+            "2551: 4.5 x 4.5 Inch ABS Plate": "??",
+            "2552: 4.5 x 6.5 Inch ABS Plate": "??",
+            "2553: 4.5 x 7.5 Inch ABS Plate": "??"
         },
         "variantImages": {
-                "2551: 4.5 x 4.5 Inch ABS Plate": "product-images/aroma-absplate-2551.webp",
-                "2552: 4.5 x 6.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp",
-                "2553: 4.5 x 7.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp"
+            "2551: 4.5 x 4.5 Inch ABS Plate": "product-images/aroma-absplate-2551.webp",
+            "2552: 4.5 x 6.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp",
+            "2553: 4.5 x 7.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp"
         }
-},
-
+    },
     {
         "id": "aroma-aero-16a-switches-socket-fuse",
         "name": "Aroma Plus Aero+ Series - 16A Switches, Universal Socket & Fuse",
@@ -562,43 +1838,43 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 41,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series 16A Heavy Duty Power Switches, Multi-Pin Universal Socket, and 10A Kit Kat Safety Fuse unit. Robust silver bimetal contacts designed for high-power household and commercial appliances.",
         "features": [
-                "16A High-Power Rating for AC, Geysers & Heavy Appliances",
-                "Universal Multi-Plug Socket with Heavy Spring Bronze Grip",
-                "Integrated 10A Polycarbonate Safety Fuse Unit",
-                "IS:3854 & IS:1293 ISI Certified"
+            "16A High-Power Rating for AC, Geysers & Heavy Appliances",
+            "Universal Multi-Plug Socket with Heavy Spring Bronze Grip",
+            "Integrated 10A Polycarbonate Safety Fuse Unit",
+            "IS:3854 & IS:1293 ISI Certified"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Power",
-                "Rating": "16A / 10A, 240V AC",
-                "Standard": "IS:3854 / IS:1293 ISI Certified",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Power",
+            "Rating": "16A / 10A, 240V AC",
+            "Standard": "IS:3854 / IS:1293 ISI Certified",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2515.webp",
-                "product-images/aroma-aero-2516.webp",
-                "product-images/aroma-aero-2517.webp",
-                "product-images/aroma-aero-2518.webp"
+            "product-images/aroma-aero-2515.webp",
+            "product-images/aroma-aero-2516.webp",
+            "product-images/aroma-aero-2517.webp",
+            "product-images/aroma-aero-2518.webp"
         ],
         "subVariantPrices": {
-                "2515: 16 Amp 1 Way Switch": "??",
-                "2516: 16 Amp 2 Way Switch": "??",
-                "2517: 6 & 16 Amp Universal Socket": "??",
-                "2518: 10 Amp Kit Kat Fuse (PC)": "??"
+            "2515: 16 Amp 1 Way Switch": "??",
+            "2516: 16 Amp 2 Way Switch": "??",
+            "2517: 6 & 16 Amp Universal Socket": "??",
+            "2518: 10 Amp Kit Kat Fuse (PC)": "??"
         },
         "variantImages": {
-                "2515: 16 Amp 1 Way Switch": "product-images/aroma-aero-2515.webp",
-                "2516: 16 Amp 2 Way Switch": "product-images/aroma-aero-2516.webp",
-                "2517: 6 & 16 Amp Universal Socket": "product-images/aroma-aero-2517.webp",
-                "2518: 10 Amp Kit Kat Fuse (PC)": "product-images/aroma-aero-2518.webp"
+            "2515: 16 Amp 1 Way Switch": "product-images/aroma-aero-2515.webp",
+            "2516: 16 Amp 2 Way Switch": "product-images/aroma-aero-2516.webp",
+            "2517: 6 & 16 Amp Universal Socket": "product-images/aroma-aero-2517.webp",
+            "2518: 10 Amp Kit Kat Fuse (PC)": "product-images/aroma-aero-2518.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-combined-units",
         "name": "Aroma Plus Aero+ Series - Combined Switch Socket & 5-in-One Units",
@@ -606,48 +1882,48 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 49,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Combined Switch Socket Units and 5-in-One multi-functional power units. Available in standalone flush format or complete with heavy surface junction box and MCB protection options.",
         "features": [
-                "Complete Combined Solution with Switches, Sockets & Fuse",
-                "Optional Integrated Mini MCB Breaker for Extra Safety",
-                "Available with Surface Mounting Heavy Enclosure Box",
-                "Heavy Duty Fire-Retardant Polycarbonate Construction"
+            "Complete Combined Solution with Switches, Sockets & Fuse",
+            "Optional Integrated Mini MCB Breaker for Extra Safety",
+            "Available with Surface Mounting Heavy Enclosure Box",
+            "Heavy Duty Fire-Retardant Polycarbonate Construction"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Combined",
-                "Rating": "6A & 16A, 240V AC",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2519.webp",
-                "product-images/aroma-aero-2520.webp",
-                "product-images/aroma-aero-2522.webp",
-                "product-images/aroma-aero-2523.webp",
-                "product-images/aroma-aero-2524.webp",
-                "product-images/aroma-aero-2525.webp"
+            "product-images/aroma-aero-2519.webp",
+            "product-images/aroma-aero-2520.webp",
+            "product-images/aroma-aero-2522.webp",
+            "product-images/aroma-aero-2523.webp",
+            "product-images/aroma-aero-2524.webp",
+            "product-images/aroma-aero-2525.webp"
         ],
         "subVariantPrices": {
-                "2519: Double 6 & 16A 3 In 1 with J. Box": "??",
-                "2520: 6 & 16 Amp 3 In 1": "??",
-                "2522: 6 & 16 Amp 5 In 1": "??",
-                "2523: 6 & 16 Amp 3 In 1 with J. Box": "??",
-                "2524: 6 & 16A 3 In 1 with MCB with J. Box": "??",
-                "2525: 6 & 16 Amp 5 In 1 with J. Box": "??"
+            "2519: Double 6 & 16A 3 In 1 with J. Box": "??",
+            "2520: 6 & 16 Amp 3 In 1": "??",
+            "2522: 6 & 16 Amp 5 In 1": "??",
+            "2523: 6 & 16 Amp 3 In 1 with J. Box": "??",
+            "2524: 6 & 16A 3 In 1 with MCB with J. Box": "??",
+            "2525: 6 & 16 Amp 5 In 1 with J. Box": "??"
         },
         "variantImages": {
-                "2519: Double 6 & 16A 3 In 1 with J. Box": "product-images/aroma-aero-2519.webp",
-                "2520: 6 & 16 Amp 3 In 1": "product-images/aroma-aero-2520.webp",
-                "2522: 6 & 16 Amp 5 In 1": "product-images/aroma-aero-2522.webp",
-                "2523: 6 & 16 Amp 3 In 1 with J. Box": "product-images/aroma-aero-2523.webp",
-                "2524: 6 & 16A 3 In 1 with MCB with J. Box": "product-images/aroma-aero-2524.webp",
-                "2525: 6 & 16 Amp 5 In 1 with J. Box": "product-images/aroma-aero-2525.webp"
+            "2519: Double 6 & 16A 3 In 1 with J. Box": "product-images/aroma-aero-2519.webp",
+            "2520: 6 & 16 Amp 3 In 1": "product-images/aroma-aero-2520.webp",
+            "2522: 6 & 16 Amp 5 In 1": "product-images/aroma-aero-2522.webp",
+            "2523: 6 & 16 Amp 3 In 1 with J. Box": "product-images/aroma-aero-2523.webp",
+            "2524: 6 & 16A 3 In 1 with MCB with J. Box": "product-images/aroma-aero-2524.webp",
+            "2525: 6 & 16 Amp 5 In 1 with J. Box": "product-images/aroma-aero-2525.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-dp-switches",
         "name": "Aroma Plus Aero+ Series - 32A Double Pole (D.P.) Main Switch",
@@ -655,37 +1931,37 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 53,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series 32A Double Pole (D.P.) Heavy Main Isolation Switch with bright illuminated red neon indicator window. Available in surface PC box and concealed flush plate versions.",
         "features": [
-                "Heavy 32A Double Pole Simultaneous Phase & Neutral Isolation",
-                "High-Visibility Red Neon Power Status Window",
-                "Available in Surface PC Enclosure or Concealed Flush Plate",
-                "IS:3854 ISI Certified"
+            "Heavy 32A Double Pole Simultaneous Phase & Neutral Isolation",
+            "High-Visibility Red Neon Power Status Window",
+            "Available in Surface PC Enclosure or Concealed Flush Plate",
+            "IS:3854 ISI Certified"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ DP Switch",
-                "Rating": "32A, 240V AC Double Pole",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ DP Switch",
+            "Rating": "32A, 240V AC Double Pole",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2527.webp",
-                "product-images/aroma-aero-2528.webp"
+            "product-images/aroma-aero-2527.webp",
+            "product-images/aroma-aero-2528.webp"
         ],
         "subVariantPrices": {
-                "2527: 32A Surface D.P. Switch (PC)": "??",
-                "2528: 32A Concealed D.P. Switch (PC)": "??"
+            "2527: 32A Surface D.P. Switch (PC)": "??",
+            "2528: 32A Concealed D.P. Switch (PC)": "??"
         },
         "variantImages": {
-                "2527: 32A Surface D.P. Switch (PC)": "product-images/aroma-aero-2527.webp",
-                "2528: 32A Concealed D.P. Switch (PC)": "product-images/aroma-aero-2528.webp"
+            "2527: 32A Surface D.P. Switch (PC)": "product-images/aroma-aero-2527.webp",
+            "2528: 32A Concealed D.P. Switch (PC)": "product-images/aroma-aero-2528.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-tiny-tripper",
         "name": "Aroma Plus Aero+ Series - Tiny Tripper Mini MCB (SP & DP)",
@@ -693,38 +1969,37 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 58,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Tiny Tripper Miniature Circuit Breakers (Mini MCBs) in Single Pole (S.P.) and Double Pole (D.P.) modular formats. Instant overload and short-circuit line trip protection.",
         "features": [
-                "Thermal-Magnetic Instant Overload & Short Circuit Protection",
-                "Modular Plate Cutout Snap-Fit Mounting",
-                "Available in S.P. (6A-32A) and D.P. (16A-32A)",
-                "Clear Tripped Status Indication"
+            "Thermal-Magnetic Instant Overload & Short Circuit Protection",
+            "Modular Plate Cutout Snap-Fit Mounting",
+            "Available in S.P. (6A-32A) and D.P. (16A-32A)",
+            "Clear Tripped Status Indication"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Tiny Tripper",
-                "Voltage": "240V / 415V, 50Hz",
-                "Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Tiny Tripper",
+            "Voltage": "240V / 415V, 50Hz",
+            "Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2529.webp",
-                "product-images/aroma-aero-2530.webp"
+            "product-images/aroma-aero-2529.webp",
+            "product-images/aroma-aero-2530.webp"
         ],
         "subVariantPrices": {
-                "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
-                "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
+            "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
+            "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
         },
         "variantImages": {
-                "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-aero-2529.webp",
-                "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "product-images/aroma-aero-2530.webp"
+            "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-aero-2529.webp",
+            "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "product-images/aroma-aero-2530.webp"
         }
-},
-
+    },
     {
         "id": "aroma-aero-smile-6a-switches",
         "name": "Aroma Plus Aero+ Series - Smile 6A Switches & Neon Indicator",
@@ -738,37 +2013,37 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Smile 6A Modular Switches & Neon Indicator. Ergonomic curved rocker switch design engineered from virgin flame retardant polycarbonate with silver cadmium contacts.",
         "features": [
-                "AERO+ Smile Ergonomic Curved Rocker Profile",
-                "Pure Silver Cadmium Oxide Contact Points",
-                "Smooth Effortless Click Action with Long Mechanical Life",
-                "IS:3854 ISI Certified Electrical Quality"
+            "AERO+ Smile Ergonomic Curved Rocker Profile",
+            "Pure Silver Cadmium Oxide Contact Points",
+            "Smooth Effortless Click Action with Long Mechanical Life",
+            "IS:3854 ISI Certified Electrical Quality"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Smile",
-                "Rating": "6A, 240V AC",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Smile",
+            "Rating": "6A, 240V AC",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2501.webp",
-                "product-images/aroma-aero-2502.webp",
-                "product-images/aroma-aero-2503.webp",
-                "product-images/aroma-aero-2504.webp"
+            "product-images/aroma-aero-2501.webp",
+            "product-images/aroma-aero-2502.webp",
+            "product-images/aroma-aero-2503.webp",
+            "product-images/aroma-aero-2504.webp"
         ],
         "subVariantPrices": {
-                "2501: 6A 1 Way Switch (Smile)": "??",
-                "2502: 6A 2 Way Switch (Smile)": "??",
-                "2503: 6A Bell Push (Smile)": "??",
-                "2504: Neon Indicator (Smile)": "??"
+            "2501: 6A 1 Way Switch (Smile)": "??",
+            "2502: 6A 2 Way Switch (Smile)": "??",
+            "2503: 6A Bell Push (Smile)": "??",
+            "2504: Neon Indicator (Smile)": "??"
         },
         "variantImages": {
-                "2501: 6A 1 Way Switch (Smile)": "product-images/aroma-aero-2501.webp",
-                "2502: 6A 2 Way Switch (Smile)": "product-images/aroma-aero-2502.webp",
-                "2503: 6A Bell Push (Smile)": "product-images/aroma-aero-2503.webp",
-                "2504: Neon Indicator (Smile)": "product-images/aroma-aero-2504.webp"
+            "2501: 6A 1 Way Switch (Smile)": "product-images/aroma-aero-2501.webp",
+            "2502: 6A 2 Way Switch (Smile)": "product-images/aroma-aero-2502.webp",
+            "2503: 6A Bell Push (Smile)": "product-images/aroma-aero-2503.webp",
+            "2504: Neon Indicator (Smile)": "product-images/aroma-aero-2504.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-fine-6a-switches",
         "name": "Aroma Plus Aero+ Series - Fine 6A Switches & Neon Indicator",
@@ -782,37 +2057,37 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Fine 6A Modular Switches & Neon Indicator. Classic geometric flat rocker design with subtle beveled perimeter borders and premium tactile feedback.",
         "features": [
-                "AERO+ Fine Precision Minimalist Flat Profile",
-                "Pure Silver Cadmium Oxide Contact Points",
-                "High Thermal and Flame-Retardant Resistance",
-                "IS:3854 ISI Certified Reliability"
+            "AERO+ Fine Precision Minimalist Flat Profile",
+            "Pure Silver Cadmium Oxide Contact Points",
+            "High Thermal and Flame-Retardant Resistance",
+            "IS:3854 ISI Certified Reliability"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Fine",
-                "Rating": "6A, 240V AC",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Fine",
+            "Rating": "6A, 240V AC",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2505.webp",
-                "product-images/aroma-aero-2506.webp",
-                "product-images/aroma-aero-2507.webp",
-                "product-images/aroma-aero-2508.webp"
+            "product-images/aroma-aero-2505.webp",
+            "product-images/aroma-aero-2506.webp",
+            "product-images/aroma-aero-2507.webp",
+            "product-images/aroma-aero-2508.webp"
         ],
         "subVariantPrices": {
-                "2505: 6A 1 Way Switch (Fine)": "??",
-                "2506: 6A 2 Way Switch (Fine)": "??",
-                "2507: 6A Bell Push (Fine)": "??",
-                "2508: Neon Indicator (Fine)": "??"
+            "2505: 6A 1 Way Switch (Fine)": "??",
+            "2506: 6A 2 Way Switch (Fine)": "??",
+            "2507: 6A Bell Push (Fine)": "??",
+            "2508: Neon Indicator (Fine)": "??"
         },
         "variantImages": {
-                "2505: 6A 1 Way Switch (Fine)": "product-images/aroma-aero-2505.webp",
-                "2506: 6A 2 Way Switch (Fine)": "product-images/aroma-aero-2506.webp",
-                "2507: 6A Bell Push (Fine)": "product-images/aroma-aero-2507.webp",
-                "2508: Neon Indicator (Fine)": "product-images/aroma-aero-2508.webp"
+            "2505: 6A 1 Way Switch (Fine)": "product-images/aroma-aero-2505.webp",
+            "2506: 6A 2 Way Switch (Fine)": "product-images/aroma-aero-2506.webp",
+            "2507: 6A Bell Push (Fine)": "product-images/aroma-aero-2507.webp",
+            "2508: Neon Indicator (Fine)": "product-images/aroma-aero-2508.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-sockets",
         "name": "Aroma Plus Aero+ Series - 2 Pin & 3 Pin Sockets",
@@ -826,30 +2101,30 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series 2 Pin and 3 Pin Power Sockets. High-grade phosphor bronze spring contact sleeves for firm grip, low resistance, and zero spark during plug insertion.",
         "features": [
-                "Phosphor Bronze Elastic Grip Sleeves",
-                "High Impact Flame Retardant Polycarbonate Body",
-                "IS:1293 ISI Certified Socket Safety"
+            "Phosphor Bronze Elastic Grip Sleeves",
+            "High Impact Flame Retardant Polycarbonate Body",
+            "IS:1293 ISI Certified Socket Safety"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Sockets",
-                "Rating": "6A / 10A, 240V AC",
-                "Standard": "IS:1293 ISI Certified",
-                "Packaging": "10 - 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Sockets",
+            "Rating": "6A / 10A, 240V AC",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "10 - 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2509a.webp",
-                "product-images/aroma-aero-2510.webp"
+            "product-images/aroma-aero-2509a.webp",
+            "product-images/aroma-aero-2510.webp"
         ],
         "subVariantPrices": {
-                "2509A: 3 Pin Socket": "??",
-                "2510: 2 Pin Socket": "??"
+            "2509A: 3 Pin Socket": "??",
+            "2510: 2 Pin Socket": "??"
         },
         "variantImages": {
-                "2509A: 3 Pin Socket": "product-images/aroma-aero-2509a.webp",
-                "2510: 2 Pin Socket": "product-images/aroma-aero-2510.webp"
+            "2509A: 3 Pin Socket": "product-images/aroma-aero-2509a.webp",
+            "2510: 2 Pin Socket": "product-images/aroma-aero-2510.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-dimmers-step-regulators",
         "name": "Aroma Plus Aero+ Series - Dimmers & Step Fan Regulators (Flush Dial)",
@@ -863,36 +2138,36 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Mini & Medium Light Dimmers and 4-Step / 5-Step Step Regulators with sleek flush-mount rotary dial. Silent, hum-free speed regulation.",
         "features": [
-                "Flush-Mount Sleek Rotary Dial Profile",
-                "Hum-Free Capacitive Step Regulation",
-                "450W Rotary Dimmer Capacity",
-                "Smooth 360-Degree Continuous Dial Rotation"
+            "Flush-Mount Sleek Rotary Dial Profile",
+            "Hum-Free Capacitive Step Regulation",
+            "450W Rotary Dimmer Capacity",
+            "Smooth 360-Degree Continuous Dial Rotation"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Regulators (Flush)",
-                "Wattage": "450W Dimmer / 100W Fan Regulator",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Regulators (Flush)",
+            "Wattage": "450W Dimmer / 100W Fan Regulator",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2514.webp",
-                "product-images/aroma-aero-2513.webp",
-                "product-images/aroma-aero-2512.webp",
-                "product-images/aroma-aero-2511.webp"
+            "product-images/aroma-aero-2514.webp",
+            "product-images/aroma-aero-2513.webp",
+            "product-images/aroma-aero-2512.webp",
+            "product-images/aroma-aero-2511.webp"
         ],
         "subVariantPrices": {
-                "2511: Mini Dimmer 450 Watts": "??",
-                "2512: Medium Dimmer 450 Watts": "??",
-                "2513: 4 Step Fan Regulator": "??",
-                "2514: 5 Step Fan Regulator": "??"
+            "2511: Mini Dimmer 450 Watts": "??",
+            "2512: Medium Dimmer 450 Watts": "??",
+            "2513: 4 Step Fan Regulator": "??",
+            "2514: 5 Step Fan Regulator": "??"
         },
         "variantImages": {
-                "2511: Mini Dimmer 450 Watts": "product-images/aroma-aero-2511.webp",
-                "2512: Medium Dimmer 450 Watts": "product-images/aroma-aero-2512.webp",
-                "2513: 4 Step Fan Regulator": "product-images/aroma-aero-2513.webp",
-                "2514: 5 Step Fan Regulator": "product-images/aroma-aero-2514.webp"
+            "2511: Mini Dimmer 450 Watts": "product-images/aroma-aero-2511.webp",
+            "2512: Medium Dimmer 450 Watts": "product-images/aroma-aero-2512.webp",
+            "2513: 4 Step Fan Regulator": "product-images/aroma-aero-2513.webp",
+            "2514: 5 Step Fan Regulator": "product-images/aroma-aero-2514.webp"
         }
-},
+    },
     {
         "id": "aroma-aero-knob-dimmers-regulators",
         "name": "Aroma Plus Aero+ Series - Dimmers & Step Fan Regulators (Rotary Knob)",
@@ -900,43 +2175,42 @@ const originalProducts = [
         "category": "Fans",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 45,
         "badge": "AERO+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus AERO+ Series Mini & Medium Light Dimmers and 4-Step / 5-Step Step Regulators featuring ergonomic raised tactile rotary control knobs.",
         "features": [
-                "Ergonomic Tactile Control Knob for Easy Grip",
-                "Hum-Free Capacitive Multi-Step Fan Control",
-                "High Power 450W Lighting Dimmer",
-                "Precision Step Speed Switching"
+            "Ergonomic Tactile Control Knob for Easy Grip",
+            "Hum-Free Capacitive Multi-Step Fan Control",
+            "High Power 450W Lighting Dimmer",
+            "Precision Step Speed Switching"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AERO+ Regulators (Knob)",
-                "Wattage": "450W Dimmer / 100W Fan Regulator",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Regulators (Knob)",
+            "Wattage": "450W Dimmer / 100W Fan Regulator",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aero-2514a.webp",
-                "product-images/aroma-aero-2513a.webp",
-                "product-images/aroma-aero-2512a.webp",
-                "product-images/aroma-aero-2511a.webp"
+            "product-images/aroma-aero-2514a.webp",
+            "product-images/aroma-aero-2513a.webp",
+            "product-images/aroma-aero-2512a.webp",
+            "product-images/aroma-aero-2511a.webp"
         ],
         "subVariantPrices": {
-                "2511A: Mini Dimmer 450 Watts (Knob)": "??",
-                "2512A: Medium Dimmer 450 Watts (Knob)": "??",
-                "2513A: 4 Step Fan Regulator (Knob)": "??",
-                "2514A: 5 Step Fan Regulator (Knob)": "??"
+            "2511A: Mini Dimmer 450 Watts (Knob)": "??",
+            "2512A: Medium Dimmer 450 Watts (Knob)": "??",
+            "2513A: 4 Step Fan Regulator (Knob)": "??",
+            "2514A: 5 Step Fan Regulator (Knob)": "??"
         },
         "variantImages": {
-                "2511A: Mini Dimmer 450 Watts (Knob)": "product-images/aroma-aero-2511a.webp",
-                "2512A: Medium Dimmer 450 Watts (Knob)": "product-images/aroma-aero-2512a.webp",
-                "2513A: 4 Step Fan Regulator (Knob)": "product-images/aroma-aero-2513a.webp",
-                "2514A: 5 Step Fan Regulator (Knob)": "product-images/aroma-aero-2514a.webp"
+            "2511A: Mini Dimmer 450 Watts (Knob)": "product-images/aroma-aero-2511a.webp",
+            "2512A: Medium Dimmer 450 Watts (Knob)": "product-images/aroma-aero-2512a.webp",
+            "2513A: 4 Step Fan Regulator (Knob)": "product-images/aroma-aero-2513a.webp",
+            "2514A: 5 Step Fan Regulator (Knob)": "product-images/aroma-aero-2514a.webp"
         }
-},
-
+    },
     {
         "id": "aroma-combined-3-in-one-6-16a",
         "name": "Aroma Plus 3 In 1 Combined Unit (6A & 16A Switch Socket)",
@@ -950,30 +2224,30 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus 6A & 16A 3 In 1 S.S. Combined Switch Socket Unit. Available in flush plate unit or pre-fitted with deep surface junction box. Available in White and Brown colour.",
         "features": [
-                "Heavy Duty 6A & 16A Universal Power Capacity",
-                "Available with or without Surface Mounting Junction Box",
-                "Colors: Available in Classic White & Rich Brown",
-                "Phosphor Bronze Grip Terminals for Heavy Load Safety"
+            "Heavy Duty 6A & 16A Universal Power Capacity",
+            "Available with or without Surface Mounting Junction Box",
+            "Colors: Available in Classic White & Rich Brown",
+            "Phosphor Bronze Grip Terminals for Heavy Load Safety"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Rating": "6A / 16A, 240V AC",
-                "Colors": "White / Brown",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Rating": "6A / 16A, 240V AC",
+            "Colors": "White / Brown",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-combined-2431.webp",
-                "product-images/aroma-combined-2432.webp"
+            "product-images/aroma-combined-2431.webp",
+            "product-images/aroma-combined-2432.webp"
         ],
         "subVariantPrices": {
-                "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "??",
-                "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": "??"
+            "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "??",
+            "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": "??"
         },
         "variantImages": {
-                "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "product-images/aroma-combined-2431.webp",
-                "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": "product-images/aroma-combined-2432.webp"
+            "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "product-images/aroma-combined-2431.webp",
+            "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": "product-images/aroma-combined-2432.webp"
         }
-},
+    },
     {
         "id": "aroma-double-ss-combined-junction-box",
         "name": "Aroma Plus Double Combined Switch Socket with Junction Box",
@@ -981,36 +2255,36 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 42,
         "badge": "ELEVE11+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus Double Combined Switch Socket Unit complete with heavy duty surface junction box. Dual independent switches and twin sockets for high-density multi-appliance power access. Available in White and Brown colour.",
         "features": [
-                "Twin Switch & Twin Socket Configuration",
-                "Complete with Surface Mounting Enclosure Junction Box",
-                "Colors: Available in Classic White & Rich Brown",
-                "Heavy Load Silver Cadmium Contacts"
+            "Twin Switch & Twin Socket Configuration",
+            "Complete with Surface Mounting Enclosure Junction Box",
+            "Colors: Available in Classic White & Rich Brown",
+            "Heavy Load Silver Cadmium Contacts"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Rating": "6A / 16A Dual Circuit",
-                "Colors": "White / Brown",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Rating": "6A / 16A Dual Circuit",
+            "Colors": "White / Brown",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-combined-2433.webp",
-                "product-images/aroma-combined-2434.webp"
+            "product-images/aroma-combined-2433.webp",
+            "product-images/aroma-combined-2434.webp"
         ],
         "subVariantPrices": {
-                "2433: 6A Double Multi S.S. Combined with Junction Box": "??",
-                "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": "??"
+            "2433: 6A Double Multi S.S. Combined with Junction Box": "??",
+            "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": "??"
         },
         "variantImages": {
-                "2433: 6A Double Multi S.S. Combined with Junction Box": "product-images/aroma-combined-2433.webp",
-                "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": "product-images/aroma-combined-2434.webp"
+            "2433: 6A Double Multi S.S. Combined with Junction Box": "product-images/aroma-combined-2433.webp",
+            "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": "product-images/aroma-combined-2434.webp"
         }
-},
+    },
     {
         "id": "aroma-combined-5-in-one-6-16a",
         "name": "Aroma Plus 5 In 1 Combined Unit (Switch, Socket, Fuse, Indicator)",
@@ -1018,36 +2292,36 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 46,
         "badge": "ELEVE11+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus 6A & 16A 5 In 1 Heavy Duty Combined Unit. Comprehensive power board integrating power switch, multi-pin socket, safety fuse, and neon power indicator. Available in White and Brown colour.",
         "features": [
-                "Integrated Power Switch, Multi Socket, Safety Fuse & Neon Indicator",
-                "Available in Plate Unit or with Surface Junction Box",
-                "Colors: Available in Classic White & Rich Brown",
-                "Flame Retardant Engineering Polycarbonate Body"
+            "Integrated Power Switch, Multi Socket, Safety Fuse & Neon Indicator",
+            "Available in Plate Unit or with Surface Junction Box",
+            "Colors: Available in Classic White & Rich Brown",
+            "Flame Retardant Engineering Polycarbonate Body"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Rating": "6A & 16A, 240V AC",
-                "Colors": "White / Brown",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Rating": "6A & 16A, 240V AC",
+            "Colors": "White / Brown",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-combined-2435.webp",
-                "product-images/aroma-combined-2436.webp"
+            "product-images/aroma-combined-2435.webp",
+            "product-images/aroma-combined-2436.webp"
         ],
         "subVariantPrices": {
-                "2435: 6 & 16 Amp 5 In 1": "??",
-                "2436: 6 & 16 Amp 5 In 1 with Junction Box": "??"
+            "2435: 6 & 16 Amp 5 In 1": "??",
+            "2436: 6 & 16 Amp 5 In 1 with Junction Box": "??"
         },
         "variantImages": {
-                "2435: 6 & 16 Amp 5 In 1": "product-images/aroma-combined-2435.webp",
-                "2436: 6 & 16 Amp 5 In 1 with Junction Box": "product-images/aroma-combined-2436.webp"
+            "2435: 6 & 16 Amp 5 In 1": "product-images/aroma-combined-2435.webp",
+            "2436: 6 & 16 Amp 5 In 1 with Junction Box": "product-images/aroma-combined-2436.webp"
         }
-},
+    },
     {
         "id": "aroma-dp-switch-32a",
         "name": "Aroma Plus 32A Double Pole (D.P.) Main Switch with Indicator",
@@ -1055,36 +2329,36 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 51,
         "badge": "ELEVE11+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus 32 Amp Double Pole (D.P.) High Power Main Switch with bold neon indicator window. Designed for heavy duty AC, geyser, motor, and whole-room main isolation. Available in White and Brown colour.",
         "features": [
-                "Heavy Power 32A Double Pole Simultaneous Phase & Neutral Breaking",
-                "Bright Red Neon Window Pilot Indicator",
-                "Available in Surface PC Enclosure or Concealed Plate Design",
-                "Colors: Available in Classic White & Rich Brown"
+            "Heavy Power 32A Double Pole Simultaneous Phase & Neutral Breaking",
+            "Bright Red Neon Window Pilot Indicator",
+            "Available in Surface PC Enclosure or Concealed Plate Design",
+            "Colors: Available in Classic White & Rich Brown"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Rating": "32A, 240V AC Double Pole",
-                "Colors": "White / Brown",
-                "Packaging": "05 Units / Box"
+            "Brand": "Aroma Plus",
+            "Rating": "32A, 240V AC Double Pole",
+            "Colors": "White / Brown",
+            "Packaging": "05 Units / Box"
         },
         "images": [
-                "product-images/aroma-dpswitch-2437.webp",
-                "product-images/aroma-dpswitch-2438.webp"
+            "product-images/aroma-dpswitch-2437.webp",
+            "product-images/aroma-dpswitch-2438.webp"
         ],
         "subVariantPrices": {
-                "2437: 32A Surface D.P. Switch (PC)": "??",
-                "2438: 32A Concealed D.P. Switch (PC)": "??"
+            "2437: 32A Surface D.P. Switch (PC)": "??",
+            "2438: 32A Concealed D.P. Switch (PC)": "??"
         },
         "variantImages": {
-                "2437: 32A Surface D.P. Switch (PC)": "product-images/aroma-dpswitch-2437.webp",
-                "2438: 32A Concealed D.P. Switch (PC)": "product-images/aroma-dpswitch-2438.webp"
+            "2437: 32A Surface D.P. Switch (PC)": "product-images/aroma-dpswitch-2437.webp",
+            "2438: 32A Concealed D.P. Switch (PC)": "product-images/aroma-dpswitch-2438.webp"
         }
-},
+    },
     {
         "id": "aroma-tiny-tripper-mcb",
         "name": "Aroma Plus Tiny Tripper Mini MCB (SP & DP)",
@@ -1092,37 +2366,36 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 54,
         "badge": "ELEVE11+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus Tiny Tripper Miniature Circuit Breaker (Mini MCB) in Single Pole (S.P.) and Double Pole (D.P.) configurations. Precision bimetallic thermal overload and magnetic short-circuit protection.",
         "features": [
-                "Instant Thermal-Magnetic Trip Protection Mechanism",
-                "Available in S.P. (6A to 32A) and D.P. (16A to 32A)",
-                "Modular Snap-Fit Mounting in Standard Plate Cutouts",
-                "Clear Trip / On / Off Status Indicator"
+            "Instant Thermal-Magnetic Trip Protection Mechanism",
+            "Available in S.P. (6A to 32A) and D.P. (16A to 32A)",
+            "Modular Snap-Fit Mounting in Standard Plate Cutouts",
+            "Clear Trip / On / Off Status Indicator"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Voltage": "240V / 415V, 50Hz",
-                "Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Voltage": "240V / 415V, 50Hz",
+            "Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-tripper-2439.webp",
-                "product-images/aroma-tripper-2440.webp"
+            "product-images/aroma-tripper-2439.webp",
+            "product-images/aroma-tripper-2440.webp"
         ],
         "subVariantPrices": {
-                "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
-                "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
+            "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
+            "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
         },
         "variantImages": {
-                "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-tripper-2439.webp",
-                "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "product-images/aroma-tripper-2440.webp"
+            "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-tripper-2439.webp",
+            "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "product-images/aroma-tripper-2440.webp"
         }
-},
-
+    },
     {
         "id": "aroma-aeon-6a-switches-indicator",
         "name": "Aroma Plus Aeon Series - 6A Switches & Neon Indicator",
@@ -1136,39 +2409,39 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AEON PC Series 6A Modular Switches & Neon Indicator. Constructed from high-grade polycarbonate with silver cadmium contacts for long electrical endurance. Available in White and Brown colour.",
         "features": [
-                "AEON PC Series High Durability Polycarbonate Build",
-                "Colors: Available in Classic White & Rich Brown",
-                "Pure Silver Cadmium Oxide Contact Points",
-                "Smooth Tactile Rocker Switch Action",
-                "IS:3854 ISI Certified Quality Assurance"
+            "AEON PC Series High Durability Polycarbonate Build",
+            "Colors: Available in Classic White & Rich Brown",
+            "Pure Silver Cadmium Oxide Contact Points",
+            "Smooth Tactile Rocker Switch Action",
+            "IS:3854 ISI Certified Quality Assurance"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AEON PC Series",
-                "Rating": "6A, 240V AC",
-                "Colors": "White / Brown",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AEON PC Series",
+            "Rating": "6A, 240V AC",
+            "Colors": "White / Brown",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 Units / Box"
         },
         "images": [
-                "product-images/aroma-aeon-2401.webp",
-                "product-images/aroma-aeon-2402.webp",
-                "product-images/aroma-aeon-2403.webp",
-                "product-images/aroma-aeon-2404.webp"
+            "product-images/aroma-aeon-2401.webp",
+            "product-images/aroma-aeon-2402.webp",
+            "product-images/aroma-aeon-2403.webp",
+            "product-images/aroma-aeon-2404.webp"
         ],
         "subVariantPrices": {
-                "2401: 1 Way Switch 6A": "??",
-                "2402: 2 Way Switch 6A": "??",
-                "2403: Bell Push 6A": "??",
-                "2404: Neon Indicator": "??"
+            "2401: 1 Way Switch 6A": "??",
+            "2402: 2 Way Switch 6A": "??",
+            "2403: Bell Push 6A": "??",
+            "2404: Neon Indicator": "??"
         },
         "variantImages": {
-                "2401: 1 Way Switch 6A": "product-images/aroma-aeon-2401.webp",
-                "2402: 2 Way Switch 6A": "product-images/aroma-aeon-2402.webp",
-                "2403: Bell Push 6A": "product-images/aroma-aeon-2403.webp",
-                "2404: Neon Indicator": "product-images/aroma-aeon-2404.webp"
+            "2401: 1 Way Switch 6A": "product-images/aroma-aeon-2401.webp",
+            "2402: 2 Way Switch 6A": "product-images/aroma-aeon-2402.webp",
+            "2403: Bell Push 6A": "product-images/aroma-aeon-2403.webp",
+            "2404: Neon Indicator": "product-images/aroma-aeon-2404.webp"
         }
-},
+    },
     {
         "id": "aroma-aeon-sockets-fuse",
         "name": "Aroma Plus Aeon Series - Sockets & Kit Kat Fuse",
@@ -1182,35 +2455,35 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AEON PC Series 2 Pin & 3 Pin Sockets and Kit Kat Fuse unit. Built with solid phosphor bronze contact sleeves and heavy porcelain base fuse carrier. Available in White and Brown colour.",
         "features": [
-                "Heavy Gauge Phosphor Bronze Spring Grip Sleeves",
-                "Ceramic Kit Kat Fuse Base for Overload Protection",
-                "Colors: Available in Classic White & Rich Brown",
-                "IS:1293 ISI Certified Socket Safety"
+            "Heavy Gauge Phosphor Bronze Spring Grip Sleeves",
+            "Ceramic Kit Kat Fuse Base for Overload Protection",
+            "Colors: Available in Classic White & Rich Brown",
+            "IS:1293 ISI Certified Socket Safety"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AEON PC Series",
-                "Rating": "6A / 10A / 16A, 240V AC",
-                "Colors": "White / Brown",
-                "Standard": "IS:1293 ISI Certified",
-                "Packaging": "10 - 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AEON PC Series",
+            "Rating": "6A / 10A / 16A, 240V AC",
+            "Colors": "White / Brown",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "10 - 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-aeon-2409.webp",
-                "product-images/aroma-aeon-2410.webp",
-                "product-images/aroma-aeon-2411.webp"
+            "product-images/aroma-aeon-2409.webp",
+            "product-images/aroma-aeon-2410.webp",
+            "product-images/aroma-aeon-2411.webp"
         ],
         "subVariantPrices": {
-                "2409: 3 Pin Socket": "??",
-                "2410: 2 Pin Socket": "??",
-                "2411: Kit Kat Fuse": "??"
+            "2409: 3 Pin Socket": "??",
+            "2410: 2 Pin Socket": "??",
+            "2411: Kit Kat Fuse": "??"
         },
         "variantImages": {
-                "2409: 3 Pin Socket": "product-images/aroma-aeon-2409.webp",
-                "2410: 2 Pin Socket": "product-images/aroma-aeon-2410.webp",
-                "2411: Kit Kat Fuse": "product-images/aroma-aeon-2411.webp"
+            "2409: 3 Pin Socket": "product-images/aroma-aeon-2409.webp",
+            "2410: 2 Pin Socket": "product-images/aroma-aeon-2410.webp",
+            "2411: Kit Kat Fuse": "product-images/aroma-aeon-2411.webp"
         }
-},
+    },
     {
         "id": "aroma-aeon-dimmers-regulators",
         "name": "Aroma Plus Aeon Series - Dimmers & Step Fan Regulators",
@@ -1224,37 +2497,37 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus AEON PC Series Mini & Medium Light Dimmers and 4-Step / 5-Step Fan Regulators. Hum-free capacitor technology with 360-degree rotation knob. Available in White and Brown colour.",
         "features": [
-                "Zero-Hum Acoustic Step Speed Regulation",
-                "High Efficiency 450W Rotary Light Dimmer",
-                "Colors: Available in Classic White & Rich Brown",
-                "360 Degree Non-Breakable Rotary Dial"
+            "Zero-Hum Acoustic Step Speed Regulation",
+            "High Efficiency 450W Rotary Light Dimmer",
+            "Colors: Available in Classic White & Rich Brown",
+            "360 Degree Non-Breakable Rotary Dial"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AEON PC Series",
-                "Wattage": "450W Dimmer / 100W Fan Regulator",
-                "Colors": "White / Brown",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AEON PC Series",
+            "Wattage": "450W Dimmer / 100W Fan Regulator",
+            "Colors": "White / Brown",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aeon-2418.webp",
-                "product-images/aroma-aeon-2417.webp",
-                "product-images/aroma-aeon-2416.webp",
-                "product-images/aroma-aeon-2415.webp"
+            "product-images/aroma-aeon-2418.webp",
+            "product-images/aroma-aeon-2417.webp",
+            "product-images/aroma-aeon-2416.webp",
+            "product-images/aroma-aeon-2415.webp"
         ],
         "subVariantPrices": {
-                "2415: Mini Dimmer 450 Watts": "??",
-                "2416: Medium Dimmer 450 Watts": "??",
-                "2417: 4 Step Fan Regulator": "??",
-                "2418: 5 Step Fan Regulator": "??"
+            "2415: Mini Dimmer 450 Watts": "??",
+            "2416: Medium Dimmer 450 Watts": "??",
+            "2417: 4 Step Fan Regulator": "??",
+            "2418: 5 Step Fan Regulator": "??"
         },
         "variantImages": {
-                "2415: Mini Dimmer 450 Watts": "product-images/aroma-aeon-2415.webp",
-                "2416: Medium Dimmer 450 Watts": "product-images/aroma-aeon-2416.webp",
-                "2417: 4 Step Fan Regulator": "product-images/aroma-aeon-2417.webp",
-                "2418: 5 Step Fan Regulator": "product-images/aroma-aeon-2418.webp"
+            "2415: Mini Dimmer 450 Watts": "product-images/aroma-aeon-2415.webp",
+            "2416: Medium Dimmer 450 Watts": "product-images/aroma-aeon-2416.webp",
+            "2417: 4 Step Fan Regulator": "product-images/aroma-aeon-2417.webp",
+            "2418: 5 Step Fan Regulator": "product-images/aroma-aeon-2418.webp"
         }
-},
+    },
     {
         "id": "aroma-aeon-16a-switches-uni-socket",
         "name": "Aroma Plus Aeon Series - 16A Heavy Duty Switches & Universal Socket",
@@ -1262,42 +2535,42 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 44,
         "badge": "AEON Series",
         "isBestSeller": true,
         "description": "Aroma Plus AEON PC Series 16A Heavy Power Switches & 16A Universal Multi Socket. Engineered for heavy appliances like geysers, air conditioners, and kitchen appliances. Available in White and Brown colour.",
         "features": [
-                "Heavy Duty 16A High-Wattage Load Rating",
-                "Silver Bimetal Contact Mechanism for Spark-Free Switching",
-                "Universal Multi-Plug Socket for International & Indian Pins",
-                "Colors: Available in Classic White & Rich Brown",
-                "IS:3854 & IS:1293 ISI Certified"
+            "Heavy Duty 16A High-Wattage Load Rating",
+            "Silver Bimetal Contact Mechanism for Spark-Free Switching",
+            "Universal Multi-Plug Socket for International & Indian Pins",
+            "Colors: Available in Classic White & Rich Brown",
+            "IS:3854 & IS:1293 ISI Certified"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AEON PC Series",
-                "Rating": "16A, 240V AC",
-                "Colors": "White / Brown",
-                "Standard": "IS:3854 / IS:1293 ISI Certified",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AEON PC Series",
+            "Rating": "16A, 240V AC",
+            "Colors": "White / Brown",
+            "Standard": "IS:3854 / IS:1293 ISI Certified",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aeon-2425.webp",
-                "product-images/aroma-aeon-2426.webp",
-                "product-images/aroma-aeon-2427.webp"
+            "product-images/aroma-aeon-2425.webp",
+            "product-images/aroma-aeon-2426.webp",
+            "product-images/aroma-aeon-2427.webp"
         ],
         "subVariantPrices": {
-                "2425: 16 Amp 1 Way Switch": "??",
-                "2426: 16 Amp 2 Way Switch": "??",
-                "2427: 16 Amp Universal Socket": "??"
+            "2425: 16 Amp 1 Way Switch": "??",
+            "2426: 16 Amp 2 Way Switch": "??",
+            "2427: 16 Amp Universal Socket": "??"
         },
         "variantImages": {
-                "2425: 16 Amp 1 Way Switch": "product-images/aroma-aeon-2425.webp",
-                "2426: 16 Amp 2 Way Switch": "product-images/aroma-aeon-2426.webp",
-                "2427: 16 Amp Universal Socket": "product-images/aroma-aeon-2427.webp"
+            "2425: 16 Amp 1 Way Switch": "product-images/aroma-aeon-2425.webp",
+            "2426: 16 Amp 2 Way Switch": "product-images/aroma-aeon-2426.webp",
+            "2427: 16 Amp Universal Socket": "product-images/aroma-aeon-2427.webp"
         }
-},
+    },
     {
         "id": "aroma-aeon-mini-3-in-one",
         "name": "Aroma Plus Aeon Series - 6A Mini 3-in-One Combined Unit with Indicator & Junction Box",
@@ -1305,38 +2578,37 @@ const originalProducts = [
         "category": "switch and sockets",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 47,
         "badge": "AEON Series",
         "isBestSeller": true,
         "description": "Aroma Plus AEON PC Series 6A Mini 3 In One Combined Unit. Integrated 6A switch, universal multi-socket, and neon indicator housed in a matching junction surface box. Available in White and Brown colour.",
         "features": [
-                "All-in-One Integrated Switch, Socket & Neon Indicator Solution",
-                "Complete with Surface Mounting Enclosure Box",
-                "Colors: Available in Classic White & Rich Brown",
-                "IS:3854 ISI Certified Safety and Reliability"
+            "All-in-One Integrated Switch, Socket & Neon Indicator Solution",
+            "Complete with Surface Mounting Enclosure Box",
+            "Colors: Available in Classic White & Rich Brown",
+            "IS:3854 ISI Certified Safety and Reliability"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "AEON PC Series",
-                "Code": "2430",
-                "Rating": "6A, 240V AC",
-                "Colors": "White / Brown",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "AEON PC Series",
+            "Code": "2430",
+            "Rating": "6A, 240V AC",
+            "Colors": "White / Brown",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-aeon-2430.webp"
+            "product-images/aroma-aeon-2430.webp"
         ],
         "subVariantPrices": {
-                "2430: 6A Mini 3 In One (White)": "??",
-                "2430: 6A Mini 3 In One (Brown)": "??"
+            "2430: 6A Mini 3 In One (White)": "??",
+            "2430: 6A Mini 3 In One (Brown)": "??"
         },
         "variantImages": {
-                "2430: 6A Mini 3 In One (White)": "product-images/aroma-aeon-2430.webp",
-                "2430: 6A Mini 3 In One (Brown)": "product-images/aroma-aeon-2430.webp"
+            "2430: 6A Mini 3 In One (White)": "product-images/aroma-aeon-2430.webp",
+            "2430: 6A Mini 3 In One (Brown)": "product-images/aroma-aeon-2430.webp"
         }
-},
-
+    },
     {
         "id": "aroma-modular-open-surface-box-white",
         "name": "Aroma Plus Modular Open Surface Box (White Unbreakable)",
@@ -1350,46 +2622,46 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ Modular Open Surface Boxes constructed from ultra-durable unbreakable polymer. Engineered with heavy brass threaded inserts and large wiring space for surface mounting switch plates.",
         "features": [
-                "High Strength Unbreakable Polycarbonate Construction",
-                "Color: Pure White Gloss Finish",
-                "Heavy Duty Brass Screw Bush Inserts for Firm Plate Mounting",
-                "Multiple Conduit Cable Entry Knockouts",
-                "Available from 1-2 Module up to 18 Module"
+            "High Strength Unbreakable Polycarbonate Construction",
+            "Color: Pure White Gloss Finish",
+            "Heavy Duty Brass Screw Bush Inserts for Firm Plate Mounting",
+            "Multiple Conduit Cable Entry Knockouts",
+            "Available from 1-2 Module up to 18 Module"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "ELEVE11+ Open Surface Box",
-                "Color": "Pure White",
-                "Material": "Unbreakable Engineering Plastic with Brass Bushes",
-                "Standard": "IS:14772 ISI Certified",
-                "Packaging": "05 to 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "ELEVE11+ Open Surface Box",
+            "Color": "Pure White",
+            "Material": "Unbreakable Engineering Plastic with Brass Bushes",
+            "Standard": "IS:14772 ISI Certified",
+            "Packaging": "05 to 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-box-open-surface-white.webp"
+            "product-images/aroma-box-open-surface-white.webp"
         ],
         "subVariantPrices": {
-                "A 1262: 1-2 Module Modular Open Surface Box (White)": "??",
-                "A 1263: 3 Module Modular Open Surface Box (White)": "??",
-                "A 1264: 4 Module Modular Open Surface Box (White)": "??",
-                "A 1265: 6 Module Modular Open Surface Box (White)": "??",
-                "A 1266: 8 Module Square Modular Open Surface Box (White)": "??",
-                "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": "??",
-                "A 1268: 12 Module Modular Open Surface Box (White)": "??",
-                "A 1269: 16 Module Modular Open Surface Box (White)": "??",
-                "A 1270: 18 Module Modular Open Surface Box (White)": "??"
+            "A 1262: 1-2 Module Modular Open Surface Box (White)": "??",
+            "A 1263: 3 Module Modular Open Surface Box (White)": "??",
+            "A 1264: 4 Module Modular Open Surface Box (White)": "??",
+            "A 1265: 6 Module Modular Open Surface Box (White)": "??",
+            "A 1266: 8 Module Square Modular Open Surface Box (White)": "??",
+            "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": "??",
+            "A 1268: 12 Module Modular Open Surface Box (White)": "??",
+            "A 1269: 16 Module Modular Open Surface Box (White)": "??",
+            "A 1270: 18 Module Modular Open Surface Box (White)": "??"
         },
         "variantImages": {
-                "A 1262: 1-2 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1263: 3 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1264: 4 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1265: 6 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1266: 8 Module Square Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1268: 12 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1269: 16 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
-                "A 1270: 18 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp"
+            "A 1262: 1-2 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1263: 3 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1264: 4 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1265: 6 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1266: 8 Module Square Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1268: 12 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1269: 16 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
+            "A 1270: 18 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp"
         }
-},
+    },
     {
         "id": "aroma-concealed-pvc-box-orange",
         "name": "Aroma Plus Concealed PVC Box (Heavy Duty Orange)",
@@ -1403,44 +2675,44 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ Concealed PVC Wall Flush Boxes in signature high-visibility orange. Heavy duty construction resistant to concrete pressure, equipped with brass inserts and perforated knockouts.",
         "features": [
-                "Heavy-Gauge Impact Resistant PVC Formulation",
-                "Color: High-Visibility Construction Orange",
-                "Heavy Duty Rust-Proof Brass Threaded Pillars",
-                "Easy-to-remove Round & Oval Conduit Knockouts",
-                "Engineered for In-Wall Brick & Concrete Concealed Embedding"
+            "Heavy-Gauge Impact Resistant PVC Formulation",
+            "Color: High-Visibility Construction Orange",
+            "Heavy Duty Rust-Proof Brass Threaded Pillars",
+            "Easy-to-remove Round & Oval Conduit Knockouts",
+            "Engineered for In-Wall Brick & Concrete Concealed Embedding"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "ELEVE11+ Concealed PVC Box",
-                "Color": "Bright Orange",
-                "Material": "High-Impact Flame-Retardant PVC",
-                "Standard": "IS:14772 ISI Certified",
-                "Packaging": "05 to 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "ELEVE11+ Concealed PVC Box",
+            "Color": "Bright Orange",
+            "Material": "High-Impact Flame-Retardant PVC",
+            "Standard": "IS:14772 ISI Certified",
+            "Packaging": "05 to 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-box-concealed-pvc-orange.webp"
+            "product-images/aroma-box-concealed-pvc-orange.webp"
         ],
         "subVariantPrices": {
-                "A 1271: 1-2 Module Concealed PVC Box (Orange)": "??",
-                "A 1272: 3 Module Concealed PVC Box (Orange)": "??",
-                "A 1273: 4 Module Concealed PVC Box (Orange)": "??",
-                "A 1274: 6 Module Concealed PVC Box (Orange)": "??",
-                "A 1275: 8 Module Square Concealed PVC Box (Orange)": "??",
-                "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": "??",
-                "A 1277: 12 Module Concealed PVC Box (Orange)": "??",
-                "A 1278: 18 Module Concealed PVC Box (Orange)": "??"
+            "A 1271: 1-2 Module Concealed PVC Box (Orange)": "??",
+            "A 1272: 3 Module Concealed PVC Box (Orange)": "??",
+            "A 1273: 4 Module Concealed PVC Box (Orange)": "??",
+            "A 1274: 6 Module Concealed PVC Box (Orange)": "??",
+            "A 1275: 8 Module Square Concealed PVC Box (Orange)": "??",
+            "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": "??",
+            "A 1277: 12 Module Concealed PVC Box (Orange)": "??",
+            "A 1278: 18 Module Concealed PVC Box (Orange)": "??"
         },
         "variantImages": {
-                "A 1271: 1-2 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1272: 3 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1273: 4 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1274: 6 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1275: 8 Module Square Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1277: 12 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
-                "A 1278: 18 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp"
+            "A 1271: 1-2 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1272: 3 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1273: 4 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1274: 6 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1275: 8 Module Square Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1277: 12 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
+            "A 1278: 18 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp"
         }
-},
+    },
     {
         "id": "aroma-concealed-metal-box-gi",
         "name": "Aroma Plus Concealed GI Metal Box (Galvanized Steel)",
@@ -1448,53 +2720,52 @@ const originalProducts = [
         "category": "GI Boxes",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 52,
         "badge": "ELEVE11+ Series",
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ Heavy Duty Galvanized Iron (GI) Concealed Metal Boxes with stamped Aroma branding. Corrosion-resistant zinc coating, precision earthing terminal, and multiple knockouts for heavy concealed wall electrical piping.",
         "features": [
-                "Heavy Sheet Thickness Galvanized Iron (GI) Steel",
-                "Color: Rust-Proof Metallic Zinc Silver",
-                "Original Aroma Plus Embossed Stamp Quality Guarantee",
-                "Equipped with Dedicated Earthing Screw & Brass Plate Anchors",
-                "Precision Conduit Knockouts on all 4 Sides and Base"
+            "Heavy Sheet Thickness Galvanized Iron (GI) Steel",
+            "Color: Rust-Proof Metallic Zinc Silver",
+            "Original Aroma Plus Embossed Stamp Quality Guarantee",
+            "Equipped with Dedicated Earthing Screw & Brass Plate Anchors",
+            "Precision Conduit Knockouts on all 4 Sides and Base"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "ELEVE11+ Concealed Metal Box",
-                "Color": "Galvanized Zinc Silver Metallic",
-                "Material": "Galvanized Iron (GI) Steel Sheet",
-                "Standard": "IS:513 / IS:14772 Certified",
-                "Packaging": "05 to 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "ELEVE11+ Concealed Metal Box",
+            "Color": "Galvanized Zinc Silver Metallic",
+            "Material": "Galvanized Iron (GI) Steel Sheet",
+            "Standard": "IS:513 / IS:14772 Certified",
+            "Packaging": "05 to 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-box-concealed-metal-gi.webp"
+            "product-images/aroma-box-concealed-metal-gi.webp"
         ],
         "subVariantPrices": {
-                "A 1280: 1-2 Module Concealed Metal GI Box": "??",
-                "A 1281: 3 Module Concealed Metal GI Box": "??",
-                "A 1282: 4 Module Concealed Metal GI Box": "??",
-                "A 1283: 6 Module Concealed Metal GI Box": "??",
-                "A 1284: 8 Module Square Concealed Metal GI Box": "??",
-                "A 1285: 8 Module Horizontal Concealed Metal GI Box": "??",
-                "A 1286: 12 Module Concealed Metal GI Box": "??",
-                "A 1287: 16 Module Concealed Metal GI Box": "??",
-                "A 1288: 18 Module Concealed Metal GI Box": "??"
+            "A 1280: 1-2 Module Concealed Metal GI Box": "??",
+            "A 1281: 3 Module Concealed Metal GI Box": "??",
+            "A 1282: 4 Module Concealed Metal GI Box": "??",
+            "A 1283: 6 Module Concealed Metal GI Box": "??",
+            "A 1284: 8 Module Square Concealed Metal GI Box": "??",
+            "A 1285: 8 Module Horizontal Concealed Metal GI Box": "??",
+            "A 1286: 12 Module Concealed Metal GI Box": "??",
+            "A 1287: 16 Module Concealed Metal GI Box": "??",
+            "A 1288: 18 Module Concealed Metal GI Box": "??"
         },
         "variantImages": {
-                "A 1280: 1-2 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1281: 3 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1282: 4 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1283: 6 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1284: 8 Module Square Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1285: 8 Module Horizontal Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1286: 12 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1287: 16 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
-                "A 1288: 18 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp"
+            "A 1280: 1-2 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1281: 3 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1282: 4 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1283: 6 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1284: 8 Module Square Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1285: 8 Module Horizontal Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1286: 12 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1287: 16 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
+            "A 1288: 18 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp"
         }
-},
-
+    },
     {
         "id": "aroma-surface-modular-gang-box-white",
         "name": "Aroma Plus Surface Modular Gang Box (Pure White)",
@@ -1508,52 +2779,52 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ Surface Modular Gang Box in pure white high-grade virgin polycarbonate. Features reinforced internal brass screw inserts, smooth bevel edges, and high flame-retardant endurance for surface wiring installations.",
         "features": [
-                "High-Grade Virgin Polymer Flame-Retardant Body",
-                "Deep Internal Volume for Clean Cable Dressing",
-                "Robust Brass Threaded Inserts for Secure Plate Fitting",
-                "Pre-cut Knockouts for Neat Conduit Entry",
-                "Universal Compatibility with all Modular Plates (1M to 18M)"
+            "High-Grade Virgin Polymer Flame-Retardant Body",
+            "Deep Internal Volume for Clean Cable Dressing",
+            "Robust Brass Threaded Inserts for Secure Plate Fitting",
+            "Pre-cut Knockouts for Neat Conduit Entry",
+            "Universal Compatibility with all Modular Plates (1M to 18M)"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Type": "Surface Modular Gang Box",
-                "Finish": "Gloss Pure White",
-                "Standard": "IS:14772 / IS:3854 Compliant",
-                "Packaging": "05 to 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Type": "Surface Modular Gang Box",
+            "Finish": "Gloss Pure White",
+            "Standard": "IS:14772 / IS:3854 Compliant",
+            "Packaging": "05 to 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-gangbox-a1253.webp",
-                "product-images/aroma-gangbox-a1255.webp",
-                "product-images/aroma-gangbox-a1259.webp",
-                "product-images/aroma-gangbox-white-hero.webp"
+            "product-images/aroma-gangbox-a1253.webp",
+            "product-images/aroma-gangbox-a1255.webp",
+            "product-images/aroma-gangbox-a1259.webp",
+            "product-images/aroma-gangbox-white-hero.webp"
         ],
         "subVariantPrices": {
-                "A 1251: 1 Module Surface Gang Box (White)": "??",
-                "A 1252: 2 Module Surface Gang Box (White)": "??",
-                "A 1253: 3 Module Surface Gang Box (White)": "??",
-                "A 1254: 4 Module Surface Gang Box (White)": "??",
-                "A 1255: 6 Module Surface Gang Box (White)": "??",
-                "A 1256: 8 Module Square Surface Gang Box (White)": "??",
-                "A 1257: 8 Module Horizontal Surface Gang Box (White)": "??",
-                "A 1258: 9 Module Horizontal Surface Gang Box (White)": "??",
-                "A 1259: 12 Module Surface Gang Box (White)": "??",
-                "A 1260: 16 Module Surface Gang Box (White)": "??",
-                "A 1261: 18 Module Surface Gang Box (White)": "??"
+            "A 1251: 1 Module Surface Gang Box (White)": "??",
+            "A 1252: 2 Module Surface Gang Box (White)": "??",
+            "A 1253: 3 Module Surface Gang Box (White)": "??",
+            "A 1254: 4 Module Surface Gang Box (White)": "??",
+            "A 1255: 6 Module Surface Gang Box (White)": "??",
+            "A 1256: 8 Module Square Surface Gang Box (White)": "??",
+            "A 1257: 8 Module Horizontal Surface Gang Box (White)": "??",
+            "A 1258: 9 Module Horizontal Surface Gang Box (White)": "??",
+            "A 1259: 12 Module Surface Gang Box (White)": "??",
+            "A 1260: 16 Module Surface Gang Box (White)": "??",
+            "A 1261: 18 Module Surface Gang Box (White)": "??"
         },
         "variantImages": {
-                "A 1251: 1 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1251.webp",
-                "A 1252: 2 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1252.webp",
-                "A 1253: 3 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1253.webp",
-                "A 1254: 4 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1254.webp",
-                "A 1255: 6 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1255.webp",
-                "A 1256: 8 Module Square Surface Gang Box (White)": "product-images/aroma-gangbox-a1256.webp",
-                "A 1257: 8 Module Horizontal Surface Gang Box (White)": "product-images/aroma-gangbox-a1257.webp",
-                "A 1258: 9 Module Horizontal Surface Gang Box (White)": "product-images/aroma-gangbox-a1258.webp",
-                "A 1259: 12 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1259.webp",
-                "A 1260: 16 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1260.webp",
-                "A 1261: 18 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1261.webp"
+            "A 1251: 1 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1251.webp",
+            "A 1252: 2 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1252.webp",
+            "A 1253: 3 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1253.webp",
+            "A 1254: 4 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1254.webp",
+            "A 1255: 6 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1255.webp",
+            "A 1256: 8 Module Square Surface Gang Box (White)": "product-images/aroma-gangbox-a1256.webp",
+            "A 1257: 8 Module Horizontal Surface Gang Box (White)": "product-images/aroma-gangbox-a1257.webp",
+            "A 1258: 9 Module Horizontal Surface Gang Box (White)": "product-images/aroma-gangbox-a1258.webp",
+            "A 1259: 12 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1259.webp",
+            "A 1260: 16 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1260.webp",
+            "A 1261: 18 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1261.webp"
         }
-},
+    },
     {
         "id": "aroma-surface-modular-gang-box-silver",
         "name": "Aroma Plus Surface Modular Gang Box With Silver Border",
@@ -1567,53 +2838,52 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ Premium Surface Modular Gang Box featuring an elegant Silver Border trim. Designed for stylish open-conduit and surface installations, combining architectural looks with robust structural strength.",
         "features": [
-                "Contemporary Designer Silver Border Inset Accent",
-                "High-Grade Virgin Polymer Flame-Retardant Body",
-                "Deep Internal Volume with Brass Threaded Fixings",
-                "Pre-cut Knockouts for Easy Wire Management",
-                "Universal Compatibility with all Modular Plates (1M to 18M)"
+            "Contemporary Designer Silver Border Inset Accent",
+            "High-Grade Virgin Polymer Flame-Retardant Body",
+            "Deep Internal Volume with Brass Threaded Fixings",
+            "Pre-cut Knockouts for Easy Wire Management",
+            "Universal Compatibility with all Modular Plates (1M to 18M)"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Type": "Surface Modular Gang Box",
-                "Finish": "White with Metallic Silver Border",
-                "Standard": "IS:14772 / IS:3854 Compliant",
-                "Packaging": "05 to 20 Units / Box"
+            "Brand": "Aroma Plus",
+            "Type": "Surface Modular Gang Box",
+            "Finish": "White with Metallic Silver Border",
+            "Standard": "IS:14772 / IS:3854 Compliant",
+            "Packaging": "05 to 20 Units / Box"
         },
         "images": [
-                "product-images/aroma-gangbox-a1253s.webp",
-                "product-images/aroma-gangbox-a1255s.webp",
-                "product-images/aroma-gangbox-a1259s.webp",
-                "product-images/aroma-gangbox-silver-hero.webp"
+            "product-images/aroma-gangbox-a1253s.webp",
+            "product-images/aroma-gangbox-a1255s.webp",
+            "product-images/aroma-gangbox-a1259s.webp",
+            "product-images/aroma-gangbox-silver-hero.webp"
         ],
         "subVariantPrices": {
-                "A 1251S: 1 Module Silver Border Gang Box": "??",
-                "A 1252S: 2 Module Silver Border Gang Box": "??",
-                "A 1253S: 3 Module Silver Border Gang Box": "??",
-                "A 1254S: 4 Module Silver Border Gang Box": "??",
-                "A 1255S: 6 Module Silver Border Gang Box": "??",
-                "A 1256S: 8 Module Square Silver Border Gang Box": "??",
-                "A 1257S: 8 Module Horizontal Silver Border Gang Box": "??",
-                "A 1258S: 9 Module Horizontal Silver Border Gang Box": "??",
-                "A 1259S: 12 Module Silver Border Gang Box": "??",
-                "A 1260S: 16 Module Silver Border Gang Box": "??",
-                "A 1261S: 18 Module Silver Border Gang Box": "??"
+            "A 1251S: 1 Module Silver Border Gang Box": "??",
+            "A 1252S: 2 Module Silver Border Gang Box": "??",
+            "A 1253S: 3 Module Silver Border Gang Box": "??",
+            "A 1254S: 4 Module Silver Border Gang Box": "??",
+            "A 1255S: 6 Module Silver Border Gang Box": "??",
+            "A 1256S: 8 Module Square Silver Border Gang Box": "??",
+            "A 1257S: 8 Module Horizontal Silver Border Gang Box": "??",
+            "A 1258S: 9 Module Horizontal Silver Border Gang Box": "??",
+            "A 1259S: 12 Module Silver Border Gang Box": "??",
+            "A 1260S: 16 Module Silver Border Gang Box": "??",
+            "A 1261S: 18 Module Silver Border Gang Box": "??"
         },
         "variantImages": {
-                "A 1251S: 1 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1251s.webp",
-                "A 1252S: 2 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1252s.webp",
-                "A 1253S: 3 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1253s.webp",
-                "A 1254S: 4 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1254s.webp",
-                "A 1255S: 6 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1255s.webp",
-                "A 1256S: 8 Module Square Silver Border Gang Box": "product-images/aroma-gangbox-a1256s.webp",
-                "A 1257S: 8 Module Horizontal Silver Border Gang Box": "product-images/aroma-gangbox-a1257s.webp",
-                "A 1258S: 9 Module Horizontal Silver Border Gang Box": "product-images/aroma-gangbox-a1258s.webp",
-                "A 1259S: 12 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1259s.webp",
-                "A 1260S: 16 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1260s.webp",
-                "A 1261S: 18 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1261s.webp"
+            "A 1251S: 1 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1251s.webp",
+            "A 1252S: 2 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1252s.webp",
+            "A 1253S: 3 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1253s.webp",
+            "A 1254S: 4 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1254s.webp",
+            "A 1255S: 6 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1255s.webp",
+            "A 1256S: 8 Module Square Silver Border Gang Box": "product-images/aroma-gangbox-a1256s.webp",
+            "A 1257S: 8 Module Horizontal Silver Border Gang Box": "product-images/aroma-gangbox-a1257s.webp",
+            "A 1258S: 9 Module Horizontal Silver Border Gang Box": "product-images/aroma-gangbox-a1258s.webp",
+            "A 1259S: 12 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1259s.webp",
+            "A 1260S: 16 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1260s.webp",
+            "A 1261S: 18 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1261s.webp"
         }
-},
-
+    },
     {
         "id": "aroma-wave-modular-plates",
         "name": "Aroma Plus Wave Series - Modular Cover Plates Suitable For Wooden Boxes (White with Base)",
@@ -1627,56 +2897,56 @@ const originalProducts = [
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ WAVE Series Modular Cover Plates specially engineered for wooden flush boxes and standard wall boxes. Classic beveled border styling in pristine gloss white with heavy-duty inner mounting base frame.",
         "features": [
-                "WAVE Classic Beveled Outer Edge Profile",
-                "Engineered Specifically Suitable for Wooden Flush Boxes",
-                "Heavy Duty Galvanized & Polycarbonate Base Frame",
-                "UV-Stabilized High Impact Flame Retardant Polymer",
-                "Smooth Dust-Free High Gloss Pure White Surface",
-                "Complete Range from 1 Module to 20 Module"
+            "WAVE Classic Beveled Outer Edge Profile",
+            "Engineered Specifically Suitable for Wooden Flush Boxes",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized High Impact Flame Retardant Polymer",
+            "Smooth Dust-Free High Gloss Pure White Surface",
+            "Complete Range from 1 Module to 20 Module"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "WAVE",
-                "Finish": "Gloss White with Base",
-                "Application": "Suitable for Wooden Boxes & Standard Gang Boxes",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "WAVE",
+            "Finish": "Gloss White with Base",
+            "Application": "Suitable for Wooden Boxes & Standard Gang Boxes",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-wave-a1223.webp",
-                "product-images/aroma-wave-white-silver-plate.webp",
-                "product-images/aroma-wave-grey-silver-plate.webp",
-                "product-images/aroma-wave-black-silver-plate.webp"
+            "product-images/aroma-wave-a1223.webp",
+            "product-images/aroma-wave-white-silver-plate.webp",
+            "product-images/aroma-wave-grey-silver-plate.webp",
+            "product-images/aroma-wave-black-silver-plate.webp"
         ],
         "subVariantPrices": {
-                "A 1221: 1 Module Wave Plate (White)": "??",
-                "A 1222: 2 Module Wave Plate (White)": "??",
-                "A 1223: 3 Module Wave Plate (White)": "??",
-                "A 1224: 4 Module Wave Plate (White)": "??",
-                "A 1225: 6 Module Wave Plate (White)": "??",
-                "A 1226: 8 Module Horizontal Wave Plate (White)": "??",
-                "A 1227: 10 Module Horizontal Wave Plate (White)": "??",
-                "A 1228: 12 Module Horizontal Wave Plate (White)": "??",
-                "A 1229: 12 Module Square Wave Plate (White)": "??",
-                "A 1230: 16 Module Wave Plate (White)": "??",
-                "A 1231: 18 Module Wave Plate (White)": "??",
-                "A 1232: 20 Module Wave Plate (White)": "??"
+            "A 1221: 1 Module Wave Plate (White)": "??",
+            "A 1222: 2 Module Wave Plate (White)": "??",
+            "A 1223: 3 Module Wave Plate (White)": "??",
+            "A 1224: 4 Module Wave Plate (White)": "??",
+            "A 1225: 6 Module Wave Plate (White)": "??",
+            "A 1226: 8 Module Horizontal Wave Plate (White)": "??",
+            "A 1227: 10 Module Horizontal Wave Plate (White)": "??",
+            "A 1228: 12 Module Horizontal Wave Plate (White)": "??",
+            "A 1229: 12 Module Square Wave Plate (White)": "??",
+            "A 1230: 16 Module Wave Plate (White)": "??",
+            "A 1231: 18 Module Wave Plate (White)": "??",
+            "A 1232: 20 Module Wave Plate (White)": "??"
         },
         "variantImages": {
-                "A 1221: 1 Module Wave Plate (White)": "product-images/aroma-wave-a1221.webp",
-                "A 1222: 2 Module Wave Plate (White)": "product-images/aroma-wave-a1222.webp",
-                "A 1223: 3 Module Wave Plate (White)": "product-images/aroma-wave-a1223.webp",
-                "A 1224: 4 Module Wave Plate (White)": "product-images/aroma-wave-a1224.webp",
-                "A 1225: 6 Module Wave Plate (White)": "product-images/aroma-wave-a1225.webp",
-                "A 1226: 8 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
-                "A 1227: 10 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
-                "A 1228: 12 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
-                "A 1229: 12 Module Square Wave Plate (White)": "product-images/aroma-wave-a1229.webp",
-                "A 1230: 16 Module Wave Plate (White)": "product-images/aroma-wave-a1230.webp",
-                "A 1231: 18 Module Wave Plate (White)": "product-images/aroma-wave-a1231.webp",
-                "A 1232: 20 Module Wave Plate (White)": "product-images/aroma-wave-a1231.webp"
+            "A 1221: 1 Module Wave Plate (White)": "product-images/aroma-wave-a1221.webp",
+            "A 1222: 2 Module Wave Plate (White)": "product-images/aroma-wave-a1222.webp",
+            "A 1223: 3 Module Wave Plate (White)": "product-images/aroma-wave-a1223.webp",
+            "A 1224: 4 Module Wave Plate (White)": "product-images/aroma-wave-a1224.webp",
+            "A 1225: 6 Module Wave Plate (White)": "product-images/aroma-wave-a1225.webp",
+            "A 1226: 8 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
+            "A 1227: 10 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
+            "A 1228: 12 Module Horizontal Wave Plate (White)": "product-images/aroma-wave-a1227.webp",
+            "A 1229: 12 Module Square Wave Plate (White)": "product-images/aroma-wave-a1229.webp",
+            "A 1230: 16 Module Wave Plate (White)": "product-images/aroma-wave-a1230.webp",
+            "A 1231: 18 Module Wave Plate (White)": "product-images/aroma-wave-a1231.webp",
+            "A 1232: 20 Module Wave Plate (White)": "product-images/aroma-wave-a1231.webp"
         }
-},
+    },
     {
         "id": "aroma-wave-color-plates",
         "name": "Aroma Plus Wave Series - Designer Colors Modular Plates (White Silver, Grey Silver, Black Silver)",
@@ -1684,40 +2954,40 @@ const originalProducts = [
         "category": "Modular Plates",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 42,
         "badge": "WAVE Series",
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ WAVE Series Luxury Color Cover Plates for Wooden & Concealed Boxes. High-end designer palette with metallic inner bezels.",
         "features": [
-                "Connecting Wood with Home - Premium Architectural Finish",
-                "Available in White Silver, Grey Silver & Black Silver Dual-Tone",
-                "Heavy Duty Base Frame with Vibration Free Snap-Fit Mechanism",
-                "Compatible with Standard and Wooden Flush Wall Boxes"
+            "Connecting Wood with Home - Premium Architectural Finish",
+            "Available in White Silver, Grey Silver & Black Silver Dual-Tone",
+            "Heavy Duty Base Frame with Vibration Free Snap-Fit Mechanism",
+            "Compatible with Standard and Wooden Flush Wall Boxes"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "WAVE Designer",
-                "Color Range": "White Silver / Grey Silver / Black Silver",
-                "Standard": "IS:3854 ISI Certified",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "WAVE Designer",
+            "Color Range": "White Silver / Grey Silver / Black Silver",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-wave-white-silver-plate.webp",
-                "product-images/aroma-wave-grey-silver-plate.webp",
-                "product-images/aroma-wave-black-silver-plate.webp"
+            "product-images/aroma-wave-white-silver-plate.webp",
+            "product-images/aroma-wave-grey-silver-plate.webp",
+            "product-images/aroma-wave-black-silver-plate.webp"
         ],
         "subVariantPrices": {
-                "White Silver Wave Modular Plate": "??",
-                "Grey Silver Wave Modular Plate": "??",
-                "Black Silver Wave Modular Plate": "??"
+            "White Silver Wave Modular Plate": "??",
+            "Grey Silver Wave Modular Plate": "??",
+            "Black Silver Wave Modular Plate": "??"
         },
         "variantImages": {
-                "White Silver Wave Modular Plate": "product-images/aroma-wave-white-silver-plate.webp",
-                "Grey Silver Wave Modular Plate": "product-images/aroma-wave-grey-silver-plate.webp",
-                "Black Silver Wave Modular Plate": "product-images/aroma-wave-black-silver-plate.webp"
+            "White Silver Wave Modular Plate": "product-images/aroma-wave-white-silver-plate.webp",
+            "Grey Silver Wave Modular Plate": "product-images/aroma-wave-grey-silver-plate.webp",
+            "Black Silver Wave Modular Plate": "product-images/aroma-wave-black-silver-plate.webp"
         }
-},
+    },
     {
         "id": "aroma-wave-white-silver-plate",
         "name": "Aroma Plus Wave Series - White Silver Wooden Box Plate",
@@ -1731,35 +3001,35 @@ const originalProducts = [
         "isBestSeller": false,
         "description": "Aroma Plus ELEVE11+ WAVE White Silver Modular Cover Plate for wooden and flush wall boxes. Lustrous satin white surface paired with a sleek metallic silver inner border frame.",
         "features": [
-                "Dual-Tone Gloss White Outer Frame with Silver Bezel",
-                "Compatible with Wooden Boxes and Standard Gang Boxes",
-                "Heavy-Duty Polycarbonate Construction"
+            "Dual-Tone Gloss White Outer Frame with Silver Bezel",
+            "Compatible with Wooden Boxes and Standard Gang Boxes",
+            "Heavy-Duty Polycarbonate Construction"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "WAVE White Silver",
-                "Finish": "White / Metallic Silver Bezel",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "WAVE White Silver",
+            "Finish": "White / Metallic Silver Bezel",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-wave-white-silver-plate.webp",
-                "product-images/aroma-wave-a1223.webp"
+            "product-images/aroma-wave-white-silver-plate.webp",
+            "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-                "1M / 2M Wave Plate (White Silver)": "??",
-                "3M / 4M Wave Plate (White Silver)": "??",
-                "6M / 8M Wave Plate (White Silver)": "??",
-                "10M / 12M Wave Plate (White Silver)": "??",
-                "16M / 18M / 20M Wave Plate (White Silver)": "??"
+            "1M / 2M Wave Plate (White Silver)": "??",
+            "3M / 4M Wave Plate (White Silver)": "??",
+            "6M / 8M Wave Plate (White Silver)": "??",
+            "10M / 12M Wave Plate (White Silver)": "??",
+            "16M / 18M / 20M Wave Plate (White Silver)": "??"
         },
         "variantImages": {
-                "1M / 2M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
-                "3M / 4M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
-                "6M / 8M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
-                "10M / 12M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
-                "16M / 18M / 20M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp"
+            "1M / 2M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
+            "3M / 4M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
+            "6M / 8M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
+            "10M / 12M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
+            "16M / 18M / 20M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp"
         }
-},
+    },
     {
         "id": "aroma-wave-grey-silver-plate",
         "name": "Aroma Plus Wave Series - Grey Silver Wooden Box Plate",
@@ -1773,35 +3043,35 @@ const originalProducts = [
         "isBestSeller": false,
         "description": "Aroma Plus ELEVE11+ WAVE Grey Silver Modular Cover Plate for wooden and flush wall boxes. Modern architectural matte slate grey with brilliant silver interior frame accent.",
         "features": [
-                "Dual-Tone Matte Grey Outer Frame with Silver Bezel",
-                "Specially Engineered for Wooden and Flush Wall Boxes",
-                "High Thermal and Impact Resistance"
+            "Dual-Tone Matte Grey Outer Frame with Silver Bezel",
+            "Specially Engineered for Wooden and Flush Wall Boxes",
+            "High Thermal and Impact Resistance"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "WAVE Grey Silver",
-                "Finish": "Slate Grey / Metallic Silver Bezel",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "WAVE Grey Silver",
+            "Finish": "Slate Grey / Metallic Silver Bezel",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-wave-grey-silver-plate.webp",
-                "product-images/aroma-wave-a1223.webp"
+            "product-images/aroma-wave-grey-silver-plate.webp",
+            "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-                "1M / 2M Wave Plate (Grey Silver)": "??",
-                "3M / 4M Wave Plate (Grey Silver)": "??",
-                "6M / 8M Wave Plate (Grey Silver)": "??",
-                "10M / 12M Wave Plate (Grey Silver)": "??",
-                "16M / 18M / 20M Wave Plate (Grey Silver)": "??"
+            "1M / 2M Wave Plate (Grey Silver)": "??",
+            "3M / 4M Wave Plate (Grey Silver)": "??",
+            "6M / 8M Wave Plate (Grey Silver)": "??",
+            "10M / 12M Wave Plate (Grey Silver)": "??",
+            "16M / 18M / 20M Wave Plate (Grey Silver)": "??"
         },
         "variantImages": {
-                "1M / 2M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
-                "3M / 4M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
-                "6M / 8M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
-                "10M / 12M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
-                "16M / 18M / 20M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp"
+            "1M / 2M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
+            "3M / 4M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
+            "6M / 8M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
+            "10M / 12M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
+            "16M / 18M / 20M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp"
         }
-},
+    },
     {
         "id": "aroma-wave-black-silver-plate",
         "name": "Aroma Plus Wave Series - Black Silver Wooden Box Plate",
@@ -1809,42 +3079,41 @@ const originalProducts = [
         "category": "Modular Plates",
         "price": "??",
         "originalPrice": "??",
-        "rating": 5.0,
+        "rating": 5,
         "reviews": 35,
         "badge": "WAVE Series",
         "isBestSeller": true,
         "description": "Aroma Plus ELEVE11+ WAVE Black Silver Modular Cover Plate for wooden and flush wall boxes. Stealth matte obsidian black with contrasting chrome silver inner bezel.",
         "features": [
-                "Dual-Tone Obsidian Black Outer Frame with Chrome Silver Bezel",
-                "Specially Engineered for Wooden and Flush Wall Boxes",
-                "UV-Stabilized Anti-Fingerprint Finish"
+            "Dual-Tone Obsidian Black Outer Frame with Chrome Silver Bezel",
+            "Specially Engineered for Wooden and Flush Wall Boxes",
+            "UV-Stabilized Anti-Fingerprint Finish"
         ],
         "specifications": {
-                "Brand": "Aroma Plus",
-                "Series": "WAVE Black Silver",
-                "Finish": "Obsidian Black / Chrome Silver Bezel",
-                "Packaging": "10 Units / Box"
+            "Brand": "Aroma Plus",
+            "Series": "WAVE Black Silver",
+            "Finish": "Obsidian Black / Chrome Silver Bezel",
+            "Packaging": "10 Units / Box"
         },
         "images": [
-                "product-images/aroma-wave-black-silver-plate.webp",
-                "product-images/aroma-wave-a1223.webp"
+            "product-images/aroma-wave-black-silver-plate.webp",
+            "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-                "1M / 2M Wave Plate (Black Silver)": "??",
-                "3M / 4M Wave Plate (Black Silver)": "??",
-                "6M / 8M Wave Plate (Black Silver)": "??",
-                "10M / 12M Wave Plate (Black Silver)": "??",
-                "16M / 18M / 20M Wave Plate (Black Silver)": "??"
+            "1M / 2M Wave Plate (Black Silver)": "??",
+            "3M / 4M Wave Plate (Black Silver)": "??",
+            "6M / 8M Wave Plate (Black Silver)": "??",
+            "10M / 12M Wave Plate (Black Silver)": "??",
+            "16M / 18M / 20M Wave Plate (Black Silver)": "??"
         },
         "variantImages": {
-                "1M / 2M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
-                "3M / 4M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
-                "6M / 8M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
-                "10M / 12M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
-                "16M / 18M / 20M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp"
+            "1M / 2M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
+            "3M / 4M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
+            "6M / 8M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
+            "10M / 12M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
+            "16M / 18M / 20M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp"
         }
-},
-
+    },
     {
         "id": "aroma-axon-modular-plates",
         "name": "Aroma Plus Axon Series - Modular Cover Plates (White with Base)",
