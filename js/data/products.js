@@ -4209,8 +4209,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Master Switches (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 35.75,
+        "originalPrice": 55.0,
         "rating": 4.9,
         "reviews": 32,
         "badge": "Black Series",
@@ -4239,12 +4239,12 @@ const originalProducts = [
             "product-images/aroma-black-a1103.webp"
         ],
         "subVariantPrices": {
-            "A 1101: 10A. Master 1 Way Switch (Matt Black)": "??",
-            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": "??",
-            "A 1102: 10A. 2 Way Switch (Matt Black)": "??",
-            "A 1103: 10A. Bell Push (Matt Black)": "??",
-            "A 1104: 10A. 1 Way With Indicator (Matt Black)": "??",
-            "A 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+                "A 1101: 10A. Master 1 Way Switch (Matt Black)": 35.75,
+                "A 1101: 10A. Solo 1 Way Switch (Matt Black)": 35.75,
+                "A 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
+                "A 1103: 10A. Bell Push (Matt Black)": 46.8,
+                "A 1104: 10A. 1 Way With Indicator (Matt Black)": 42.25,
+                "A 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
         },
         "variantImages": {
             "A 1101: 10A. Master 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-master.webp",
@@ -4260,8 +4260,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Master 20A Switches (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 46.8,
+        "originalPrice": 72.0,
         "rating": 4.8,
         "reviews": 24,
         "badge": "Black Series",
@@ -4288,9 +4288,9 @@ const originalProducts = [
             "product-images/aroma-black-a1108.webp"
         ],
         "subVariantPrices": {
-            "A 1106: 20A. 1 Way Switch (Matt Black)": "??",
-            "A 1107: 20A. 2 Way Switch (Matt Black)": "??",
-            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+                "A 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
+                "A 1107: 20A. 2 Way Switch (Matt Black)": 52.0,
+                "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
         },
         "variantImages": {
             "A 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1106.webp",
@@ -4303,8 +4303,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Decent Switches (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 35.75,
+        "originalPrice": 55.0,
         "rating": 4.9,
         "reviews": 29,
         "badge": "Black Series",
@@ -4332,12 +4332,12 @@ const originalProducts = [
             "product-images/aroma-black-b1103.webp"
         ],
         "subVariantPrices": {
-            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "??",
-            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": "??",
-            "B 1102: 10A. 2 Way Switch (Matt Black)": "??",
-            "B 1103: 10A. Bell Push (Matt Black)": "??",
-            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": "??",
-            "B 1105: 10A. Bell Push With Indicator (Matt Black)": "??"
+                "B 1101: 10A. Decent 1 Way Switch (Matt Black)": 35.75,
+                "B 1101: 10A. Rock 1 Way Switch (Matt Black)": 35.75,
+                "B 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
+                "B 1103: 10A. Bell Push (Matt Black)": 46.8,
+                "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": 42.25,
+                "B 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
         },
         "variantImages": {
             "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-decent.webp",
@@ -4353,8 +4353,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Decent 20A Switches (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 46.8,
+        "originalPrice": 72.0,
         "rating": 4.8,
         "reviews": 21,
         "badge": "Black Series",
@@ -4380,9 +4380,9 @@ const originalProducts = [
             "product-images/aroma-black-b1108.webp"
         ],
         "subVariantPrices": {
-            "B 1106: 20A. 1 Way Switch (Matt Black)": "??",
-            "B 1107: 20A. 2 Way Switch (Matt Black)": "??",
-            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": "??"
+                "B 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
+                "B 1107: 20A. 2 Way Switch (Matt Black)": 52.0,
+                "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
         },
         "variantImages": {
             "B 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-b1106.webp",
@@ -4395,8 +4395,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Chrome Switches (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 45.5,
+        "originalPrice": 70.0,
         "rating": 5,
         "reviews": 38,
         "badge": "Black Series",
@@ -4423,11 +4423,11 @@ const originalProducts = [
             "product-images/aroma-black-c1106.webp"
         ],
         "subVariantPrices": {
-            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "??",
-            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": "??",
-            "C 1103: 10A. Bell Push (Matt Black Chrome)": "??",
-            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": "??",
-            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": "??"
+                "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": 45.5,
+                "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": 53.3,
+                "C 1103: 10A. Bell Push (Matt Black Chrome)": 53.3,
+                "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": 59.8,
+                "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": 66.3
         },
         "variantImages": {
             "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1101.webp",
@@ -4442,8 +4442,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Decent 10A Switches (2M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 70.2,
+        "originalPrice": 108.0,
         "rating": 4.9,
         "reviews": 19,
         "badge": "Black Series",
@@ -4469,8 +4469,8 @@ const originalProducts = [
             "product-images/aroma-black-b1118.webp"
         ],
         "subVariantPrices": {
-            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "??",
-            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": "??"
+                "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": 70.2,
+                "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": 78.0
         },
         "variantImages": {
             "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1114.webp",
@@ -4482,8 +4482,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Decent 20A / 32A Switches (2M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 78.0,
+        "originalPrice": 120.0,
         "rating": 4.9,
         "reviews": 27,
         "badge": "Black Series",
@@ -4511,10 +4511,10 @@ const originalProducts = [
             "product-images/aroma-black-b1122.webp"
         ],
         "subVariantPrices": {
-            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "??",
-            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": "??",
-            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": "??",
-            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": "??"
+                "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": 78.0,
+                "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": 91.0,
+                "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": 84.5,
+                "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": 139.75
         },
         "variantImages": {
             "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1119.webp",
@@ -4528,8 +4528,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Sparkle Switches (2M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 78.0,
+        "originalPrice": 120.0,
         "rating": 4.9,
         "reviews": 26,
         "badge": "Black Series",
@@ -4557,11 +4557,11 @@ const originalProducts = [
             "product-images/aroma-black-a1121.webp"
         ],
         "subVariantPrices": {
-            "A 1118: 10A. Bell Push With Indicator (Matt Black)": "??",
-            "A 1119: 20A. 1 Way Switch (Matt Black)": "??",
-            "A 1120: 20A. 2 Way Switch (Matt Black)": "??",
-            "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": "??",
-            "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": "??"
+                "A 1118: 10A. Bell Push With Indicator (Matt Black)": 78.0,
+                "A 1119: 20A. 1 Way Switch (Matt Black)": 78.0,
+                "A 1120: 20A. 2 Way Switch (Matt Black)": 91.0,
+                "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": 84.5,
+                "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": 139.75
         },
         "variantImages": {
             "A 1118: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1118.webp",
@@ -4576,8 +4576,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - 6 Amp. Sockets (Modular)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 40.3,
+        "originalPrice": 62.0,
         "rating": 4.8,
         "reviews": 31,
         "badge": "Black Series",
@@ -4603,10 +4603,10 @@ const originalProducts = [
             "product-images/aroma-black-a1125.webp"
         ],
         "subVariantPrices": {
-            "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": "??",
-            "A 1123A: 2 Pin Socket (Matt Black)": "??",
-            "A 1124A: 6A. 3 Pin Socket (Matt Black)": "??",
-            "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": "??"
+                "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": 40.3,
+                "A 1123A: 2 Pin Socket (Matt Black)": 40.3,
+                "A 1124A: 6A. 3 Pin Socket (Matt Black)": 40.95,
+                "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": 68.25
         },
         "variantImages": {
             "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": "product-images/aroma-black-a1123.webp",
@@ -4620,8 +4620,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Power & Multi Sockets (6A / 16A / 25A)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 88.4,
+        "originalPrice": 136.0,
         "rating": 4.9,
         "reviews": 35,
         "badge": "Black Series",
@@ -4649,10 +4649,10 @@ const originalProducts = [
             "product-images/aroma-black-a1128.webp"
         ],
         "subVariantPrices": {
-            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "??",
-            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": "??",
-            "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "??",
-            "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": "??"
+                "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 88.4,
+                "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": 104.0,
+                "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 97.5,
+                "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": 123.5
         },
         "variantImages": {
             "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1126.webp",
@@ -4666,8 +4666,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Dimmers & Fan Regulators",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 113.75,
+        "originalPrice": 175.0,
         "rating": 4.8,
         "reviews": 23,
         "badge": "Black Series",
@@ -4693,10 +4693,10 @@ const originalProducts = [
             "product-images/aroma-black-a1132.webp"
         ],
         "subVariantPrices": {
-            "A 1129: Mini Dimmer 450 Watts (Matt Black)": "??",
-            "A 1130: 4 Step Fan Regulator (Matt Black)": "??",
-            "A 1131: Medium Dimmer 450 Watts (Matt Black)": "??",
-            "A 1132: 5 Step Fan Regulator (Matt Black)": "??"
+                "A 1129: Mini Dimmer 450 Watts (Matt Black)": 113.75,
+                "A 1130: 4 Step Fan Regulator (Matt Black)": 165.75,
+                "A 1131: Medium Dimmer 450 Watts (Matt Black)": 133.25,
+                "A 1132: 5 Step Fan Regulator (Matt Black)": 178.75
         },
         "variantImages": {
             "A 1129: Mini Dimmer 450 Watts (Matt Black)": "product-images/aroma-black-a1129.webp",
@@ -4710,8 +4710,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Modular Support Modules (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 13.0,
+        "originalPrice": 20.0,
         "rating": 4.7,
         "reviews": 18,
         "badge": "Black Series",
@@ -4736,13 +4736,13 @@ const originalProducts = [
             "product-images/aroma-black-a1135.webp"
         ],
         "subVariantPrices": {
-            "A 1133: Blank Plate (Matt Black)": "??",
-            "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": "??",
-            "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": "??",
-            "A 1135: T. V. Antenna Socket (Matt Black)": "??",
-            "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": "??",
-            "A 1138A: USB Charger Socket (Matt Black)": "??",
-            "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": "??"
+                "A 1133: Blank Plate (Matt Black)": 13.0,
+                "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": 41.6,
+                "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": 44.2,
+                "A 1135: T. V. Antenna Socket (Matt Black)": 46.8,
+                "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": 53.3,
+                "A 1138A: USB Charger Socket (Matt Black)": 456.3,
+                "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": 80.6
         },
         "variantImages": {
             "A 1133: Blank Plate (Matt Black)": "product-images/aroma-black-a1133.webp",
@@ -4759,8 +4759,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Motor Starter & Tiny Trip MCB",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 123.5,
+        "originalPrice": 190.0,
         "rating": 4.9,
         "reviews": 29,
         "badge": "Black Series",
@@ -4785,9 +4785,9 @@ const originalProducts = [
             "product-images/aroma-black-a1149.webp"
         ],
         "subVariantPrices": {
-            "A 1147: Motor Starter (25A./32A., Matt Black)": "??",
-            "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": "??",
-            "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": "??"
+                "A 1147: Motor Starter (25A./32A., Matt Black)": 240.5,
+                "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": 123.5,
+                "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": 276.25
         },
         "variantImages": {
             "A 1147: Motor Starter (25A./32A., Matt Black)": "product-images/aroma-black-a1147.webp",
@@ -4800,7 +4800,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Master Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 35.75,
+        "originalPrice": 55.0,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Master modular switches with ISI certification (A1101 - A1105)",
         "images": [
@@ -4810,12 +4811,12 @@ const originalProducts = [
             "product-images/aroma-grey-a1105.webp"
         ],
         "subVariantPrices": {
-            "A 1101: 10A. Master 1 Way Switch (Grey)": "??",
-            "A 1101: 10A. Solo 1 Way Switch (Grey)": "??",
-            "A 1102: 10A. 2 Way Switch (Grey)": "??",
-            "A 1103: 10A. Bell Push (Grey)": "??",
-            "A 1104: 10A. 1 Way With Indicator (Grey)": "??",
-            "A 1105: 10A. Bell Push With Indicator (Grey)": "??"
+                "A 1101: 10A. Master 1 Way Switch (Grey)": 35.75,
+                "A 1101: 10A. Solo 1 Way Switch (Grey)": 35.75,
+                "A 1102: 10A. 2 Way Switch (Grey)": 46.8,
+                "A 1103: 10A. Bell Push (Grey)": 46.8,
+                "A 1104: 10A. 1 Way With Indicator (Grey)": 42.25,
+                "A 1105: 10A. Bell Push With Indicator (Grey)": 50.05
         },
         "variantImages": {
             "A 1101: 10A. Master 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-master.webp",
@@ -4831,7 +4832,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Master 20A Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 46.8,
+        "originalPrice": 72.0,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Heavy duty 20A Master switches (A1106 - A1108)",
         "images": [
@@ -4840,9 +4842,9 @@ const originalProducts = [
             "product-images/aroma-grey-a1108.webp"
         ],
         "subVariantPrices": {
-            "A 1106: 20A. 1 Way Switch (Grey)": "??",
-            "A 1107: 20A. 2 Way Switch (Grey)": "??",
-            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
+                "A 1106: 20A. 1 Way Switch (Grey)": 46.8,
+                "A 1107: 20A. 2 Way Switch (Grey)": 52.0,
+                "A 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
         },
         "variantImages": {
             "A 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1106.webp",
@@ -4855,7 +4857,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Decent Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 35.75,
+        "originalPrice": 55.0,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Decent smooth surface modular switches (B1101 - B1105)",
         "images": [
@@ -4865,12 +4868,12 @@ const originalProducts = [
             "product-images/aroma-grey-b1103.webp"
         ],
         "subVariantPrices": {
-            "B 1101: 10A. Decent 1 Way Switch (Grey)": "??",
-            "B 1101: 10A. Rock 1 Way Switch (Grey)": "??",
-            "B 1102: 10A. 2 Way Switch (Grey)": "??",
-            "B 1103: 10A. Bell Push (Grey)": "??",
-            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": "??",
-            "B 1105: 10A. Bell Push With Indicator (Grey)": "??"
+                "B 1101: 10A. Decent 1 Way Switch (Grey)": 35.75,
+                "B 1101: 10A. Rock 1 Way Switch (Grey)": 35.75,
+                "B 1102: 10A. 2 Way Switch (Grey)": 46.8,
+                "B 1103: 10A. Bell Push (Grey)": 46.8,
+                "B 1104: 10A. 1 Way Switch With Indicator (Grey)": 42.25,
+                "B 1105: 10A. Bell Push With Indicator (Grey)": 50.05
         },
         "variantImages": {
             "B 1101: 10A. Decent 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-decent.webp",
@@ -4886,7 +4889,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Decent 20A Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 46.8,
+        "originalPrice": 72.0,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Decent 20A heavy load switches with indicator (B1106 - B1108)",
         "images": [
@@ -4895,9 +4899,9 @@ const originalProducts = [
             "product-images/aroma-grey-b1108.webp"
         ],
         "subVariantPrices": {
-            "B 1106: 20A. 1 Way Switch (Grey)": "??",
-            "B 1107: 20A. 2 Way Switch (Grey)": "??",
-            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": "??"
+                "B 1106: 20A. 1 Way Switch (Grey)": 46.8,
+                "B 1107: 20A. 2 Way Switch (Grey)": 52.0,
+                "B 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
         },
         "variantImages": {
             "B 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-b1106.webp",
@@ -4910,7 +4914,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Chrome Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 45.5,
+        "originalPrice": 70.0,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Chrome line premium designer modular switches (C1101 - C1107)",
         "images": [
@@ -4920,11 +4925,11 @@ const originalProducts = [
             "product-images/aroma-grey-c1106.webp"
         ],
         "subVariantPrices": {
-            "C 1101: 10A. 1 Way Switch (Grey)": "??",
-            "C 1102: 10A. 2 Way Switch (Grey)": "??",
-            "C 1103: 10A. Bell Push (Grey)": "??",
-            "C 1106: 20A. 1 Way Switch (Grey)": "??",
-            "C 1107: 20A. 2 Way Switch (Grey)": "??"
+                "C 1101: 10A. 1 Way Switch (Grey)": 45.5,
+                "C 1102: 10A. 2 Way Switch (Grey)": 53.3,
+                "C 1103: 10A. Bell Push (Grey)": 53.3,
+                "C 1106: 20A. 1 Way Switch (Grey)": 59.8,
+                "C 1107: 20A. 2 Way Switch (Grey)": 66.3
         },
         "variantImages": {
             "C 1101: 10A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1101.webp",
@@ -4939,7 +4944,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Decent 10A Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 70.2,
+        "originalPrice": 108.0,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Large size 10A Decent modular switches (B1114 - B1118)",
         "images": [
@@ -4947,8 +4953,8 @@ const originalProducts = [
             "product-images/aroma-grey-b1118.webp"
         ],
         "subVariantPrices": {
-            "B 1114: 10A. 1 Way Switch 2M (Grey)": "??",
-            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": "??"
+                "B 1114: 10A. 1 Way Switch 2M (Grey)": 70.2,
+                "B 1118: 10A. Bell Push With Indicator 2M (Grey)": 78.0
         },
         "variantImages": {
             "B 1114: 10A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1114.webp",
@@ -4960,7 +4966,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Decent 20A / 32A Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 78.0,
+        "originalPrice": 120.0,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Heavy load 20A & 32A DP switches with indicator (B1119 - B1122)",
         "images": [
@@ -4970,10 +4977,10 @@ const originalProducts = [
             "product-images/aroma-grey-b1122.webp"
         ],
         "subVariantPrices": {
-            "B 1119: 20A. 1 Way Switch 2M (Grey)": "??",
-            "B 1120: 20A. 2 Way Switch 2M (Grey)": "??",
-            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": "??",
-            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": "??"
+                "B 1119: 20A. 1 Way Switch 2M (Grey)": 78.0,
+                "B 1120: 20A. 2 Way Switch 2M (Grey)": 91.0,
+                "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": 84.5,
+                "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": 139.75
         },
         "variantImages": {
             "B 1119: 20A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1119.webp",
@@ -4987,7 +4994,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Sparkle Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 78.0,
+        "originalPrice": 120.0,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Sparkle modular switches with indicator (A1118 - A1122)",
         "images": [
@@ -4997,11 +5005,11 @@ const originalProducts = [
             "product-images/aroma-grey-a1121.webp"
         ],
         "subVariantPrices": {
-            "A 1118: 10A. Bell Push With Indicator (Grey)": "??",
-            "A 1119: 20A. 1 Way Switch (Grey)": "??",
-            "A 1120: 20A. 2 Way Switch (Grey)": "??",
-            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": "??",
-            "A 1122: 32A. D. P. Switch With Indicator (Grey)": "??"
+                "A 1118: 10A. Bell Push With Indicator (Grey)": 78.0,
+                "A 1119: 20A. 1 Way Switch (Grey)": 78.0,
+                "A 1120: 20A. 2 Way Switch (Grey)": 91.0,
+                "A 1121: 20A. 1 Way Switch With Indicator (Grey)": 84.5,
+                "A 1122: 32A. D. P. Switch With Indicator (Grey)": 139.75
         },
         "variantImages": {
             "A 1118: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1118.webp",
@@ -5016,7 +5024,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - 6 Amp. Sockets (Modular)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 40.3,
+        "originalPrice": 62.0,
         "emoji": "🔌",
         "spec": "Grey Series 6A modular 2-pin F/R, 2-pin safety, 3-pin and multi shutter sockets (A1123 - A1125)",
         "images": [
@@ -5026,10 +5035,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1125.webp"
         ],
         "subVariantPrices": {
-            "A 1123: 6A. 2 Pin Socket F/R (Grey)": "??",
-            "A 1123A: 2 Pin Socket (Grey)": "??",
-            "A 1124A: 6A. 3 Pin Socket (Grey)": "??",
-            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": "??"
+                "A 1123: 6A. 2 Pin Socket F/R (Grey)": 40.3,
+                "A 1123A: 2 Pin Socket (Grey)": 40.3,
+                "A 1124A: 6A. 3 Pin Socket (Grey)": 40.95,
+                "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": 68.25
         },
         "variantImages": {
             "A 1123: 6A. 2 Pin Socket F/R (Grey)": "product-images/aroma-grey-a1123.webp",
@@ -5043,7 +5052,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Power & Multi Sockets (6A / 16A / 25A)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 88.4,
+        "originalPrice": 136.0,
         "emoji": "🔌",
         "spec": "Grey Series heavy duty 6A, 16A, 25A universal safety sockets & 13A international socket (A1126 - A1128)",
         "images": [
@@ -5053,10 +5063,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1128.webp"
         ],
         "subVariantPrices": {
-            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "??",
-            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": "??",
-            "A 1127A: 6&16 A. Universal Socket (Grey)": "??",
-            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": "??"
+                "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": 88.4,
+                "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": 104.0,
+                "A 1127A: 6&16 A. Universal Socket (Grey)": 97.5,
+                "A 1128: 13 A. International Socket With Safety Shutter (Grey)": 123.5
         },
         "variantImages": {
             "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1126.webp",
@@ -5070,7 +5080,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Dimmers & Fan Regulators",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 113.75,
+        "originalPrice": 175.0,
         "emoji": "⚡",
         "spec": "Grey Series 450W rotary dimmers & 4-step/5-step modular fan regulators (A1129 - A1132)",
         "images": [
@@ -5080,10 +5091,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1132.webp"
         ],
         "subVariantPrices": {
-            "A 1129: Mini Dimmer 450 Watts (Grey)": "??",
-            "A 1130: 4 Step Fan Regulator (Grey)": "??",
-            "A 1131: Medium Dimmer 450 Watts (Grey)": "??",
-            "A 1132: 5 Step Fan Regulator (Grey)": "??"
+                "A 1129: Mini Dimmer 450 Watts (Grey)": 113.75,
+                "A 1130: 4 Step Fan Regulator (Grey)": 165.75,
+                "A 1131: Medium Dimmer 450 Watts (Grey)": 133.25,
+                "A 1132: 5 Step Fan Regulator (Grey)": 178.75
         },
         "variantImages": {
             "A 1129: Mini Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1129.webp",
@@ -5097,7 +5108,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Modular Support Modules (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 13.0,
+        "originalPrice": 20.0,
         "emoji": "🔌",
         "spec": "Grey Series 1M Blank plate, neon indicators, TV socket, tel jack, USB charger & fuse (A1133 - A1139)",
         "images": [
@@ -5107,13 +5119,13 @@ const originalProducts = [
             "product-images/aroma-grey-a1135.webp"
         ],
         "subVariantPrices": {
-            "A 1133: Blank Plate (Grey)": "??",
-            "A 1134: 6 Amp. Neon Indicator (Grey)": "??",
-            "A 1134A: 6 Amp. Neon Indicator (Grey)": "??",
-            "A 1135: T. V. Antenna Socket (Grey)": "??",
-            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": "??",
-            "A 1138A: USB Charger Socket (Grey)": "??",
-            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": "??"
+                "A 1133: Blank Plate (Grey)": 13.0,
+                "A 1134: 6 Amp. Neon Indicator (Grey)": 41.6,
+                "A 1134A: 6 Amp. Neon Indicator (Grey)": 44.2,
+                "A 1135: T. V. Antenna Socket (Grey)": 46.8,
+                "A 1136: 2 Line Tel. Jack With Shutter (Grey)": 53.3,
+                "A 1138A: USB Charger Socket (Grey)": 456.3,
+                "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": 80.6
         },
         "variantImages": {
             "A 1133: Blank Plate (Grey)": "product-images/aroma-grey-a1133.webp",
@@ -5130,7 +5142,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Motor Starter & Tiny Trip MCB",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 123.5,
+        "originalPrice": 190.0,
         "emoji": "🛡️",
         "spec": "Grey Series Motor starter switch & SP/DP Tiny Trip modular MCBs (A1147 - A1149)",
         "images": [
@@ -5139,9 +5152,9 @@ const originalProducts = [
             "product-images/aroma-grey-a1149.webp"
         ],
         "subVariantPrices": {
-            "A 1147: Motor Starter (25A./32A.) (Grey)": "??",
-            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": "??",
-            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": "??"
+                "A 1147: Motor Starter (25A./32A.) (Grey)": 240.5,
+                "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": 123.5,
+                "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": 276.25
         },
         "variantImages": {
             "A 1147: Motor Starter (25A./32A.) (Grey)": "product-images/aroma-grey-a1147.webp",
@@ -5486,7 +5499,8 @@ const originalProducts = [
         "name": "Aroma Plus Modular Support Modules (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 16,
+        "price": 10.4,
+        "originalPrice": 16.0,
         "emoji": "🔌",
         "spec": "1M Blank plate, neon indicators, TV socket, tel jack & USB charger (A1133 - A1138A)",
         "images": [
@@ -5499,12 +5513,12 @@ const originalProducts = [
             "product-images/aroma-a1138a.webp"
         ],
         "subVariantPrices": {
-            "A1133: Blank Plate 1M": 16,
-            "A1134: 6 Amp. Neon Indicator 1M": 56,
-            "A1134A: 6 Amp. Neon Indicator 1M": 60,
-            "A1135: T. V. Antenna Socket 1M": 62,
-            "A1136: 2 Line Tel. Jack With Shutter 1M": 72,
-            "A1138A: USB Charger Socket": 520
+                "A1133: Blank Plate 1M": 10.4,
+                "A1134: 6 Amp. Neon Indicator 1M": 36.4,
+                "A1134A: 6 Amp. Neon Indicator 1M": 39.0,
+                "A1135: T. V. Antenna Socket 1M": 40.3,
+                "A1136: 2 Line Tel. Jack With Shutter 1M": 46.8,
+                "A1138A: USB Charger Socket": 338.0
         },
         "variantImages": {
             "A1133: Blank Plate 1M": "product-images/aroma-a1133.webp",
@@ -5548,7 +5562,8 @@ const originalProducts = [
         "name": "Aroma Plus Modular Lamp Holders (Angle & Batten)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 50,
+        "price": 32.5,
+        "originalPrice": 50.0,
         "emoji": "💡",
         "spec": "Modular baby angle and baby batten lamp holders with heavy brass threads (A1160 - A1161)",
         "images": [
@@ -5557,8 +5572,8 @@ const originalProducts = [
             "product-images/aroma-a1161.webp"
         ],
         "subVariantPrices": {
-            "A1160: Baby Angle Holder": 50,
-            "A1161: Baby Batten Holder": 50
+                "A1160: Baby Angle Holder": 32.5,
+                "A1161: Baby Batten Holder": 32.5
         },
         "variantImages": {
             "A1160: Baby Angle Holder": "product-images/aroma-a1160.webp",
@@ -5570,7 +5585,8 @@ const originalProducts = [
         "name": "Aroma Plus Designer LED Step & Foot Light (3M - 4M)",
         "category": "lightings",
         "brand": "Aroma plus",
-        "price": 340,
+        "price": 221.0,
+        "originalPrice": 340.0,
         "emoji": "💡",
         "spec": "3M & 4M Premium curved hood & louver grille architectural LED foot lights (A1157 - A1159)",
         "images": [
@@ -5580,9 +5596,9 @@ const originalProducts = [
             "product-images/aroma-a1159.webp"
         ],
         "subVariantPrices": {
-            "A1157: 4M. LED Foot Light (Curved Hood)": 350,
-            "A1158: 3M. LED Foot Light": 340,
-            "A1159: 4M. LED Foot Light (Louver Grille)": 352
+                "A1157: 4M. LED Foot Light (Curved Hood)": 227.5,
+                "A1158: 3M. LED Foot Light": 221.0,
+                "A1159: 4M. LED Foot Light (Louver Grille)": 228.8
         },
         "variantImages": {
             "A1157: 4M. LED Foot Light (Curved Hood)": "product-images/aroma-a1157.webp",
@@ -5595,7 +5611,8 @@ const originalProducts = [
         "name": "Aroma Plus DP Isolator & Modular LED Foot Light",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 150,
+        "price": 97.5,
+        "originalPrice": 150.0,
         "emoji": "💡",
         "spec": "40A Double pole isolator & 2M/3M flush modular LED foot lights (A1149A - A1153)",
         "images": [
@@ -5605,9 +5622,9 @@ const originalProducts = [
             "product-images/aroma-a1153.webp"
         ],
         "subVariantPrices": {
-            "A1149A: 40A. Double Pole Isolator": 310,
-            "A1152: 2M. LED Foot Light": 150,
-            "A1153: 3M. LED Foot Light": 204
+                "A1149A: 40A. Double Pole Isolator": 201.5,
+                "A1152: 2M. LED Foot Light": 97.5,
+                "A1153: 3M. LED Foot Light": 132.6
         },
         "variantImages": {
             "A1149A: 40A. Double Pole Isolator": "product-images/aroma-a1149a.webp",
@@ -5620,7 +5637,8 @@ const originalProducts = [
         "name": "Aroma Plus Modular Support Modules & Bells (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 105,
+        "price": 68.25,
+        "originalPrice": 105.0,
         "emoji": "🔔",
         "spec": "2M Kit kat fuse, combined SS socket, electronic buzzer, bulbul bell & night lamp (A1139 - A1144)",
         "images": [
@@ -5631,11 +5649,11 @@ const originalProducts = [
             "product-images/aroma-a1144.webp"
         ],
         "subVariantPrices": {
-            "A1139: 10A./16A. Kit Kat Fuse": 105,
-            "A1141: 6 Amp. Uni. S. S. Combined With Safety Shutter & Indicator": 160,
-            "A1142: Electronic Buzzer": 180,
-            "A1143: Bulbul Bell": 180,
-            "A1144: Night Lamp With High Glow LED": 170
+                "A1139: 10A./16A. Kit Kat Fuse": 68.25,
+                "A1141: 6 Amp. Uni. S. S. Combined With Safety Shutter & Indicator": 104.0,
+                "A1142: Electronic Buzzer": 117.0,
+                "A1143: Bulbul Bell": 117.0,
+                "A1144: Night Lamp With High Glow LED": 110.5
         },
         "variantImages": {
             "A1139: 10A./16A. Kit Kat Fuse": "product-images/aroma-a1139.webp",
@@ -5678,7 +5696,8 @@ const originalProducts = [
         "name": "Aroma Plus Communication Modules & Tiny Trip MCB",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 140,
+        "price": 91.0,
+        "originalPrice": 140.0,
         "emoji": "🛡️",
         "spec": "RJ45 modem jack, motor starter switch & SP/DP Tiny Trip modular MCBs (A1145 - A1149)",
         "images": [
@@ -5689,10 +5708,10 @@ const originalProducts = [
             "product-images/aroma-a1149.webp"
         ],
         "subVariantPrices": {
-            "A1145: Tiny RJ45 Modem Jack": 140,
-            "A1147: Motor Starter Switch (25A./32A.)": 350,
-            "A1148: Single Pole Tiny Trip MCB (6A - 32A)": 185,
-            "A1149: Double Pole Tiny Trip MCB (6A - 32A)": 410
+                "A1145: Tiny RJ45 Modem Jack": 91.0,
+                "A1147: Motor Starter Switch (25A./32A.)": 227.5,
+                "A1148: Single Pole Tiny Trip MCB (6A - 32A)": 120.25,
+                "A1149: Double Pole Tiny Trip MCB (6A - 32A)": 266.5
         },
         "variantImages": {
             "A1145: Tiny RJ45 Modem Jack": "product-images/aroma-a1145.webp",
@@ -5706,7 +5725,7 @@ const originalProducts = [
         "name": "Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 69,
         "emoji": "🔲",
         "spec": "Slim athletic design cover plates with base, white accents & multi-finish options (A-1051 to A-1060)",
         "images": [
@@ -5714,16 +5733,16 @@ const originalProducts = [
             "product-images/aroma-enzo-plates-grid.webp"
         ],
         "subVariantPrices": {
-            "A-1051: 1 Module (1M)": "??",
-            "A-1052: 2 Module (2M)": "??",
-            "A-1053: 3 Module (3M)": "??",
-            "A-1054: 4 Module (4M)": "??",
-            "A-1055: 6 Module (6M)": "??",
-            "A-1056: 8 Module Horizontal (8M Hz)": "??",
-            "A-1057: 8 Module Square (8M Sq)": "??",
-            "A-1058: 12 Module (12M)": "??",
-            "A-1059: 16 Module (16M)": "??",
-            "A-1060: 18 Module (18M)": "??"
+            "A-1051: 1 Module (1M)": 69,
+            "A-1052: 2 Module (2M)": 69,
+            "A-1053: 3 Module (3M)": 87.75,
+            "A-1054: 4 Module (4M)": 102.75,
+            "A-1055: 6 Module (6M)": 131.25,
+            "A-1056: 8 Module Horizontal (8M Hz)": 153.75,
+            "A-1057: 8 Module Square (8M Sq)": 153.75,
+            "A-1058: 12 Module (12M)": 202.5,
+            "A-1059: 16 Module (16M)": 258.75,
+            "A-1060: 18 Module (18M)": 266.25
         }
     },
     {
@@ -5731,7 +5750,7 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 69,
         "emoji": "🔲",
         "spec": "Ultra-flat modular cover plates with base. Available in Pure White, Metallic (Gold / Red), and Wooden Textures (Grey Wood, Dark Walnut, Light Oak) (A-1061 to A-1070)",
         "images": [
@@ -5744,16 +5763,16 @@ const originalProducts = [
             "product-images/aroma-flat-texture-light-oak.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - White / Metallic / Texture": "??",
-            "A-1062: 2 Module (2M) - White / Metallic / Texture": "??",
-            "A-1063: 3 Module (3M) - White / Metallic / Texture": "??",
-            "A-1064: 4 Module (4M) - White / Metallic / Texture": "??",
-            "A-1065: 6 Module (6M) - White / Metallic / Texture": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - White / Metallic / Texture": "??",
-            "A-1067: 8 Module Square (8M Sq) - White / Metallic / Texture": "??",
-            "A-1068: 12 Module (12M) - White / Metallic / Texture": "??",
-            "A-1069: 16 Module (16M) - White / Metallic / Texture": "??",
-            "A-1070: 18 Module (18M) - White / Metallic / Texture": "??"
+            "A-1061: 1 Module (1M) - White / Metallic / Texture": 69,
+            "A-1062: 2 Module (2M) - White / Metallic / Texture": 69,
+            "A-1063: 3 Module (3M) - White / Metallic / Texture": 87.75,
+            "A-1064: 4 Module (4M) - White / Metallic / Texture": 102.75,
+            "A-1065: 6 Module (6M) - White / Metallic / Texture": 131.25,
+            "A-1066: 8 Module Horizontal (8M Hz) - White / Metallic / Texture": 153.75,
+            "A-1067: 8 Module Square (8M Sq) - White / Metallic / Texture": 153.75,
+            "A-1068: 12 Module (12M) - White / Metallic / Texture": 202.5,
+            "A-1069: 16 Module (16M) - White / Metallic / Texture": 258.75,
+            "A-1070: 18 Module (18M) - White / Metallic / Texture": 266.25
         }
     },
     {
@@ -5761,23 +5780,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Pure White (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 69,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Pure Glossy White finish. Slim profile aesthetic (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-white.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - White Plate": "??",
-            "A-1062: 2 Module (2M) - White Plate": "??",
-            "A-1063: 3 Module (3M) - White Plate": "??",
-            "A-1064: 4 Module (4M) - White Plate": "??",
-            "A-1065: 6 Module (6M) - White Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - White Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - White Plate": "??",
-            "A-1068: 12 Module (12M) - White Plate": "??",
-            "A-1069: 16 Module (16M) - White Plate": "??",
-            "A-1070: 18 Module (18M) - White Plate": "??"
+            "A-1061: 1 Module (1M) - White Plate": 69,
+            "A-1062: 2 Module (2M) - White Plate": 69,
+            "A-1063: 3 Module (3M) - White Plate": 87.75,
+            "A-1064: 4 Module (4M) - White Plate": 102.75,
+            "A-1065: 6 Module (6M) - White Plate": 131.25,
+            "A-1066: 8 Module Horizontal (8M Hz) - White Plate": 153.75,
+            "A-1067: 8 Module Square (8M Sq) - White Plate": 153.75,
+            "A-1068: 12 Module (12M) - White Plate": 202.5,
+            "A-1069: 16 Module (16M) - White Plate": 258.75,
+            "A-1070: 18 Module (18M) - White Plate": 266.25
         }
     },
     {
@@ -5785,23 +5804,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Metallic Gold (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 95.25,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Royal Metallic Gold finish. Modern premium styling (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-metallic-gold.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - Metallic Gold Plate": "??",
-            "A-1062: 2 Module (2M) - Metallic Gold Plate": "??",
-            "A-1063: 3 Module (3M) - Metallic Gold Plate": "??",
-            "A-1064: 4 Module (4M) - Metallic Gold Plate": "??",
-            "A-1065: 6 Module (6M) - Metallic Gold Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - Metallic Gold Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - Metallic Gold Plate": "??",
-            "A-1068: 12 Module (12M) - Metallic Gold Plate": "??",
-            "A-1069: 16 Module (16M) - Metallic Gold Plate": "??",
-            "A-1070: 18 Module (18M) - Metallic Gold Plate": "??"
+            "A-1061: 1 Module (1M) - Metallic Gold Plate": 95.25,
+            "A-1062: 2 Module (2M) - Metallic Gold Plate": 95.25,
+            "A-1063: 3 Module (3M) - Metallic Gold Plate": 129,
+            "A-1064: 4 Module (4M) - Metallic Gold Plate": 147.75,
+            "A-1065: 6 Module (6M) - Metallic Gold Plate": 191.25,
+            "A-1066: 8 Module Horizontal (8M Hz) - Metallic Gold Plate": 236.25,
+            "A-1067: 8 Module Square (8M Sq) - Metallic Gold Plate": 236.25,
+            "A-1068: 12 Module (12M) - Metallic Gold Plate": 303.75,
+            "A-1069: 16 Module (16M) - Metallic Gold Plate": 356.25,
+            "A-1070: 18 Module (18M) - Metallic Gold Plate": 382.5
         }
     },
     {
@@ -5809,23 +5828,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Metallic Red (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 95.25,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Crimson Metallic Red finish. Distinctive luxury accent (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-metallic-red.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - Metallic Red Plate": "??",
-            "A-1062: 2 Module (2M) - Metallic Red Plate": "??",
-            "A-1063: 3 Module (3M) - Metallic Red Plate": "??",
-            "A-1064: 4 Module (4M) - Metallic Red Plate": "??",
-            "A-1065: 6 Module (6M) - Metallic Red Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - Metallic Red Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - Metallic Red Plate": "??",
-            "A-1068: 12 Module (12M) - Metallic Red Plate": "??",
-            "A-1069: 16 Module (16M) - Metallic Red Plate": "??",
-            "A-1070: 18 Module (18M) - Metallic Red Plate": "??"
+            "A-1061: 1 Module (1M) - Metallic Red Plate": 95.25,
+            "A-1062: 2 Module (2M) - Metallic Red Plate": 95.25,
+            "A-1063: 3 Module (3M) - Metallic Red Plate": 129,
+            "A-1064: 4 Module (4M) - Metallic Red Plate": 147.75,
+            "A-1065: 6 Module (6M) - Metallic Red Plate": 191.25,
+            "A-1066: 8 Module Horizontal (8M Hz) - Metallic Red Plate": 236.25,
+            "A-1067: 8 Module Square (8M Sq) - Metallic Red Plate": 236.25,
+            "A-1068: 12 Module (12M) - Metallic Red Plate": 303.75,
+            "A-1069: 16 Module (16M) - Metallic Red Plate": 356.25,
+            "A-1070: 18 Module (18M) - Metallic Red Plate": 382.5
         }
     },
     {
@@ -5833,23 +5852,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Textured Grey Wood (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Natural Textured Grey Slate Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-grey-wood.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - Grey Wood Plate": "??",
-            "A-1062: 2 Module (2M) - Grey Wood Plate": "??",
-            "A-1063: 3 Module (3M) - Grey Wood Plate": "??",
-            "A-1064: 4 Module (4M) - Grey Wood Plate": "??",
-            "A-1065: 6 Module (6M) - Grey Wood Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - Grey Wood Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - Grey Wood Plate": "??",
-            "A-1068: 12 Module (12M) - Grey Wood Plate": "??",
-            "A-1069: 16 Module (16M) - Grey Wood Plate": "??",
-            "A-1070: 18 Module (18M) - Grey Wood Plate": "??"
+            "A-1061: 1 Module (1M) - Grey Wood Plate": 136.5,
+            "A-1062: 2 Module (2M) - Grey Wood Plate": 136.5,
+            "A-1063: 3 Module (3M) - Grey Wood Plate": 174,
+            "A-1064: 4 Module (4M) - Grey Wood Plate": 204,
+            "A-1065: 6 Module (6M) - Grey Wood Plate": 258.75,
+            "A-1066: 8 Module Horizontal (8M Hz) - Grey Wood Plate": 306,
+            "A-1067: 8 Module Square (8M Sq) - Grey Wood Plate": 306,
+            "A-1068: 12 Module (12M) - Grey Wood Plate": 401.25,
+            "A-1069: 16 Module (16M) - Grey Wood Plate": 491.25,
+            "A-1070: 18 Module (18M) - Grey Wood Plate": 532.5
         }
     },
     {
@@ -5857,23 +5876,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Textured Dark Walnut (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Rich Textured Dark Walnut / Wenge Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-dark-walnut.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - Dark Walnut Plate": "??",
-            "A-1062: 2 Module (2M) - Dark Walnut Plate": "??",
-            "A-1063: 3 Module (3M) - Dark Walnut Plate": "??",
-            "A-1064: 4 Module (4M) - Dark Walnut Plate": "??",
-            "A-1065: 6 Module (6M) - Dark Walnut Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - Dark Walnut Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - Dark Walnut Plate": "??",
-            "A-1068: 12 Module (12M) - Dark Walnut Plate": "??",
-            "A-1069: 16 Module (16M) - Dark Walnut Plate": "??",
-            "A-1070: 18 Module (18M) - Dark Walnut Plate": "??"
+            "A-1061: 1 Module (1M) - Dark Walnut Plate": 136.5,
+            "A-1062: 2 Module (2M) - Dark Walnut Plate": 136.5,
+            "A-1063: 3 Module (3M) - Dark Walnut Plate": 174,
+            "A-1064: 4 Module (4M) - Dark Walnut Plate": 204,
+            "A-1065: 6 Module (6M) - Dark Walnut Plate": 258.75,
+            "A-1066: 8 Module Horizontal (8M Hz) - Dark Walnut Plate": 306,
+            "A-1067: 8 Module Square (8M Sq) - Dark Walnut Plate": 306,
+            "A-1068: 12 Module (12M) - Dark Walnut Plate": 401.25,
+            "A-1069: 16 Module (16M) - Dark Walnut Plate": 491.25,
+            "A-1070: 18 Module (18M) - Dark Walnut Plate": 532.5
         }
     },
     {
@@ -5881,23 +5900,23 @@ const originalProducts = [
         "name": "Aroma Plus Flat Modular Cover Plate - Textured Light Oak (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
-        "price": "??",
+        "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Warm Textured Light Oak / Natural Teak Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
             "product-images/aroma-flat-texture-light-oak.webp"
         ],
         "subVariantPrices": {
-            "A-1061: 1 Module (1M) - Light Oak Plate": "??",
-            "A-1062: 2 Module (2M) - Light Oak Plate": "??",
-            "A-1063: 3 Module (3M) - Light Oak Plate": "??",
-            "A-1064: 4 Module (4M) - Light Oak Plate": "??",
-            "A-1065: 6 Module (6M) - Light Oak Plate": "??",
-            "A-1066: 8 Module Horizontal (8M Hz) - Light Oak Plate": "??",
-            "A-1067: 8 Module Square (8M Sq) - Light Oak Plate": "??",
-            "A-1068: 12 Module (12M) - Light Oak Plate": "??",
-            "A-1069: 16 Module (16M) - Light Oak Plate": "??",
-            "A-1070: 18 Module (18M) - Light Oak Plate": "??"
+            "A-1061: 1 Module (1M) - Light Oak Plate": 136.5,
+            "A-1062: 2 Module (2M) - Light Oak Plate": 136.5,
+            "A-1063: 3 Module (3M) - Light Oak Plate": 174,
+            "A-1064: 4 Module (4M) - Light Oak Plate": 204,
+            "A-1065: 6 Module (6M) - Light Oak Plate": 258.75,
+            "A-1066: 8 Module Horizontal (8M Hz) - Light Oak Plate": 306,
+            "A-1067: 8 Module Square (8M Sq) - Light Oak Plate": 306,
+            "A-1068: 12 Module (12M) - Light Oak Plate": 401.25,
+            "A-1069: 16 Module (16M) - Light Oak Plate": 491.25,
+            "A-1070: 18 Module (18M) - Light Oak Plate": 532.5
         }
     },
     {

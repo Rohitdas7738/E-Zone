@@ -51,7 +51,7 @@
             <!-- Language Selector -->
             <div class="relative inline-block text-left">
                 <button onclick="toggleLangMenu()" class="bg-teal-800 hover:bg-teal-700 px-3 py-1 rounded flex items-center gap-1.5 transition cursor-pointer text-xs text-white">
-                    <i class="fas fa-globe"></i> <span id="current-lang-label">বাংলা / English</span>
+                    <i class="fas fa-globe"></i> <span id="current-lang-label">English</span>
                 </button>
                 <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
                     <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold text-xs">English</button>
@@ -236,34 +236,34 @@
                 </div>
 
                 <!-- ROX AI INTERACTIVE PRODUCT ASSISTANT CARD -->
-                <div class="bg-gradient-to-br from-cyan-950 via-teal-900 to-cyan-900 text-white rounded-3xl p-6 shadow-xl border-2 border-teal-600/50 space-y-4 relative overflow-hidden">
+                <div class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-2xl bg-amber-400 text-cyan-950 flex items-center justify-center text-lg font-black shadow-lg">
+                            <div class="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100/80 text-teal-700 flex items-center justify-center text-sm shadow-2xs">
                                 <i class="fas fa-robot"></i>
                             </div>
                             <div>
-                                <h3 class="text-base font-black text-amber-400 leading-tight">ROX AI Product Advisor</h3>
-                                <p class="text-[10px] text-teal-200">Smart Specifications, Safety & Compatibility</p>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-tight">ROX AI Product Advisor</h3>
+                                <p class="text-[10px] text-slate-500 font-medium">Smart Specifications, Safety & Compatibility</p>
                             </div>
                         </div>
-                        <button type="button" onclick="speakRoxProductSummary()" id="rox-voice-btn" class="bg-teal-800 hover:bg-teal-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-teal-600/60 flex items-center gap-1.5 transition cursor-pointer shadow">
-                            <i class="fas fa-volume-up text-amber-400"></i> <span id="rox-voice-btn-label">Listen (Voice)</span>
+                        <button type="button" onclick="speakRoxProductSummary()" id="rox-voice-btn" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs">
+                            <i class="fas fa-volume-up text-teal-600 text-[11px]"></i> <span id="rox-voice-btn-label">Listen (Voice)</span>
                         </button>
                     </div>
 
                     <!-- AI Product Explanation Box -->
-                    <div class="bg-black/30 rounded-2xl p-4 border border-white/10 text-xs sm:text-sm text-teal-50 leading-relaxed" id="rox-product-explanation">
-                        <div class="flex items-center gap-2 text-teal-300 font-bold">
-                            <i class="fas fa-spinner fa-spin"></i> Generating intelligent product guidance...
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 text-xs sm:text-[13px] text-slate-600 leading-relaxed shadow-2xs" id="rox-product-explanation">
+                        <div class="flex items-center gap-2 text-slate-500 font-medium">
+                            <i class="fas fa-spinner fa-spin text-teal-600"></i> Generating intelligent product guidance...
                         </div>
                     </div>
 
                     <!-- Quick Query Input for ROX AI -->
                     <div class="space-y-2">
                         <div class="flex gap-2">
-                            <input type="text" id="rox-inline-query" placeholder="Ask anything about this product (e.g. wattage, wire compatibility)..." class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-teal-200/60 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
-                            <button type="button" onclick="handleInlineRoxQuery()" class="bg-amber-500 hover:bg-amber-400 text-cyan-950 font-black text-xs px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0">
+                            <input type="text" id="rox-inline-query" placeholder="Ask anything about this product (e.g. wattage, wire compatibility)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition shadow-2xs">
+                            <button type="button" onclick="handleInlineRoxQuery()" class="bg-teal-700 hover:bg-teal-800 text-white font-medium text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0 shadow-2xs active:scale-95">
                                 Ask ROX
                             </button>
                         </div>
@@ -670,7 +670,7 @@
             promptList.forEach(pText => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1 rounded-lg text-teal-200 transition cursor-pointer';
+                btn.className = 'bg-white hover:bg-slate-100 hover:border-slate-300 border border-slate-200/90 px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-medium transition cursor-pointer shadow-2xs active:scale-95';
                 btn.innerText = pText;
                 btn.onclick = () => { askRoxQuickQuestion(pText.replace(/^[^\w]+/, '')); };
                 promptChipsEl.appendChild(btn);
@@ -713,7 +713,7 @@
             if (!query) return;
 
             const explanationEl = document.getElementById('rox-product-explanation');
-            explanationEl.innerHTML = `<div class="flex items-center gap-2 text-amber-300 font-bold"><i class="fas fa-spinner fa-spin"></i> ROX AI analyzing "${query}"...</div>`;
+            explanationEl.innerHTML = `<div class="flex items-center gap-2 text-slate-600 font-medium text-xs"><i class="fas fa-spinner fa-spin text-teal-600"></i> ROX AI analyzing "${query}"...</div>`;
 
             setTimeout(() => {
                 let answer = `Regarding <strong>${currentProduct.name}</strong>: ${query} — This ${currentProduct.brand} product operates under standard 220V-240V 50Hz electrical layout. For safety and performance, always follow authentic installation codes and ensure appropriate fuse/MCB load distribution.`;
@@ -794,16 +794,17 @@
         }
 
         function changeLanguage(langCode) {
-            currentLang = langCode || 'bn';
+            currentLang = langCode || 'en';
             window.currentLang = currentLang;
             try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
             
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.add('hidden');
             
-            let labelText = "Language";
+            let labelText = "English";
             if(currentLang === 'bn') labelText = "ভাষা (Bengali)";
             if(currentLang === 'hi') labelText = "भाषा (Hindi)";
+            if(currentLang === 'en') labelText = "English";
             const labelEl = document.getElementById('current-lang-label');
             if (labelEl) labelEl.innerText = labelText;
 
@@ -818,7 +819,7 @@
                 const saved = localStorage.getItem('ezone_language');
                 if (saved && ['bn', 'en', 'hi'].includes(saved)) currentLang = saved;
             } catch(e) {}
-            changeLanguage(currentLang || 'bn');
+            changeLanguage(currentLang || 'en');
             initProductPage();
         });
     </script>

@@ -126,7 +126,7 @@
     }
 
     function getTranslations() {
-        const lang = window.currentLang || (localStorage.getItem('ezone_language') || 'bn');
+        const lang = window.currentLang || (localStorage.getItem('ezone_language') || 'en');
         if (lang === 'bn') {
             return {
                 login: "লগইন",

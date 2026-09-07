@@ -42,7 +42,7 @@
                     version: 2,
                     scrollX: window.scrollX || 0,
                     scrollY: window.scrollY || 0,
-                    lang: (typeof currentLang !== 'undefined' ? currentLang : 'bn'),
+                    lang: (typeof currentLang !== 'undefined' ? currentLang : 'en'),
                     selectedCategory: (typeof selectedCategory !== 'undefined' ? selectedCategory : 'All'),
                     selectedBrand: (typeof selectedBrand !== 'undefined' ? selectedBrand : 'All'),
                     search: document.getElementById('search-input')?.value || '',

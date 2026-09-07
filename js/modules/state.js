@@ -11,7 +11,7 @@ try {
     sessionStorage.removeItem('ezone_admin_session');
 } catch(e) {}
 
-var currentLang = 'bn';
+var currentLang = 'en';
 var cart = [];
 
 var isPermanentlySaved = true;

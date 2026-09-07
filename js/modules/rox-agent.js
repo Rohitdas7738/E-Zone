@@ -136,8 +136,8 @@
         }
 
         function roxBuildSpeech(p, lang) {
-            lang = lang || roxLang || (typeof currentLang !== 'undefined' ? currentLang : 'bn');
-            const t = roxUiText[lang] || roxUiText['bn'];
+            lang = lang || roxLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
+            const t = roxUiText[lang] || roxUiText['en'];
             const name = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(p.name) : p.name;
             const catName = (typeof categoryLabels !== 'undefined' && categoryLabels[p.category] && categoryLabels[p.category][lang]) 
                 ? categoryLabels[p.category][lang] 
@@ -188,7 +188,7 @@
             if(typeof currentLang !== 'undefined' && ['bn','en','hi'].includes(currentLang)) {
                 roxLang = currentLang;
             } else if(!roxLang) {
-                roxLang = 'bn';
+                roxLang = 'en';
             }
             const modal = document.getElementById('rox-product-modal');
             if(modal) modal.classList.add('rox-open');

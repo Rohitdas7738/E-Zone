@@ -619,7 +619,7 @@
 function getLocalizedProductName(originalName) {
     if (!originalName) return '';
     const key = String(originalName).trim();
-    const lang = (typeof currentLang !== 'undefined' ? currentLang : (window.currentLang || 'bn'));
+    const lang = (typeof currentLang !== 'undefined' ? currentLang : (window.currentLang || 'en'));
     const bnDict = typeof translationsBn !== 'undefined' ? translationsBn : (window.translationsBn || {});
     const hiDict = typeof translationsHi !== 'undefined' ? translationsHi : (window.translationsHi || {});
 

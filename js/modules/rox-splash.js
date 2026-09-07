@@ -6,8 +6,8 @@
     const splash = document.getElementById('rox-splash');
     const status = document.getElementById('rox-start-status');
 
-    let currentChatLanguage = localStorage.getItem('ezone_roxx_lang') || (typeof currentLang !== 'undefined' ? currentLang : 'bn');
-    if (!['bn', 'en', 'hi'].includes(currentChatLanguage)) currentChatLanguage = 'bn';
+    let currentChatLanguage = localStorage.getItem('ezone_roxx_lang') || (typeof currentLang !== 'undefined' ? currentLang : 'en');
+    if (!['bn', 'en', 'hi'].includes(currentChatLanguage)) currentChatLanguage = 'en';
 
     const welcome = {
       bn: "নমস্কার! E-ZONE ELECTRIC-এ আপনাকে স্বাগতম। আমি Rox Ai — আপনার স্মার্ট ইলেকট্রিক সহকারী। যেকোনো পণ্য, তারের সাইজ বা ওয়েবসাইট সম্পর্কে আমাকে জিজ্ঞাসা করুন।",
@@ -49,7 +49,7 @@
     };
 
     function normalizeLang(){
-      return currentChatLanguage || (typeof currentLang !== 'undefined' ? currentLang : 'bn');
+      return currentChatLanguage || (typeof currentLang !== 'undefined' ? currentLang : 'en');
     }
 
     let startupSpeechPending = false;

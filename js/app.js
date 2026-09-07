@@ -9,16 +9,17 @@
         }
 
         function changeLanguage(langCode) {
-            currentLang = langCode || 'bn';
+            currentLang = langCode || 'en';
             window.currentLang = currentLang;
             try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
             
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.add('hidden');
             
-            let labelText = "Language";
+            let labelText = "English";
             if(currentLang === 'bn') labelText = "ভাষা (Bengali)";
             if(currentLang === 'hi') labelText = "भाषा (Hindi)";
+            if(currentLang === 'en') labelText = "English";
             const labelEl = document.getElementById('current-lang-label');
             if (labelEl) labelEl.innerText = labelText;
 
@@ -355,7 +356,7 @@
 
             if (typeof initFilters === 'function') initFilters();
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
-            changeLanguage(currentLang || 'bn');
+            changeLanguage(currentLang || 'en');
             if (typeof keepBagFixedOnPhysicalScreen === 'function') keepBagFixedOnPhysicalScreen();
 
             const totalCountEl = document.getElementById('total-count');

@@ -1802,7 +1802,7 @@ const bnWordMappings = [
 
 const langs = { bn: { voice: 'bn-IN' }, en: { voice: 'en-IN' }, hi: { voice: 'hi-IN' } };
 let idx = 0;
-let lang = (typeof currentLang !== "undefined" && ["bn", "en", "hi"].includes(currentLang)) ? currentLang : "bn";
+let lang = (typeof currentLang !== "undefined" && ["bn", "en", "hi"].includes(currentLang)) ? currentLang : "en";
 let playing = false;
 let timer = null;
 let speechToken = 0;
@@ -2038,7 +2038,7 @@ function openTour() {
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.cancel(); } catch(e) {}
   }
-  lang = (typeof currentLang !== "undefined" && ["bn", "en", "hi"].includes(currentLang)) ? currentLang : "bn";
+  lang = (typeof currentLang !== "undefined" && ["bn", "en", "hi"].includes(currentLang)) ? currentLang : "en";
   document.querySelectorAll('[data-tour-lang]').forEach(x => {
     x.classList.toggle('active', (x.getAttribute('data-tour-lang') || (x.dataset && x.dataset.tourLang)) === lang);
   });
