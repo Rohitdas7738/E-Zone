@@ -20,57 +20,46 @@
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col justify-between">
 
     <!-- TOP NAVIGATION BAR -->
-    <nav class="bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 flex flex-col md:flex-row justify-between items-center gap-3 shadow-xl sticky top-0 z-40">
-        <div class="flex items-center justify-between w-full md:w-auto">
-            <div class="flex items-center gap-3 select-none">
+    <nav class="bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 flex justify-between items-center gap-3 shadow-xl sticky top-0 z-40">
+        <!-- LEFT SIDE: Back button & Desktop Brand/Logo -->
+        <div class="flex items-center gap-3 select-none">
+            <!-- Back Button on the Left -->
+            <a href="index.html" class="w-9 h-9 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 hover:text-amber-400 text-gray-200 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0 shadow-sm" title="Back to Store" aria-label="Back">
+                <i class="fas fa-arrow-left text-sm"></i>
+            </a>
+
+            <!-- Brand Logo & Name (Hidden on mobile/smartphones, visible on desktop md+) -->
+            <div class="hidden md:flex items-center gap-3 select-none">
                 <a href="index.html" class="real-logo-e block hover:scale-105 transition-transform duration-200" aria-label="E-ZONE Home">
                     <img src="images/logo.webp" alt="E-ZONE Electric Logo" class="h-9 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.35)]" onerror="this.src='images/logo.png'">
                 </a>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-black tracking-widest leading-none text-white font-sans">
+                    <h1 class="text-xl sm:text-2xl font-black tracking-widest leading-none text-white font-sans whitespace-nowrap">
                         E-Z<span class="text-amber-500 text-xl mx-0.5">•</span>NE
                     </h1>
-                    <p class="text-[9px] tracking-wider text-teal-400 uppercase font-semibold">Electric Zone Shop</p>
+                    <p class="text-[9px] tracking-wider text-teal-400 uppercase font-semibold whitespace-nowrap">Electric Zone Shop</p>
                 </div>
-            </div>
-            <div class="flex md:hidden items-center gap-3">
-                <a href="index.html" class="text-xs font-bold text-teal-400 bg-teal-950/80 border border-teal-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fas fa-arrow-left"></i> <span>Catalog</span>
-                </a>
             </div>
         </div>
 
-        <div class="flex items-center gap-3 sm:gap-4 text-xs font-bold uppercase tracking-wider text-gray-300">
-            <a href="index.html" class="hover:text-amber-400 flex items-center gap-1.5 transition">
-                <i class="fas fa-arrow-left text-sm"></i> <span>Back to Store</span>
-            </a>
-            <a href="index.html#categories-section" class="hover:text-amber-400 flex items-center gap-1.5 transition hidden sm:flex">
+        <!-- RIGHT SIDE: Categories (desktop), Sign In & Bag -->
+        <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold uppercase tracking-wider text-gray-300">
+            <!-- Categories Link (visible on sm+) -->
+            <a href="index.html#categories-section" class="hover:text-amber-400 items-center gap-1.5 transition hidden sm:inline-flex px-2 py-1.5 shrink-0">
                 <i class="fas fa-boxes text-sm"></i> <span>Categories</span>
             </a>
-            
-            <!-- Language Selector -->
-            <div class="relative inline-block text-left">
-                <button onclick="toggleLangMenu()" class="bg-teal-800 hover:bg-teal-700 px-3 py-1 rounded flex items-center gap-1.5 transition cursor-pointer text-xs text-white">
-                    <i class="fas fa-globe"></i> <span id="current-lang-label">English</span>
-                </button>
-                <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
-                    <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold text-xs">English</button>
-                    <button onclick="changeLanguage('bn')" class="w-full text-left px-4 py-2 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold text-xs">Bengali (বাঙালী)</button>
-                    <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold text-xs">Hindi (हिंदी)</button>
-                </div>
-            </div>
 
-            <!-- Login Trigger -->
-            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex items-center gap-1.5 text-gray-300 transition cursor-pointer bg-teal-950/80 border border-teal-700 px-3 py-1.5 rounded-lg" title="Account / Login" aria-label="Login">
-                <i class="fas fa-user-circle text-base text-teal-400" id="nav-login-icon"></i>
-                <span id="nav-login-text" data-key="nav-login">Login</span>
+            <!-- Login / Sign In Button (Centered text, no letter overflow) -->
+            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer bg-teal-950/90 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]" title="Account / Sign In" aria-label="Sign In">
+                <i class="fas fa-user-circle text-sm text-teal-400 shrink-0" id="nav-login-icon"></i>
+                <span id="nav-login-text" class="whitespace-nowrap inline-block leading-none text-center" data-key="nav-login">Sign In</span>
             </button>
 
             <!-- Cart Trigger -->
-            <button type="button" onclick="openCartWhatsApp()" class="hover:text-amber-400 flex items-center gap-1.5 text-gray-300 transition cursor-pointer relative bg-teal-900/60 border border-teal-700 px-3 py-1.5 rounded-lg">
-                <i class="fas fa-shopping-bag text-base"></i>
-                <span>Bag</span>
-                <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full ml-1">0</span>
+            <button type="button" onclick="openCartWhatsApp()" class="hover:text-amber-400 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer relative bg-teal-900/70 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]">
+                <i class="fas fa-shopping-bag text-sm text-amber-400 shrink-0"></i>
+                <span class="whitespace-nowrap inline-block leading-none">Bag</span>
+                <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full ml-1 leading-none">0</span>
             </button>
         </div>
     </nav>
@@ -93,11 +82,6 @@
             <!-- LEFT COLUMN: IMAGE DISPLAY & ZOOM -->
             <div class="lg:col-span-6 space-y-4">
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 relative overflow-hidden group">
-                    <!-- Brand Badge Overlay -->
-                    <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-slate-200/80 shadow-sm rounded-xl px-3 py-1.5 flex items-center justify-center min-h-[36px] max-w-[130px]" id="product-brand-badge">
-                        <!-- Official Brand Logo Injected Here -->
-                    </div>
-
                     <!-- Category Pill & Share Button Overlay -->
                     <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
                         <button type="button" id="detail-share-btn-top" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-md border border-slate-200 text-slate-700 hover:text-teal-700 flex items-center justify-center transition active:scale-95 cursor-pointer" title="Share this Product" aria-label="Share this Product">
@@ -237,7 +221,7 @@
 
                 <!-- ROX AI INTERACTIVE PRODUCT ASSISTANT CARD -->
                 <div class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100/80 text-teal-700 flex items-center justify-center text-sm shadow-2xs">
                                 <i class="fas fa-robot"></i>
@@ -247,9 +231,35 @@
                                 <p class="text-[10px] text-slate-500 font-medium">Smart Specifications, Safety & Compatibility</p>
                             </div>
                         </div>
-                        <button type="button" onclick="speakRoxProductSummary()" id="rox-voice-btn" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs">
-                            <i class="fas fa-volume-up text-teal-600 text-[11px]"></i> <span id="rox-voice-btn-label">Listen (Voice)</span>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <!-- Language Selector inside ROX AI -->
+                            <div class="relative inline-block text-left" id="lang-dropdown-container">
+                                <button type="button" onclick="toggleLangMenu(event)" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs" aria-label="Select Language">
+                                    <i class="fas fa-globe text-teal-600 text-xs"></i> 
+                                    <span id="current-lang-label">English</span>
+                                    <i class="fas fa-chevron-down text-[9px] opacity-70 ml-0.5"></i>
+                                </button>
+                                <div id="lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden text-xs">
+                                    <button type="button" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                                        <span>English</span>
+                                        <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                                    </button>
+                                    <button type="button" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                                        <span>Bengali</span>
+                                        <span class="text-[11px] text-teal-700">বাঙালী</span>
+                                    </button>
+                                    <button type="button" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                                        <span>Hindi</span>
+                                        <span class="text-[11px] text-teal-700">हिंदी</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Voice Button -->
+                            <button type="button" onclick="speakRoxProductSummary()" id="rox-voice-btn" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs">
+                                <i class="fas fa-volume-up text-teal-600 text-[11px]"></i> <span id="rox-voice-btn-label">Listen (Voice)</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- AI Product Explanation Box -->
@@ -407,14 +417,6 @@
             document.getElementById('product-short-spec').innerText = currentProduct.spec || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
             document.getElementById('product-id-tag').innerText = `ID: ${currentProduct.id}`;
             document.getElementById('product-category-badge').innerText = currentProduct.category;
-
-            // Brand Badge using Vector Logo
-            const brandBadgeEl = document.getElementById('product-brand-badge');
-            if (typeof getBrandTypographyHtml === 'function') {
-                brandBadgeEl.innerHTML = getBrandTypographyHtml(currentProduct.brand);
-            } else {
-                brandBadgeEl.innerText = currentProduct.brand;
-            }
 
             // Image Setup
             const embeddedImage = getEmbeddedProductImage(currentProduct);
@@ -788,7 +790,8 @@
             img.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${currentProduct ? (currentProduct.emoji || '💡') : '💡'}</text></svg>`;
         }
 
-        function toggleLangMenu() {
+        function toggleLangMenu(e) {
+            if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.toggle('hidden');
         }
@@ -801,9 +804,9 @@
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.add('hidden');
             
-            let labelText = "English";
-            if(currentLang === 'bn') labelText = "ভাষা (Bengali)";
-            if(currentLang === 'hi') labelText = "भाषा (Hindi)";
+            let labelText = "Language";
+            if(currentLang === 'bn') labelText = "ভাষা";
+            if(currentLang === 'hi') labelText = "भाषा";
             if(currentLang === 'en') labelText = "English";
             const labelEl = document.getElementById('current-lang-label');
             if (labelEl) labelEl.innerText = labelText;
@@ -813,6 +816,16 @@
                 setupRoxProductAssistant();
             }
         }
+
+        document.addEventListener('click', function(e) {
+            const langMenu = document.getElementById('lang-menu');
+            const langWrapper = document.getElementById('lang-dropdown-container');
+            if (langMenu && !langMenu.classList.contains('hidden')) {
+                if (!langWrapper || !langWrapper.contains(e.target)) {
+                    langMenu.classList.add('hidden');
+                }
+            }
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             try {
