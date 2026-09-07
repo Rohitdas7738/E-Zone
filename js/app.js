@@ -3,7 +3,8 @@
 // ================================================================
 
         
-        function toggleLangMenu() {
+        function toggleLangMenu(e) {
+            if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.toggle('hidden');
         }
@@ -16,10 +17,10 @@
             const menu = document.getElementById('lang-menu');
             if (menu) menu.classList.add('hidden');
             
-            let labelText = "English";
-            if(currentLang === 'bn') labelText = "ভাষা (Bengali)";
-            if(currentLang === 'hi') labelText = "भाषा (Hindi)";
-            if(currentLang === 'en') labelText = "English";
+            let labelText = "Language";
+            if(currentLang === 'bn') labelText = "ভাষা";
+            if(currentLang === 'hi') labelText = "भाषा";
+            if(currentLang === 'en') labelText = "Language";
             const labelEl = document.getElementById('current-lang-label');
             if (labelEl) labelEl.innerText = labelText;
 
@@ -371,6 +372,16 @@
                     }
                 });
             }
+
+            document.addEventListener('click', function(e) {
+                const langMenu = document.getElementById('lang-menu');
+                const langWrapper = document.getElementById('lang-dropdown-container');
+                if (langMenu && !langMenu.classList.contains('hidden')) {
+                    if (!langWrapper || !langWrapper.contains(e.target)) {
+                        langMenu.classList.add('hidden');
+                    }
+                }
+            });
         }
 
         if (document.readyState === 'loading') {
