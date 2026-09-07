@@ -4,7 +4,15 @@
 window.EZONE_CONFIG = {
     GROQ_API_KEY: "", // Add your Groq API Key here or set via localStorage
     GROQ_MODEL: "openai/gpt-oss-120b",
-    GROQ_FALLBACK_MODEL: "openai/gpt-oss-20b",
+    FIREBASE_CONFIG: {
+        apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",
+        authDomain: "e-zone-3a762.firebaseapp.com",
+        projectId: "e-zone-3a762",
+        storageBucket: "e-zone-3a762.firebasestorage.app",
+        messagingSenderId: "230385239674",
+        appId: "1:230385239674:web:01dfe7d7e90e3b68c6ddc3",
+        measurementId: "G-4EDWW3SFGJ"
+    },
     STORE_INFO: {
         name: "E-ZONE ELECTRIC",
         tagline: "Electric Zone Shop - Complete Electrical Solutions",

@@ -7,6 +7,53 @@
     const USER_STORAGE_KEY = 'ezone_auth_user';
     let currentAuthTab = 'signin'; // 'signin' or 'signup'
 
+    const FIREBASE_DEFAULT_CONFIG = {
+        apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",
+        authDomain: "e-zone-3a762.firebaseapp.com",
+        projectId: "e-zone-3a762",
+        storageBucket: "e-zone-3a762.firebasestorage.app",
+        messagingSenderId: "230385239674",
+        appId: "1:230385239674:web:01dfe7d7e90e3b68c6ddc3",
+        measurementId: "G-4EDWW3SFGJ"
+    };
+
+    let firebaseAuth = null;
+    function initFirebase() {
+        if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+            try {
+                const config = (window.EZONE_CONFIG && window.EZONE_CONFIG.FIREBASE_CONFIG) || FIREBASE_DEFAULT_CONFIG;
+                if (!firebase.apps || !firebase.apps.length) {
+                    firebase.initializeApp(config);
+                    if (firebase.analytics) {
+                        try { firebase.analytics(); } catch(e) {}
+                    }
+                }
+                firebaseAuth = firebase.auth();
+                firebaseAuth.onAuthStateChanged(function (fbUser) {
+                    if (fbUser) {
+                        const existing = getStoredUser() || {};
+                        const userObj = {
+                            uid: fbUser.uid,
+                            name: fbUser.displayName || existing.name || (fbUser.email ? fbUser.email.split('@')[0].replace(/[._]/g, ' ') : 'Member'),
+                            email: fbUser.email || existing.email || '',
+                            phone: fbUser.phoneNumber || existing.phone || '',
+                            avatar: fbUser.photoURL || existing.avatar || '',
+                            provider: fbUser.providerData && fbUser.providerData[0] ? fbUser.providerData[0].providerId : 'firebase',
+                            emailVerified: fbUser.emailVerified,
+                            loggedInAt: new Date().toISOString()
+                        };
+                        saveUser(userObj);
+                    } else {
+                        saveUser(null);
+                    }
+                    updateNavLoginUI();
+                });
+            } catch (e) {
+                console.warn("Firebase Auth Init Warning:", e);
+            }
+        }
+    }
+
     function getStoredUser() {
         try {
             const data = localStorage.getItem(USER_STORAGE_KEY);
@@ -386,45 +433,92 @@
         }
     };
 
-    window.handleForgotPassword = function () {
+    window.handleForgotPassword = async function () {
         const emailInput = document.getElementById('auth-email-input');
-        const email = emailInput ? emailInput.value.trim() : '';
+        let email = emailInput ? emailInput.value.trim() : '';
         const t = getTranslations();
-        if (email) {
-            alert(`${t.passResetMsg}\n(${email})`);
-        } else {
-            const entered = prompt("Please enter your registered email address to receive password reset link:");
-            if (entered && entered.includes('@')) {
-                alert(`${t.passResetMsg}\n(${entered})`);
+
+        if (!email) {
+            email = prompt("Please enter your registered email address to receive password reset link:");
+        }
+
+        if (!email || !email.includes('@')) {
+            if (email !== null) alert("Please enter a valid email address.");
+            return;
+        }
+
+        try {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                await firebase.auth().sendPasswordResetEmail(email.trim());
+                alert(`✅ ${t.passResetMsg}\n(${email.trim()})`);
+            } else {
+                alert(`✅ ${t.passResetMsg}\n(${email.trim()})`);
             }
+        } catch (error) {
+            console.error("Firebase Password Reset Error:", error);
+            alert(`❌ ${error.message || 'Failed to send password reset email'}`);
         }
     };
 
-    // Google Sign-In Handler
-    window.handleGoogleSignIn = function () {
+    // Live Firebase Google Sign-In Handler
+    window.handleGoogleSignIn = async function () {
         const t = getTranslations();
-        
-        // Show simulated Google Account picker or fast-connect
-        const existingEmail = (document.getElementById('auth-email-input') && document.getElementById('auth-email-input').value.trim()) || '';
-        
-        // Google User Profile Simulation
-        const googleUser = {
-            name: existingEmail ? existingEmail.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Rohit Das',
-            email: existingEmail || 'rohitdas7738@gmail.com',
-            phone: '9330507738',
-            avatar: 'https://lh3.googleusercontent.com/a/default-user=s96-c',
-            provider: 'google',
-            loggedInAt: new Date().toISOString()
-        };
 
-        saveUser(googleUser);
-        updateNavLoginUI();
-        closeAuthModal();
+        try {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                const auth = firebase.auth();
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('profile');
+                provider.addScope('email');
 
-        if (typeof showToast === 'function') {
-            showToast(`${t.googleSuccess}, ${googleUser.name}!`);
-        } else {
-            alert(`✅ ${t.googleSuccess}, ${googleUser.name}!`);
+                const result = await auth.signInWithPopup(provider);
+                const fbUser = result.user;
+
+                const googleUser = {
+                    uid: fbUser.uid,
+                    name: fbUser.displayName || 'Google Customer',
+                    email: fbUser.email || '',
+                    phone: fbUser.phoneNumber || '',
+                    avatar: fbUser.photoURL || '',
+                    provider: 'google',
+                    emailVerified: fbUser.emailVerified,
+                    loggedInAt: new Date().toISOString()
+                };
+
+                saveUser(googleUser);
+                updateNavLoginUI();
+                closeAuthModal();
+
+                if (typeof showToast === 'function') {
+                    showToast(`✅ ${t.googleSuccess}, ${googleUser.name}!`);
+                } else {
+                    alert(`✅ ${t.googleSuccess}, ${googleUser.name}!`);
+                }
+            } else {
+                // Fallback simulation if Firebase CDN is unavailable
+                const existingEmail = (document.getElementById('auth-email-input') && document.getElementById('auth-email-input').value.trim()) || '';
+                const googleUser = {
+                    name: existingEmail ? existingEmail.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Rohit Das',
+                    email: existingEmail || 'customer@gmail.com',
+                    avatar: 'https://lh3.googleusercontent.com/a/default-user=s96-c',
+                    provider: 'google',
+                    loggedInAt: new Date().toISOString()
+                };
+                saveUser(googleUser);
+                updateNavLoginUI();
+                closeAuthModal();
+                alert(`✅ ${t.googleSuccess}, ${googleUser.name}!`);
+            }
+        } catch (error) {
+            console.error("Firebase Google Sign-In Error:", error);
+            if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+                return; // User intentionally closed popup
+            }
+            let msg = error.message || "Google Authentication failed";
+            if (error.code === 'auth/unauthorized-domain') {
+                msg = "Domain not authorized in Firebase Console. Please add localhost to Authorized Domains in Firebase Console > Authentication > Settings.";
+            }
+            alert(`❌ ${msg}`);
         }
     };
 
@@ -446,43 +540,135 @@
         if (modal) modal.classList.add('hidden');
     };
 
-    window.handleAuthSubmit = function (e) {
+    // Live Firebase Email/Password Sign-In & Sign-Up Handler
+    window.handleAuthSubmit = async function (e) {
         if (e) e.preventDefault();
+        const isSignIn = currentAuthTab === 'signin';
         const nameInput = document.getElementById('auth-name-input');
         const emailInput = document.getElementById('auth-email-input');
         const phoneInput = document.getElementById('auth-phone-input');
+        const passInput = document.getElementById('auth-password-input');
+        const submitBtn = document.getElementById('auth-submit-btn');
 
         const email = emailInput ? emailInput.value.trim() : '';
+        const password = passInput ? passInput.value : '';
         let name = nameInput ? nameInput.value.trim() : '';
         const phone = phoneInput ? phoneInput.value.trim() : '';
 
-        if (!name && email) {
-            name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        if (!email || !password) return;
+
+        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Processing...</span>`;
         }
 
-        if (!email) return;
-
-        const user = {
-            name: name || 'Valued Customer',
-            email: email,
-            phone: phone,
-            provider: 'email',
-            loggedInAt: new Date().toISOString()
-        };
-
-        saveUser(user);
-        updateNavLoginUI();
-        closeAuthModal();
-
         const t = getTranslations();
-        if (typeof showToast === 'function') {
-            showToast(`${t.loginSuccess}, ${user.name}!`);
-        } else {
-            alert(`✅ ${t.loginSuccess}, ${user.name}!`);
+
+        try {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                const auth = firebase.auth();
+
+                if (isSignIn) {
+                    // Firebase Sign In
+                    const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                    const fbUser = userCredential.user;
+                    const userName = fbUser.displayName || (email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
+                    const userData = {
+                        uid: fbUser.uid,
+                        name: userName,
+                        email: fbUser.email,
+                        phone: fbUser.phoneNumber || phone || '',
+                        avatar: fbUser.photoURL || '',
+                        provider: 'email',
+                        emailVerified: fbUser.emailVerified,
+                        loggedInAt: new Date().toISOString()
+                    };
+                    saveUser(userData);
+                    updateNavLoginUI();
+                    closeAuthModal();
+                    if (typeof showToast === 'function') {
+                        showToast(`✅ ${t.loginSuccess}, ${userData.name}!`);
+                    } else {
+                        alert(`✅ ${t.loginSuccess}, ${userData.name}!`);
+                    }
+                } else {
+                    // Firebase Sign Up
+                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                    const fbUser = userCredential.user;
+                    if (!name) {
+                        name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    }
+                    try {
+                        await fbUser.updateProfile({ displayName: name });
+                    } catch(err) {}
+
+                    const userData = {
+                        uid: fbUser.uid,
+                        name: name,
+                        email: fbUser.email,
+                        phone: phone,
+                        avatar: fbUser.photoURL || '',
+                        provider: 'email',
+                        emailVerified: fbUser.emailVerified,
+                        loggedInAt: new Date().toISOString()
+                    };
+                    saveUser(userData);
+                    updateNavLoginUI();
+                    closeAuthModal();
+                    if (typeof showToast === 'function') {
+                        showToast(`✅ ${t.loginSuccess}, ${userData.name}!`);
+                    } else {
+                        alert(`✅ ${t.loginSuccess}, ${userData.name}!`);
+                    }
+                }
+            } else {
+                // Fallback simulation
+                if (!name && email) {
+                    name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                }
+                const user = {
+                    name: name || 'Valued Customer',
+                    email: email,
+                    phone: phone,
+                    provider: 'email',
+                    loggedInAt: new Date().toISOString()
+                };
+                saveUser(user);
+                updateNavLoginUI();
+                closeAuthModal();
+                alert(`✅ ${t.loginSuccess}, ${user.name}!`);
+            }
+        } catch (error) {
+            console.error("Firebase Auth Error:", error);
+            let errorMsg = error.message;
+            if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                errorMsg = "Invalid email or password. Please verify your credentials.";
+            } else if (error.code === 'auth/email-already-in-use') {
+                errorMsg = "This email is already registered. Please sign in instead.";
+            } else if (error.code === 'auth/weak-password') {
+                errorMsg = "Password must be at least 6 characters long.";
+            } else if (error.code === 'auth/invalid-email') {
+                errorMsg = "Please enter a valid email address.";
+            }
+            alert(`❌ ${errorMsg}`);
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
         }
     };
 
-    window.handleLogout = function () {
+    // Live Firebase Sign-Out
+    window.handleLogout = async function () {
+        try {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                await firebase.auth().signOut();
+            }
+        } catch (e) {
+            console.warn("Sign out warning:", e);
+        }
         saveUser(null);
         updateNavLoginUI();
         closeAuthModal();
@@ -497,10 +683,15 @@
     window.getEZoneUser = getStoredUser;
     window.updateNavLoginUI = updateNavLoginUI;
 
-    // Initialize on DOMContentLoaded
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateNavLoginUI);
-    } else {
+    // Initialize Firebase & UI on DOMContentLoaded
+    function onInit() {
+        initFirebase();
         updateNavLoginUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onInit);
+    } else {
+        onInit();
     }
 })();
