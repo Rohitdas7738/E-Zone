@@ -294,21 +294,31 @@ nav {
 }
 
 /* ================= MODALS RESPONSIVENESS ================= */
+#ezone-auth-modal,
 #cart-summary-modal,
+#wishlist-modal,
+#share-product-modal,
 #rox-product-modal,
 #subitem-modal,
+#image-popup-modal,
+#fullscreen-image-modal,
 #admin-pin-modal,
 #admin-pricing-modal,
 #admin-product-editor-modal,
 #add-product-modal {
+  z-index: 10000000 !important;
   padding: 12px !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
+#ezone-auth-modal > div,
 #cart-summary-modal > div,
+#wishlist-modal > div,
+#share-product-modal > div,
 .rox-dialog,
 #subitem-modal > div,
+#image-popup-modal > div,
 #admin-pin-modal > div,
 #admin-product-editor-modal > div,
 #add-product-modal > div {

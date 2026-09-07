@@ -640,11 +640,21 @@
   transform: scale(0.95);
 }
 
-/* Splash and state preservation rules */
-#rox-splash:not(.rox-splash-hide) ~ #roxx-ai-widget {
+/* Splash, Modal and state preservation rules */
+#rox-splash:not(.rox-splash-hide) ~ #roxx-ai-widget,
+#ezone-auth-modal:not(.hidden) ~ #roxx-ai-widget,
+body:has(#ezone-auth-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#cart-summary-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#wishlist-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#share-product-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#fullscreen-image-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#image-popup-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#subitem-modal:not(.hidden)) #roxx-ai-widget,
+body:has(#rox-product-modal.rox-open) #roxx-ai-widget {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+  transform: scale(0.8) !important;
 }
 
 /* Mobile Responsive */

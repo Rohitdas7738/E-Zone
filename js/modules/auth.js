@@ -229,7 +229,7 @@
 
         modal = document.createElement('div');
         modal.id = 'ezone-auth-modal';
-        modal.className = 'fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4 transition-all duration-300';
+        modal.className = 'fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[10000000] hidden flex items-center justify-center p-4 transition-all duration-300';
         modal.onclick = function (e) {
             if (e.target === modal) closeAuthModal();
         };
@@ -533,11 +533,19 @@
                 : document.getElementById('auth-email-input');
             if (targetInput) setTimeout(() => targetInput.focus(), 100);
         }
+        const roxWidget = document.getElementById('roxx-ai-widget');
+        if (roxWidget) roxWidget.style.display = 'none';
+        const tourBtn = document.getElementById('ezone-tour-launcher');
+        if (tourBtn) tourBtn.style.display = 'none';
     };
 
     window.closeAuthModal = function () {
         const modal = document.getElementById('ezone-auth-modal');
         if (modal) modal.classList.add('hidden');
+        const roxWidget = document.getElementById('roxx-ai-widget');
+        if (roxWidget) roxWidget.style.display = '';
+        const tourBtn = document.getElementById('ezone-tour-launcher');
+        if (tourBtn) tourBtn.style.display = '';
     };
 
     // Live Firebase Email/Password Sign-In & Sign-Up Handler
