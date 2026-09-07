@@ -9545,21 +9545,19 @@ const originalProducts = [
     },
     {
         "id": "ac-t1",
-        "name": "Tibcon Fan Capacitor 2.25 MFD",
+        "name": "Tibcon Fan Capacitor",
         "category": "accesories",
         "brand": "Pritam",
-        "price": 30,
+        "price": 25,
         "emoji": "🔋",
-        "spec": "Genuine Tibcon stable velocity long life run cell"
-    },
-    {
-        "id": "ac-t2",
-        "name": "Tibcon Fan Capacitor 2.50 MFD",
-        "category": "accesories",
-        "brand": "Pritam",
-        "price": 30,
-        "emoji": "🔋",
-        "spec": "High speed drop correction capacitive motor part"
+        "spec": "Genuine Tibcon stable velocity long life fan motor run capacitor",
+        "subVariantPrices": {
+            "1.80 MFD": 25,
+            "2.00 MFD": 25,
+            "2.25 MFD": 30,
+            "2.50 MFD": 30,
+            "4.00 MFD": 50
+        }
     },
     {
         "id": "ac-br",

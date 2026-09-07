@@ -66,34 +66,47 @@
     </div>
 
     <!-- Navigation Header -->
-    <nav class="bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3 lg:gap-4 shadow-xl box-border">
-        <div class="flex items-center gap-3 select-none shrink-0">
-            <a href="#" class="real-logo-e block hover:scale-105 transition-transform duration-200" aria-label="E-ZONE Electric Home">
-                <img src="images/logo.webp" alt="E-ZONE Electric Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.35)]" onerror="this.src='images/logo.png'">
-            </a>
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-black tracking-widest leading-none text-white font-sans whitespace-nowrap">
-                    E-Z<span class="text-amber-500 text-2xl mx-0.5">•</span>NE
-                </h1>
-                <div class="flex items-center gap-2 mt-1">
-                    <div class="h-[1px] bg-gray-500 flex-1 w-6"></div>
-                    <span class="text-[9px] font-bold tracking-[0.25em] text-gray-300 uppercase whitespace-nowrap">ELECTRIC ZONE</span>
-                    <div class="h-[1px] bg-gray-500 flex-1 w-6"></div>
+    <nav class="bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 sm:py-3.5 flex flex-col md:flex-row justify-between items-center gap-2.5 sm:gap-3 lg:gap-4 shadow-xl box-border sticky top-0 z-40">
+        <!-- TOP ROW ON MOBILE / LEFT SECTION ON DESKTOP -->
+        <div class="flex items-center justify-between w-full md:w-auto">
+            <div class="flex items-center gap-2.5 sm:gap-3 select-none shrink-0">
+                <a href="index.html" class="real-logo-e block hover:scale-105 transition-transform duration-200" aria-label="E-ZONE Electric Home">
+                    <img src="images/logo.webp" alt="E-ZONE Electric Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.35)]" onerror="this.src='images/logo.png'">
+                </a>
+                <div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-widest leading-none text-white font-sans whitespace-nowrap">
+                        E-Z<span class="text-amber-500 text-xl sm:text-2xl mx-0.5">•</span>NE
+                    </h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="h-[1px] bg-gray-500 flex-1 w-4 sm:w-6"></div>
+                        <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.25em] text-gray-300 uppercase whitespace-nowrap">ELECTRIC ZONE</span>
+                        <div class="h-[1px] bg-gray-500 flex-1 w-4 sm:w-6"></div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Mobile Top Quick Actions (Account / Login & Language) -->
+            <div class="flex md:hidden items-center gap-2">
+                <button type="button" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer" title="Account / Login" aria-label="Account">
+                    <i class="fas fa-user-circle text-sm text-teal-400"></i>
+                    <span id="mobile-nav-login-text" data-key="nav-login">Login</span>
+                </button>
             </div>
         </div>
 
+        <!-- FULL-WIDTH SEARCH BAR (EXPANDED TO 100% WIDTH ON SMARTPHONES) -->
         <div class="w-full md:flex-1 md:max-w-md lg:max-w-xl mx-0 md:mx-4">
-            <div class="flex">
-                <input type="text" id="search-input" placeholder="Search decorative lights, fans, finolex wire, tester..." class="w-full px-4 py-2 border border-teal-700 rounded-l-md focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white text-gray-800 text-sm">
-                <button id="search-mic-btn" type="button" title="Search by voice" aria-label="Search by voice"><i class="fas fa-microphone"></i></button>
-                <button onclick="triggerSearch()" class="bg-teal-700 text-white px-5 rounded-r-md hover:bg-teal-800 transition cursor-pointer shrink-0"><i class="fas fa-search"></i></button>
+            <div class="flex w-full shadow-sm rounded-xl overflow-hidden border border-teal-700 bg-white">
+                <input type="text" id="search-input" placeholder="Search decorative lights, fans, wires, MCBs..." class="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:ring-1 focus:ring-teal-600 bg-white text-gray-900 text-xs sm:text-sm placeholder-gray-400 font-medium">
+                <button id="search-mic-btn" type="button" title="Search by voice" aria-label="Search by voice" class="bg-white border-l border-gray-200 text-teal-800 px-3 hover:bg-teal-50 transition cursor-pointer flex items-center justify-center shrink-0"><i class="fas fa-microphone text-sm"></i></button>
+                <button onclick="triggerSearch()" class="bg-gradient-to-r from-teal-700 to-teal-800 text-white px-4 sm:px-5 hover:from-teal-800 hover:to-teal-900 transition cursor-pointer shrink-0 flex items-center justify-center font-bold text-xs sm:text-sm"><i class="fas fa-search"></i></button>
             </div>
             <div id="search-voice-status" class="search-voice-status" aria-live="polite"></div>
         </div>
 
-        <div class="flex items-center gap-3 sm:gap-5 lg:gap-7 text-xs font-bold uppercase tracking-wider text-gray-300 shrink-0">
-            <a href="#" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
+        <!-- DESKTOP TOP NAVIGATION LINKS (HIDDEN ON MOBILE, VISIBLE ON MD+ SCREENS) -->
+        <div class="hidden md:flex items-center gap-4 lg:gap-7 text-xs font-bold uppercase tracking-wider text-gray-300 shrink-0">
+            <a href="index.html" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
             <a href="#categories-section" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
             <a href="#services-section" class="hover:text-amber-400 flex flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
             <button type="button" id="nav-wishlist-btn" onclick="openWishlistModal()" class="hover:text-rose-400 text-gray-300 flex flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
@@ -116,6 +129,36 @@
             </button>
         </div>
     </nav>
+
+    <!-- MOBILE SMARTPHONE BOTTOM NAVIGATION DOCK (FIXED AT BOTTOM FOR CONVENIENT THUMB ACCESS) -->
+    <div id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+        <a href="index.html" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-amber-400 transition-colors">
+            <i class="fas fa-home text-lg mb-0.5"></i>
+            <span data-key="nav-home">Home</span>
+        </a>
+        <a href="#categories-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+            <i class="fas fa-boxes text-lg mb-0.5"></i>
+            <span data-key="nav-products">Products</span>
+        </a>
+        <a href="#services-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+            <i class="fas fa-tools text-lg mb-0.5"></i>
+            <span data-key="nav-services">Services</span>
+        </a>
+        <button type="button" onclick="openWishlistModal()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer">
+            <div class="relative">
+                <i class="fas fa-heart text-lg mb-0.5 text-rose-500"></i>
+                <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
+            </div>
+            <span data-key="nav-wishlist">Wishlist</span>
+        </button>
+        <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer">
+            <div class="relative">
+                <i class="fas fa-shopping-bag text-lg mb-0.5 text-amber-400"></i>
+                <span id="mobile-bottom-cart-count" class="absolute -top-1.5 -right-2 bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
+            </div>
+            <span data-key="nav-cart">Cart</span>
+        </button>
+    </div>
 
     <!-- Top Bar / Address & Language Bar -->
     <div class="bg-cyan-950 text-white text-xs py-2 px-4 sm:px-6 md:px-8 lg:px-12 flex flex-wrap justify-between items-center gap-2 border-b border-teal-800 box-border w-full">

@@ -241,10 +241,9 @@
         function updateCartCount() {
             let totalItems = 0;
             cart.forEach(item => totalItems += item.qty);
-            const floatingCount = document.getElementById('cart-count');
-            if (floatingCount) floatingCount.innerText = totalItems;
-            const navCount = document.getElementById('nav-cart-count');
-            if (navCount) navCount.innerText = totalItems;
+            document.querySelectorAll('#cart-count, #nav-cart-count, #mobile-bottom-cart-count, #mobile-nav-cart-count').forEach(el => {
+                el.innerText = totalItems;
+            });
         }
 
         function animateToBagMacGenie(btnEl) {

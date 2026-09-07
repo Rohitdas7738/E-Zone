@@ -817,5 +817,27 @@
             initProductPage();
         });
     </script>
+    <!-- MOBILE SMARTPHONE BOTTOM NAVIGATION DOCK -->
+    <div id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+        <a href="index.html" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+            <i class="fas fa-home text-lg mb-0.5"></i>
+            <span>Home</span>
+        </a>
+        <a href="index.html#categories-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+            <i class="fas fa-boxes text-lg mb-0.5"></i>
+            <span>Products</span>
+        </a>
+        <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+            <i class="fas fa-tools text-lg mb-0.5"></i>
+            <span>Services</span>
+        </a>
+        <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer">
+            <div class="relative">
+                <i class="fas fa-shopping-bag text-lg mb-0.5 text-amber-400"></i>
+                <span id="mobile-bottom-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
+            </div>
+            <span>Cart</span>
+        </button>
+    </div>
 </body>
 </html>

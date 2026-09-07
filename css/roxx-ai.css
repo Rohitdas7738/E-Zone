@@ -121,7 +121,15 @@
   transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Expanded Mode: Pill fades/scales away, Chatbox unfolds seamlessly */
+/* Expanded Mode: Pill fades/scales away, Chatbox unfolds seamlessly in the middle */
+#roxx-ai-widget.roxx-expanded-mode {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
 #roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn {
   opacity: 0;
   visibility: hidden;
@@ -137,9 +145,10 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: scale(1) translateY(0) translateX(0);
-  transform-origin: bottom left;
-  width: min(440px, calc(100vw - 24px));
+  transform: scale(1) translateY(0);
+  transform-origin: center bottom;
+  width: min(440px, calc(100vw - 20px));
+  max-width: calc(100vw - 20px);
   height: min(600px, calc(100vh - 90px));
   position: relative;
   transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
@@ -639,10 +648,21 @@
 }
 
 /* Mobile Responsive */
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   #roxx-ai-widget {
     left: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #roxx-ai-widget.roxx-expanded-mode {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - 20px) !important;
+    max-width: 440px !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   .roxx-pill-btn {
@@ -657,8 +677,10 @@
   }
 
   #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {
-    width: calc(100vw - 24px);
-    height: min(540px, calc(100vh - 85px));
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    height: min(560px, calc(100vh - 145px)) !important;
     border-radius: 20px;
   }
 }
@@ -684,6 +706,13 @@
   border-bottom: 1px solid #e2e8f0;
   flex-shrink: 0;
   white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.roxx-chat-lang-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .roxx-lang-chips-group {

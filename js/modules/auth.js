@@ -133,15 +133,17 @@
         const loginIcon = document.getElementById('nav-login-icon');
         const navLoginBtn = document.getElementById('nav-login-btn');
 
-        if (!loginBtnText) return;
+        const mobileLoginBtnText = document.getElementById('mobile-nav-login-text');
 
         if (user && user.name) {
             const firstName = user.name.trim().split(' ')[0];
-            loginBtnText.innerText = firstName.length > 9 ? firstName.substring(0, 8) + '..' : firstName;
+            const shortName = firstName.length > 9 ? firstName.substring(0, 8) + '..' : firstName;
+            if (loginBtnText) loginBtnText.innerText = shortName;
+            if (mobileLoginBtnText) mobileLoginBtnText.innerText = shortName;
+
             if (loginIcon) {
                 if (user.avatar) {
                     loginIcon.className = "hidden";
-                    // If avatar exists, show image
                     let avatarImg = document.getElementById('nav-login-avatar');
                     if (!avatarImg && navLoginBtn) {
                         avatarImg = document.createElement('img');
@@ -161,7 +163,8 @@
                 navLoginBtn.title = `${user.name} (${user.email || user.phone || 'Member'}) - Click for Account`;
             }
         } else {
-            loginBtnText.innerText = t.login;
+            if (loginBtnText) loginBtnText.innerText = t.login;
+            if (mobileLoginBtnText) mobileLoginBtnText.innerText = t.login;
             const avatarImg = document.getElementById('nav-login-avatar');
             if (avatarImg) avatarImg.style.display = 'none';
             if (loginIcon) {

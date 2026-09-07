@@ -287,7 +287,8 @@ nav {
 
 
 
-#roxx-ai-launcher {
+#roxx-ai-launcher,
+#roxx-ai-widget.roxx-pill-mode {
   bottom: calc(18px + var(--safe-bottom)) !important;
   left: 18px !important;
 }
@@ -456,9 +457,10 @@ footer {
 
 
 
-  #roxx-ai-launcher {
-    left: 10px !important;
-    bottom: calc(12px + var(--safe-bottom)) !important;
+  #roxx-ai-launcher,
+  #roxx-ai-widget.roxx-pill-mode {
+    left: 12px !important;
+    bottom: calc(72px + var(--safe-bottom)) !important;
     padding: 8px 14px !important;
     font-size: 11px !important;
   }
@@ -472,6 +474,12 @@ footer {
 
 /* Medium smartphones (481px to 767px, ~6.5" to 7" screens and landscape phones) */
 @media (min-width: 481px) and (max-width: 767px) {
+  #roxx-ai-launcher,
+  #roxx-ai-widget.roxx-pill-mode {
+    left: 14px !important;
+    bottom: calc(72px + var(--safe-bottom)) !important;
+  }
+
   #products-grid-container {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 11px !important;

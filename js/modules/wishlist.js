@@ -29,11 +29,10 @@
 
     function updateWishlistCount() {
         const count = wishlist.length;
-        const navBadge = document.getElementById('nav-wishlist-count');
-        if (navBadge) {
+        document.querySelectorAll('#nav-wishlist-count, #mobile-bottom-wishlist-count').forEach(navBadge => {
             navBadge.textContent = count;
             navBadge.style.display = count > 0 ? 'flex' : 'none';
-        }
+        });
         const countText = document.getElementById('wishlist-items-count-text');
         if (countText) {
             countText.textContent = `${count} ${count === 1 ? 'item' : 'items'} saved`;
