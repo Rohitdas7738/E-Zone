@@ -19,8 +19,8 @@
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- TOP NAVIGATION BAR -->
-    <nav class="bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 flex justify-between items-center gap-3 shadow-xl sticky top-0 z-40">
+    <!-- TOP NAVIGATION BAR (Fixed/Sticky on Smartphones, Tablets, and PCs) -->
+    <nav id="main-navbar" class="main-navigation-bar bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 flex justify-between items-center gap-3 shadow-xl sticky top-0 z-50">
         <!-- LEFT SIDE: Back button & Desktop Brand/Logo -->
         <div class="flex items-center gap-3 select-none">
             <!-- Back Button on the Left -->
@@ -82,13 +82,11 @@
             <!-- LEFT COLUMN: IMAGE DISPLAY & ZOOM -->
             <div class="lg:col-span-6 space-y-4">
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 relative overflow-hidden group">
-                    <!-- Category Pill & Share Button Overlay -->
+                    <!-- Top Right Corner: Brand Mention -->
                     <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
-                        <button type="button" id="detail-share-btn-top" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-md border border-slate-200 text-slate-700 hover:text-teal-700 flex items-center justify-center transition active:scale-95 cursor-pointer" title="Share this Product" aria-label="Share this Product">
-                            <i class="fas fa-share-alt text-xs"></i>
-                        </button>
-                        <div class="bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm" id="product-category-badge">
-                            Category
+                        <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-amber-300 border border-teal-500/40 text-[11px] sm:text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 select-none" id="product-brand-badge" title="Brand">
+                            <i class="fas fa-tag text-[10px] text-amber-400"></i>
+                            <span id="detail-brand-name">Brand</span>
                         </div>
                     </div>
 
@@ -96,6 +94,13 @@
                     <div class="w-full aspect-square max-h-[420px] rounded-2xl bg-slate-50 flex items-center justify-center overflow-hidden relative cursor-zoom-in" id="main-image-container" onclick="openFullscreenImage()">
                         <img id="product-main-image" src="" alt="Product Image" class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" onerror="handleProductImageFallback(this)">
                         
+                        <!-- Bottom Left Corner: Share Button -->
+                        <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share" title="Share this Product" aria-label="Share this Product">
+                            <i class="fas fa-share-alt text-teal-600 group-hover/share:text-white text-xs"></i>
+                            <span class="font-bold">Share</span>
+                        </button>
+
+                        <!-- Bottom Right Corner: Tap to Enlarge -->
                         <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur text-white text-[11px] font-bold px-3 py-1 rounded-full shadow pointer-events-none flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition">
                             <i class="fas fa-search-plus"></i> <span>Tap to Enlarge</span>
                         </div>
@@ -827,11 +832,26 @@
             }
         });
 
+        function initFixedNavbarScroll() {
+            const nav = document.getElementById('main-navbar') || document.querySelector('nav.main-navigation-bar');
+            if (!nav) return;
+            const onScroll = () => {
+                if (window.scrollY > 15) {
+                    nav.classList.add('nav-scrolled');
+                } else {
+                    nav.classList.remove('nav-scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 const saved = localStorage.getItem('ezone_language');
                 if (saved && ['bn', 'en', 'hi'].includes(saved)) currentLang = saved;
             } catch(e) {}
+            initFixedNavbarScroll();
             changeLanguage(currentLang || 'en');
             initProductPage();
         });

@@ -5,7 +5,7 @@
             -ms-overflow-style: none !important; /* IE and Edge */
             width: 100% !important;
             max-width: 100% !important;
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
             margin: 0 !important;
             padding: 0 !important;
         }
@@ -24,11 +24,22 @@
             -ms-overflow-style: none !important;
         }
 
-        nav,
+        nav:not([aria-label="Breadcrumb"]),
+        .main-navigation-bar,
         .bg-cyan-950,
         footer {
             width: 100% !important;
             max-width: 100% !important;
+        }
+
+        nav:not([aria-label="Breadcrumb"]),
+        .main-navigation-bar {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1000 !important;
         }
 
         .active-filter {

@@ -41,7 +41,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-width: 320px;
 }
 
@@ -79,10 +79,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px !important;
 }
 
-/* ================= HEADER & TOP BAR ================= */
-nav {
-  box-shadow: 0 10px 35px rgba(2, 47, 46, 0.15) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+/* ================= FIXED NAVIGATION HEADER ================= */
+nav.main-navigation-bar,
+nav:not([aria-label="Breadcrumb"]) {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1000 !important;
+  background: rgba(0, 0, 0, 0.96) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(20, 184, 166, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+  transition: padding 0.25s ease, background 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* Scrolled elevation state for smartphones, tablets, and PCs */
+nav.main-navigation-bar.nav-scrolled,
+nav:not([aria-label="Breadcrumb"]).nav-scrolled {
+  background: rgba(0, 0, 0, 0.98) !important;
+  border-bottom-color: rgba(20, 184, 166, 0.45) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(245, 158, 11, 0.3) !important;
+}
+
+@media (max-width: 767px) {
+  nav.main-navigation-bar.nav-scrolled,
+  nav:not([aria-label="Breadcrumb"]).nav-scrolled {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    gap: 0.35rem !important;
+  }
 }
 
 #search-input {

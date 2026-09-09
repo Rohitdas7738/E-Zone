@@ -347,6 +347,20 @@
             }
         }
 
+        function initFixedNavbarScroll() {
+            const nav = document.getElementById('main-navbar') || document.querySelector('nav.main-navigation-bar');
+            if (!nav) return;
+            const onScroll = () => {
+                if (window.scrollY > 15) {
+                    nav.classList.add('nav-scrolled');
+                } else {
+                    nav.classList.remove('nav-scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+
         function initApp() {
             try {
                 const saved = localStorage.getItem('ezone_language');
@@ -355,6 +369,7 @@
                 }
             } catch(e) {}
 
+            initFixedNavbarScroll();
             if (typeof initFilters === 'function') initFilters();
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
             changeLanguage(currentLang || 'en');
