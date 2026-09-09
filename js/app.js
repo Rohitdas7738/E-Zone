@@ -184,11 +184,19 @@
                 const card = document.createElement('div');
                 card.className = `product-card bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow transition flex flex-col justify-between ${deleteModeActive ? 'border-red-500 ring-2 ring-red-300 bg-red-50/10' : 'border-gray-200'}`;
 
+                const currentQty = p.qty || 1;
+                const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
+                const totalCost = isUnknownPrice ? '??' : (p.price * currentQty);
+                const discountInfo = (typeof getDiscountInfo === 'function') ? getDiscountInfo(p) : { discountPercent: 0, mrp: p.price };
+                const discountPercent = discountInfo ? (discountInfo.discountPercent || 0) : 0;
+                const originalEstimatePrice = isUnknownPrice ? '??' : Math.round((discountInfo.mrp || p.price) * 100) / 100;
+
                 let imgHtml = "";
                 let displayName = getLocalizedProductName(p.name);
 
-                const embeddedImage = getEmbeddedProductImage(p);
-                const configuredImageName = typeof PRODUCT_IMAGES[p.id] === 'string' ? PRODUCT_IMAGES[p.id].trim() : '';
+                const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(p) : '');
+                const imgMap = (typeof PRODUCT_IMAGES !== 'undefined') ? PRODUCT_IMAGES : (window.PRODUCT_IMAGES || {});
+                const configuredImageName = (typeof imgMap[p.id] === 'string') ? imgMap[p.id].trim() : '';
                 const productImage = p.customImage || embeddedImage;
                 const imageBase = configuredImageName && !/^(data:|https?:|blob:|\.\.\/|\/)/i.test(configuredImageName)
                     ? configuredImageName.replace(/\.(jpe?g|png|webp|avif)$/i, '') : '';
@@ -217,16 +225,9 @@
                     </div>`;
                 }
 
-                const currentQty = p.qty || 1;
-                const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
-                const totalCost = isUnknownPrice ? '??' : (p.price * currentQty);
                 const waPriceText = isUnknownPrice ? 'Unit Price: ??\n' : `Unit Price: ₹${p.price}/-\nEstimated Total: ₹${totalCost}/-\n`;
                 const waText = encodeURIComponent(`Hi E-ZONE Electric, I want to check availability and place an order:\nID: ${p.id}\nItem: ${displayName}\nBrand: ${p.brand}\n${waPriceText}Quantity: ${p.qty || 1} Pcs\n\nUPI ID: 9330507738@ybl (ROHIT DAS)`);
                 const waLink = `https://wa.me/919330507738?text=${waText}`;
-
-                const discountInfo = getDiscountInfo(p);
-                const discountPercent = discountInfo.discountPercent;
-                const originalEstimatePrice = isUnknownPrice ? '??' : Math.round(discountInfo.mrp * 100) / 100;
 
                 let deleteBadgeOrButton = "";
                 if(deleteModeActive) {
