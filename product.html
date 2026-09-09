@@ -24,13 +24,13 @@
         <!-- LEFT SIDE: Back button & Desktop Brand/Logo -->
         <div class="flex items-center gap-3 select-none">
             <!-- Back Button on the Left -->
-            <a href="index.html" class="w-9 h-9 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 hover:text-amber-400 text-gray-200 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0 shadow-sm" title="Back to Store" aria-label="Back">
+            <button type="button" onclick="goBackToStore()" class="w-9 h-9 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 hover:text-amber-400 text-gray-200 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0 shadow-sm" title="Back to Selected Product" aria-label="Back">
                 <i class="fas fa-arrow-left text-sm"></i>
-            </a>
+            </button>
 
             <!-- Brand Logo & Name (Hidden on mobile/smartphones, visible on desktop md+) -->
             <div class="hidden md:flex items-center gap-3 select-none">
-                <a href="index.html" class="real-logo-e block hover:scale-105 transition-transform duration-200" aria-label="E-ZONE Home">
+                <a href="javascript:void(0)" onclick="goBackToStore()" class="real-logo-e block hover:scale-105 transition-transform duration-200" aria-label="E-ZONE Home">
                     <img src="images/logo.webp" alt="E-ZONE Electric Logo" class="h-9 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.35)]" onerror="this.src='images/logo.png'">
                 </a>
                 <div>
@@ -45,9 +45,9 @@
         <!-- RIGHT SIDE: Categories (desktop), Sign In & Bag -->
         <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold uppercase tracking-wider text-gray-300">
             <!-- Categories Link (visible on sm+) -->
-            <a href="index.html#categories-section" class="hover:text-amber-400 items-center gap-1.5 transition hidden sm:inline-flex px-2 py-1.5 shrink-0">
+            <button type="button" onclick="goBackToStore(true)" class="hover:text-amber-400 items-center gap-1.5 transition hidden sm:inline-flex px-2 py-1.5 shrink-0 cursor-pointer">
                 <i class="fas fa-boxes text-sm"></i> <span>Categories</span>
-            </a>
+            </button>
 
             <!-- Login / Sign In Button (Centered text, no letter overflow) -->
             <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer bg-teal-950/90 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]" title="Account / Sign In" aria-label="Sign In">
@@ -69,9 +69,9 @@
         
         <!-- Breadcrumb Navigation -->
         <nav class="flex items-center text-xs font-semibold text-slate-500 mb-6 gap-2 flex-wrap" aria-label="Breadcrumb">
-            <a href="index.html" class="hover:text-teal-700 flex items-center gap-1"><i class="fas fa-home"></i> Home</a>
+            <a href="javascript:void(0)" onclick="goBackToStore()" class="hover:text-teal-700 flex items-center gap-1 cursor-pointer"><i class="fas fa-home"></i> Home</a>
             <span class="text-slate-300">/</span>
-            <a href="index.html#categories-section" id="bc-category" class="hover:text-teal-700 capitalize">Category</a>
+            <a href="javascript:void(0)" onclick="goBackToStore(true)" id="bc-category" class="hover:text-teal-700 capitalize cursor-pointer">Category</a>
             <span class="text-slate-300">/</span>
             <span id="bc-product-name" class="text-slate-900 font-bold truncate max-w-xs sm:max-w-md">Product Details</span>
         </nav>
@@ -834,6 +834,23 @@
             }
         });
 
+        function goBackToStore(categoryOnly = false) {
+            const pId = currentProduct ? currentProduct.id : getQueryProductId();
+            const cat = currentProduct ? currentProduct.category : '';
+            try {
+                sessionStorage.setItem('ezone_return_product_id', pId);
+                sessionStorage.setItem('ezone_return_from_product', 'true');
+                if (cat) sessionStorage.setItem('ezone_return_category', cat);
+            } catch(e) {}
+
+            if (window.history.length > 1 && document.referrer && (document.referrer.includes('index.html') || document.referrer.endsWith('/'))) {
+                window.history.back();
+            } else {
+                const targetHash = categoryOnly ? '#categories-section' : `#product-card-${encodeURIComponent(pId)}`;
+                window.location.href = `index.html${targetHash}`;
+            }
+        }
+
         function initFixedNavbarScroll() {
             const nav = document.getElementById('main-navbar') || document.querySelector('nav.main-navigation-bar');
             if (!nav) return;
@@ -860,14 +877,14 @@
     </script>
     <!-- MOBILE SMARTPHONE BOTTOM NAVIGATION DOCK -->
     <div id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
-        <a href="index.html" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+        <button type="button" onclick="goBackToStore()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
             <i class="fas fa-home text-lg mb-0.5"></i>
             <span>Home</span>
-        </a>
-        <a href="index.html#categories-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+        </button>
+        <button type="button" onclick="goBackToStore(true)" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
             <i class="fas fa-boxes text-lg mb-0.5"></i>
             <span>Products</span>
-        </a>
+        </button>
         <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
             <i class="fas fa-tools text-lg mb-0.5"></i>
             <span>Services</span>

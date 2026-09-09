@@ -59,6 +59,15 @@
 
         function openProductPage(productId) {
             if (!productId) return;
+            try {
+                sessionStorage.setItem('ezone_return_product_id', productId);
+                sessionStorage.setItem('ezone_return_scroll_y', String(window.scrollY || window.pageYOffset || 0));
+                sessionStorage.setItem('ezone_return_category', (typeof selectedCategory !== 'undefined' ? selectedCategory : 'All'));
+                sessionStorage.setItem('ezone_return_brand', (typeof selectedBrand !== 'undefined' ? selectedBrand : 'All'));
+                const searchInput = document.getElementById('search-input');
+                if (searchInput) sessionStorage.setItem('ezone_return_search', searchInput.value || '');
+                sessionStorage.setItem('ezone_return_from_product', 'true');
+            } catch(e) {}
             window.location.href = `product.html?id=${encodeURIComponent(productId)}`;
         }
 
@@ -182,6 +191,8 @@
 
             const renderOneProduct = (p) => {
                 const card = document.createElement('div');
+                card.id = `product-card-${p.id}`;
+                card.dataset.productId = p.id;
                 card.className = `product-card bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow transition flex flex-col justify-between ${deleteModeActive ? 'border-red-500 ring-2 ring-red-300 bg-red-50/10' : 'border-gray-200'}`;
 
                 const currentQty = p.qty || 1;
@@ -369,6 +380,92 @@
             onScroll();
         }
 
+        function restoreSelectedProductPosition() {
+            let returnProductId = null;
+            let returnScrollY = null;
+            let returnCategory = null;
+            let returnBrand = null;
+            let returnSearch = null;
+            let returnFromProduct = false;
+
+            try {
+                returnProductId = sessionStorage.getItem('ezone_return_product_id');
+                returnScrollY = sessionStorage.getItem('ezone_return_scroll_y');
+                returnCategory = sessionStorage.getItem('ezone_return_category');
+                returnBrand = sessionStorage.getItem('ezone_return_brand');
+                returnSearch = sessionStorage.getItem('ezone_return_search');
+                returnFromProduct = sessionStorage.getItem('ezone_return_from_product') === 'true';
+            } catch(e) {}
+
+            const hash = (typeof window !== 'undefined' && window.location && window.location.hash) ? window.location.hash : '';
+            if (hash && hash.startsWith('#product-card-')) {
+                returnProductId = hash.replace('#product-card-', '');
+                returnFromProduct = true;
+            } else if (hash && hash.startsWith('#product-')) {
+                returnProductId = hash.replace('#product-', '');
+                returnFromProduct = true;
+            }
+
+            if (!returnFromProduct && !returnProductId && (returnScrollY === null || returnScrollY === '0')) return;
+
+            // Immediately skip startup splash
+            const splash = document.getElementById('rox-splash');
+            if (splash) {
+                splash.classList.add('rox-splash-hide');
+                setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 30);
+            }
+            document.documentElement.classList.remove('ezone-preserve-reload');
+
+            // Restore filters if needed
+            let needsReRender = false;
+            if (returnCategory && typeof selectedCategory !== 'undefined' && returnCategory !== 'All' && selectedCategory === 'All') {
+                selectedCategory = returnCategory;
+                needsReRender = true;
+            }
+            if (returnBrand && typeof selectedBrand !== 'undefined' && returnBrand !== 'All' && selectedBrand === 'All') {
+                selectedBrand = returnBrand;
+                needsReRender = true;
+            }
+            if (returnSearch) {
+                const searchInput = document.getElementById('search-input');
+                if (searchInput && !searchInput.value) {
+                    searchInput.value = returnSearch;
+                    needsReRender = true;
+                }
+            }
+
+            if (needsReRender) {
+                if (typeof updateFilterButtonsHighlight === 'function') updateFilterButtonsHighlight();
+                if (typeof renderCategoryCards === 'function') renderCategoryCards();
+                renderProducts();
+            }
+
+            const scrollToCard = () => {
+                const card = returnProductId ? document.getElementById(`product-card-${returnProductId}`) : null;
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.add('ring-4', 'ring-amber-400', 'shadow-2xl', 'scale-[1.02]');
+                    setTimeout(() => {
+                        card.classList.remove('ring-4', 'ring-amber-400', 'shadow-2xl', 'scale-[1.02]');
+                    }, 2400);
+                } else if (returnScrollY !== null && Number(returnScrollY) > 0) {
+                    window.scrollTo({ top: Number(returnScrollY), behavior: 'smooth' });
+                }
+            };
+
+            requestAnimationFrame(() => {
+                setTimeout(scrollToCard, 60);
+                setTimeout(scrollToCard, 220);
+                setTimeout(scrollToCard, 500);
+            });
+
+            try {
+                sessionStorage.removeItem('ezone_return_product_id');
+                sessionStorage.removeItem('ezone_return_scroll_y');
+                sessionStorage.removeItem('ezone_return_from_product');
+            } catch(e) {}
+        }
+
         function initApp() {
             try {
                 const saved = localStorage.getItem('ezone_language');
@@ -382,6 +479,7 @@
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
             changeLanguage(currentLang || 'en');
             if (typeof keepBagFixedOnPhysicalScreen === 'function') keepBagFixedOnPhysicalScreen();
+            restoreSelectedProductPosition();
 
             const totalCountEl = document.getElementById('total-count');
             const pList = window.products || (typeof products !== 'undefined' ? products : []);
@@ -412,3 +510,7 @@
         } else {
             initApp();
         }
+
+        window.addEventListener('pageshow', (event) => {
+            restoreSelectedProductPosition();
+        });
