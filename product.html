@@ -420,8 +420,10 @@
             // Core Details
             document.getElementById('product-title').innerText = getLocalizedProductName(currentProduct.name);
             document.getElementById('product-short-spec').innerText = currentProduct.spec || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
-            document.getElementById('product-id-tag').innerText = `ID: ${currentProduct.id}`;
-            document.getElementById('product-category-badge').innerText = currentProduct.category;
+            const brandBadge = document.getElementById('detail-brand-name');
+            if (brandBadge) brandBadge.innerText = currentProduct.brand || 'E-ZONE';
+            const catBadge = document.getElementById('product-category-badge');
+            if (catBadge) catBadge.innerText = currentProduct.category || 'General';
 
             // Image Setup
             const embeddedImage = getEmbeddedProductImage(currentProduct);

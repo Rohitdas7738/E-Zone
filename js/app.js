@@ -200,7 +200,7 @@
                     const safeSecondary = secondaryAngle ? String(secondaryAngle).replace(/'/g, "\\'") : '';
                     imgHtml = `<div class="w-full h-44 bg-gray-100 flex items-center justify-center relative group overflow-hidden cursor-pointer" onclick="openProductPage('${p.id}')" title="Click to view full details & options"${safeSecondary ? ` onmouseenter="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeSecondary}';" onmouseleave="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeImage}';"` : ''}>
                         <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
-                        ${safeSecondary ? `<div class="absolute top-2 right-2 bg-black/70 backdrop-blur text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 pointer-events-none shadow"><i class="fas fa-camera text-[8px] text-amber-400"></i> 2 Angles</div>` : ''}
+                        ${safeSecondary ? `<div class="absolute bottom-2 ${discountPercent > 0 ? 'right-20' : 'right-2'} bg-black/75 backdrop-blur text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 pointer-events-none shadow"><i class="fas fa-camera text-[8px] text-amber-400"></i> 2 Angles</div>` : ''}
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition duration-200">
                             <span class="bg-white/95 text-cyan-950 text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition"><i class="fas fa-eye text-teal-700"></i> View Details</span>
                             ${!isPermanentlySaved ? `<button onclick="event.stopPropagation(); triggerUpload('product', '${p.id}')" class="bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow">Change</button>` : ''}
@@ -274,13 +274,20 @@
                     <div class="flex flex-col">
                         <div class="relative">
                             ${imgHtml}
+                            <!-- Top Left: Wishlist Heart -->
                             <button type="button" onclick="event.stopPropagation(); toggleWishlistItem('${p.id}', event)" data-wishlist-id="${p.id}" class="absolute top-2 left-2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer ${isWish ? 'wishlisted' : ''}" title="Add to Wishlist" aria-label="Add to Wishlist">
                                 <i class="${isWish ? 'fas fa-heart text-rose-600' : 'far fa-heart text-gray-400 hover:text-rose-500'} text-xs"></i>
                             </button>
-                            <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="product-share-btn absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer text-gray-600 hover:text-teal-700 hover:scale-110" title="Share this Product" aria-label="Share this Product">
+                            <!-- Top Right: Brand Mention -->
+                            <span class="product-card-brand-badge absolute top-2 right-2 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2 py-0.5 rounded-md shadow-md uppercase tracking-wider max-w-[120px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
+                                ${p.brand || 'E-ZONE'}
+                            </span>
+                            <!-- Bottom Left: Share Button -->
+                            <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="product-share-btn absolute bottom-2 left-2 z-10 w-7 h-7 rounded-full bg-white/95 hover:bg-teal-700 hover:text-white text-slate-700 shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer border border-slate-200/80 hover:scale-110" title="Share this Product" aria-label="Share this Product">
                                 <i class="fas fa-share-alt text-xs"></i>
                             </button>
-                            ${(!isUnknownPrice && discountPercent > 0) ? `<span class="brand-discount-badge absolute bottom-1 right-1 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-1 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
+                            <!-- Bottom Right: Discount Badge -->
+                            ${(!isUnknownPrice && discountPercent > 0) ? `<span class="brand-discount-badge absolute bottom-2 right-2 z-10 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-0.5 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
                         </div>
                         <div class="p-2.5 space-y-1">
                             <div class="flex justify-between items-center text-[9px] uppercase font-black tracking-wide text-teal-700">
