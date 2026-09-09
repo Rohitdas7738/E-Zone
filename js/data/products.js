@@ -6801,7 +6801,7 @@ const originalProducts = [
     {
         "id": "needles-sec",
         "name": "Wiring & Insulation Binding Needles Set",
-        "category": "Screw and Nuts",
+        "category": "wiring items",
         "brand": "Generic",
         "price": 89,
         "emoji": "🪡",
@@ -6809,17 +6809,12 @@ const originalProducts = [
     },
     {
         "id": "capwasher-sec",
-        "name": "Capwasher",
+        "name": "Capwasher (Per Packet)",
         "category": "Screw and Nuts",
-        "brand": "Generic",
-        "price": 25,
+        "brand": "Nitcap",
+        "price": 15,
         "emoji": "🔘",
-        "spec": "Durable PVC screw cap washers for clean and insulated screw fastening",
-        "subVariantPrices": {
-            "Pack of 50": 25,
-            "Pack of 100": 45,
-            "Pack of 200": 85
-        }
+        "spec": "Durable PVC screw cap washers for clean and insulated screw fastening (Price: ₹15 Per Packet)"
     },
     {
         "id": "ac-starter",
@@ -9762,9 +9757,9 @@ const originalProducts = [
     },
     {
         "id": "paramarsh-brass-screw",
-        "name": "Paramarsh Brass Screw",
+        "name": "Nitcap Brass Screw",
         "category": "Screw and Nuts",
-        "brand": "Paramarsh",
+        "brand": "Nitcap",
         "price": 3,
         "emoji": "🔩",
         "spec": "Solid brass screws for switchboards and electrical fittings (144 pcs per box).",
@@ -9785,20 +9780,6 @@ const originalProducts = [
         "spec": "Standard modular blank dummy plate inserts for covering unused switch slots (2 pcs pack).",
         "subVariantPrices": {
             "2 Pcs Pack": 10
-        }
-    },
-    {
-        "id": "generic-capwasher-pack",
-        "name": "Generic Capwasher (Per Pack)",
-        "category": "Screw and Nuts",
-        "brand": "Generic",
-        "price": 5,
-        "emoji": "🔘",
-        "spec": "Insulating PVC screw cap washers for clean and protected screw fastening (Per pack).",
-        "subVariantPrices": {
-            "Per Pack": 5,
-            "Pack of 50": 25,
-            "Pack of 100": 45
         }
     },
     {
@@ -10103,7 +10084,6 @@ const originalProducts = [
     "nitcap-gems-screws": "nitcap-gems-screws",
     "paramarsh-brass-screw": "paramarsh-brass-screw",
     "generic-modular-blank-covers": "generic-modular-blank-covers",
-    "generic-capwasher-pack": "generic-capwasher-pack",
     "aroma-plus-extension-cord-5m": "aroma-plus-extension-cord-5m",
     "aroma-plus-computer-extension-board": "aroma-plus-computer-extension-board",
     "pritam-glow-led-par-light": "pritam-glow-led-par-light",

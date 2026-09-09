@@ -193,11 +193,11 @@
                 const card = document.createElement('div');
                 card.id = `product-card-${p.id}`;
                 card.dataset.productId = p.id;
-                card.className = `product-card bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow transition flex flex-col justify-between ${deleteModeActive ? 'border-red-500 ring-2 ring-red-300 bg-red-50/10' : 'border-gray-200'}`;
+                card.onclick = () => openProductPage(p.id);
+                card.className = `product-card group bg-white border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-500/40 transition-all duration-300 flex flex-col justify-between cursor-pointer active:scale-[0.99] select-none ${deleteModeActive ? 'border-red-500 ring-2 ring-red-300 bg-red-50/10' : 'border-slate-200/90'}`;
 
                 const currentQty = p.qty || 1;
                 const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
-                const totalCost = isUnknownPrice ? '??' : (p.price * currentQty);
                 const discountInfo = (typeof getDiscountInfo === 'function') ? getDiscountInfo(p) : { discountPercent: 0, mrp: p.price };
                 const discountPercent = discountInfo ? (discountInfo.discountPercent || 0) : 0;
                 const originalEstimatePrice = isUnknownPrice ? '??' : Math.round((discountInfo.mrp || p.price) * 100) / 100;
@@ -217,33 +217,20 @@
                 if(productImage) {
                     const safeImage = String(productImage).replace(/'/g, "\\'");
                     const safeSecondary = secondaryAngle ? String(secondaryAngle).replace(/'/g, "\\'") : '';
-                    imgHtml = `<div class="w-full h-44 bg-gray-100 flex items-center justify-center relative group overflow-hidden cursor-pointer" onclick="openProductPage('${p.id}')" title="Click to view full details & options"${safeSecondary ? ` onmouseenter="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeSecondary}';" onmouseleave="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeImage}';"` : ''}>
-                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
-                        ${safeSecondary ? `<div class="absolute bottom-2 ${discountPercent > 0 ? 'right-20' : 'right-2'} bg-black/75 backdrop-blur text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 pointer-events-none shadow"><i class="fas fa-camera text-[8px] text-amber-400"></i> 2 Angles</div>` : ''}
-                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition duration-200">
-                            <span class="bg-white/95 text-cyan-950 text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition"><i class="fas fa-eye text-teal-700"></i> View Details</span>
-                            ${!isPermanentlySaved ? `<button onclick="event.stopPropagation(); triggerUpload('product', '${p.id}')" class="bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow">Change</button>` : ''}
-                        </div>
+                    imgHtml = `<div class="w-full h-44 bg-slate-50 flex items-center justify-center relative overflow-hidden"${safeSecondary ? ` onmouseenter="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeSecondary}';" onmouseleave="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeImage}';"` : ''}>
+                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-44 object-contain p-3 transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
+                        ${safeSecondary ? `<div class="absolute bottom-2 right-2 bg-black/75 backdrop-blur text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 pointer-events-none shadow"><i class="fas fa-camera text-[8px] text-amber-400"></i> 2 Angles</div>` : ''}
                     </div>`;
                 } else {
-                    imgHtml = `<div class="w-full h-44 bg-teal-50 flex items-center justify-center text-4xl relative group cursor-pointer" onclick="openProductPage('${p.id}')" title="Click to view full details & options">
+                    imgHtml = `<div class="w-full h-44 bg-teal-50/50 flex items-center justify-center text-4xl relative overflow-hidden transition-transform duration-300 group-hover:scale-105">
                         ${p.emoji}
-                        <div class="absolute top-1 left-1 bg-cyan-950/20 text-[8px] font-mono px-1 rounded text-cyan-950">${p.id}</div>
-                        <div class="absolute inset-0 bg-teal-950/70 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition duration-200">
-                            <span class="bg-white/95 text-cyan-950 text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition"><i class="fas fa-eye text-teal-700"></i> View Details</span>
-                            ${!isPermanentlySaved ? `<button onclick="event.stopPropagation(); triggerUpload('product', '${p.id}')" class="bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow">Upload</button>` : ''}
-                        </div>
                     </div>`;
                 }
-
-                const waPriceText = isUnknownPrice ? 'Unit Price: ??\n' : `Unit Price: ₹${p.price}/-\nEstimated Total: ₹${totalCost}/-\n`;
-                const waText = encodeURIComponent(`Hi E-ZONE Electric, I want to check availability and place an order:\nID: ${p.id}\nItem: ${displayName}\nBrand: ${p.brand}\n${waPriceText}Quantity: ${p.qty || 1} Pcs\n\nUPI ID: 9330507738@ybl (ROHIT DAS)`);
-                const waLink = `https://wa.me/919330507738?text=${waText}`;
 
                 let deleteBadgeOrButton = "";
                 if(deleteModeActive) {
                     deleteBadgeOrButton = `
-                        <div class="bg-red-600 p-2 text-center">
+                        <div class="bg-red-600 p-2 text-center" onclick="event.stopPropagation()">
                             <button onclick="deleteSpecificProduct('${p.id}')" class="w-full bg-white hover:bg-red-50 text-red-700 font-black text-xs py-1.5 px-3 rounded shadow cursor-pointer uppercase tracking-wider flex items-center justify-center gap-1.5">
                                 <i class="fas fa-trash-alt"></i> Delete This Product
                             </button>
@@ -251,99 +238,34 @@
                     `;
                 }
 
-                let hasSubVariants = (p.isGiBox || p.isShuttleClips || p.isZipTie || p.isMcb || p.isDbBox || p.isBattery || p.isWattBulb || p.isColorBulb || (p.subVariantPrices && Object.keys(p.subVariantPrices).length > 0));
-                let subSectionHtml = "";
-                if (hasSubVariants) {
-                    let subTitle = "Available Variants / Options:";
-                    let variantsMap = p.subVariantPrices || {};
-                    let sampleKeys = Object.keys(variantsMap);
-                    if(sampleKeys.length === 0) {
-                        if(p.isMcb) sampleKeys = ["6Amp", "16Amp", "32Amp"];
-                        else if(p.isGiBox) sampleKeys = ["4*4", "4*8", "4*12"];
-                        else if(p.isWattBulb) sampleKeys = ["3W", "9W", "12W", "20W"];
-                        else if(p.isColorBulb) sampleKeys = ["Cool Day Light", "Warm White", "RGB"];
-                        else sampleKeys = ["Standard"];
-                    } else sampleKeys = sampleKeys.slice(0, 3);
-                    subSectionHtml = `
-                        <div class="bg-teal-50/70 p-2 rounded-lg border border-teal-200 space-y-1.5 my-1">
-                            <p class="text-[9px] font-black text-teal-900 uppercase">${subTitle}</p>
-                            <div class="flex flex-wrap gap-1">
-                                ${sampleKeys.map(sz => `<button onclick="event.stopPropagation(); handleCardClickForVariants('${p.id}', event)" class="bg-orange-500 hover:bg-orange-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow cursor-pointer transition flex items-center gap-1">${sz} <i class="fas fa-chevron-right text-[7px]"></i></button>`).join('')}
-                                <button onclick="event.stopPropagation(); handleCardClickForVariants('${p.id}', event)" class="bg-teal-800 hover:bg-teal-900 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow cursor-pointer transition">More...</button>
-                            </div>
-                        </div>`;
-                } else {
-                    subSectionHtml = `
-                        <div class="bg-gray-50 p-1.5 rounded border border-gray-100 flex items-center justify-between text-[10px] text-gray-600 my-0.5">
-                            <span class="font-bold text-teal-800"><i class="fas fa-check-circle mr-1"></i>In Stock</span>
-                            <span class="bg-teal-100 text-teal-900 px-1.5 py-0.5 rounded font-mono font-bold text-[9px]">Wholesale Ready</span>
-                        </div>`;
-                }
-
-                const isWish = typeof isProductWishlisted === 'function' && isProductWishlisted(p.id);
-
                 card.innerHTML = `
-                    <div class="flex flex-col">
-                        <div class="relative">
+                    ${deleteBadgeOrButton}
+                    <div class="flex flex-col h-full justify-between">
+                        <div class="relative w-full overflow-hidden bg-slate-50 border-b border-slate-100">
                             ${imgHtml}
-                            <!-- Top Left: Wishlist Heart -->
-                            <button type="button" onclick="event.stopPropagation(); toggleWishlistItem('${p.id}', event)" data-wishlist-id="${p.id}" class="absolute top-2 left-2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer ${isWish ? 'wishlisted' : ''}" title="Add to Wishlist" aria-label="Add to Wishlist">
-                                <i class="${isWish ? 'fas fa-heart text-rose-600' : 'far fa-heart text-gray-400 hover:text-rose-500'} text-xs"></i>
-                            </button>
                             <!-- Top Right: Brand Mention -->
-                            <span class="product-card-brand-badge absolute top-2 right-2 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2 py-0.5 rounded-md shadow-md uppercase tracking-wider max-w-[120px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
+                            <span class="product-card-brand-badge absolute top-2.5 right-2.5 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2.5 py-0.5 rounded-full shadow uppercase tracking-wider max-w-[130px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
                                 ${p.brand || 'E-ZONE'}
                             </span>
-                            <!-- Bottom Left: Share Button -->
-                            <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="product-share-btn absolute bottom-2 left-2 z-10 w-7 h-7 rounded-full bg-white/95 hover:bg-teal-700 hover:text-white text-slate-700 shadow-md flex items-center justify-center transition active:scale-90 cursor-pointer border border-slate-200/80 hover:scale-110" title="Share this Product" aria-label="Share this Product">
-                                <i class="fas fa-share-alt text-xs"></i>
-                            </button>
-                            <!-- Bottom Right: Discount Badge -->
-                            ${(!isUnknownPrice && discountPercent > 0) ? `<span class="brand-discount-badge absolute bottom-2 right-2 z-10 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-0.5 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
                         </div>
-                        <div class="p-2.5 space-y-1">
-                            <div class="flex justify-between items-center text-[9px] uppercase font-black tracking-wide text-teal-700">
-                                <span class="font-bold text-teal-700 uppercase truncate">${p.brand || 'E-ZONE'}</span>
-                                <span class="text-gray-400 font-medium lowercase truncate max-w-[70px]">${p.category}</span>
-                            </div>
-                            <h4 onclick="openProductPage('${p.id}')" class="font-bold text-xs text-cyan-950 leading-tight min-h-[30px] line-clamp-2 cursor-pointer hover:text-teal-700 transition">${displayName}</h4>
-                            <p class="text-[10px] text-gray-500 truncate">${p.spec || ''}</p>
-                            ${p.details ? `<p class="text-[10px] text-gray-500 line-clamp-2">${p.details}</p>` : ''}
-                            ${subSectionHtml}
-                        </div>
-                    </div>
-                    <div>
-                        <div class="p-2.5 pt-0 space-y-2">
-                            <div class="rounded-lg bg-gradient-to-r from-yellow-50 via-amber-50 to-yellow-50 px-2.5 py-1.5 border border-amber-200">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1">
-                                        <span class="text-xs sm:text-sm font-black text-emerald-800 tracking-tight">${isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`}</span>
-                                    </div>
-                                    <div class="text-right leading-tight">
-                                        ${(!isUnknownPrice && discountPercent > 0) ? `<div class="text-[9px] text-gray-400 line-through">MRP ₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</div>` : ''}
-                                        <div class="text-[9px] font-black text-amber-700">${isUnknownPrice ? 'PRICE ON ENQUIRY' : (discountPercent > 0 ? `${discountPercent}% OFF` : 'BEST PRICE')}</div>
-                                    </div>
+                        <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="text-[10px] font-black uppercase tracking-wider text-teal-700 truncate">
+                                    ${p.brand || 'E-ZONE'}
                                 </div>
+                                <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug line-clamp-2 mt-0.5 group-hover:text-teal-700 transition-colors">
+                                    ${displayName}
+                                </h4>
                             </div>
-                            <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, false)` : `addToCart('${p.id}', event)`}" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer active:scale-95" title="Add to Cart">
-                                    <i class="fas fa-cart-plus text-xs"></i> <span>ADD TO CART</span>
-                                </button>
-                                <button onclick="${hasSubVariants ? `handleCardClickForVariants('${p.id}', event, true)` : `buyNow('${p.id}', event)`}" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-black py-2 px-1 rounded-md flex items-center justify-center gap-1 transition shadow-sm cursor-pointer shadow-amber-500/20 active:scale-95" title="Buy Now & Checkout">
-                                    <i class="fas fa-bolt text-xs"></i> <span>BUY NOW</span>
-                                </button>
+                            <div class="pt-2 mt-auto border-t border-slate-100 flex items-baseline justify-between gap-1">
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    <span class="text-base sm:text-lg font-black text-slate-900">
+                                        ${isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`}
+                                    </span>
+                                    ${(!isUnknownPrice && discountPercent > 0) ? `<span class="text-[10px] text-slate-400 line-through">₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</span>` : ''}
+                                </div>
+                                ${(!isUnknownPrice && discountPercent > 0) ? `<span class="text-[10px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 shrink-0">${discountPercent}% OFF</span>` : `<span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full shrink-0 group-hover:bg-teal-700 group-hover:text-white transition-colors">View <i class="fas fa-arrow-right text-[8px] ml-0.5"></i></span>`}
                             </div>
-                            <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-                                <button type="button" onclick="event.stopPropagation(); openRoxProduct('${p.id}')" class="rox-product-btn !mt-0 !w-full" title="Ask ROX about this product">
-                                    <i class="fas fa-robot"></i> ${(window.roxUiText && window.roxUiText[activeLang]) ? window.roxUiText[activeLang].ask : 'ROX AI'}
-                                </button>
-                                <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="w-full bg-slate-100 hover:bg-teal-50 hover:border-teal-300 border border-slate-200 text-teal-900 text-[11px] font-bold py-1.5 px-2 rounded-md flex items-center justify-center gap-1.5 transition shadow-sm cursor-pointer active:scale-95" title="Share this product">
-                                    <i class="fas fa-share-alt text-teal-700 text-xs"></i> <span>Share</span>
-                                </button>
-                            </div>
-                            <a id="wa-btn-${p.id}" href="${waLink}" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1.5 px-2 rounded-md flex items-center justify-center gap-1 transition shadow-sm">
-                                <i class="fab fa-whatsapp text-xs"></i> ${enqButtonLabel}
-                            </a>
                         </div>
                     </div>`;
                 grid.appendChild(card);
