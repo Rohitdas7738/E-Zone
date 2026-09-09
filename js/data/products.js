@@ -7827,22 +7827,9 @@ const originalProducts = [
         "name": "22 Watt Bright Room Tube Light (PVC)",
         "category": "lights and decoratives light",
         "brand": "Pritam",
-        "price": 111,
+        "price": 129,
         "emoji": "🧪",
-        "spec": "22W Wide angle refraction high throw batten",
-        "isWattBulb": true,
-        "subVariantPrices": {
-            "20W": 119,
-            "22W": 111,
-            "24W": 189,
-            "25W": 249,
-            "30W": 389,
-            "32W": 439,
-            "35W": 529,
-            "36W": 589,
-            "40W": 399,
-            "50W": 1099
-        }
+        "spec": "22W Wide angle refraction high throw batten"
     },
     {
         "id": "tl-24w-ph",
@@ -8306,19 +8293,9 @@ const originalProducts = [
         "price": 389,
         "emoji": "🧪",
         "spec": "40W Toughened PVC and aluminium finish profile continuous run batten",
-        "isWattBulb": true,
         "subVariantPrices": {
-            "20W": 119,
-            "22W": 129,
-            "24W": 189,
-            "25W": 249,
-            "26W": 311,
-            "30W": 389,
-            "32W": 429,
-            "35W": 499,
-            "36W": 379,
-            "40W": 389,
-            "50W": 1099
+            "PVC": 389,
+            "Aluminium Finish": 549
         }
     },
     {
