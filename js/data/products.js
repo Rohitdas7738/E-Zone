@@ -4,8 +4,8 @@ const originalProducts = [
         "name": "Aroma Plus Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 432,
+        "originalPrice": 720,
         "rating": 5,
         "reviews": 47,
         "badge": "AERO+ Series",
@@ -28,7 +28,7 @@ const originalProducts = [
             "product-images/aroma-acbox-2802.webp"
         ],
         "subVariantPrices": {
-            "2802: Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Top (Pkg 6)": "??"
+            "2802: Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Top (Pkg 6)": 432
         },
         "variantImages": {
             "2802: Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Top (Pkg 6)": "product-images/aroma-acbox-2802.webp"
@@ -39,8 +39,8 @@ const originalProducts = [
         "name": "Aroma Plus Heavy MCB Distribution Box with Tinted Door",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 318,
+        "originalPrice": 530,
         "rating": 4.9,
         "reviews": 35,
         "badge": "AERO+ Series",
@@ -63,10 +63,10 @@ const originalProducts = [
             "product-images/aroma-db-heavy-2805.webp"
         ],
         "subVariantPrices": {
-            "2804: 2 X 4 Way Heavy MCB Distribution Box": "??",
-            "2805: 6 X 8 Way Heavy MCB Distribution Box": "??",
-            "2806: 10 X 12 Way Heavy MCB Distribution Box": "??",
-            "2807: 16 X 18 Way Heavy MCB Distribution Box": "??"
+            "2804: 2 X 4 Way Heavy MCB Distribution Box": 318,
+            "2805: 6 X 8 Way Heavy MCB Distribution Box": 432,
+            "2806: 10 X 12 Way Heavy MCB Distribution Box": 558,
+            "2807: 16 X 18 Way Heavy MCB Distribution Box": 732
         },
         "variantImages": {
             "2804: 2 X 4 Way Heavy MCB Distribution Box": "product-images/aroma-db-heavy-2804.webp",
@@ -80,8 +80,8 @@ const originalProducts = [
         "name": "Aroma Plus Modular MCB Enclosure Distribution Box",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 36,
+        "originalPrice": 60,
         "rating": 4.8,
         "reviews": 31,
         "badge": "AERO+ Series",
@@ -105,10 +105,10 @@ const originalProducts = [
             "product-images/aroma-db-silverfoil-2808a.webp"
         ],
         "subVariantPrices": {
-            "2808: 1/2 Pole MCB Box with Metal Patti (Pkg 10)": "??",
-            "2809: 3/4 Pole MCB Box with Metal Patti (Pkg 10)": "??",
-            "2808A: 1/2 Pole MCB Silver Foil with Metal Box": "??",
-            "2809A: 3/4 Pole MCB Silver Foil with Metal Box": "??"
+            "2808: 1/2 Pole MCB Box with Metal Patti (Pkg 10)": 36,
+            "2809: 3/4 Pole MCB Box with Metal Patti (Pkg 10)": 54,
+            "2808A: 1/2 Pole MCB Silver Foil with Metal Box": 36,
+            "2809A: 3/4 Pole MCB Silver Foil with Metal Box": 54
         },
         "variantImages": {
             "2808: 1/2 Pole MCB Box with Metal Patti (Pkg 10)": "product-images/aroma-db-enclosure-2808.webp",
@@ -122,8 +122,8 @@ const originalProducts = [
         "name": "Aroma Plus AC Metal Box & Sheet Metal MCB Boxes",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 96,
+        "originalPrice": 160,
         "rating": 5,
         "reviews": 40,
         "badge": "AERO+ Series",
@@ -146,11 +146,11 @@ const originalProducts = [
             "product-images/aroma-mcbmetal-2812.webp"
         ],
         "subVariantPrices": {
-            "2810: AC Metal Box with 3 Pin Top & Socket": "??",
-            "2811: 1 Way MCB Metal Box": "??",
-            "2812: 2 Way MCB Metal Box": "??",
-            "2813: 3 Way MCB Metal Box": "??",
-            "2814: 4 Way MCB Metal Box": "??"
+            "2810: AC Metal Box with 3 Pin Top & Socket": 390,
+            "2811: 1 Way MCB Metal Box": 96,
+            "2812: 2 Way MCB Metal Box": 96,
+            "2813: 3 Way MCB Metal Box": 141,
+            "2814: 4 Way MCB Metal Box": 141
         },
         "variantImages": {
             "2810: AC Metal Box with 3 Pin Top & Socket": "product-images/aroma-acmetal-2810.webp",
@@ -165,8 +165,8 @@ const originalProducts = [
         "name": "Aroma Plus SPN MCB Distribution Board (Single Door)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 207,
+        "originalPrice": 345,
         "rating": 5,
         "reviews": 38,
         "badge": "AERO+ Series",
@@ -189,12 +189,12 @@ const originalProducts = [
             "product-images/aroma-spn-singledoor-2818.webp"
         ],
         "subVariantPrices": {
-            "2815: 4 Way SPN Single Door DB": "??",
-            "2816: 6 Way SPN Single Door DB": "??",
-            "2817: 8 Way SPN Single Door DB": "??",
-            "2818: 10 Way SPN Single Door DB": "??",
-            "2819: 12 Way SPN Single Door DB": "??",
-            "2820: 16 Way SPN Single Door DB": "??"
+            "2815: 4 Way SPN Single Door DB": 207,
+            "2816: 6 Way SPN Single Door DB": 240,
+            "2817: 8 Way SPN Single Door DB": 285,
+            "2818: 10 Way SPN Single Door DB": 324,
+            "2819: 12 Way SPN Single Door DB": 366,
+            "2820: 16 Way SPN Single Door DB": 432
         },
         "variantImages": {
             "2815: 4 Way SPN Single Door DB": "product-images/aroma-spn-singledoor-2815.webp",
@@ -210,8 +210,8 @@ const originalProducts = [
         "name": "Aroma Plus SPN MCB Distribution Board (Double Door)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 600,
+        "originalPrice": 1000,
         "rating": 5,
         "reviews": 43,
         "badge": "AERO+ Series",
@@ -234,12 +234,12 @@ const originalProducts = [
             "product-images/aroma-spn-doubledoor-2823.webp"
         ],
         "subVariantPrices": {
-            "2821: 4 Way SPN Double Door DB": "??",
-            "2822: 6 Way SPN Double Door DB": "??",
-            "2823: 8 Way SPN Double Door DB": "??",
-            "2824: 10 Way SPN Double Door DB": "??",
-            "2825: 12 Way SPN Double Door DB": "??",
-            "2826: 16 Way SPN Double Door DB": "??"
+            "2821: 4 Way SPN Double Door DB": 600,
+            "2822: 6 Way SPN Double Door DB": 702,
+            "2823: 8 Way SPN Double Door DB": 750,
+            "2824: 10 Way SPN Double Door DB": 840,
+            "2825: 12 Way SPN Double Door DB": 936,
+            "2826: 16 Way SPN Double Door DB": 1080
         },
         "variantImages": {
             "2821: 4 Way SPN Double Door DB": "product-images/aroma-spn-doubledoor-2821.webp",
@@ -255,8 +255,8 @@ const originalProducts = [
         "name": "Aroma Plus Double Pole (DP) Changeover Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 341.6,
+        "originalPrice": 560,
         "rating": 5,
         "reviews": 32,
         "badge": "AROMA PLUS CHANGEOVER",
@@ -280,8 +280,8 @@ const originalProducts = [
             "product-images/aroma-changeover-2755.webp"
         ],
         "subVariantPrices": {
-            "2755: 40 Amp Double Pole (DP) Changeover (Pkg 6)": "??",
-            "2756: 63 Amp Double Pole (DP) Changeover (Pkg 6)": "??"
+            "2755: 40 Amp Double Pole (DP) Changeover (Pkg 6)": 341.6,
+            "2756: 63 Amp Double Pole (DP) Changeover (Pkg 6)": 610
         },
         "variantImages": {
             "2755: 40 Amp Double Pole (DP) Changeover (Pkg 6)": "product-images/aroma-changeover-2755.webp",
@@ -293,8 +293,8 @@ const originalProducts = [
         "name": "Aroma Plus Four Pole (FP) Changeover Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 793,
+        "originalPrice": 1300,
         "rating": 5,
         "reviews": 29,
         "badge": "AROMA PLUS CHANGEOVER",
@@ -318,8 +318,8 @@ const originalProducts = [
             "product-images/aroma-changeover-2757.webp"
         ],
         "subVariantPrices": {
-            "2757: 40 Amp Four Pole (FP) Changeover (Pkg 3)": "??",
-            "2758: 63 Amp Four Pole (FP) Changeover (Pkg 3)": "??"
+            "2757: 40 Amp Four Pole (FP) Changeover (Pkg 3)": 793,
+            "2758: 63 Amp Four Pole (FP) Changeover (Pkg 3)": 1189.5
         },
         "variantImages": {
             "2757: 40 Amp Four Pole (FP) Changeover (Pkg 3)": "product-images/aroma-changeover-2757.webp",
@@ -331,8 +331,8 @@ const originalProducts = [
         "name": "Aroma Plus Double Pole (DP) Residual Current Circuit Breaker (RCCB)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 1027.85,
+        "originalPrice": 1685,
         "rating": 5,
         "reviews": 44,
         "badge": "AROMA PLUS RCCB",
@@ -357,15 +357,15 @@ const originalProducts = [
             "product-images/aroma-rccb-2759.webp"
         ],
         "subVariantPrices": {
-            "2759: 25 Amp 30mA DP RCCB (Pkg 6)": "??",
-            "2760: 40 Amp 30mA DP RCCB (Pkg 6)": "??",
-            "2761: 63 Amp 30mA DP RCCB (Pkg 6)": "??",
-            "2762: 25 Amp 100mA DP RCCB (Pkg 6)": "??",
-            "2763: 40 Amp 100mA DP RCCB (Pkg 6)": "??",
-            "2764: 63 Amp 100mA DP RCCB (Pkg 6)": "??",
-            "2765: 25 Amp 300mA DP RCCB (Pkg 6)": "??",
-            "2766: 40 Amp 300mA DP RCCB (Pkg 6)": "??",
-            "2767: 63 Amp 300mA DP RCCB (Pkg 6)": "??"
+            "2759: 25 Amp 30mA DP RCCB (Pkg 6)": 1027.85,
+            "2760: 40 Amp 30mA DP RCCB (Pkg 6)": 1027.85,
+            "2761: 63 Amp 30mA DP RCCB (Pkg 6)": 1079.7,
+            "2762: 25 Amp 100mA DP RCCB (Pkg 6)": 1027.85,
+            "2763: 40 Amp 100mA DP RCCB (Pkg 6)": 1027.85,
+            "2764: 63 Amp 100mA DP RCCB (Pkg 6)": 1079.7,
+            "2765: 25 Amp 300mA DP RCCB (Pkg 6)": 1027.85,
+            "2766: 40 Amp 300mA DP RCCB (Pkg 6)": 1027.85,
+            "2767: 63 Amp 300mA DP RCCB (Pkg 6)": 1079.7
         },
         "variantImages": {
             "2759: 25 Amp 30mA DP RCCB (Pkg 6)": "product-images/aroma-rccb-2759.webp",
@@ -384,8 +384,8 @@ const originalProducts = [
         "name": "Aroma Plus Four Pole (FP) Residual Current Circuit Breaker (RCCB)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 1509.75,
+        "originalPrice": 2475,
         "rating": 5,
         "reviews": 36,
         "badge": "AROMA PLUS RCCB",
@@ -410,15 +410,15 @@ const originalProducts = [
             "product-images/aroma-rccb-2768.webp"
         ],
         "subVariantPrices": {
-            "2768: 25 Amp 30mA FP RCCB (Pkg 3)": "??",
-            "2769: 40 Amp 30mA FP RCCB (Pkg 3)": "??",
-            "2770: 63 Amp 30mA FP RCCB (Pkg 3)": "??",
-            "2771: 25 Amp 100mA FP RCCB (Pkg 3)": "??",
-            "2772: 40 Amp 100mA FP RCCB (Pkg 3)": "??",
-            "2773: 63 Amp 100mA FP RCCB (Pkg 3)": "??",
-            "2774: 25 Amp 300mA FP RCCB (Pkg 3)": "??",
-            "2775: 40 Amp 300mA FP RCCB (Pkg 3)": "??",
-            "2776: 63 Amp 300mA FP RCCB (Pkg 3)": "??"
+            "2768: 25 Amp 30mA FP RCCB (Pkg 3)": 1509.75,
+            "2769: 40 Amp 30mA FP RCCB (Pkg 3)": 1509.75,
+            "2770: 63 Amp 30mA FP RCCB (Pkg 3)": 1555.5,
+            "2771: 25 Amp 100mA FP RCCB (Pkg 3)": 1509.75,
+            "2772: 40 Amp 100mA FP RCCB (Pkg 3)": 1509.75,
+            "2773: 63 Amp 100mA FP RCCB (Pkg 3)": 1555.5,
+            "2774: 25 Amp 300mA FP RCCB (Pkg 3)": 1509.75,
+            "2775: 40 Amp 300mA FP RCCB (Pkg 3)": 1509.75,
+            "2776: 63 Amp 300mA FP RCCB (Pkg 3)": 1555.5
         },
         "variantImages": {
             "2768: 25 Amp 30mA FP RCCB (Pkg 3)": "product-images/aroma-rccb-2768.webp",
@@ -437,8 +437,8 @@ const originalProducts = [
         "name": "Aroma Plus Three Pole with Neutral (TPN) 'C' Series MCB",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 552.5,
+        "originalPrice": 850,
         "rating": 5,
         "reviews": 26,
         "badge": "AROMA PLUS MCB",
@@ -462,14 +462,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2733.webp"
         ],
         "subVariantPrices": {
-            "2733: 6 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2734: 10 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2735: 16 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2736: 20 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2737: 25 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2738: 32 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2739: 40 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??",
-            "2740: 63 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "??"
+            "2733: 6 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2734: 10 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2735: 16 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2736: 20 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2737: 25 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2738: 32 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 552.5,
+            "2739: 40 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 692.25,
+            "2740: 63 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": 897
         },
         "variantImages": {
             "2733: 6 Amp Three Pole with Neutral (TPN) MCB (Pkg 3)": "product-images/aroma-mcb-2733.webp",
@@ -487,8 +487,8 @@ const originalProducts = [
         "name": "Aroma Plus Four Pole (FP) 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 568.75,
+        "originalPrice": 875,
         "rating": 5,
         "reviews": 34,
         "badge": "AROMA PLUS MCB",
@@ -512,14 +512,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2741.webp"
         ],
         "subVariantPrices": {
-            "2741: 6 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2742: 10 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2743: 16 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2744: 20 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2745: 25 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2746: 32 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2747: 40 Amp Four Pole (FP) MCB (Pkg 3)": "??",
-            "2748: 63 Amp Four Pole (FP) MCB (Pkg 3)": "??"
+            "2741: 6 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2742: 10 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2743: 16 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2744: 20 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2745: 25 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2746: 32 Amp Four Pole (FP) MCB (Pkg 3)": 568.75,
+            "2747: 40 Amp Four Pole (FP) MCB (Pkg 3)": 708.5,
+            "2748: 63 Amp Four Pole (FP) MCB (Pkg 3)": 929.5
         },
         "variantImages": {
             "2741: 6 Amp Four Pole (FP) MCB (Pkg 3)": "product-images/aroma-mcb-2741.webp",
@@ -537,8 +537,8 @@ const originalProducts = [
         "name": "Aroma Plus Double Pole (DP) Isolator Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 195,
+        "originalPrice": 300,
         "rating": 4.9,
         "reviews": 28,
         "badge": "AROMA PLUS ISOLATOR",
@@ -561,9 +561,9 @@ const originalProducts = [
             "product-images/aroma-isolator-2749.webp"
         ],
         "subVariantPrices": {
-            "2749: 40 Amp Double Pole (DP) Isolator (Pkg 6)": "??",
-            "2750: 63 Amp Double Pole (DP) Isolator (Pkg 6)": "??",
-            "2751: 100 Amp Double Pole (DP) Isolator (Pkg 6)": "??"
+            "2749: 40 Amp Double Pole (DP) Isolator (Pkg 6)": 195,
+            "2750: 63 Amp Double Pole (DP) Isolator (Pkg 6)": 204.75,
+            "2751: 100 Amp Double Pole (DP) Isolator (Pkg 6)": 302.25
         },
         "variantImages": {
             "2749: 40 Amp Double Pole (DP) Isolator (Pkg 6)": "product-images/aroma-isolator-2749.webp",
@@ -576,8 +576,8 @@ const originalProducts = [
         "name": "Aroma Plus Four Pole (FP) Isolator Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 406.25,
+        "originalPrice": 625,
         "rating": 5,
         "reviews": 32,
         "badge": "AROMA PLUS ISOLATOR",
@@ -600,9 +600,9 @@ const originalProducts = [
             "product-images/aroma-isolator-2752.webp"
         ],
         "subVariantPrices": {
-            "2752: 40 Amp Four Pole (FP) Isolator (Pkg 3)": "??",
-            "2753: 63 Amp Four Pole (FP) Isolator (Pkg 3)": "??",
-            "2754: 100 Amp Four Pole (FP) Isolator (Pkg 3)": "??"
+            "2752: 40 Amp Four Pole (FP) Isolator (Pkg 3)": 406.25,
+            "2753: 63 Amp Four Pole (FP) Isolator (Pkg 3)": 429,
+            "2754: 100 Amp Four Pole (FP) Isolator (Pkg 3)": 552.5
         },
         "variantImages": {
             "2752: 40 Amp Four Pole (FP) Isolator (Pkg 3)": "product-images/aroma-isolator-2752.webp",
@@ -615,8 +615,8 @@ const originalProducts = [
         "name": "Aroma Plus Single Pole 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 110.55,
+        "originalPrice": 165,
         "rating": 5,
         "reviews": 38,
         "badge": "AROMA PLUS MCB",
@@ -639,14 +639,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2703.webp"
         ],
         "subVariantPrices": {
-            "2701: 6 Amp Single Pole MCB (Pkg 12)": "??",
-            "2702: 10 Amp Single Pole MCB (Pkg 12)": "??",
-            "2703: 16 Amp Single Pole MCB (Pkg 12)": "??",
-            "2704: 20 Amp Single Pole MCB (Pkg 12)": "??",
-            "2705: 25 Amp Single Pole MCB (Pkg 12)": "??",
-            "2706: 32 Amp Single Pole MCB (Pkg 12)": "??",
-            "2707: 40 Amp Single Pole MCB (Pkg 12)": "??",
-            "2708: 63 Amp Single Pole MCB (Pkg 12)": "??"
+            "2701: 6 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2702: 10 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2703: 16 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2704: 20 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2705: 25 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2706: 32 Amp Single Pole MCB (Pkg 12)": 110.55,
+            "2707: 40 Amp Single Pole MCB (Pkg 12)": 134,
+            "2708: 63 Amp Single Pole MCB (Pkg 12)": 140.7
         },
         "variantImages": {
             "2701: 6 Amp Single Pole MCB (Pkg 12)": "product-images/aroma-mcb-2703.webp",
@@ -664,8 +664,8 @@ const originalProducts = [
         "name": "Aroma Plus Single Pole with Neutral (SPN) 'C' Series MCB",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 241.2,
+        "originalPrice": 360,
         "rating": 4.9,
         "reviews": 29,
         "badge": "AROMA PLUS MCB",
@@ -688,14 +688,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2709.webp"
         ],
         "subVariantPrices": {
-            "2709: 6 Amp SPN MCB (Pkg 6)": "??",
-            "2710: 10 Amp SPN MCB (Pkg 6)": "??",
-            "2711: 16 Amp SPN MCB (Pkg 6)": "??",
-            "2712: 20 Amp SPN MCB (Pkg 6)": "??",
-            "2713: 25 Amp SPN MCB (Pkg 6)": "??",
-            "2714: 32 Amp SPN MCB (Pkg 6)": "??",
-            "2715: 40 Amp SPN MCB (Pkg 6)": "??",
-            "2716: 63 Amp SPN MCB (Pkg 6)": "??"
+            "2709: 6 Amp SPN MCB (Pkg 6)": 241.2,
+            "2710: 10 Amp SPN MCB (Pkg 6)": 241.2,
+            "2711: 16 Amp SPN MCB (Pkg 6)": 241.2,
+            "2712: 20 Amp SPN MCB (Pkg 6)": 241.2,
+            "2713: 25 Amp SPN MCB (Pkg 6)": 241.2,
+            "2714: 32 Amp SPN MCB (Pkg 6)": 241.2,
+            "2715: 40 Amp SPN MCB (Pkg 6)": 284.75,
+            "2716: 63 Amp SPN MCB (Pkg 6)": 462.3
         },
         "variantImages": {
             "2709: 6 Amp SPN MCB (Pkg 6)": "product-images/aroma-mcb-2709.webp",
@@ -713,8 +713,8 @@ const originalProducts = [
         "name": "Aroma Plus Double Pole (DP) 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 257.95,
+        "originalPrice": 385,
         "rating": 5,
         "reviews": 42,
         "badge": "AROMA PLUS MCB",
@@ -737,14 +737,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2717.webp"
         ],
         "subVariantPrices": {
-            "2717: 6 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2718: 10 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2719: 16 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2720: 20 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2721: 25 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2722: 32 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2723: 40 Amp Double Pole (DP) MCB (Pkg 6)": "??",
-            "2724: 63 Amp Double Pole (DP) MCB (Pkg 6)": "??"
+            "2717: 6 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2718: 10 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2719: 16 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2720: 20 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2721: 25 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2722: 32 Amp Double Pole (DP) MCB (Pkg 6)": 257.95,
+            "2723: 40 Amp Double Pole (DP) MCB (Pkg 6)": 338.35,
+            "2724: 63 Amp Double Pole (DP) MCB (Pkg 6)": 402
         },
         "variantImages": {
             "2717: 6 Amp Double Pole (DP) MCB (Pkg 6)": "product-images/aroma-mcb-2717.webp",
@@ -762,8 +762,8 @@ const originalProducts = [
         "name": "Aroma Plus Three Pole (TP) 'C' Series MCB 415V",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 415.4,
+        "originalPrice": 620,
         "rating": 5,
         "reviews": 31,
         "badge": "AROMA PLUS MCB",
@@ -786,14 +786,14 @@ const originalProducts = [
             "product-images/aroma-mcb-2725.webp"
         ],
         "subVariantPrices": {
-            "2725: 6 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2726: 10 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2727: 16 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2728: 20 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2729: 25 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2730: 32 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2731: 40 Amp Three Pole (TP) MCB (Pkg 4)": "??",
-            "2732: 63 Amp Three Pole (TP) MCB (Pkg 4)": "??"
+            "2725: 6 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2726: 10 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2727: 16 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2728: 20 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2729: 25 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2730: 32 Amp Three Pole (TP) MCB (Pkg 4)": 415.4,
+            "2731: 40 Amp Three Pole (TP) MCB (Pkg 4)": 540.02,
+            "2732: 63 Amp Three Pole (TP) MCB (Pkg 4)": 713.55
         },
         "variantImages": {
             "2725: 6 Amp Three Pole (TP) MCB (Pkg 4)": "product-images/aroma-mcb-2725.webp",
@@ -811,8 +811,8 @@ const originalProducts = [
         "name": "Aroma Plus Round Ceiling Plates & PVC Insulation Tape",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 5.4,
+        "originalPrice": 9,
         "rating": 4.9,
         "reviews": 35,
         "badge": "AERO+ Series",
@@ -836,10 +836,10 @@ const originalProducts = [
             "product-images/aroma-tape-2623.webp"
         ],
         "subVariantPrices": {
-            "2620: 3.5 Inch Round Ceiling Plate": "??",
-            "2621: 4 Inch Round Ceiling Plate": "??",
-            "2622: 6x6 Inch Round Ceiling Plate": "??",
-            "2623: PVC Insulation Tape": "??"
+            "2620: 3.5 Inch Round Ceiling Plate": 5.4,
+            "2621: 4 Inch Round Ceiling Plate": 6,
+            "2622: 6x6 Inch Round Ceiling Plate": 21,
+            "2623: PVC Insulation Tape": 10.8
         },
         "variantImages": {
             "2620: 3.5 Inch Round Ceiling Plate": "product-images/aroma-plate-2620.webp",
@@ -853,8 +853,8 @@ const originalProducts = [
         "name": "Aroma Plus Ding Dong Door Bells & Water Tank Overflow Alarm",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 120,
+        "originalPrice": 200,
         "rating": 5,
         "reviews": 49,
         "badge": "AERO+ Series",
@@ -880,11 +880,11 @@ const originalProducts = [
             "product-images/aroma-bell-2628.webp"
         ],
         "subVariantPrices": {
-            "2624: Smart Ding Dong Door Bell": "??",
-            "2625: Cozy Silver Ding Dong Door Bell": "??",
-            "2626: Cozy Red Ding Dong Door Bell": "??",
-            "2627: Eco Ding Dong Door Bell": "??",
-            "2628: Water Tank Over Flow Alarm": "??"
+            "2624: Smart Ding Dong Door Bell": 144,
+            "2625: Cozy Silver Ding Dong Door Bell": 165,
+            "2626: Cozy Red Ding Dong Door Bell": 157.8,
+            "2627: Eco Ding Dong Door Bell": 120,
+            "2628: Water Tank Over Flow Alarm": 270
         },
         "variantImages": {
             "2624: Smart Ding Dong Door Bell": "product-images/aroma-bell-2624.webp",
@@ -899,8 +899,8 @@ const originalProducts = [
         "name": "Aroma Plus Multi-Tune Musical & Parrot Door Bells",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 117,
+        "originalPrice": 195,
         "rating": 5,
         "reviews": 54,
         "badge": "AERO+ Series",
@@ -925,10 +925,10 @@ const originalProducts = [
             "product-images/aroma-bell-2631.webp"
         ],
         "subVariantPrices": {
-            "2628A: Multi Tune Musical Door Bell (18 Melodies)": "??",
-            "2629: Traditional Parrot Bell": "??",
-            "2630: Neo Parrot Bell": "??",
-            "2631: Wave Parrot Bell": "??"
+            "2628A: Multi Tune Musical Door Bell (18 Melodies)": 258,
+            "2629: Traditional Parrot Bell": 159,
+            "2630: Neo Parrot Bell": 117,
+            "2631: Wave Parrot Bell": 117
         },
         "variantImages": {
             "2628A: Multi Tune Musical Door Bell (18 Melodies)": "product-images/aroma-bell-2628a.webp",
@@ -942,8 +942,8 @@ const originalProducts = [
         "name": "Aroma Plus Quba & Axon Extension Flex Boxes (4M & 8M)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 198,
+        "originalPrice": 330,
         "rating": 4.9,
         "reviews": 47,
         "badge": "AERO+ Series",
@@ -967,12 +967,12 @@ const originalProducts = [
             "product-images/aroma-flex-2636.webp"
         ],
         "subVariantPrices": {
-            "2632: Quba 2 Pin X 4 Mtrs. Flex Box": "??",
-            "2633: Quba 2 Pin X 8 Mtrs. Flex Box": "??",
-            "2634: Quba 3 Pin X 4 Mtrs. Flex Box": "??",
-            "2635: Axon 2 Pin X 4 Mtrs. Flex Box": "??",
-            "2636: Axon 2 Pin X 8 Mtrs. Flex Box": "??",
-            "2637: Axon 3 Pin X 4 Mtrs. Flex Box": "??"
+            "2632: Quba 2 Pin X 4 Mtrs. Flex Box": 198,
+            "2633: Quba 2 Pin X 8 Mtrs. Flex Box": 228,
+            "2634: Quba 3 Pin X 4 Mtrs. Flex Box": 228,
+            "2635: Axon 2 Pin X 4 Mtrs. Flex Box": 270,
+            "2636: Axon 2 Pin X 8 Mtrs. Flex Box": 312,
+            "2637: Axon 3 Pin X 4 Mtrs. Flex Box": 312
         },
         "variantImages": {
             "2632: Quba 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2632.webp",
@@ -988,8 +988,8 @@ const originalProducts = [
         "name": "Aroma Plus Quanta & Orio Handle Extension Flex Boxes (4M & 8M)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 219,
+        "originalPrice": 365,
         "rating": 5,
         "reviews": 43,
         "badge": "AERO+ Series",
@@ -1012,12 +1012,12 @@ const originalProducts = [
             "product-images/aroma-flex-2641.webp"
         ],
         "subVariantPrices": {
-            "2638: Quanta 2 Pin X 4 Mtrs. Flex Box": "??",
-            "2639: Quanta 2 Pin X 8 Mtrs. Flex Box": "??",
-            "2640: Quanta 3 Pin X 4 Mtrs. Flex Box": "??",
-            "2641: Orio 2 Pin X 4 Mtrs. Flex Box": "??",
-            "2642: Orio 2 Pin X 8 Mtrs. Flex Box": "??",
-            "2643: Orio 3 Pin X 4 Mtrs. Flex Box": "??"
+            "2638: Quanta 2 Pin X 4 Mtrs. Flex Box": 219,
+            "2639: Quanta 2 Pin X 8 Mtrs. Flex Box": 270,
+            "2640: Quanta 3 Pin X 4 Mtrs. Flex Box": 270,
+            "2641: Orio 2 Pin X 4 Mtrs. Flex Box": 219,
+            "2642: Orio 2 Pin X 8 Mtrs. Flex Box": 270,
+            "2643: Orio 3 Pin X 4 Mtrs. Flex Box": 270
         },
         "variantImages": {
             "2638: Quanta 2 Pin X 4 Mtrs. Flex Box": "product-images/aroma-flex-2638.webp",
@@ -1033,8 +1033,8 @@ const originalProducts = [
         "name": "Aroma Plus Multi-Plug Power Strips (Standard & Kolite Series)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 216,
+        "originalPrice": 360,
         "rating": 5,
         "reviews": 58,
         "badge": "AERO+ Series",
@@ -1057,12 +1057,12 @@ const originalProducts = [
             "product-images/aroma-strip-2650.webp"
         ],
         "subVariantPrices": {
-            "2647: 1 Switch 4 Socket 1.5 Mtrs.": "??",
-            "2648: 1 Switch 4 Socket 3 Mtrs.": "??",
-            "2649: 1 Switch 4 Socket 5 Mtrs.": "??",
-            "2650: Kolite 1 Switch 4 Socket 1.5 Mtrs.": "??",
-            "2651: Kolite 1 Switch 4 Socket 3 Mtrs.": "??",
-            "2652: Kolite 1 Switch 4 Socket 5 Mtrs.": "??"
+            "2647: 1 Switch 4 Socket 1.5 Mtrs.": 342,
+            "2648: 1 Switch 4 Socket 3 Mtrs.": 378,
+            "2649: 1 Switch 4 Socket 5 Mtrs.": 417,
+            "2650: Kolite 1 Switch 4 Socket 1.5 Mtrs.": 216,
+            "2651: Kolite 1 Switch 4 Socket 3 Mtrs.": 252,
+            "2652: Kolite 1 Switch 4 Socket 5 Mtrs.": 294
         },
         "variantImages": {
             "2647: 1 Switch 4 Socket 1.5 Mtrs.": "product-images/aroma-strip-2647.webp",
@@ -1078,8 +1078,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Conversion & International Multi Plugs",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 50.4,
+        "originalPrice": 70,
         "rating": 4.9,
         "reviews": 41,
         "badge": "AERO+ Series",
@@ -1104,12 +1104,12 @@ const originalProducts = [
             "product-images/aroma-multi-2604.webp"
         ],
         "subVariantPrices": {
-            "2599: 3 Pin Conversion Multi Plug": "??",
-            "2600: 3 Pin Conversion Multi Plug": "??",
-            "2601: 6 Amp 3 Pin Conv. Multi Plug": "??",
-            "2602: International Multi Plug (Round)": "??",
-            "2603: 6 to 16 Amp Multi Plug": "??",
-            "2604: 16 Amp Universal Multi Plug": "??"
+            "2599: 3 Pin Conversion Multi Plug": 81.36,
+            "2600: 3 Pin Conversion Multi Plug": 57.6,
+            "2601: 6 Amp 3 Pin Conv. Multi Plug": 50.4,
+            "2602: International Multi Plug (Round)": 55.44,
+            "2603: 6 to 16 Amp Multi Plug": 82.8,
+            "2604: 16 Amp Universal Multi Plug": 108
         },
         "variantImages": {
             "2599: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2600.webp",
@@ -1125,8 +1125,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Multi Adaptors & Parallel Lamp Holders",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 14.4,
+        "originalPrice": 20,
         "rating": 4.9,
         "reviews": 35,
         "badge": "AERO+ Series",
@@ -1150,10 +1150,10 @@ const originalProducts = [
             "product-images/aroma-adaptor-2611.webp"
         ],
         "subVariantPrices": {
-            "2605: Adaptor": "??",
-            "2609: BC Parallel Adapter Holder": "??",
-            "2610: 2 Pin Parallel Adapter Holder": "??",
-            "2611: Multi Pendent Holder": "??"
+            "2605: Adaptor": 14.4,
+            "2609: BC Parallel Adapter Holder": 25.2,
+            "2610: 2 Pin Parallel Adapter Holder": 27.36,
+            "2611: Multi Pendent Holder": 25.2
         },
         "variantImages": {
             "2605: Adaptor": "product-images/aroma-adaptor-2605.webp",
@@ -1167,8 +1167,8 @@ const originalProducts = [
         "name": "Aroma Plus Line Testers (Greeno, Saathi & Pritam)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 21.6,
+        "originalPrice": 30,
         "rating": 5,
         "reviews": 56,
         "badge": "AERO+ Series",
@@ -1193,10 +1193,10 @@ const originalProducts = [
             "product-images/aroma-tester-2615.webp"
         ],
         "subVariantPrices": {
-            "2612: Greeno Line Tester": "??",
-            "2613: Saathi Line Tester": "??",
-            "2614: Saathi Double Light Line Tester": "??",
-            "2615: Pritam Line Tester": "??"
+            "2612: Greeno Line Tester": 21.6,
+            "2613: Saathi Line Tester": 24.48,
+            "2614: Saathi Double Light Line Tester": 28.8,
+            "2615: Pritam Line Tester": 30.24
         },
         "variantImages": {
             "2612: Greeno Line Tester": "product-images/aroma-tester-2612.webp",
@@ -1210,8 +1210,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Bed Switches (1 Way & Bell Push)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 25.2,
+        "originalPrice": 35,
         "rating": 4.9,
         "reviews": 38,
         "badge": "AERO+ Series",
@@ -1233,8 +1233,8 @@ const originalProducts = [
             "product-images/aroma-bedswitch-2617.webp"
         ],
         "subVariantPrices": {
-            "2616: 1 Way Bed Switch": "??",
-            "2617: Bell Push Bed Switch": "??"
+            "2616: 1 Way Bed Switch": 25.2,
+            "2617: Bell Push Bed Switch": 27.36
         },
         "variantImages": {
             "2616: 1 Way Bed Switch": "product-images/aroma-bedswitch-2616.webp",
@@ -1246,8 +1246,8 @@ const originalProducts = [
         "name": "Aroma Plus Industrial Metal Clad Protected Plug & Socket",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 108,
+        "originalPrice": 150,
         "rating": 5,
         "reviews": 49,
         "badge": "AERO+ Series",
@@ -1270,8 +1270,8 @@ const originalProducts = [
             "product-images/aroma-metalclad-2619.webp"
         ],
         "subVariantPrices": {
-            "2618: Metal Clad Protected Plug": "??",
-            "2619: Metal Clad Protected Socket": "??"
+            "2618: Metal Clad Protected Plug": 108,
+            "2619: Metal Clad Protected Socket": 115.2
         },
         "variantImages": {
             "2618: Metal Clad Protected Plug": "product-images/aroma-metalclad-2618.webp",
@@ -1283,8 +1283,8 @@ const originalProducts = [
         "name": "Aroma Plus Pilot & Jumbo Ceiling Rose",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 21.6,
+        "originalPrice": 30,
         "rating": 4.9,
         "reviews": 36,
         "badge": "AERO+ Series",
@@ -1307,8 +1307,8 @@ const originalProducts = [
             "product-images/aroma-rose-2584.webp"
         ],
         "subVariantPrices": {
-            "2583: Pilot Ceiling Rose": "??",
-            "2584: Jumbo Ceiling Rose": "??"
+            "2583: Pilot Ceiling Rose": 21.6,
+            "2584: Jumbo Ceiling Rose": 28.8
         },
         "variantImages": {
             "2583: Pilot Ceiling Rose": "product-images/aroma-rose-2583.webp",
@@ -1320,8 +1320,8 @@ const originalProducts = [
         "name": "Aroma Plus 3 Pin Power Tops (Urea & Designer Orange)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 43.2,
+        "originalPrice": 60,
         "rating": 5,
         "reviews": 48,
         "badge": "AERO+ Series",
@@ -1347,10 +1347,10 @@ const originalProducts = [
             "product-images/aroma-plug-2588.webp"
         ],
         "subVariantPrices": {
-            "2585: Urea 6 Amp 3 Pin Top": "??",
-            "2586: Urea 16 Amp 3 Pin Top": "??",
-            "2587: Orange 6 Amp 3 Pin Top": "??",
-            "2588: Orange 16 Amp 3 Pin Top": "??"
+            "2585: Urea 6 Amp 3 Pin Top": 43.2,
+            "2586: Urea 16 Amp 3 Pin Top": 72,
+            "2587: Orange 6 Amp 3 Pin Top": 43.2,
+            "2588: Orange 16 Amp 3 Pin Top": 72
         },
         "variantImages": {
             "2585: Urea 6 Amp 3 Pin Top": "product-images/aroma-plug-2585.webp",
@@ -1364,8 +1364,8 @@ const originalProducts = [
         "name": "Aroma Plus Multi Conversion Plugs & Adapters (6A to 16A)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 32.4,
+        "originalPrice": 45,
         "rating": 4.9,
         "reviews": 44,
         "badge": "AERO+ Series",
@@ -1392,12 +1392,12 @@ const originalProducts = [
             "product-images/aroma-multi-2596.webp"
         ],
         "subVariantPrices": {
-            "2591: 6 Amp Mini Conversion Plug": "??",
-            "2592: 6 to 16 Amp 3 Pin Multi Plug": "??",
-            "2593: 6 Amp 3 Pin Multi Plug": "??",
-            "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": "??",
-            "2595: 2 Pin Conversion Multi Plug": "??",
-            "2596: 6 Amp 3 Pin Multi Plug": "??"
+            "2591: 6 Amp Mini Conversion Plug": 37.44,
+            "2592: 6 to 16 Amp 3 Pin Multi Plug": 56.16,
+            "2593: 6 Amp 3 Pin Multi Plug": 48.24,
+            "2594: 6 Amp 3 Pin Conv. Multi Plug with 5 Way": 50.4,
+            "2595: 2 Pin Conversion Multi Plug": 32.4,
+            "2596: 6 Amp 3 Pin Multi Plug": 50.4
         },
         "variantImages": {
             "2591: 6 Amp Mini Conversion Plug": "product-images/aroma-multi-2591.webp",
@@ -1413,8 +1413,8 @@ const originalProducts = [
         "name": "Aroma Plus 3 Pin Universal Travel Multi Plugs (with Indicator)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 57.6,
+        "originalPrice": 80,
         "rating": 5,
         "reviews": 52,
         "badge": "AERO+ Series",
@@ -1437,8 +1437,8 @@ const originalProducts = [
             "product-images/aroma-multi-2598.webp"
         ],
         "subVariantPrices": {
-            "2597: 3 Pin Travel Universal Multi Plug": "??",
-            "2598: 3 Pin Travel Universal Multi Plug with Indicator": "??"
+            "2597: 3 Pin Travel Universal Multi Plug": 57.6,
+            "2598: 3 Pin Travel Universal Multi Plug with Indicator": 64.08
         },
         "variantImages": {
             "2597: 3 Pin Travel Universal Multi Plug": "product-images/aroma-multi-2597.webp",
@@ -1450,8 +1450,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - 2 Pin Tops & Male Female Connectors",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 12.92,
+        "originalPrice": 19,
         "rating": 4.9,
         "reviews": 38,
         "badge": "AERO+ Series",
@@ -1476,14 +1476,14 @@ const originalProducts = [
             "product-images/aroma-plug-2565a.webp"
         ],
         "subVariantPrices": {
-            "2561: 2 Pin Top (PC)": "??",
-            "2562: Male Female Connector (PC)": "??",
-            "2563: Fancy 2 Pin Top (Amber)": "??",
-            "2564: Fancy Male Female Connector": "??",
-            "2565: 2 Pin Top (White)": "??",
-            "2566: Male Female Connector (White)": "??",
-            "2565A: 2 Pin Top Heavy (Orange)": "??",
-            "2566A: Male Female Heavy (Orange)": "??"
+            "2561: 2 Pin Top (PC)": 13.6,
+            "2562: Male Female Connector (PC)": 27.2,
+            "2563: Fancy 2 Pin Top (Amber)": 14.28,
+            "2564: Fancy Male Female Connector": 28.56,
+            "2565: 2 Pin Top (White)": 12.92,
+            "2566: Male Female Connector (White)": 25.84,
+            "2565A: 2 Pin Top Heavy (Orange)": 20.4,
+            "2566A: Male Female Heavy (Orange)": 40.8
         },
         "variantImages": {
             "2561: 2 Pin Top (PC)": "product-images/aroma-plug-2561.webp",
@@ -1501,8 +1501,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Pendent Lamp Holders (PC & Skirt)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 17,
+        "originalPrice": 25,
         "rating": 4.9,
         "reviews": 34,
         "badge": "AERO+ Series",
@@ -1525,9 +1525,9 @@ const originalProducts = [
             "product-images/aroma-holder-2569.webp"
         ],
         "subVariantPrices": {
-            "2567: PC White Pendent Holder (Ring)": "??",
-            "2568: PC Black Pendent Holder (Ring)": "??",
-            "2569: Skirt Pendent Holder (White & Amber)": "??"
+            "2567: PC White Pendent Holder (Ring)": 17,
+            "2568: PC Black Pendent Holder (Ring)": 17,
+            "2569: Skirt Pendent Holder (White & Amber)": 20.4
         },
         "variantImages": {
             "2567: PC White Pendent Holder (Ring)": "product-images/aroma-holder-2567.webp",
@@ -1540,8 +1540,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Angle & Batten Lamp Holders (Ring & Aexo)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 23.8,
+        "originalPrice": 35,
         "rating": 5,
         "reviews": 45,
         "badge": "AERO+ Series",
@@ -1565,10 +1565,10 @@ const originalProducts = [
             "product-images/aroma-holder-2573.webp"
         ],
         "subVariantPrices": {
-            "2570: Angle Holder (Ring)": "??",
-            "2571: Batten Holder (Ring)": "??",
-            "2572: Aexo Angle Holder (Ring)": "??",
-            "2573: Aexo Batten Holder (Ring)": "??"
+            "2570: Angle Holder (Ring)": 23.8,
+            "2571: Batten Holder (Ring)": 23.8,
+            "2572: Aexo Angle Holder (Ring)": 23.8,
+            "2573: Aexo Batten Holder (Ring)": 23.8
         },
         "variantImages": {
             "2570: Angle Holder (Ring)": "product-images/aroma-holder-2570.webp",
@@ -1582,8 +1582,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Designer Orange & Square Plate Lamp Holders",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 30.6,
+        "originalPrice": 45,
         "rating": 5,
         "reviews": 39,
         "badge": "AERO+ Series",
@@ -1607,10 +1607,10 @@ const originalProducts = [
             "product-images/aroma-holder-2579.webp"
         ],
         "subVariantPrices": {
-            "2576: Orange Angle Holder": "??",
-            "2577: Orange Batten Holder": "??",
-            "2578: 4.5 x 4.5 Inch Angle Holder Plate": "??",
-            "2579: 4.5 x 4.5 Inch Batten Holder Plate": "??"
+            "2576: Orange Angle Holder": 30.6,
+            "2577: Orange Batten Holder": 30.6,
+            "2578: 4.5 x 4.5 Inch Angle Holder Plate": 54.4,
+            "2579: 4.5 x 4.5 Inch Batten Holder Plate": 54.4
         },
         "variantImages": {
             "2576: Orange Angle Holder": "product-images/aroma-holder-2576.webp",
@@ -1624,8 +1624,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Modular Lamp Holders & Ceiling Rose",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 47.6,
+        "originalPrice": 70,
         "rating": 5,
         "reviews": 47,
         "badge": "AERO+ Series",
@@ -1649,9 +1649,9 @@ const originalProducts = [
             "product-images/aroma-holder-2582.webp"
         ],
         "subVariantPrices": {
-            "2580: Modular Angle Holder": "??",
-            "2581: Modular Batten Holder": "??",
-            "2582: Modular Ceiling Rose": "??"
+            "2580: Modular Angle Holder": 54.4,
+            "2581: Modular Batten Holder": 54.4,
+            "2582: Modular Ceiling Rose": 47.6
         },
         "variantImages": {
             "2580: Modular Angle Holder": "product-images/aroma-holder-2580.webp",
@@ -1664,8 +1664,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Mini Surface Gang Box (1 Way to 8 Way)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 18.2,
+        "originalPrice": 28,
         "rating": 4.9,
         "reviews": 38,
         "badge": "AERO+ Series",
@@ -1691,14 +1691,14 @@ const originalProducts = [
             "product-images/aroma-gangbox-2538.webp"
         ],
         "subVariantPrices": {
-            "2531: 1 Way Surface Gang Box": "??",
-            "2532: 2 Way Surface Gang Box": "??",
-            "2533: 3 Way Surface Gang Box": "??",
-            "2534: 4 Way Surface Gang Box": "??",
-            "2535: 5 Way Surface Gang Box": "??",
-            "2536: 6 Way Surface Gang Box": "??",
-            "2537: 7 Way Surface Gang Box": "??",
-            "2538: 8 Way Surface Gang Box": "??"
+            "2531: 1 Way Surface Gang Box": 18.2,
+            "2532: 2 Way Surface Gang Box": 22.1,
+            "2533: 3 Way Surface Gang Box": 26,
+            "2534: 4 Way Surface Gang Box": 29.25,
+            "2535: 5 Way Surface Gang Box": 35.75,
+            "2536: 6 Way Surface Gang Box": 45.5,
+            "2537: 7 Way Surface Gang Box": 52,
+            "2538: 8 Way Surface Gang Box": 58.5
         },
         "variantImages": {
             "2531: 1 Way Surface Gang Box": "product-images/aroma-gangbox-2531.webp",
@@ -1716,8 +1716,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - 4x4 Inch Square Block & Camera Junction Box",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 5.85,
+        "originalPrice": 9,
         "rating": 4.9,
         "reviews": 34,
         "badge": "AERO+ Series",
@@ -1740,9 +1740,9 @@ const originalProducts = [
             "product-images/aroma-block-2541.webp"
         ],
         "subVariantPrices": {
-            "2539: 4x4 Square Block with Brass Part": "??",
-            "2540: 4x4 Square Block": "??",
-            "2541: 4x4 Camera Box": "??"
+            "2539: 4x4 Square Block with Brass Part": 7.15,
+            "2540: 4x4 Square Block": 5.85,
+            "2541: 4x4 Camera Box": 22.75
         },
         "variantImages": {
             "2539: 4x4 Square Block with Brass Part": "product-images/aroma-block-2539.webp",
@@ -1755,8 +1755,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Cutting Switch Board (Pure White)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 40.95,
+        "originalPrice": 63,
         "rating": 5,
         "reviews": 42,
         "badge": "AERO+ Series",
@@ -1779,11 +1779,11 @@ const originalProducts = [
             "product-images/aroma-board-2543.webp"
         ],
         "subVariantPrices": {
-            "2542: 4.5 x 4.5 Inch Cutting Switch Board": "??",
-            "2543: 4.5 x 7.5 Inch Cutting Switch Board": "??",
-            "2544: 6.5 x 8.5 Inch Cutting Switch Board": "??",
-            "2545: 8.5 x 10.5 Inch Cutting Switch Board": "??",
-            "2546: 10.5 x 12.5 Inch Cutting Switch Board": "??"
+            "2542: 4.5 x 4.5 Inch Cutting Switch Board": 40.95,
+            "2543: 4.5 x 7.5 Inch Cutting Switch Board": 59.8,
+            "2544: 6.5 x 8.5 Inch Cutting Switch Board": 84.5,
+            "2545: 8.5 x 10.5 Inch Cutting Switch Board": 110.5,
+            "2546: 10.5 x 12.5 Inch Cutting Switch Board": 162.5
         },
         "variantImages": {
             "2542: 4.5 x 4.5 Inch Cutting Switch Board": "product-images/aroma-board-2542.webp",
@@ -1798,8 +1798,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - ABS Plates Suitable for Wooden Boxes",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 31.2,
+        "originalPrice": 48,
         "rating": 4.9,
         "reviews": 36,
         "badge": "AERO+ Series",
@@ -1821,9 +1821,9 @@ const originalProducts = [
             "product-images/aroma-absplate-2553.webp"
         ],
         "subVariantPrices": {
-            "2551: 4.5 x 4.5 Inch ABS Plate": "??",
-            "2552: 4.5 x 6.5 Inch ABS Plate": "??",
-            "2553: 4.5 x 7.5 Inch ABS Plate": "??"
+            "2551: 4.5 x 4.5 Inch ABS Plate": 31.2,
+            "2552: 4.5 x 6.5 Inch ABS Plate": 39,
+            "2553: 4.5 x 7.5 Inch ABS Plate": 42.25
         },
         "variantImages": {
             "2551: 4.5 x 4.5 Inch ABS Plate": "product-images/aroma-absplate-2551.webp",
@@ -1836,8 +1836,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - 16A Switches, Universal Socket & Fuse",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 46.8,
+        "originalPrice": 65,
         "rating": 5,
         "reviews": 41,
         "badge": "AERO+ Series",
@@ -1863,10 +1863,10 @@ const originalProducts = [
             "product-images/aroma-aero-2518.webp"
         ],
         "subVariantPrices": {
-            "2515: 16 Amp 1 Way Switch": "??",
-            "2516: 16 Amp 2 Way Switch": "??",
-            "2517: 6 & 16 Amp Universal Socket": "??",
-            "2518: 10 Amp Kit Kat Fuse (PC)": "??"
+            "2515: 16 Amp 1 Way Switch": 68.4,
+            "2516: 16 Amp 2 Way Switch": 72,
+            "2517: 6 & 16 Amp Universal Socket": 72,
+            "2518: 10 Amp Kit Kat Fuse (PC)": 46.8
         },
         "variantImages": {
             "2515: 16 Amp 1 Way Switch": "product-images/aroma-aero-2515.webp",
@@ -1880,8 +1880,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Combined Switch Socket & 5-in-One Units",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 115.2,
+        "originalPrice": 160,
         "rating": 5,
         "reviews": 49,
         "badge": "AERO+ Series",
@@ -1908,12 +1908,13 @@ const originalProducts = [
             "product-images/aroma-aero-2525.webp"
         ],
         "subVariantPrices": {
-            "2519: Double 6 & 16A 3 In 1 with J. Box": "??",
-            "2520: 6 & 16 Amp 3 In 1": "??",
-            "2522: 6 & 16 Amp 5 In 1": "??",
-            "2523: 6 & 16 Amp 3 In 1 with J. Box": "??",
-            "2524: 6 & 16A 3 In 1 with MCB with J. Box": "??",
-            "2525: 6 & 16 Amp 5 In 1 with J. Box": "??"
+            "2519: Double 6 & 16A 3 In 1 with J. Box": 324,
+            "2520: 6 & 16 Amp 3 In 1": 115.2,
+            "2521: 6 & 16 Amp 3 In 1 with MCB": 216,
+            "2522: 6 & 16 Amp 5 In 1": 169.2,
+            "2523: 6 & 16 Amp 3 In 1 with J. Box": 136.8,
+            "2524: 6 & 16A 3 In 1 with MCB with J. Box": 230.4,
+            "2525: 6 & 16 Amp 5 In 1 with J. Box": 205.2
         },
         "variantImages": {
             "2519: Double 6 & 16A 3 In 1 with J. Box": "product-images/aroma-aero-2519.webp",
@@ -1929,8 +1930,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - 32A Double Pole (D.P.) Main Switch",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 136.8,
+        "originalPrice": 190,
         "rating": 5,
         "reviews": 53,
         "badge": "AERO+ Series",
@@ -1954,8 +1955,8 @@ const originalProducts = [
             "product-images/aroma-aero-2528.webp"
         ],
         "subVariantPrices": {
-            "2527: 32A Surface D.P. Switch (PC)": "??",
-            "2528: 32A Concealed D.P. Switch (PC)": "??"
+            "2527: 32A Surface D.P. Switch (PC)": 136.8,
+            "2528: 32A Concealed D.P. Switch (PC)": 136.8
         },
         "variantImages": {
             "2527: 32A Surface D.P. Switch (PC)": "product-images/aroma-aero-2527.webp",
@@ -1967,8 +1968,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Tiny Tripper Mini MCB (SP & DP)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 126,
+        "originalPrice": 175,
         "rating": 5,
         "reviews": 58,
         "badge": "AERO+ Series",
@@ -1992,8 +1993,8 @@ const originalProducts = [
             "product-images/aroma-aero-2530.webp"
         ],
         "subVariantPrices": {
-            "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
-            "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
+            "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": 126,
+            "2530: D.P. Tiny Trip (16A / 20A / 25A / 32A)": 291.6
         },
         "variantImages": {
             "2529: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-aero-2529.webp",
@@ -2005,8 +2006,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Smile 6A Switches & Neon Indicator",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 16.32,
+        "originalPrice": 24,
         "rating": 4.9,
         "reviews": 37,
         "badge": "AERO+ Series",
@@ -2032,10 +2033,10 @@ const originalProducts = [
             "product-images/aroma-aero-2504.webp"
         ],
         "subVariantPrices": {
-            "2501: 6A 1 Way Switch (Smile)": "??",
-            "2502: 6A 2 Way Switch (Smile)": "??",
-            "2503: 6A Bell Push (Smile)": "??",
-            "2504: Neon Indicator (Smile)": "??"
+            "2501: 6A 1 Way Switch (Smile)": 16.32,
+            "2502: 6A 2 Way Switch (Smile)": 23.12,
+            "2503: 6A Bell Push (Smile)": 23.12,
+            "2504: Neon Indicator (Smile)": 23.12
         },
         "variantImages": {
             "2501: 6A 1 Way Switch (Smile)": "product-images/aroma-aero-2501.webp",
@@ -2049,8 +2050,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Fine 6A Switches & Neon Indicator",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 16.32,
+        "originalPrice": 24,
         "rating": 4.9,
         "reviews": 35,
         "badge": "AERO+ Series",
@@ -2076,10 +2077,10 @@ const originalProducts = [
             "product-images/aroma-aero-2508.webp"
         ],
         "subVariantPrices": {
-            "2505: 6A 1 Way Switch (Fine)": "??",
-            "2506: 6A 2 Way Switch (Fine)": "??",
-            "2507: 6A Bell Push (Fine)": "??",
-            "2508: Neon Indicator (Fine)": "??"
+            "2505: 6A 1 Way Switch (Fine)": 16.32,
+            "2506: 6A 2 Way Switch (Fine)": 23.12,
+            "2507: 6A Bell Push (Fine)": 23.12,
+            "2508: Neon Indicator (Fine)": 23.12
         },
         "variantImages": {
             "2505: 6A 1 Way Switch (Fine)": "product-images/aroma-aero-2505.webp",
@@ -2093,8 +2094,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - 2 Pin & 3 Pin Sockets",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 23.12,
+        "originalPrice": 34,
         "rating": 4.9,
         "reviews": 39,
         "badge": "AERO+ Series",
@@ -2117,8 +2118,8 @@ const originalProducts = [
             "product-images/aroma-aero-2510.webp"
         ],
         "subVariantPrices": {
-            "2509A: 3 Pin Socket": "??",
-            "2510: 2 Pin Socket": "??"
+            "2509A: 3 Pin Socket": 27.2,
+            "2510: 2 Pin Socket": 23.12
         },
         "variantImages": {
             "2509A: 3 Pin Socket": "product-images/aroma-aero-2509a.webp",
@@ -2130,8 +2131,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Dimmers & Step Fan Regulators (Flush Dial)",
         "brand": "Aroma plus",
         "category": "Fans",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 95.2,
+        "originalPrice": 140,
         "rating": 4.9,
         "reviews": 43,
         "badge": "AERO+ Series",
@@ -2156,10 +2157,10 @@ const originalProducts = [
             "product-images/aroma-aero-2511.webp"
         ],
         "subVariantPrices": {
-            "2511: Mini Dimmer 450 Watts": "??",
-            "2512: Medium Dimmer 450 Watts": "??",
-            "2513: 4 Step Fan Regulator": "??",
-            "2514: 5 Step Fan Regulator": "??"
+            "2511: Mini Dimmer 450 Watts": 95.2,
+            "2512: Medium Dimmer 450 Watts": 102,
+            "2513: 4 Step Fan Regulator": 129.2,
+            "2514: 5 Step Fan Regulator": 136
         },
         "variantImages": {
             "2511: Mini Dimmer 450 Watts": "product-images/aroma-aero-2511.webp",
@@ -2173,8 +2174,8 @@ const originalProducts = [
         "name": "Aroma Plus Aero+ Series - Dimmers & Step Fan Regulators (Rotary Knob)",
         "brand": "Aroma plus",
         "category": "Fans",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 102,
+        "originalPrice": 150,
         "rating": 5,
         "reviews": 45,
         "badge": "AERO+ Series",
@@ -2199,10 +2200,10 @@ const originalProducts = [
             "product-images/aroma-aero-2511a.webp"
         ],
         "subVariantPrices": {
-            "2511A: Mini Dimmer 450 Watts (Knob)": "??",
-            "2512A: Medium Dimmer 450 Watts (Knob)": "??",
-            "2513A: 4 Step Fan Regulator (Knob)": "??",
-            "2514A: 5 Step Fan Regulator (Knob)": "??"
+            "2511A: Mini Dimmer 450 Watts (Knob)": 102,
+            "2512A: Medium Dimmer 450 Watts (Knob)": 108.8,
+            "2513A: 4 Step Fan Regulator (Knob)": 136,
+            "2514A: 5 Step Fan Regulator (Knob)": 142.8
         },
         "variantImages": {
             "2511A: Mini Dimmer 450 Watts (Knob)": "product-images/aroma-aero-2511a.webp",
@@ -2216,8 +2217,8 @@ const originalProducts = [
         "name": "Aroma Plus 3 In 1 Combined Unit (6A & 16A Switch Socket)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 117.36,
+        "originalPrice": 163,
         "rating": 4.9,
         "reviews": 38,
         "badge": "ELEVE11+ Series",
@@ -2240,8 +2241,8 @@ const originalProducts = [
             "product-images/aroma-combined-2432.webp"
         ],
         "subVariantPrices": {
-            "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "??",
-            "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": "??"
+            "2431: 6 & 16 Amp 3 In 1 S.S. Combined": 117.36,
+            "2432: 6 & 16 Amp 3 In 1 S.S. Combined with Junction Box": 140.4
         },
         "variantImages": {
             "2431: 6 & 16 Amp 3 In 1 S.S. Combined": "product-images/aroma-combined-2431.webp",
@@ -2253,8 +2254,8 @@ const originalProducts = [
         "name": "Aroma Plus Double Combined Switch Socket with Junction Box",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 180,
+        "originalPrice": 250,
         "rating": 5,
         "reviews": 42,
         "badge": "ELEVE11+ Series",
@@ -2277,8 +2278,8 @@ const originalProducts = [
             "product-images/aroma-combined-2434.webp"
         ],
         "subVariantPrices": {
-            "2433: 6A Double Multi S.S. Combined with Junction Box": "??",
-            "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": "??"
+            "2433: 6A Double Multi S.S. Combined with Junction Box": 180,
+            "2434: 6 & 16 Amp Double S.S. Combined with Junction Box": 282.96
         },
         "variantImages": {
             "2433: 6A Double Multi S.S. Combined with Junction Box": "product-images/aroma-combined-2433.webp",
@@ -2290,8 +2291,8 @@ const originalProducts = [
         "name": "Aroma Plus 5 In 1 Combined Unit (Switch, Socket, Fuse, Indicator)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 171.36,
+        "originalPrice": 238,
         "rating": 5,
         "reviews": 46,
         "badge": "ELEVE11+ Series",
@@ -2314,8 +2315,8 @@ const originalProducts = [
             "product-images/aroma-combined-2436.webp"
         ],
         "subVariantPrices": {
-            "2435: 6 & 16 Amp 5 In 1": "??",
-            "2436: 6 & 16 Amp 5 In 1 with Junction Box": "??"
+            "2435: 6 & 16 Amp 5 In 1": 171.36,
+            "2436: 6 & 16 Amp 5 In 1 with Junction Box": 208.8
         },
         "variantImages": {
             "2435: 6 & 16 Amp 5 In 1": "product-images/aroma-combined-2435.webp",
@@ -2327,8 +2328,8 @@ const originalProducts = [
         "name": "Aroma Plus 32A Double Pole (D.P.) Main Switch with Indicator",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 138.24,
+        "originalPrice": 192,
         "rating": 5,
         "reviews": 51,
         "badge": "ELEVE11+ Series",
@@ -2351,8 +2352,8 @@ const originalProducts = [
             "product-images/aroma-dpswitch-2438.webp"
         ],
         "subVariantPrices": {
-            "2437: 32A Surface D.P. Switch (PC)": "??",
-            "2438: 32A Concealed D.P. Switch (PC)": "??"
+            "2437: 32A Surface D.P. Switch (PC)": 138.24,
+            "2438: 32A Concealed D.P. Switch (PC)": 138.24
         },
         "variantImages": {
             "2437: 32A Surface D.P. Switch (PC)": "product-images/aroma-dpswitch-2437.webp",
@@ -2364,8 +2365,8 @@ const originalProducts = [
         "name": "Aroma Plus Tiny Tripper Mini MCB (SP & DP)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 126.72,
+        "originalPrice": 176,
         "rating": 5,
         "reviews": 54,
         "badge": "ELEVE11+ Series",
@@ -2388,8 +2389,8 @@ const originalProducts = [
             "product-images/aroma-tripper-2440.webp"
         ],
         "subVariantPrices": {
-            "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "??",
-            "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": "??"
+            "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": 126.72,
+            "2440: D.P. Tiny Trip (16A / 20A / 25A / 32A)": 293.04
         },
         "variantImages": {
             "2439: S.P. Tiny Trip (6A / 10A / 16A / 20A / 25A / 32A)": "product-images/aroma-tripper-2439.webp",
@@ -2401,8 +2402,8 @@ const originalProducts = [
         "name": "Aroma Plus Aeon Series - 6A Switches & Neon Indicator",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 16.25,
+        "originalPrice": 25,
         "rating": 4.9,
         "reviews": 39,
         "badge": "AEON Series",
@@ -2430,10 +2431,10 @@ const originalProducts = [
             "product-images/aroma-aeon-2404.webp"
         ],
         "subVariantPrices": {
-            "2401: 1 Way Switch 6A": "??",
-            "2402: 2 Way Switch 6A": "??",
-            "2403: Bell Push 6A": "??",
-            "2404: Neon Indicator": "??"
+            "2401: 1 Way Switch 6A": 16.25,
+            "2402: 2 Way Switch 6A": 22.75,
+            "2403: Bell Push 6A": 22.75,
+            "2404: Neon Indicator": 22.75
         },
         "variantImages": {
             "2401: 1 Way Switch 6A": "product-images/aroma-aeon-2401.webp",
@@ -2447,8 +2448,8 @@ const originalProducts = [
         "name": "Aroma Plus Aeon Series - Sockets & Kit Kat Fuse",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 22.75,
+        "originalPrice": 35,
         "rating": 4.9,
         "reviews": 36,
         "badge": "AEON Series",
@@ -2474,9 +2475,9 @@ const originalProducts = [
             "product-images/aroma-aeon-2411.webp"
         ],
         "subVariantPrices": {
-            "2409: 3 Pin Socket": "??",
-            "2410: 2 Pin Socket": "??",
-            "2411: Kit Kat Fuse": "??"
+            "2409: 3 Pin Socket": 27.95,
+            "2410: 2 Pin Socket": 22.75,
+            "2411: Kit Kat Fuse": 42.25
         },
         "variantImages": {
             "2409: 3 Pin Socket": "product-images/aroma-aeon-2409.webp",
@@ -2489,8 +2490,8 @@ const originalProducts = [
         "name": "Aroma Plus Aeon Series - Dimmers & Step Fan Regulators",
         "brand": "Aroma plus",
         "category": "Fans",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 92.3,
+        "originalPrice": 142,
         "rating": 4.9,
         "reviews": 42,
         "badge": "AEON Series",
@@ -2516,10 +2517,10 @@ const originalProducts = [
             "product-images/aroma-aeon-2415.webp"
         ],
         "subVariantPrices": {
-            "2415: Mini Dimmer 450 Watts": "??",
-            "2416: Medium Dimmer 450 Watts": "??",
-            "2417: 4 Step Fan Regulator": "??",
-            "2418: 5 Step Fan Regulator": "??"
+            "2415: Mini Dimmer 450 Watts": 92.3,
+            "2416: Medium Dimmer 450 Watts": 99.45,
+            "2417: 4 Step Fan Regulator": 126.1,
+            "2418: 5 Step Fan Regulator": 133.25
         },
         "variantImages": {
             "2415: Mini Dimmer 450 Watts": "product-images/aroma-aeon-2415.webp",
@@ -2533,8 +2534,8 @@ const originalProducts = [
         "name": "Aroma Plus Aeon Series - 16A Heavy Duty Switches & Universal Socket",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 65,
+        "originalPrice": 100,
         "rating": 5,
         "reviews": 44,
         "badge": "AEON Series",
@@ -2561,9 +2562,9 @@ const originalProducts = [
             "product-images/aroma-aeon-2427.webp"
         ],
         "subVariantPrices": {
-            "2425: 16 Amp 1 Way Switch": "??",
-            "2426: 16 Amp 2 Way Switch": "??",
-            "2427: 16 Amp Universal Socket": "??"
+            "2425: 16 Amp 1 Way Switch": 65,
+            "2426: 16 Amp 2 Way Switch": 71.5,
+            "2427: 16 Amp Universal Socket": 71.5
         },
         "variantImages": {
             "2425: 16 Amp 1 Way Switch": "product-images/aroma-aeon-2425.webp",
@@ -2576,8 +2577,8 @@ const originalProducts = [
         "name": "Aroma Plus Aeon Series - 6A Mini 3-in-One Combined Unit with Indicator & Junction Box",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 84.5,
+        "originalPrice": 130,
         "rating": 5,
         "reviews": 47,
         "badge": "AEON Series",
@@ -2601,8 +2602,8 @@ const originalProducts = [
             "product-images/aroma-aeon-2430.webp"
         ],
         "subVariantPrices": {
-            "2430: 6A Mini 3 In One (White)": "??",
-            "2430: 6A Mini 3 In One (Brown)": "??"
+            "2430: 6A Mini 3 In One (White)": 84.5,
+            "2430: 6A Mini 3 In One (Brown)": 84.5
         },
         "variantImages": {
             "2430: 6A Mini 3 In One (White)": "product-images/aroma-aeon-2430.webp",
@@ -2614,8 +2615,8 @@ const originalProducts = [
         "name": "Aroma Plus Modular Open Surface Box (White Unbreakable)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 56,
+        "originalPrice": 80,
         "rating": 4.9,
         "reviews": 34,
         "badge": "ELEVE11+ Series",
@@ -2640,15 +2641,15 @@ const originalProducts = [
             "product-images/aroma-box-open-surface-white.webp"
         ],
         "subVariantPrices": {
-            "A 1262: 1-2 Module Modular Open Surface Box (White)": "??",
-            "A 1263: 3 Module Modular Open Surface Box (White)": "??",
-            "A 1264: 4 Module Modular Open Surface Box (White)": "??",
-            "A 1265: 6 Module Modular Open Surface Box (White)": "??",
-            "A 1266: 8 Module Square Modular Open Surface Box (White)": "??",
-            "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": "??",
-            "A 1268: 12 Module Modular Open Surface Box (White)": "??",
-            "A 1269: 16 Module Modular Open Surface Box (White)": "??",
-            "A 1270: 18 Module Modular Open Surface Box (White)": "??"
+            "A 1262: 1-2 Module Modular Open Surface Box (White)": 56,
+            "A 1263: 3 Module Modular Open Surface Box (White)": 63,
+            "A 1264: 4 Module Modular Open Surface Box (White)": 70,
+            "A 1265: 6 Module Modular Open Surface Box (White)": 94.5,
+            "A 1266: 8 Module Square Modular Open Surface Box (White)": 126,
+            "A 1267: 8 Module Horizontal Modular Open Surface Box (White)": 126,
+            "A 1268: 12 Module Modular Open Surface Box (White)": 147,
+            "A 1269: 16 Module Modular Open Surface Box (White)": 189,
+            "A 1270: 18 Module Modular Open Surface Box (White)": 189
         },
         "variantImages": {
             "A 1262: 1-2 Module Modular Open Surface Box (White)": "product-images/aroma-box-open-surface-white.webp",
@@ -2667,8 +2668,8 @@ const originalProducts = [
         "name": "Aroma Plus Concealed PVC Box (Heavy Duty Orange)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 35,
+        "originalPrice": 50,
         "rating": 4.9,
         "reviews": 41,
         "badge": "ELEVE11+ Series",
@@ -2693,14 +2694,14 @@ const originalProducts = [
             "product-images/aroma-box-concealed-pvc-orange.webp"
         ],
         "subVariantPrices": {
-            "A 1271: 1-2 Module Concealed PVC Box (Orange)": "??",
-            "A 1272: 3 Module Concealed PVC Box (Orange)": "??",
-            "A 1273: 4 Module Concealed PVC Box (Orange)": "??",
-            "A 1274: 6 Module Concealed PVC Box (Orange)": "??",
-            "A 1275: 8 Module Square Concealed PVC Box (Orange)": "??",
-            "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": "??",
-            "A 1277: 12 Module Concealed PVC Box (Orange)": "??",
-            "A 1278: 18 Module Concealed PVC Box (Orange)": "??"
+            "A 1271: 1-2 Module Concealed PVC Box (Orange)": 35,
+            "A 1272: 3 Module Concealed PVC Box (Orange)": 42,
+            "A 1273: 4 Module Concealed PVC Box (Orange)": 49,
+            "A 1274: 6 Module Concealed PVC Box (Orange)": 70,
+            "A 1275: 8 Module Square Concealed PVC Box (Orange)": 77,
+            "A 1276: 8 Module Horizontal Concealed PVC Box (Orange)": 84,
+            "A 1277: 12 Module Concealed PVC Box (Orange)": 98,
+            "A 1278: 18 Module Concealed PVC Box (Orange)": 140
         },
         "variantImages": {
             "A 1271: 1-2 Module Concealed PVC Box (Orange)": "product-images/aroma-box-concealed-pvc-orange.webp",
@@ -2718,8 +2719,8 @@ const originalProducts = [
         "name": "Aroma Plus Concealed GI Metal Box (Galvanized Steel)",
         "brand": "Aroma plus",
         "category": "GI Boxes",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 57.4,
+        "originalPrice": 82,
         "rating": 5,
         "reviews": 52,
         "badge": "ELEVE11+ Series",
@@ -2744,15 +2745,15 @@ const originalProducts = [
             "product-images/aroma-box-concealed-metal-gi.webp"
         ],
         "subVariantPrices": {
-            "A 1280: 1-2 Module Concealed Metal GI Box": "??",
-            "A 1281: 3 Module Concealed Metal GI Box": "??",
-            "A 1282: 4 Module Concealed Metal GI Box": "??",
-            "A 1283: 6 Module Concealed Metal GI Box": "??",
-            "A 1284: 8 Module Square Concealed Metal GI Box": "??",
-            "A 1285: 8 Module Horizontal Concealed Metal GI Box": "??",
-            "A 1286: 12 Module Concealed Metal GI Box": "??",
-            "A 1287: 16 Module Concealed Metal GI Box": "??",
-            "A 1288: 18 Module Concealed Metal GI Box": "??"
+            "A 1280: 1-2 Module Concealed Metal GI Box": 57.4,
+            "A 1281: 3 Module Concealed Metal GI Box": 65.8,
+            "A 1282: 4 Module Concealed Metal GI Box": 77,
+            "A 1283: 6 Module Concealed Metal GI Box": 108.5,
+            "A 1284: 8 Module Square Concealed Metal GI Box": 129.5,
+            "A 1285: 8 Module Horizontal Concealed Metal GI Box": 130.9,
+            "A 1286: 12 Module Concealed Metal GI Box": 164.5,
+            "A 1287: 16 Module Concealed Metal GI Box": 182,
+            "A 1288: 18 Module Concealed Metal GI Box": 199.5
         },
         "variantImages": {
             "A 1280: 1-2 Module Concealed Metal GI Box": "product-images/aroma-box-concealed-metal-gi.webp",
@@ -2771,8 +2772,8 @@ const originalProducts = [
         "name": "Aroma Plus Surface Modular Gang Box (Pure White)",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 42,
+        "originalPrice": 56,
         "rating": 4.9,
         "reviews": 45,
         "badge": "ELEVE11+ Gang Box",
@@ -2799,17 +2800,17 @@ const originalProducts = [
             "product-images/aroma-gangbox-white-hero.webp"
         ],
         "subVariantPrices": {
-            "A 1251: 1 Module Surface Gang Box (White)": "??",
-            "A 1252: 2 Module Surface Gang Box (White)": "??",
-            "A 1253: 3 Module Surface Gang Box (White)": "??",
-            "A 1254: 4 Module Surface Gang Box (White)": "??",
-            "A 1255: 6 Module Surface Gang Box (White)": "??",
-            "A 1256: 8 Module Square Surface Gang Box (White)": "??",
-            "A 1257: 8 Module Horizontal Surface Gang Box (White)": "??",
-            "A 1258: 9 Module Horizontal Surface Gang Box (White)": "??",
-            "A 1259: 12 Module Surface Gang Box (White)": "??",
-            "A 1260: 16 Module Surface Gang Box (White)": "??",
-            "A 1261: 18 Module Surface Gang Box (White)": "??"
+            "A 1251: 1 Module Surface Gang Box (White)": 42,
+            "A 1252: 2 Module Surface Gang Box (White)": 45,
+            "A 1253: 3 Module Surface Gang Box (White)": 56.25,
+            "A 1254: 4 Module Surface Gang Box (White)": 63.75,
+            "A 1255: 6 Module Surface Gang Box (White)": 84.75,
+            "A 1256: 8 Module Square Surface Gang Box (White)": 125.25,
+            "A 1257: 8 Module Horizontal Surface Gang Box (White)": 127.5,
+            "A 1258: 9 Module Horizontal Surface Gang Box (White)": 136.5,
+            "A 1259: 12 Module Surface Gang Box (White)": 153.75,
+            "A 1260: 16 Module Surface Gang Box (White)": 202.5,
+            "A 1261: 18 Module Surface Gang Box (White)": 202.5
         },
         "variantImages": {
             "A 1251: 1 Module Surface Gang Box (White)": "product-images/aroma-gangbox-a1251.webp",
@@ -2830,8 +2831,8 @@ const originalProducts = [
         "name": "Aroma Plus Surface Modular Gang Box With Silver Border",
         "brand": "Aroma plus",
         "category": "accesories",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 46.5,
+        "originalPrice": 62,
         "rating": 4.9,
         "reviews": 48,
         "badge": "ELEVE11+ Gang Box",
@@ -2858,17 +2859,17 @@ const originalProducts = [
             "product-images/aroma-gangbox-silver-hero.webp"
         ],
         "subVariantPrices": {
-            "A 1251S: 1 Module Silver Border Gang Box": "??",
-            "A 1252S: 2 Module Silver Border Gang Box": "??",
-            "A 1253S: 3 Module Silver Border Gang Box": "??",
-            "A 1254S: 4 Module Silver Border Gang Box": "??",
-            "A 1255S: 6 Module Silver Border Gang Box": "??",
-            "A 1256S: 8 Module Square Silver Border Gang Box": "??",
-            "A 1257S: 8 Module Horizontal Silver Border Gang Box": "??",
-            "A 1258S: 9 Module Horizontal Silver Border Gang Box": "??",
-            "A 1259S: 12 Module Silver Border Gang Box": "??",
-            "A 1260S: 16 Module Silver Border Gang Box": "??",
-            "A 1261S: 18 Module Silver Border Gang Box": "??"
+            "A 1251S: 1 Module Silver Border Gang Box": 46.5,
+            "A 1252S: 2 Module Silver Border Gang Box": 52.5,
+            "A 1253S: 3 Module Silver Border Gang Box": 63.75,
+            "A 1254S: 4 Module Silver Border Gang Box": 72.75,
+            "A 1255S: 6 Module Silver Border Gang Box": 97.5,
+            "A 1256S: 8 Module Square Silver Border Gang Box": 142.5,
+            "A 1257S: 8 Module Horizontal Silver Border Gang Box": 146.25,
+            "A 1258S: 9 Module Horizontal Silver Border Gang Box": 153.75,
+            "A 1259S: 12 Module Silver Border Gang Box": 168.75,
+            "A 1260S: 16 Module Silver Border Gang Box": 228.75,
+            "A 1261S: 18 Module Silver Border Gang Box": 228.75
         },
         "variantImages": {
             "A 1251S: 1 Module Silver Border Gang Box": "product-images/aroma-gangbox-a1251s.webp",
@@ -2889,8 +2890,8 @@ const originalProducts = [
         "name": "Aroma Plus Wave Series - Modular Cover Plates Suitable For Wooden Boxes (White with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 48.75,
+        "originalPrice": 65,
         "rating": 4.9,
         "reviews": 38,
         "badge": "WAVE Series",
@@ -2919,18 +2920,18 @@ const originalProducts = [
             "product-images/aroma-wave-black-silver-plate.webp"
         ],
         "subVariantPrices": {
-            "A 1221: 1 Module Wave Plate (White)": "??",
-            "A 1222: 2 Module Wave Plate (White)": "??",
-            "A 1223: 3 Module Wave Plate (White)": "??",
-            "A 1224: 4 Module Wave Plate (White)": "??",
-            "A 1225: 6 Module Wave Plate (White)": "??",
-            "A 1226: 8 Module Horizontal Wave Plate (White)": "??",
-            "A 1227: 10 Module Horizontal Wave Plate (White)": "??",
-            "A 1228: 12 Module Horizontal Wave Plate (White)": "??",
-            "A 1229: 12 Module Square Wave Plate (White)": "??",
-            "A 1230: 16 Module Wave Plate (White)": "??",
-            "A 1231: 18 Module Wave Plate (White)": "??",
-            "A 1232: 20 Module Wave Plate (White)": "??"
+            "A 1221: 1 Module Wave Plate (White)": 48.75,
+            "A 1222: 2 Module Wave Plate (White)": 48.75,
+            "A 1223: 3 Module Wave Plate (White)": 60,
+            "A 1224: 4 Module Wave Plate (White)": 75,
+            "A 1225: 6 Module Wave Plate (White)": 90,
+            "A 1226: 8 Module Horizontal Wave Plate (White)": 105,
+            "A 1227: 10 Module Horizontal Wave Plate (White)": 112.5,
+            "A 1228: 12 Module Horizontal Wave Plate (White)": 153.75,
+            "A 1229: 12 Module Square Wave Plate (White)": 135,
+            "A 1230: 16 Module Wave Plate (White)": 161.25,
+            "A 1231: 18 Module Wave Plate (White)": 187.5,
+            "A 1232: 20 Module Wave Plate (White)": 187.5
         },
         "variantImages": {
             "A 1221: 1 Module Wave Plate (White)": "product-images/aroma-wave-a1221.webp",
@@ -2952,8 +2953,8 @@ const originalProducts = [
         "name": "Aroma Plus Wave Series - Designer Colors Modular Plates (White Silver, Grey Silver, Black Silver)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 54,
+        "originalPrice": 72,
         "rating": 5,
         "reviews": 42,
         "badge": "WAVE Series",
@@ -2978,9 +2979,9 @@ const originalProducts = [
             "product-images/aroma-wave-black-silver-plate.webp"
         ],
         "subVariantPrices": {
-            "White Silver Wave Modular Plate": "??",
-            "Grey Silver Wave Modular Plate": "??",
-            "Black Silver Wave Modular Plate": "??"
+            "White Silver Wave Modular Plate": 54,
+            "Grey Silver Wave Modular Plate": 86.25,
+            "Black Silver Wave Modular Plate": 90
         },
         "variantImages": {
             "White Silver Wave Modular Plate": "product-images/aroma-wave-white-silver-plate.webp",
@@ -2993,8 +2994,8 @@ const originalProducts = [
         "name": "Aroma Plus Wave Series - White Silver Wooden Box Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 54,
+        "originalPrice": 72,
         "rating": 4.9,
         "reviews": 29,
         "badge": "WAVE Series",
@@ -3016,11 +3017,18 @@ const originalProducts = [
             "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Wave Plate (White Silver)": "??",
-            "3M / 4M Wave Plate (White Silver)": "??",
-            "6M / 8M Wave Plate (White Silver)": "??",
-            "10M / 12M Wave Plate (White Silver)": "??",
-            "16M / 18M / 20M Wave Plate (White Silver)": "??"
+            "A 1221: 1 Module (1M) - White Silver": 54,
+            "A 1222: 2 Module (2M) - White Silver": 54,
+            "A 1223: 3 Module (3M) - White Silver": 67.5,
+            "A 1224: 4 Module (4M) - White Silver": 86.25,
+            "A 1225: 6 Module (6M) - White Silver": 108.75,
+            "A 1226: 8 Module Horizontal (8M Hz) - White Silver": 131.25,
+            "A 1227: 10 Module Horizontal (10M Hz) - White Silver": 135,
+            "A 1228: 12 Module Horizontal (12M Hz) - White Silver": 183.75,
+            "A 1229: 12 Module Square (12M Sq) - White Silver": 165,
+            "A 1230: 16 Module (16M) - White Silver": 198.75,
+            "A 1231: 18 Module (18M) - White Silver": 225,
+            "A 1232: 20 Module (20M) - White Silver": 225
         },
         "variantImages": {
             "1M / 2M Wave Plate (White Silver)": "product-images/aroma-wave-white-silver-plate.webp",
@@ -3035,8 +3043,8 @@ const originalProducts = [
         "name": "Aroma Plus Wave Series - Grey Silver Wooden Box Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 86.25,
+        "originalPrice": 115,
         "rating": 4.9,
         "reviews": 31,
         "badge": "WAVE Series",
@@ -3058,11 +3066,18 @@ const originalProducts = [
             "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Wave Plate (Grey Silver)": "??",
-            "3M / 4M Wave Plate (Grey Silver)": "??",
-            "6M / 8M Wave Plate (Grey Silver)": "??",
-            "10M / 12M Wave Plate (Grey Silver)": "??",
-            "16M / 18M / 20M Wave Plate (Grey Silver)": "??"
+            "A 1221: 1 Module (1M) - Grey Silver Metallic": 86.25,
+            "A 1222: 2 Module (2M) - Grey Silver Metallic": 86.25,
+            "A 1223: 3 Module (3M) - Grey Silver Metallic": 93.75,
+            "A 1224: 4 Module (4M) - Grey Silver Metallic": 112.5,
+            "A 1225: 6 Module (6M) - Grey Silver Metallic": 150,
+            "A 1226: 8 Module Horizontal (8M Hz) - Grey Silver Metallic": 202.5,
+            "A 1227: 10 Module Horizontal (10M Hz) - Grey Silver Metallic": 210,
+            "A 1228: 12 Module Horizontal (12M Hz) - Grey Silver Metallic": 296.25,
+            "A 1229: 12 Module Square (12M Sq) - Grey Silver Metallic": 296.25,
+            "A 1230: 16 Module (16M) - Grey Silver Metallic": 300,
+            "A 1231: 18 Module (18M) - Grey Silver Metallic": 307.5,
+            "A 1232: 20 Module (20M) - Grey Silver Metallic": 307.5
         },
         "variantImages": {
             "1M / 2M Wave Plate (Grey Silver)": "product-images/aroma-wave-grey-silver-plate.webp",
@@ -3077,8 +3092,8 @@ const originalProducts = [
         "name": "Aroma Plus Wave Series - Black Silver Wooden Box Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 90,
+        "originalPrice": 120,
         "rating": 5,
         "reviews": 35,
         "badge": "WAVE Series",
@@ -3100,11 +3115,18 @@ const originalProducts = [
             "product-images/aroma-wave-a1223.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Wave Plate (Black Silver)": "??",
-            "3M / 4M Wave Plate (Black Silver)": "??",
-            "6M / 8M Wave Plate (Black Silver)": "??",
-            "10M / 12M Wave Plate (Black Silver)": "??",
-            "16M / 18M / 20M Wave Plate (Black Silver)": "??"
+            "A 1221: 1 Module (1M) - Black Silver": 90,
+            "A 1222: 2 Module (2M) - Black Silver": 90,
+            "A 1223: 3 Module (3M) - Black Silver": 108.75,
+            "A 1224: 4 Module (4M) - Black Silver": 127.5,
+            "A 1225: 6 Module (6M) - Black Silver": 195,
+            "A 1226: 8 Module Horizontal (8M Hz) - Black Silver": 225,
+            "A 1227: 10 Module Horizontal (10M Hz) - Black Silver": 232.5,
+            "A 1228: 12 Module Horizontal (12M Hz) - Black Silver": 315,
+            "A 1229: 12 Module Square (12M Sq) - Black Silver": 307.5,
+            "A 1230: 16 Module (16M) - Black Silver": 311.25,
+            "A 1231: 18 Module (18M) - Black Silver": 337.5,
+            "A 1232: 20 Module (20M) - Black Silver": 337.5
         },
         "variantImages": {
             "1M / 2M Wave Plate (Black Silver)": "product-images/aroma-wave-black-silver-plate.webp",
@@ -3119,8 +3141,8 @@ const originalProducts = [
         "name": "Aroma Plus Axon Series - Modular Cover Plates (White with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 48.75,
+        "originalPrice": 65,
         "rating": 4.9,
         "reviews": 37,
         "badge": "AXON Series",
@@ -3146,16 +3168,16 @@ const originalProducts = [
             "product-images/aroma-axon-hero-wood.webp"
         ],
         "subVariantPrices": {
-            "A 1211: 1 Module Axon Plate (White)": "??",
-            "A 1212: 2 Module Axon Plate (White)": "??",
-            "A 1213: 3 Module Axon Plate (White)": "??",
-            "A 1214: 4 Module Axon Plate (White)": "??",
-            "A 1215: 6 Module Axon Plate (White)": "??",
-            "A 1216: 8 Module Horizontal Axon Plate (White)": "??",
-            "A 1217: 8 Module Square Axon Plate (White)": "??",
-            "A 1218: 12 Module Axon Plate (White)": "??",
-            "A 1219: 16 Module Axon Plate (White)": "??",
-            "A 1220: 18 Module Axon Plate (White)": "??"
+            "A 1211: 1 Module Axon Plate (White)": 48.75,
+            "A 1212: 2 Module Axon Plate (White)": 48.75,
+            "A 1213: 3 Module Axon Plate (White)": 56.25,
+            "A 1214: 4 Module Axon Plate (White)": 75,
+            "A 1215: 6 Module Axon Plate (White)": 97.5,
+            "A 1216: 8 Module Horizontal Axon Plate (White)": 112.5,
+            "A 1217: 8 Module Square Axon Plate (White)": 112.5,
+            "A 1218: 12 Module Axon Plate (White)": 142.5,
+            "A 1219: 16 Module Axon Plate (White)": 183.75,
+            "A 1220: 18 Module Axon Plate (White)": 187.5
         },
         "variantImages": {
             "A 1211: 1 Module Axon Plate (White)": "product-images/aroma-axon-a1211.webp",
@@ -3175,8 +3197,8 @@ const originalProducts = [
         "name": "Aroma Plus Axon Series - Luxury Wood Texture Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 105,
+        "originalPrice": 140,
         "rating": 5,
         "reviews": 43,
         "badge": "AXON Series",
@@ -3200,10 +3222,16 @@ const originalProducts = [
             "product-images/aroma-axon-a1213.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Axon Plate (Wood Texture)": "??",
-            "3M / 4M Axon Plate (Wood Texture)": "??",
-            "6M / 8M Axon Plate (Wood Texture)": "??",
-            "12M / 18M Axon Plate (Wood Texture)": "??"
+            "A 1211: 1 Module (1M) - Wood Texture": 105,
+            "A 1212: 2 Module (2M) - Wood Texture": 105,
+            "A 1213: 3 Module (3M) - Wood Texture": 127.5,
+            "A 1214: 4 Module (4M) - Wood Texture": 138.75,
+            "A 1215: 6 Module (6M) - Wood Texture": 221.25,
+            "A 1216: 8 Module Horizontal (8M Hz) - Wood Texture": 247.5,
+            "A 1217: 8 Module Square (8M Sq) - Wood Texture": 247.5,
+            "A 1218: 12 Module (12M) - Wood Texture": 322.5,
+            "A 1219: 16 Module (16M) - Wood Texture": 356.25,
+            "A 1220: 18 Module (18M) - Wood Texture": 360
         },
         "variantImages": {
             "1M / 2M Axon Plate (Wood Texture)": "product-images/aroma-axon-hero-wood.webp",
@@ -3217,8 +3245,8 @@ const originalProducts = [
         "name": "Aroma Plus Kroma Series - Modular Cover Plates (White with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 37.5,
+        "originalPrice": 50,
         "rating": 4.9,
         "reviews": 35,
         "badge": "KROMA Series",
@@ -3245,16 +3273,16 @@ const originalProducts = [
             "product-images/aroma-kroma-a1206.webp"
         ],
         "subVariantPrices": {
-            "A 1201: 1 Module Kroma Plate (White)": "??",
-            "A 1202: 2 Module Kroma Plate (White)": "??",
-            "A 1203: 3 Module Kroma Plate (White)": "??",
-            "A 1204: 4 Module Kroma Plate (White)": "??",
-            "A 1205: 6 Module Kroma Plate (White)": "??",
-            "A 1206: 8 Module Horizontal Kroma Plate (White)": "??",
-            "A 1207: 8 Module Square Kroma Plate (White)": "??",
-            "A 1208: 12 Module Kroma Plate (White)": "??",
-            "A 1209: 16 Module Kroma Plate (White)": "??",
-            "A 1210: 18 Module Kroma Plate (White)": "??"
+            "A 1201: 1 Module Kroma Plate (White)": 37.5,
+            "A 1202: 2 Module Kroma Plate (White)": 37.5,
+            "A 1203: 3 Module Kroma Plate (White)": 45,
+            "A 1204: 4 Module Kroma Plate (White)": 57,
+            "A 1205: 6 Module Kroma Plate (White)": 78.75,
+            "A 1206: 8 Module Horizontal Kroma Plate (White)": 94.5,
+            "A 1207: 8 Module Square Kroma Plate (White)": 94.5,
+            "A 1208: 12 Module Kroma Plate (White)": 120,
+            "A 1209: 16 Module Kroma Plate (White)": 142.5,
+            "A 1210: 18 Module Kroma Plate (White)": 153.75
         },
         "variantImages": {
             "A 1201: 1 Module Kroma Plate (White)": "product-images/aroma-kroma-a1201.webp",
@@ -3274,8 +3302,8 @@ const originalProducts = [
         "name": "Aroma Plus Kroma Series - Premium Aerodynamic Curved Modular Plates",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 37.5,
+        "originalPrice": 50,
         "rating": 5,
         "reviews": 41,
         "badge": "KROMA Series",
@@ -3298,10 +3326,10 @@ const originalProducts = [
             "product-images/aroma-kroma-a1203.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Kroma Curved Plate (White)": "??",
-            "3M / 4M Kroma Curved Plate (White)": "??",
-            "6M / 8M Kroma Curved Plate (White)": "??",
-            "12M / 18M Kroma Curved Plate (White)": "??"
+            "1M / 2M Kroma Curved Plate (White)": 37.5,
+            "3M / 4M Kroma Curved Plate (White)": 45,
+            "6M / 8M Kroma Curved Plate (White)": 78.75,
+            "12M / 18M Kroma Curved Plate (White)": 120
         },
         "variantImages": {
             "1M / 2M Kroma Curved Plate (White)": "product-images/aroma-kroma-a1201.webp",
@@ -3315,8 +3343,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Luxury Glass Modular Cover Plates (with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 5,
         "reviews": 46,
         "badge": "CRYSTAL Glass Series",
@@ -3342,16 +3370,16 @@ const originalProducts = [
             "product-images/aroma-crystal-a1193.webp"
         ],
         "subVariantPrices": {
-            "A 1191: 1 Module Crystal Glass Plate": "??",
-            "A 1192: 2 Module Crystal Glass Plate (White Silver)": "??",
-            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": "??",
-            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": "??",
-            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": "??",
-            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": "??",
-            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": "??",
-            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": "??",
-            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": "??",
-            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": "??"
+            "A 1191: 1 Module Crystal Glass Plate": 270,
+            "A 1192: 2 Module Crystal Glass Plate (White Silver)": 270,
+            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": 315,
+            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": 352.5,
+            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": 427.5,
+            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": 540,
+            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": 540,
+            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": 690,
+            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": 772.5,
+            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": 900
         },
         "variantImages": {
             "A 1191: 1 Module Crystal Glass Plate": "product-images/aroma-crystal-a1191.webp",
@@ -3371,8 +3399,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Designer Color Glass Cover Plates",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 5,
         "reviews": 49,
         "badge": "CRYSTAL Glass Series",
@@ -3397,12 +3425,12 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-copper-silver.webp"
         ],
         "subVariantPrices": {
-            "Crystal Glass Plate: White Silver Glass": "??",
-            "Crystal Glass Plate: Pure Red Silver Glass": "??",
-            "Crystal Glass Plate: Peacock Blue Silver Glass": "??",
-            "Crystal Glass Plate: Copper Silver Glass": "??",
-            "Crystal Glass Plate: Metallic Grey Silver Glass": "??",
-            "Crystal Glass Plate: Matt Black Silver Glass": "??"
+            "Crystal Glass Plate: White Silver Glass": 270,
+            "Crystal Glass Plate: Pure Red Silver Glass": 270,
+            "Crystal Glass Plate: Peacock Blue Silver Glass": 270,
+            "Crystal Glass Plate: Copper Silver Glass": 270,
+            "Crystal Glass Plate: Metallic Grey Silver Glass": 270,
+            "Crystal Glass Plate: Matt Black Silver Glass": 270
         },
         "variantImages": {
             "Crystal Glass Plate: White Silver Glass": "product-images/aroma-crystal-plate-white-silver.webp",
@@ -3418,8 +3446,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Pure Red Silver Glass Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 4.9,
         "reviews": 31,
         "badge": "CRYSTAL Glass Series",
@@ -3440,10 +3468,16 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-pure-red-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Crystal Glass Plate (Pure Red Silver)": "??",
-            "3M / 4M Crystal Glass Plate (Pure Red Silver)": "??",
-            "6M / 8M Crystal Glass Plate (Pure Red Silver)": "??",
-            "12M / 18M Crystal Glass Plate (Pure Red Silver)": "??"
+            "A 1191: 1 Module (1M) - Pure Red Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Pure Red Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Pure Red Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Pure Red Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Pure Red Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Pure Red Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Pure Red Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Pure Red Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Pure Red Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Pure Red Silver Glass": 900
         },
         "variantImages": {
             "1M / 2M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
@@ -3457,8 +3491,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Peacock Blue Silver Glass Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 5,
         "reviews": 35,
         "badge": "CRYSTAL Glass Series",
@@ -3479,10 +3513,16 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "??",
-            "3M / 4M Crystal Glass Plate (Peacock Blue Silver)": "??",
-            "6M / 8M Crystal Glass Plate (Peacock Blue Silver)": "??",
-            "12M / 18M Crystal Glass Plate (Peacock Blue Silver)": "??"
+            "A 1191: 1 Module (1M) - Peacock Blue Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Peacock Blue Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Peacock Blue Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Peacock Blue Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Peacock Blue Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Peacock Blue Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Peacock Blue Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Peacock Blue Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Peacock Blue Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Peacock Blue Silver Glass": 900
         },
         "variantImages": {
             "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
@@ -3496,8 +3536,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Copper Silver Glass Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 4.9,
         "reviews": 29,
         "badge": "CRYSTAL Glass Series",
@@ -3518,10 +3558,16 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-copper-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Crystal Glass Plate (Copper Silver)": "??",
-            "3M / 4M Crystal Glass Plate (Copper Silver)": "??",
-            "6M / 8M Crystal Glass Plate (Copper Silver)": "??",
-            "12M / 18M Crystal Glass Plate (Copper Silver)": "??"
+            "A 1191: 1 Module (1M) - Copper Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Copper Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Copper Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Copper Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Copper Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Copper Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Copper Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Copper Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Copper Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Copper Silver Glass": 900
         },
         "variantImages": {
             "1M / 2M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
@@ -3535,8 +3581,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Metallic Grey Silver Glass Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 4.9,
         "reviews": 37,
         "badge": "CRYSTAL Glass Series",
@@ -3557,10 +3603,16 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "??",
-            "3M / 4M Crystal Glass Plate (Metallic Grey Silver)": "??",
-            "6M / 8M Crystal Glass Plate (Metallic Grey Silver)": "??",
-            "12M / 18M Crystal Glass Plate (Metallic Grey Silver)": "??"
+            "A 1191: 1 Module (1M) - Metallic Grey Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Metallic Grey Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Metallic Grey Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Metallic Grey Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Metallic Grey Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Metallic Grey Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Metallic Grey Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Metallic Grey Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Metallic Grey Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Metallic Grey Silver Glass": 900
         },
         "variantImages": {
             "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
@@ -3574,8 +3626,8 @@ const originalProducts = [
         "name": "Aroma Plus Crystal Series - Matt Black Silver Glass Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 270,
+        "originalPrice": 360,
         "rating": 5,
         "reviews": 44,
         "badge": "CRYSTAL Glass Series",
@@ -3596,10 +3648,16 @@ const originalProducts = [
             "product-images/aroma-crystal-plate-matt-black-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Crystal Glass Plate (Matt Black Silver)": "??",
-            "3M / 4M Crystal Glass Plate (Matt Black Silver)": "??",
-            "6M / 8M Crystal Glass Plate (Matt Black Silver)": "??",
-            "12M / 18M Crystal Glass Plate (Matt Black Silver)": "??"
+            "A 1191: 1 Module (1M) - Matt Black Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Matt Black Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Matt Black Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Matt Black Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Matt Black Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Matt Black Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Matt Black Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Matt Black Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Matt Black Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Matt Black Silver Glass": 900
         },
         "variantImages": {
             "1M / 2M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
@@ -3613,8 +3671,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Modular Cover Plates (White with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 45,
+        "originalPrice": 60,
         "rating": 4.9,
         "reviews": 38,
         "badge": "CREON Series",
@@ -3640,16 +3698,16 @@ const originalProducts = [
             "product-images/aroma-creon-a1186.webp"
         ],
         "subVariantPrices": {
-            "A 1181: 1 Module Creon Plate (White)": "??",
-            "A 1182: 2 Module Creon Plate (White)": "??",
-            "A 1183: 3 Module Creon Plate (White)": "??",
-            "A 1184: 4 Module Creon Plate (White)": "??",
-            "A 1185: 6 Module Creon Plate (White)": "??",
-            "A 1186: 8 Module Horizontal Creon Plate (White)": "??",
-            "A 1187: 8 Module Square Creon Plate (White)": "??",
-            "A 1188: 12 Module Creon Plate (White)": "??",
-            "A 1189: 16 Module Creon Plate (White)": "??",
-            "A 1190: 18 Module Creon Plate (White)": "??"
+            "A 1181: 1 Module Creon Plate (White)": 45,
+            "A 1182: 2 Module Creon Plate (White)": 45,
+            "A 1183: 3 Module Creon Plate (White)": 52.5,
+            "A 1184: 4 Module Creon Plate (White)": 71.25,
+            "A 1185: 6 Module Creon Plate (White)": 90,
+            "A 1186: 8 Module Horizontal Creon Plate (White)": 105,
+            "A 1187: 8 Module Square Creon Plate (White)": 105,
+            "A 1188: 12 Module Creon Plate (White)": 131.25,
+            "A 1189: 16 Module Creon Plate (White)": 161.25,
+            "A 1190: 18 Module Creon Plate (White)": 165
         },
         "variantImages": {
             "A 1181: 1 Module Creon Plate (White)": "product-images/aroma-creon-a1181.webp",
@@ -3669,8 +3727,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Designer Color & Metallic Cover Plates",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 52.5,
+        "originalPrice": 70,
         "rating": 5,
         "reviews": 45,
         "badge": "CREON Series",
@@ -3695,12 +3753,12 @@ const originalProducts = [
             "product-images/aroma-creon-plate-peacock-blue.webp"
         ],
         "subVariantPrices": {
-            "Creon Plate: White Black Accent": "??",
-            "Creon Plate: White Silver Accent": "??",
-            "Creon Plate: Pure Red Metallic": "??",
-            "Creon Plate: Peacock Blue Metallic": "??",
-            "Creon Plate: Metallic Grey (Gunmetal)": "??",
-            "Creon Plate: Carbon Black Gloss": "??"
+            "Creon Plate: White Black Accent": 86.25,
+            "Creon Plate: White Silver Accent": 52.5,
+            "Creon Plate: Pure Red Metallic": 86.25,
+            "Creon Plate: Peacock Blue Metallic": 86.25,
+            "Creon Plate: Metallic Grey (Gunmetal)": 86.25,
+            "Creon Plate: Carbon Black Gloss": 93.75
         },
         "variantImages": {
             "Creon Plate: White Black Accent": "product-images/aroma-creon-plate-white-black.webp",
@@ -3716,8 +3774,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - White Silver Modular Cover Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 52.5,
+        "originalPrice": 70,
         "rating": 4.9,
         "reviews": 22,
         "badge": "CREON Series",
@@ -3738,10 +3796,16 @@ const originalProducts = [
             "product-images/aroma-creon-plate-white-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Creon Plate (White Silver)": "??",
-            "3M / 4M Creon Plate (White Silver)": "??",
-            "6M / 8M Creon Plate (White Silver)": "??",
-            "12M / 18M Creon Plate (White Silver)": "??"
+            "A 1181: 1 Module (1M) - White Silver": 52.5,
+            "A 1182: 2 Module (2M) - White Silver": 52.5,
+            "A 1183: 3 Module (3M) - White Silver": 60,
+            "A 1184: 4 Module (4M) - White Silver": 78.75,
+            "A 1185: 6 Module (6M) - White Silver": 120,
+            "A 1186: 8 Module Horizontal (8M Hz) - White Silver": 142.5,
+            "A 1187: 8 Module Square (8M Sq) - White Silver": 142.5,
+            "A 1188: 12 Module (12M) - White Silver": 180,
+            "A 1189: 16 Module (16M) - White Silver": 217.5,
+            "A 1190: 18 Module (18M) - White Silver": 225
         },
         "variantImages": {
             "1M / 2M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
@@ -3755,8 +3819,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Pure Red Metallic Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 86.25,
+        "originalPrice": 115,
         "rating": 4.9,
         "reviews": 29,
         "badge": "CREON Series",
@@ -3777,10 +3841,16 @@ const originalProducts = [
             "product-images/aroma-creon-plate-pure-red.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Creon Plate (Pure Red)": "??",
-            "3M / 4M Creon Plate (Pure Red)": "??",
-            "6M / 8M Creon Plate (Pure Red)": "??",
-            "12M / 18M Creon Plate (Pure Red)": "??"
+            "A 1181: 1 Module (1M) - Pure Red Metallic": 86.25,
+            "A 1182: 2 Module (2M) - Pure Red Metallic": 86.25,
+            "A 1183: 3 Module (3M) - Pure Red Metallic": 97.5,
+            "A 1184: 4 Module (4M) - Pure Red Metallic": 112.5,
+            "A 1185: 6 Module (6M) - Pure Red Metallic": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Pure Red Metallic": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Pure Red Metallic": 206.25,
+            "A 1188: 12 Module (12M) - Pure Red Metallic": 292.5,
+            "A 1189: 16 Module (16M) - Pure Red Metallic": 300,
+            "A 1190: 18 Module (18M) - Pure Red Metallic": 303.75
         },
         "variantImages": {
             "1M / 2M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
@@ -3794,8 +3864,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Peacock Blue Metallic Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 86.25,
+        "originalPrice": 115,
         "rating": 4.9,
         "reviews": 27,
         "badge": "CREON Series",
@@ -3816,10 +3886,16 @@ const originalProducts = [
             "product-images/aroma-creon-plate-peacock-blue.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Creon Plate (Peacock Blue)": "??",
-            "3M / 4M Creon Plate (Peacock Blue)": "??",
-            "6M / 8M Creon Plate (Peacock Blue)": "??",
-            "12M / 18M Creon Plate (Peacock Blue)": "??"
+            "A 1181: 1 Module (1M) - Peacock Blue Metallic": 86.25,
+            "A 1182: 2 Module (2M) - Peacock Blue Metallic": 86.25,
+            "A 1183: 3 Module (3M) - Peacock Blue Metallic": 97.5,
+            "A 1184: 4 Module (4M) - Peacock Blue Metallic": 112.5,
+            "A 1185: 6 Module (6M) - Peacock Blue Metallic": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Peacock Blue Metallic": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Peacock Blue Metallic": 206.25,
+            "A 1188: 12 Module (12M) - Peacock Blue Metallic": 292.5,
+            "A 1189: 16 Module (16M) - Peacock Blue Metallic": 300,
+            "A 1190: 18 Module (18M) - Peacock Blue Metallic": 303.75
         },
         "variantImages": {
             "1M / 2M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
@@ -3833,8 +3909,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Metallic Grey Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 86.25,
+        "originalPrice": 115,
         "rating": 4.9,
         "reviews": 33,
         "badge": "CREON Series",
@@ -3855,10 +3931,16 @@ const originalProducts = [
             "product-images/aroma-creon-plate-metallic-grey.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Creon Plate (Metallic Grey)": "??",
-            "3M / 4M Creon Plate (Metallic Grey)": "??",
-            "6M / 8M Creon Plate (Metallic Grey)": "??",
-            "12M / 18M Creon Plate (Metallic Grey)": "??"
+            "A 1181: 1 Module (1M) - Metallic Grey": 86.25,
+            "A 1182: 2 Module (2M) - Metallic Grey": 86.25,
+            "A 1183: 3 Module (3M) - Metallic Grey": 97.5,
+            "A 1184: 4 Module (4M) - Metallic Grey": 112.5,
+            "A 1185: 6 Module (6M) - Metallic Grey": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Metallic Grey": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Metallic Grey": 206.25,
+            "A 1188: 12 Module (12M) - Metallic Grey": 292.5,
+            "A 1189: 16 Module (16M) - Metallic Grey": 300,
+            "A 1190: 18 Module (18M) - Metallic Grey": 303.75
         },
         "variantImages": {
             "1M / 2M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
@@ -3872,8 +3954,8 @@ const originalProducts = [
         "name": "Aroma Plus Creon Series - Carbon Black Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 93.75,
+        "originalPrice": 125,
         "rating": 5,
         "reviews": 41,
         "badge": "CREON Series",
@@ -3894,10 +3976,16 @@ const originalProducts = [
             "product-images/aroma-creon-plate-carbon-black.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Creon Plate (Carbon Black)": "??",
-            "3M / 4M Creon Plate (Carbon Black)": "??",
-            "6M / 8M Creon Plate (Carbon Black)": "??",
-            "12M / 18M Creon Plate (Carbon Black)": "??"
+            "A 1181: 1 Module (1M) - Carbon Black": 93.75,
+            "A 1182: 2 Module (2M) - Carbon Black": 93.75,
+            "A 1183: 3 Module (3M) - Carbon Black": 108.75,
+            "A 1184: 4 Module (4M) - Carbon Black": 127.5,
+            "A 1185: 6 Module (6M) - Carbon Black": 202.5,
+            "A 1186: 8 Module Horizontal (8M Hz) - Carbon Black": 225,
+            "A 1187: 8 Module Square (8M Sq) - Carbon Black": 225,
+            "A 1188: 12 Module (12M) - Carbon Black": 307.5,
+            "A 1189: 16 Module (16M) - Carbon Black": 337.5,
+            "A 1190: 18 Module (18M) - Carbon Black": 341.25
         },
         "variantImages": {
             "1M / 2M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
@@ -3911,8 +3999,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Modular Cover Plates (White with Base)",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 41.25,
+        "originalPrice": 55,
         "rating": 4.9,
         "reviews": 34,
         "badge": "SMARTO Series",
@@ -3938,16 +4026,16 @@ const originalProducts = [
             "product-images/aroma-smarto-a1176.webp"
         ],
         "subVariantPrices": {
-            "A 1171: 1 Module Smarto Plate (White)": "??",
-            "A 1172: 2 Module Smarto Plate (White)": "??",
-            "A 1173: 3 Module Smarto Plate (White)": "??",
-            "A 1174: 4 Module Smarto Plate (White)": "??",
-            "A 1175: 6 Module Smarto Plate (White)": "??",
-            "A 1176: 8 Module Horizontal Smarto Plate (White)": "??",
-            "A 1177: 8 Module Square Smarto Plate (White)": "??",
-            "A 1178: 12 Module Smarto Plate (White)": "??",
-            "A 1179: 16 Module Smarto Plate (White)": "??",
-            "A 1180: 18 Module Smarto Plate (White)": "??"
+            "A 1171: 1 Module Smarto Plate (White)": 41.25,
+            "A 1172: 2 Module Smarto Plate (White)": 41.25,
+            "A 1173: 3 Module Smarto Plate (White)": 48.75,
+            "A 1174: 4 Module Smarto Plate (White)": 60,
+            "A 1175: 6 Module Smarto Plate (White)": 86.25,
+            "A 1176: 8 Module Horizontal Smarto Plate (White)": 101.25,
+            "A 1177: 8 Module Square Smarto Plate (White)": 101.25,
+            "A 1178: 12 Module Smarto Plate (White)": 131.25,
+            "A 1179: 16 Module Smarto Plate (White)": 157.5,
+            "A 1180: 18 Module Smarto Plate (White)": 161.25
         },
         "variantImages": {
             "A 1171: 1 Module Smarto Plate (White)": "product-images/aroma-smarto-a1171.webp",
@@ -3967,8 +4055,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Designer Color & Metallic Cover Plates",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 45,
+        "originalPrice": 60,
         "rating": 5,
         "reviews": 42,
         "badge": "SMARTO Series",
@@ -3993,12 +4081,12 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-peacock-blue.webp"
         ],
         "subVariantPrices": {
-            "Smarto Plate: White Black Accent": "??",
-            "Smarto Plate: White Silver Accent": "??",
-            "Smarto Plate: Pure Red Metallic": "??",
-            "Smarto Plate: Peacock Blue Metallic": "??",
-            "Smarto Plate: Metallic Grey (Gunmetal)": "??",
-            "Smarto Plate: Carbon Black Gloss": "??"
+            "Smarto Plate: White Black Accent": 82.5,
+            "Smarto Plate: White Silver Accent": 45,
+            "Smarto Plate: Pure Red Metallic": 82.5,
+            "Smarto Plate: Peacock Blue Metallic": 82.5,
+            "Smarto Plate: Metallic Grey (Gunmetal)": 82.5,
+            "Smarto Plate: Carbon Black Gloss": 90
         },
         "variantImages": {
             "Smarto Plate: White Black Accent": "product-images/aroma-smarto-plate-white-black.webp",
@@ -4014,8 +4102,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - White Silver Modular Cover Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 45,
+        "originalPrice": 60,
         "rating": 4.9,
         "reviews": 21,
         "badge": "SMARTO Series",
@@ -4036,10 +4124,16 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-white-silver.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Smarto Plate (White Silver)": "??",
-            "3M / 4M Smarto Plate (White Silver)": "??",
-            "6M / 8M Smarto Plate (White Silver)": "??",
-            "12M / 18M Smarto Plate (White Silver)": "??"
+            "A 1171: 1 Module (1M) - White Silver": 45,
+            "A 1172: 2 Module (2M) - White Silver": 45,
+            "A 1173: 3 Module (3M) - White Silver": 56.25,
+            "A 1174: 4 Module (4M) - White Silver": 71.25,
+            "A 1175: 6 Module (6M) - White Silver": 105,
+            "A 1176: 8 Module Horizontal (8M Hz) - White Silver": 129,
+            "A 1177: 8 Module Square (8M Sq) - White Silver": 129,
+            "A 1178: 12 Module (12M) - White Silver": 161.25,
+            "A 1179: 16 Module (16M) - White Silver": 195,
+            "A 1180: 18 Module (18M) - White Silver": 198.75
         },
         "variantImages": {
             "1M / 2M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
@@ -4053,8 +4147,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Pure Red Metallic Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 82.5,
+        "originalPrice": 110,
         "rating": 4.9,
         "reviews": 28,
         "badge": "SMARTO Series",
@@ -4075,10 +4169,16 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-pure-red.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Smarto Plate (Pure Red)": "??",
-            "3M / 4M Smarto Plate (Pure Red)": "??",
-            "6M / 8M Smarto Plate (Pure Red)": "??",
-            "12M / 18M Smarto Plate (Pure Red)": "??"
+            "A 1171: 1 Module (1M) - Pure Red Metallic": 82.5,
+            "A 1172: 2 Module (2M) - Pure Red Metallic": 82.5,
+            "A 1173: 3 Module (3M) - Pure Red Metallic": 90,
+            "A 1174: 4 Module (4M) - Pure Red Metallic": 106.5,
+            "A 1175: 6 Module (6M) - Pure Red Metallic": 146.25,
+            "A 1176: 8 Module Horizontal (8M Hz) - Pure Red Metallic": 195,
+            "A 1177: 8 Module Square (8M Sq) - Pure Red Metallic": 195,
+            "A 1178: 12 Module (12M) - Pure Red Metallic": 285,
+            "A 1179: 16 Module (16M) - Pure Red Metallic": 292.5,
+            "A 1180: 18 Module (18M) - Pure Red Metallic": 300
         },
         "variantImages": {
             "1M / 2M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
@@ -4092,8 +4192,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Peacock Blue Metallic Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 82.5,
+        "originalPrice": 110,
         "rating": 4.9,
         "reviews": 25,
         "badge": "SMARTO Series",
@@ -4114,10 +4214,16 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-peacock-blue.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Smarto Plate (Peacock Blue)": "??",
-            "3M / 4M Smarto Plate (Peacock Blue)": "??",
-            "6M / 8M Smarto Plate (Peacock Blue)": "??",
-            "12M / 18M Smarto Plate (Peacock Blue)": "??"
+            "A 1171: 1 Module (1M) - Peacock Blue Metallic": 82.5,
+            "A 1172: 2 Module (2M) - Peacock Blue Metallic": 82.5,
+            "A 1173: 3 Module (3M) - Peacock Blue Metallic": 90,
+            "A 1174: 4 Module (4M) - Peacock Blue Metallic": 106.5,
+            "A 1175: 6 Module (6M) - Peacock Blue Metallic": 146.25,
+            "A 1176: 8 Module Horizontal (8M Hz) - Peacock Blue Metallic": 195,
+            "A 1177: 8 Module Square (8M Sq) - Peacock Blue Metallic": 195,
+            "A 1178: 12 Module (12M) - Peacock Blue Metallic": 285,
+            "A 1179: 16 Module (16M) - Peacock Blue Metallic": 292.5,
+            "A 1180: 18 Module (18M) - Peacock Blue Metallic": 300
         },
         "variantImages": {
             "1M / 2M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
@@ -4131,8 +4237,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Metallic Grey Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 82.5,
+        "originalPrice": 110,
         "rating": 4.9,
         "reviews": 30,
         "badge": "SMARTO Series",
@@ -4153,10 +4259,16 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-metallic-grey.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Smarto Plate (Metallic Grey)": "??",
-            "3M / 4M Smarto Plate (Metallic Grey)": "??",
-            "6M / 8M Smarto Plate (Metallic Grey)": "??",
-            "12M / 18M Smarto Plate (Metallic Grey)": "??"
+            "A 1171: 1 Module (1M) - Metallic Grey": 82.5,
+            "A 1172: 2 Module (2M) - Metallic Grey": 82.5,
+            "A 1173: 3 Module (3M) - Metallic Grey": 90,
+            "A 1174: 4 Module (4M) - Metallic Grey": 106.5,
+            "A 1175: 6 Module (6M) - Metallic Grey": 146.25,
+            "A 1176: 8 Module Horizontal (8M Hz) - Metallic Grey": 195,
+            "A 1177: 8 Module Square (8M Sq) - Metallic Grey": 195,
+            "A 1178: 12 Module (12M) - Metallic Grey": 285,
+            "A 1179: 16 Module (16M) - Metallic Grey": 292.5,
+            "A 1180: 18 Module (18M) - Metallic Grey": 300
         },
         "variantImages": {
             "1M / 2M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
@@ -4170,8 +4282,8 @@ const originalProducts = [
         "name": "Aroma Plus Smarto Series - Carbon Black Modular Plate",
         "brand": "Aroma plus",
         "category": "Modular Plates",
-        "price": "??",
-        "originalPrice": "??",
+        "price": 90,
+        "originalPrice": 120,
         "rating": 5,
         "reviews": 36,
         "badge": "SMARTO Series",
@@ -4192,10 +4304,16 @@ const originalProducts = [
             "product-images/aroma-smarto-plate-carbon-black.webp"
         ],
         "subVariantPrices": {
-            "1M / 2M Smarto Plate (Carbon Black)": "??",
-            "3M / 4M Smarto Plate (Carbon Black)": "??",
-            "6M / 8M Smarto Plate (Carbon Black)": "??",
-            "12M / 18M Smarto Plate (Carbon Black)": "??"
+            "A 1171: 1 Module (1M) - Carbon Black": 90,
+            "A 1172: 2 Module (2M) - Carbon Black": 90,
+            "A 1173: 3 Module (3M) - Carbon Black": 108.75,
+            "A 1174: 4 Module (4M) - Carbon Black": 135,
+            "A 1175: 6 Module (6M) - Carbon Black": 202.5,
+            "A 1176: 8 Module Horizontal (8M Hz) - Carbon Black": 232.5,
+            "A 1177: 8 Module Square (8M Sq) - Carbon Black": 232.5,
+            "A 1178: 12 Module (12M) - Carbon Black": 315,
+            "A 1179: 16 Module (16M) - Carbon Black": 341.25,
+            "A 1180: 18 Module (18M) - Carbon Black": 345
         },
         "variantImages": {
             "1M / 2M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
@@ -4210,7 +4328,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 35.75,
-        "originalPrice": 55.0,
+        "originalPrice": 55,
         "rating": 4.9,
         "reviews": 32,
         "badge": "Black Series",
@@ -4239,12 +4357,12 @@ const originalProducts = [
             "product-images/aroma-black-a1103.webp"
         ],
         "subVariantPrices": {
-                "A 1101: 10A. Master 1 Way Switch (Matt Black)": 35.75,
-                "A 1101: 10A. Solo 1 Way Switch (Matt Black)": 35.75,
-                "A 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
-                "A 1103: 10A. Bell Push (Matt Black)": 46.8,
-                "A 1104: 10A. 1 Way With Indicator (Matt Black)": 42.25,
-                "A 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
+            "A 1101: 10A. Master 1 Way Switch (Matt Black)": 35.75,
+            "A 1101: 10A. Solo 1 Way Switch (Matt Black)": 35.75,
+            "A 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
+            "A 1103: 10A. Bell Push (Matt Black)": 46.8,
+            "A 1104: 10A. 1 Way With Indicator (Matt Black)": 42.25,
+            "A 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
         },
         "variantImages": {
             "A 1101: 10A. Master 1 Way Switch (Matt Black)": "product-images/aroma-black-a1101-master.webp",
@@ -4261,7 +4379,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 46.8,
-        "originalPrice": 72.0,
+        "originalPrice": 72,
         "rating": 4.8,
         "reviews": 24,
         "badge": "Black Series",
@@ -4288,9 +4406,9 @@ const originalProducts = [
             "product-images/aroma-black-a1108.webp"
         ],
         "subVariantPrices": {
-                "A 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
-                "A 1107: 20A. 2 Way Switch (Matt Black)": 52.0,
-                "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
+            "A 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
+            "A 1107: 20A. 2 Way Switch (Matt Black)": 52,
+            "A 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
         },
         "variantImages": {
             "A 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-a1106.webp",
@@ -4304,7 +4422,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 35.75,
-        "originalPrice": 55.0,
+        "originalPrice": 55,
         "rating": 4.9,
         "reviews": 29,
         "badge": "Black Series",
@@ -4332,12 +4450,12 @@ const originalProducts = [
             "product-images/aroma-black-b1103.webp"
         ],
         "subVariantPrices": {
-                "B 1101: 10A. Decent 1 Way Switch (Matt Black)": 35.75,
-                "B 1101: 10A. Rock 1 Way Switch (Matt Black)": 35.75,
-                "B 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
-                "B 1103: 10A. Bell Push (Matt Black)": 46.8,
-                "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": 42.25,
-                "B 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
+            "B 1101: 10A. Decent 1 Way Switch (Matt Black)": 35.75,
+            "B 1101: 10A. Rock 1 Way Switch (Matt Black)": 35.75,
+            "B 1102: 10A. 2 Way Switch (Matt Black)": 46.8,
+            "B 1103: 10A. Bell Push (Matt Black)": 46.8,
+            "B 1104: 10A. 1 Way Switch With Indicator (Matt Black)": 42.25,
+            "B 1105: 10A. Bell Push With Indicator (Matt Black)": 50.05
         },
         "variantImages": {
             "B 1101: 10A. Decent 1 Way Switch (Matt Black)": "product-images/aroma-black-b1101-decent.webp",
@@ -4354,7 +4472,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 46.8,
-        "originalPrice": 72.0,
+        "originalPrice": 72,
         "rating": 4.8,
         "reviews": 21,
         "badge": "Black Series",
@@ -4380,9 +4498,9 @@ const originalProducts = [
             "product-images/aroma-black-b1108.webp"
         ],
         "subVariantPrices": {
-                "B 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
-                "B 1107: 20A. 2 Way Switch (Matt Black)": 52.0,
-                "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
+            "B 1106: 20A. 1 Way Switch (Matt Black)": 46.8,
+            "B 1107: 20A. 2 Way Switch (Matt Black)": 52,
+            "B 1108: 20A. 1 Way Switch With Indicator (Matt Black)": 53.3
         },
         "variantImages": {
             "B 1106: 20A. 1 Way Switch (Matt Black)": "product-images/aroma-black-b1106.webp",
@@ -4396,7 +4514,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 45.5,
-        "originalPrice": 70.0,
+        "originalPrice": 70,
         "rating": 5,
         "reviews": 38,
         "badge": "Black Series",
@@ -4423,11 +4541,11 @@ const originalProducts = [
             "product-images/aroma-black-c1106.webp"
         ],
         "subVariantPrices": {
-                "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": 45.5,
-                "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": 53.3,
-                "C 1103: 10A. Bell Push (Matt Black Chrome)": 53.3,
-                "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": 59.8,
-                "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": 66.3
+            "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": 45.5,
+            "C 1102: 10A. 2 Way Switch (Matt Black Chrome)": 53.3,
+            "C 1103: 10A. Bell Push (Matt Black Chrome)": 53.3,
+            "C 1106: 20A. 1 Way Switch (Matt Black Chrome)": 59.8,
+            "C 1107: 20A. 2 Way Switch (Matt Black Chrome)": 66.3
         },
         "variantImages": {
             "C 1101: 10A. 1 Way Switch (Matt Black Chrome)": "product-images/aroma-black-c1101.webp",
@@ -4443,7 +4561,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 70.2,
-        "originalPrice": 108.0,
+        "originalPrice": 108,
         "rating": 4.9,
         "reviews": 19,
         "badge": "Black Series",
@@ -4469,8 +4587,8 @@ const originalProducts = [
             "product-images/aroma-black-b1118.webp"
         ],
         "subVariantPrices": {
-                "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": 70.2,
-                "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": 78.0
+            "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": 70.2,
+            "B 1118: 10A. Bell Push With Indicator (2 Module, Matt Black)": 78
         },
         "variantImages": {
             "B 1114: 10A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1114.webp",
@@ -4482,8 +4600,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Decent 20A / 32A Switches (2M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": 78.0,
-        "originalPrice": 120.0,
+        "price": 78,
+        "originalPrice": 120,
         "rating": 4.9,
         "reviews": 27,
         "badge": "Black Series",
@@ -4511,10 +4629,10 @@ const originalProducts = [
             "product-images/aroma-black-b1122.webp"
         ],
         "subVariantPrices": {
-                "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": 78.0,
-                "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": 91.0,
-                "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": 84.5,
-                "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": 139.75
+            "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": 78,
+            "B 1120: 20A. 2 Way Switch (2 Module, Matt Black)": 91,
+            "B 1121: 20A. 1 Way Switch With Indicator (2 Module, Matt Black)": 84.5,
+            "B 1122: 32A. D.P. Switch With Indicator (2 Module, Matt Black)": 139.75
         },
         "variantImages": {
             "B 1119: 20A. 1 Way Switch (2 Module, Matt Black)": "product-images/aroma-black-b1119.webp",
@@ -4528,8 +4646,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Sparkle Switches (2M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": 78.0,
-        "originalPrice": 120.0,
+        "price": 78,
+        "originalPrice": 120,
         "rating": 4.9,
         "reviews": 26,
         "badge": "Black Series",
@@ -4557,11 +4675,11 @@ const originalProducts = [
             "product-images/aroma-black-a1121.webp"
         ],
         "subVariantPrices": {
-                "A 1118: 10A. Bell Push With Indicator (Matt Black)": 78.0,
-                "A 1119: 20A. 1 Way Switch (Matt Black)": 78.0,
-                "A 1120: 20A. 2 Way Switch (Matt Black)": 91.0,
-                "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": 84.5,
-                "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": 139.75
+            "A 1118: 10A. Bell Push With Indicator (Matt Black)": 78,
+            "A 1119: 20A. 1 Way Switch (Matt Black)": 78,
+            "A 1120: 20A. 2 Way Switch (Matt Black)": 91,
+            "A 1121: 20A. 1 Way Switch With Indicator (Matt Black)": 84.5,
+            "A 1122: 32A. D.P. Switch With Indicator (Matt Black)": 139.75
         },
         "variantImages": {
             "A 1118: 10A. Bell Push With Indicator (Matt Black)": "product-images/aroma-black-a1118.webp",
@@ -4577,7 +4695,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 40.3,
-        "originalPrice": 62.0,
+        "originalPrice": 62,
         "rating": 4.8,
         "reviews": 31,
         "badge": "Black Series",
@@ -4603,10 +4721,10 @@ const originalProducts = [
             "product-images/aroma-black-a1125.webp"
         ],
         "subVariantPrices": {
-                "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": 40.3,
-                "A 1123A: 2 Pin Socket (Matt Black)": 40.3,
-                "A 1124A: 6A. 3 Pin Socket (Matt Black)": 40.95,
-                "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": 68.25
+            "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": 40.3,
+            "A 1123A: 2 Pin Socket (Matt Black)": 40.3,
+            "A 1124A: 6A. 3 Pin Socket (Matt Black)": 40.95,
+            "A 1125: 6A. Multi Socket With Safety Shutter (Matt Black)": 68.25
         },
         "variantImages": {
             "A 1123: 6A. 2 Pin Socket F/R (Matt Black)": "product-images/aroma-black-a1123.webp",
@@ -4621,7 +4739,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 88.4,
-        "originalPrice": 136.0,
+        "originalPrice": 136,
         "rating": 4.9,
         "reviews": 35,
         "badge": "Black Series",
@@ -4649,10 +4767,10 @@ const originalProducts = [
             "product-images/aroma-black-a1128.webp"
         ],
         "subVariantPrices": {
-                "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 88.4,
-                "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": 104.0,
-                "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 97.5,
-                "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": 123.5
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 88.4,
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty, Matt Black)": 104,
+            "A 1127A: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": 97.5,
+            "A 1128: 13 A. International Socket With Safety Shutter (Matt Black)": 123.5
         },
         "variantImages": {
             "A 1126: 6&16 A. Universal Socket With Safety Shutter (Matt Black)": "product-images/aroma-black-a1126.webp",
@@ -4667,7 +4785,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 113.75,
-        "originalPrice": 175.0,
+        "originalPrice": 175,
         "rating": 4.8,
         "reviews": 23,
         "badge": "Black Series",
@@ -4693,10 +4811,10 @@ const originalProducts = [
             "product-images/aroma-black-a1132.webp"
         ],
         "subVariantPrices": {
-                "A 1129: Mini Dimmer 450 Watts (Matt Black)": 113.75,
-                "A 1130: 4 Step Fan Regulator (Matt Black)": 165.75,
-                "A 1131: Medium Dimmer 450 Watts (Matt Black)": 133.25,
-                "A 1132: 5 Step Fan Regulator (Matt Black)": 178.75
+            "A 1129: Mini Dimmer 450 Watts (Matt Black)": 113.75,
+            "A 1130: 4 Step Fan Regulator (Matt Black)": 165.75,
+            "A 1131: Medium Dimmer 450 Watts (Matt Black)": 133.25,
+            "A 1132: 5 Step Fan Regulator (Matt Black)": 178.75
         },
         "variantImages": {
             "A 1129: Mini Dimmer 450 Watts (Matt Black)": "product-images/aroma-black-a1129.webp",
@@ -4710,8 +4828,8 @@ const originalProducts = [
         "name": "Aroma Plus Black Series - Modular Support Modules (1M)",
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
-        "price": 13.0,
-        "originalPrice": 20.0,
+        "price": 13,
+        "originalPrice": 20,
         "rating": 4.7,
         "reviews": 18,
         "badge": "Black Series",
@@ -4736,13 +4854,13 @@ const originalProducts = [
             "product-images/aroma-black-a1135.webp"
         ],
         "subVariantPrices": {
-                "A 1133: Blank Plate (Matt Black)": 13.0,
-                "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": 41.6,
-                "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": 44.2,
-                "A 1135: T. V. Antenna Socket (Matt Black)": 46.8,
-                "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": 53.3,
-                "A 1138A: USB Charger Socket (Matt Black)": 456.3,
-                "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": 80.6
+            "A 1133: Blank Plate (Matt Black)": 13,
+            "A 1134: 6 Amp. Neon Indicator (Red Flat, Matt Black)": 41.6,
+            "A 1134A: 6 Amp. Neon Indicator (Ring Red, Matt Black)": 44.2,
+            "A 1135: T. V. Antenna Socket (Matt Black)": 46.8,
+            "A 1136: 2 Line Tel. Jack With Shutter (Matt Black)": 53.3,
+            "A 1138A: USB Charger Socket (Matt Black)": 456.3,
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Matt Black)": 80.6
         },
         "variantImages": {
             "A 1133: Blank Plate (Matt Black)": "product-images/aroma-black-a1133.webp",
@@ -4760,7 +4878,7 @@ const originalProducts = [
         "brand": "Aroma plus",
         "category": "Switches & Sockets",
         "price": 123.5,
-        "originalPrice": 190.0,
+        "originalPrice": 190,
         "rating": 4.9,
         "reviews": 29,
         "badge": "Black Series",
@@ -4785,9 +4903,9 @@ const originalProducts = [
             "product-images/aroma-black-a1149.webp"
         ],
         "subVariantPrices": {
-                "A 1147: Motor Starter (25A./32A., Matt Black)": 240.5,
-                "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": 123.5,
-                "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": 276.25
+            "A 1147: Motor Starter (25A./32A., Matt Black)": 240.5,
+            "A 1148: 6 to 32 A. S.P. Tiny Trip MCB (Matt Black)": 123.5,
+            "A 1149: 6 to 32 A. D.P. Tiny Trip MCB (Matt Black)": 276.25
         },
         "variantImages": {
             "A 1147: Motor Starter (25A./32A., Matt Black)": "product-images/aroma-black-a1147.webp",
@@ -4801,7 +4919,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 35.75,
-        "originalPrice": 55.0,
+        "originalPrice": 55,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Master modular switches with ISI certification (A1101 - A1105)",
         "images": [
@@ -4811,12 +4929,12 @@ const originalProducts = [
             "product-images/aroma-grey-a1105.webp"
         ],
         "subVariantPrices": {
-                "A 1101: 10A. Master 1 Way Switch (Grey)": 35.75,
-                "A 1101: 10A. Solo 1 Way Switch (Grey)": 35.75,
-                "A 1102: 10A. 2 Way Switch (Grey)": 46.8,
-                "A 1103: 10A. Bell Push (Grey)": 46.8,
-                "A 1104: 10A. 1 Way With Indicator (Grey)": 42.25,
-                "A 1105: 10A. Bell Push With Indicator (Grey)": 50.05
+            "A 1101: 10A. Master 1 Way Switch (Grey)": 35.75,
+            "A 1101: 10A. Solo 1 Way Switch (Grey)": 35.75,
+            "A 1102: 10A. 2 Way Switch (Grey)": 46.8,
+            "A 1103: 10A. Bell Push (Grey)": 46.8,
+            "A 1104: 10A. 1 Way With Indicator (Grey)": 42.25,
+            "A 1105: 10A. Bell Push With Indicator (Grey)": 50.05
         },
         "variantImages": {
             "A 1101: 10A. Master 1 Way Switch (Grey)": "product-images/aroma-grey-a1101-master.webp",
@@ -4833,7 +4951,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 46.8,
-        "originalPrice": 72.0,
+        "originalPrice": 72,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Heavy duty 20A Master switches (A1106 - A1108)",
         "images": [
@@ -4842,9 +4960,9 @@ const originalProducts = [
             "product-images/aroma-grey-a1108.webp"
         ],
         "subVariantPrices": {
-                "A 1106: 20A. 1 Way Switch (Grey)": 46.8,
-                "A 1107: 20A. 2 Way Switch (Grey)": 52.0,
-                "A 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
+            "A 1106: 20A. 1 Way Switch (Grey)": 46.8,
+            "A 1107: 20A. 2 Way Switch (Grey)": 52,
+            "A 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
         },
         "variantImages": {
             "A 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-a1106.webp",
@@ -4858,7 +4976,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 35.75,
-        "originalPrice": 55.0,
+        "originalPrice": 55,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Decent smooth surface modular switches (B1101 - B1105)",
         "images": [
@@ -4868,12 +4986,12 @@ const originalProducts = [
             "product-images/aroma-grey-b1103.webp"
         ],
         "subVariantPrices": {
-                "B 1101: 10A. Decent 1 Way Switch (Grey)": 35.75,
-                "B 1101: 10A. Rock 1 Way Switch (Grey)": 35.75,
-                "B 1102: 10A. 2 Way Switch (Grey)": 46.8,
-                "B 1103: 10A. Bell Push (Grey)": 46.8,
-                "B 1104: 10A. 1 Way Switch With Indicator (Grey)": 42.25,
-                "B 1105: 10A. Bell Push With Indicator (Grey)": 50.05
+            "B 1101: 10A. Decent 1 Way Switch (Grey)": 35.75,
+            "B 1101: 10A. Rock 1 Way Switch (Grey)": 35.75,
+            "B 1102: 10A. 2 Way Switch (Grey)": 46.8,
+            "B 1103: 10A. Bell Push (Grey)": 46.8,
+            "B 1104: 10A. 1 Way Switch With Indicator (Grey)": 42.25,
+            "B 1105: 10A. Bell Push With Indicator (Grey)": 50.05
         },
         "variantImages": {
             "B 1101: 10A. Decent 1 Way Switch (Grey)": "product-images/aroma-grey-b1101-decent.webp",
@@ -4890,7 +5008,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 46.8,
-        "originalPrice": 72.0,
+        "originalPrice": 72,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Decent 20A heavy load switches with indicator (B1106 - B1108)",
         "images": [
@@ -4899,9 +5017,9 @@ const originalProducts = [
             "product-images/aroma-grey-b1108.webp"
         ],
         "subVariantPrices": {
-                "B 1106: 20A. 1 Way Switch (Grey)": 46.8,
-                "B 1107: 20A. 2 Way Switch (Grey)": 52.0,
-                "B 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
+            "B 1106: 20A. 1 Way Switch (Grey)": 46.8,
+            "B 1107: 20A. 2 Way Switch (Grey)": 52,
+            "B 1108: 20A. 1 Way Switch With Indicator (Grey)": 53.3
         },
         "variantImages": {
             "B 1106: 20A. 1 Way Switch (Grey)": "product-images/aroma-grey-b1106.webp",
@@ -4915,7 +5033,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 45.5,
-        "originalPrice": 70.0,
+        "originalPrice": 70,
         "emoji": "🎛️",
         "spec": "Grey Series 1M Chrome line premium designer modular switches (C1101 - C1107)",
         "images": [
@@ -4925,11 +5043,11 @@ const originalProducts = [
             "product-images/aroma-grey-c1106.webp"
         ],
         "subVariantPrices": {
-                "C 1101: 10A. 1 Way Switch (Grey)": 45.5,
-                "C 1102: 10A. 2 Way Switch (Grey)": 53.3,
-                "C 1103: 10A. Bell Push (Grey)": 53.3,
-                "C 1106: 20A. 1 Way Switch (Grey)": 59.8,
-                "C 1107: 20A. 2 Way Switch (Grey)": 66.3
+            "C 1101: 10A. 1 Way Switch (Grey)": 45.5,
+            "C 1102: 10A. 2 Way Switch (Grey)": 53.3,
+            "C 1103: 10A. Bell Push (Grey)": 53.3,
+            "C 1106: 20A. 1 Way Switch (Grey)": 59.8,
+            "C 1107: 20A. 2 Way Switch (Grey)": 66.3
         },
         "variantImages": {
             "C 1101: 10A. 1 Way Switch (Grey)": "product-images/aroma-grey-c1101.webp",
@@ -4945,7 +5063,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 70.2,
-        "originalPrice": 108.0,
+        "originalPrice": 108,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Large size 10A Decent modular switches (B1114 - B1118)",
         "images": [
@@ -4953,8 +5071,8 @@ const originalProducts = [
             "product-images/aroma-grey-b1118.webp"
         ],
         "subVariantPrices": {
-                "B 1114: 10A. 1 Way Switch 2M (Grey)": 70.2,
-                "B 1118: 10A. Bell Push With Indicator 2M (Grey)": 78.0
+            "B 1114: 10A. 1 Way Switch 2M (Grey)": 70.2,
+            "B 1118: 10A. Bell Push With Indicator 2M (Grey)": 78
         },
         "variantImages": {
             "B 1114: 10A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1114.webp",
@@ -4966,8 +5084,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Decent 20A / 32A Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 78.0,
-        "originalPrice": 120.0,
+        "price": 78,
+        "originalPrice": 120,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Heavy load 20A & 32A DP switches with indicator (B1119 - B1122)",
         "images": [
@@ -4977,10 +5095,10 @@ const originalProducts = [
             "product-images/aroma-grey-b1122.webp"
         ],
         "subVariantPrices": {
-                "B 1119: 20A. 1 Way Switch 2M (Grey)": 78.0,
-                "B 1120: 20A. 2 Way Switch 2M (Grey)": 91.0,
-                "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": 84.5,
-                "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": 139.75
+            "B 1119: 20A. 1 Way Switch 2M (Grey)": 78,
+            "B 1120: 20A. 2 Way Switch 2M (Grey)": 91,
+            "B 1121: 20A. 1 Way Switch With Indicator 2M (Grey)": 84.5,
+            "B 1122: 32A. D. P. Switch With Indicator 2M (Grey)": 139.75
         },
         "variantImages": {
             "B 1119: 20A. 1 Way Switch 2M (Grey)": "product-images/aroma-grey-b1119.webp",
@@ -4994,8 +5112,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Sparkle Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 78.0,
-        "originalPrice": 120.0,
+        "price": 78,
+        "originalPrice": 120,
         "emoji": "🎛️",
         "spec": "Grey Series 2M Sparkle modular switches with indicator (A1118 - A1122)",
         "images": [
@@ -5005,11 +5123,11 @@ const originalProducts = [
             "product-images/aroma-grey-a1121.webp"
         ],
         "subVariantPrices": {
-                "A 1118: 10A. Bell Push With Indicator (Grey)": 78.0,
-                "A 1119: 20A. 1 Way Switch (Grey)": 78.0,
-                "A 1120: 20A. 2 Way Switch (Grey)": 91.0,
-                "A 1121: 20A. 1 Way Switch With Indicator (Grey)": 84.5,
-                "A 1122: 32A. D. P. Switch With Indicator (Grey)": 139.75
+            "A 1118: 10A. Bell Push With Indicator (Grey)": 78,
+            "A 1119: 20A. 1 Way Switch (Grey)": 78,
+            "A 1120: 20A. 2 Way Switch (Grey)": 91,
+            "A 1121: 20A. 1 Way Switch With Indicator (Grey)": 84.5,
+            "A 1122: 32A. D. P. Switch With Indicator (Grey)": 139.75
         },
         "variantImages": {
             "A 1118: 10A. Bell Push With Indicator (Grey)": "product-images/aroma-grey-a1118.webp",
@@ -5025,7 +5143,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 40.3,
-        "originalPrice": 62.0,
+        "originalPrice": 62,
         "emoji": "🔌",
         "spec": "Grey Series 6A modular 2-pin F/R, 2-pin safety, 3-pin and multi shutter sockets (A1123 - A1125)",
         "images": [
@@ -5035,10 +5153,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1125.webp"
         ],
         "subVariantPrices": {
-                "A 1123: 6A. 2 Pin Socket F/R (Grey)": 40.3,
-                "A 1123A: 2 Pin Socket (Grey)": 40.3,
-                "A 1124A: 6A. 3 Pin Socket (Grey)": 40.95,
-                "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": 68.25
+            "A 1123: 6A. 2 Pin Socket F/R (Grey)": 40.3,
+            "A 1123A: 2 Pin Socket (Grey)": 40.3,
+            "A 1124A: 6A. 3 Pin Socket (Grey)": 40.95,
+            "A 1125: 6A. Multi Socket With Safety Shutter (Grey)": 68.25
         },
         "variantImages": {
             "A 1123: 6A. 2 Pin Socket F/R (Grey)": "product-images/aroma-grey-a1123.webp",
@@ -5053,7 +5171,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 88.4,
-        "originalPrice": 136.0,
+        "originalPrice": 136,
         "emoji": "🔌",
         "spec": "Grey Series heavy duty 6A, 16A, 25A universal safety sockets & 13A international socket (A1126 - A1128)",
         "images": [
@@ -5063,10 +5181,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1128.webp"
         ],
         "subVariantPrices": {
-                "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": 88.4,
-                "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": 104.0,
-                "A 1127A: 6&16 A. Universal Socket (Grey)": 97.5,
-                "A 1128: 13 A. International Socket With Safety Shutter (Grey)": 123.5
+            "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": 88.4,
+            "A 1127: 10&25 A. Universal Socket With Safety Shutter (Heavy Duty) (Grey)": 104,
+            "A 1127A: 6&16 A. Universal Socket (Grey)": 97.5,
+            "A 1128: 13 A. International Socket With Safety Shutter (Grey)": 123.5
         },
         "variantImages": {
             "A 1126: 6&16 A. Universal Socket With Safety Shutter (Grey)": "product-images/aroma-grey-a1126.webp",
@@ -5081,7 +5199,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 113.75,
-        "originalPrice": 175.0,
+        "originalPrice": 175,
         "emoji": "⚡",
         "spec": "Grey Series 450W rotary dimmers & 4-step/5-step modular fan regulators (A1129 - A1132)",
         "images": [
@@ -5091,10 +5209,10 @@ const originalProducts = [
             "product-images/aroma-grey-a1132.webp"
         ],
         "subVariantPrices": {
-                "A 1129: Mini Dimmer 450 Watts (Grey)": 113.75,
-                "A 1130: 4 Step Fan Regulator (Grey)": 165.75,
-                "A 1131: Medium Dimmer 450 Watts (Grey)": 133.25,
-                "A 1132: 5 Step Fan Regulator (Grey)": 178.75
+            "A 1129: Mini Dimmer 450 Watts (Grey)": 113.75,
+            "A 1130: 4 Step Fan Regulator (Grey)": 165.75,
+            "A 1131: Medium Dimmer 450 Watts (Grey)": 133.25,
+            "A 1132: 5 Step Fan Regulator (Grey)": 178.75
         },
         "variantImages": {
             "A 1129: Mini Dimmer 450 Watts (Grey)": "product-images/aroma-grey-a1129.webp",
@@ -5108,8 +5226,8 @@ const originalProducts = [
         "name": "Aroma Plus Grey Series - Modular Support Modules (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 13.0,
-        "originalPrice": 20.0,
+        "price": 13,
+        "originalPrice": 20,
         "emoji": "🔌",
         "spec": "Grey Series 1M Blank plate, neon indicators, TV socket, tel jack, USB charger & fuse (A1133 - A1139)",
         "images": [
@@ -5119,13 +5237,13 @@ const originalProducts = [
             "product-images/aroma-grey-a1135.webp"
         ],
         "subVariantPrices": {
-                "A 1133: Blank Plate (Grey)": 13.0,
-                "A 1134: 6 Amp. Neon Indicator (Grey)": 41.6,
-                "A 1134A: 6 Amp. Neon Indicator (Grey)": 44.2,
-                "A 1135: T. V. Antenna Socket (Grey)": 46.8,
-                "A 1136: 2 Line Tel. Jack With Shutter (Grey)": 53.3,
-                "A 1138A: USB Charger Socket (Grey)": 456.3,
-                "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": 80.6
+            "A 1133: Blank Plate (Grey)": 13,
+            "A 1134: 6 Amp. Neon Indicator (Grey)": 41.6,
+            "A 1134A: 6 Amp. Neon Indicator (Grey)": 44.2,
+            "A 1135: T. V. Antenna Socket (Grey)": 46.8,
+            "A 1136: 2 Line Tel. Jack With Shutter (Grey)": 53.3,
+            "A 1138A: USB Charger Socket (Grey)": 456.3,
+            "A 1139: 10A. / 16A. Kit Kat Fuse (Grey)": 80.6
         },
         "variantImages": {
             "A 1133: Blank Plate (Grey)": "product-images/aroma-grey-a1133.webp",
@@ -5143,7 +5261,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 123.5,
-        "originalPrice": 190.0,
+        "originalPrice": 190,
         "emoji": "🛡️",
         "spec": "Grey Series Motor starter switch & SP/DP Tiny Trip modular MCBs (A1147 - A1149)",
         "images": [
@@ -5152,9 +5270,9 @@ const originalProducts = [
             "product-images/aroma-grey-a1149.webp"
         ],
         "subVariantPrices": {
-                "A 1147: Motor Starter (25A./32A.) (Grey)": 240.5,
-                "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": 123.5,
-                "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": 276.25
+            "A 1147: Motor Starter (25A./32A.) (Grey)": 240.5,
+            "A 1148: 6 To 32 A. S. P. Tiny Trip (Grey)": 123.5,
+            "A 1149: 6 To 32 A. D. P. Tiny Trip (Grey)": 276.25
         },
         "variantImages": {
             "A 1147: Motor Starter (25A./32A.) (Grey)": "product-images/aroma-grey-a1147.webp",
@@ -5500,7 +5618,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 10.4,
-        "originalPrice": 16.0,
+        "originalPrice": 16,
         "emoji": "🔌",
         "spec": "1M Blank plate, neon indicators, TV socket, tel jack & USB charger (A1133 - A1138A)",
         "images": [
@@ -5513,12 +5631,12 @@ const originalProducts = [
             "product-images/aroma-a1138a.webp"
         ],
         "subVariantPrices": {
-                "A1133: Blank Plate 1M": 10.4,
-                "A1134: 6 Amp. Neon Indicator 1M": 36.4,
-                "A1134A: 6 Amp. Neon Indicator 1M": 39.0,
-                "A1135: T. V. Antenna Socket 1M": 40.3,
-                "A1136: 2 Line Tel. Jack With Shutter 1M": 46.8,
-                "A1138A: USB Charger Socket": 338.0
+            "A1133: Blank Plate 1M": 10.4,
+            "A1134: 6 Amp. Neon Indicator 1M": 36.4,
+            "A1134A: 6 Amp. Neon Indicator 1M": 39,
+            "A1135: T. V. Antenna Socket 1M": 40.3,
+            "A1136: 2 Line Tel. Jack With Shutter 1M": 46.8,
+            "A1138A: USB Charger Socket": 338
         },
         "variantImages": {
             "A1133: Blank Plate 1M": "product-images/aroma-a1133.webp",
@@ -5563,7 +5681,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 32.5,
-        "originalPrice": 50.0,
+        "originalPrice": 50,
         "emoji": "💡",
         "spec": "Modular baby angle and baby batten lamp holders with heavy brass threads (A1160 - A1161)",
         "images": [
@@ -5572,8 +5690,8 @@ const originalProducts = [
             "product-images/aroma-a1161.webp"
         ],
         "subVariantPrices": {
-                "A1160: Baby Angle Holder": 32.5,
-                "A1161: Baby Batten Holder": 32.5
+            "A1160: Baby Angle Holder": 32.5,
+            "A1161: Baby Batten Holder": 32.5
         },
         "variantImages": {
             "A1160: Baby Angle Holder": "product-images/aroma-a1160.webp",
@@ -5585,8 +5703,8 @@ const originalProducts = [
         "name": "Aroma Plus Designer LED Step & Foot Light (3M - 4M)",
         "category": "lightings",
         "brand": "Aroma plus",
-        "price": 221.0,
-        "originalPrice": 340.0,
+        "price": 221,
+        "originalPrice": 340,
         "emoji": "💡",
         "spec": "3M & 4M Premium curved hood & louver grille architectural LED foot lights (A1157 - A1159)",
         "images": [
@@ -5596,9 +5714,9 @@ const originalProducts = [
             "product-images/aroma-a1159.webp"
         ],
         "subVariantPrices": {
-                "A1157: 4M. LED Foot Light (Curved Hood)": 227.5,
-                "A1158: 3M. LED Foot Light": 221.0,
-                "A1159: 4M. LED Foot Light (Louver Grille)": 228.8
+            "A1157: 4M. LED Foot Light (Curved Hood)": 227.5,
+            "A1158: 3M. LED Foot Light": 221,
+            "A1159: 4M. LED Foot Light (Louver Grille)": 228.8
         },
         "variantImages": {
             "A1157: 4M. LED Foot Light (Curved Hood)": "product-images/aroma-a1157.webp",
@@ -5612,7 +5730,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 97.5,
-        "originalPrice": 150.0,
+        "originalPrice": 150,
         "emoji": "💡",
         "spec": "40A Double pole isolator & 2M/3M flush modular LED foot lights (A1149A - A1153)",
         "images": [
@@ -5622,9 +5740,9 @@ const originalProducts = [
             "product-images/aroma-a1153.webp"
         ],
         "subVariantPrices": {
-                "A1149A: 40A. Double Pole Isolator": 201.5,
-                "A1152: 2M. LED Foot Light": 97.5,
-                "A1153: 3M. LED Foot Light": 132.6
+            "A1149A: 40A. Double Pole Isolator": 201.5,
+            "A1152: 2M. LED Foot Light": 97.5,
+            "A1153: 3M. LED Foot Light": 132.6
         },
         "variantImages": {
             "A1149A: 40A. Double Pole Isolator": "product-images/aroma-a1149a.webp",
@@ -5638,7 +5756,7 @@ const originalProducts = [
         "category": "switch and sockets",
         "brand": "Aroma plus",
         "price": 68.25,
-        "originalPrice": 105.0,
+        "originalPrice": 105,
         "emoji": "🔔",
         "spec": "2M Kit kat fuse, combined SS socket, electronic buzzer, bulbul bell & night lamp (A1139 - A1144)",
         "images": [
@@ -5649,11 +5767,11 @@ const originalProducts = [
             "product-images/aroma-a1144.webp"
         ],
         "subVariantPrices": {
-                "A1139: 10A./16A. Kit Kat Fuse": 68.25,
-                "A1141: 6 Amp. Uni. S. S. Combined With Safety Shutter & Indicator": 104.0,
-                "A1142: Electronic Buzzer": 117.0,
-                "A1143: Bulbul Bell": 117.0,
-                "A1144: Night Lamp With High Glow LED": 110.5
+            "A1139: 10A./16A. Kit Kat Fuse": 68.25,
+            "A1141: 6 Amp. Uni. S. S. Combined With Safety Shutter & Indicator": 104,
+            "A1142: Electronic Buzzer": 117,
+            "A1143: Bulbul Bell": 117,
+            "A1144: Night Lamp With High Glow LED": 110.5
         },
         "variantImages": {
             "A1139: 10A./16A. Kit Kat Fuse": "product-images/aroma-a1139.webp",
@@ -5696,8 +5814,8 @@ const originalProducts = [
         "name": "Aroma Plus Communication Modules & Tiny Trip MCB",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 91.0,
-        "originalPrice": 140.0,
+        "price": 91,
+        "originalPrice": 140,
         "emoji": "🛡️",
         "spec": "RJ45 modem jack, motor starter switch & SP/DP Tiny Trip modular MCBs (A1145 - A1149)",
         "images": [
@@ -5708,10 +5826,10 @@ const originalProducts = [
             "product-images/aroma-a1149.webp"
         ],
         "subVariantPrices": {
-                "A1145: Tiny RJ45 Modem Jack": 91.0,
-                "A1147: Motor Starter Switch (25A./32A.)": 227.5,
-                "A1148: Single Pole Tiny Trip MCB (6A - 32A)": 120.25,
-                "A1149: Double Pole Tiny Trip MCB (6A - 32A)": 266.5
+            "A1145: Tiny RJ45 Modem Jack": 91,
+            "A1147: Motor Starter Switch (25A./32A.)": 227.5,
+            "A1148: Single Pole Tiny Trip MCB (6A - 32A)": 120.25,
+            "A1149: Double Pole Tiny Trip MCB (6A - 32A)": 266.5
         },
         "variantImages": {
             "A1145: Tiny RJ45 Modem Jack": "product-images/aroma-a1145.webp",
@@ -9829,388 +9947,7 @@ const originalProducts = [
     }
 ];
 
-        const PRODUCT_IMAGES = {
-    "new-cob-light": "new-cob-light",
-    "new-3d-creative-light": "new-3d-creative-light",
-    "new-modern-glob-wall-lamp": "new-modern-glob-wall-lamp",
-    "new-modern-chandalier-light": "new-modern-chandalier-light",
-    "new-modern-pendant-light": "new-modern-pendant-light",
-    "new-modern-gold-wall-light": "new-modern-gold-wall-light",
-    "new-12w-sconce-lamp": "new-12w-sconce-lamp",
-    "new-modern-mesh-wall-lamp": "new-modern-mesh-wall-lamp",
-    "new-oval-crystal-light": "new-oval-crystal-light",
-    "new-crystal-led-panel": "new-crystal-led-panel",
-    "new-golden-deer-wall-light": "new-golden-deer-wall-light",
-    "new-tree-design-wall-light": "new-tree-design-wall-light",
-    "new-techpride-leaf-curtain": "new-techpride-leaf-curtain",
-    "new-lexton-star-curtain": "new-lexton-star-curtain",
-    "new-led-33-shadow-light": "new-led-33-shadow-light",
-    "new-led-quad-shadow-light": "new-led-quad-shadow-light",
-    "new-bedroom-shadow-light": "new-bedroom-shadow-light",
-    "new-outdoor-gate-lamp": "new-outdoor-gate-lamp",
-    "new-modern-table-lamp": "new-modern-table-lamp",
-    "new-touch-table-lamp": "new-touch-table-lamp",
-    "new-dec-glass-pendant": "new-dec-glass-pendant",
-    "fn-1": "fn-1",
-    "fn-2": "fn-2",
-    "fn-3": "fn-3",
-    "fn-4": "fn-4",
-    "fn-5": "fn-5",
-    "fn-6": "fn-6",
-    "fn-7": "fn-7",
-    "fn-8": "fn-8",
-    "fn-9": "fn-9",
-    "fn-10": "fn-10",
-    "fn-11": "fn-11",
-    "fn-12": "fn-12",
-    "fn-13": "fn-13",
-    "new-prod-mcb-db": "new-prod-mcb-db",
-    "new-prod-duracell": "new-prod-duracell",
-    "new-prod-solor-light": "new-prod-solor-light",
-    "new-prod-fan-36": "new-prod-fan-36",
-    "new-prod-fan-24": "new-prod-fan-24",
-    "new-prod-cooler": "new-prod-cooler",
-    "new-prod-heater": "new-prod-heater",
-    "new-prod-tower-fan": "new-prod-tower-fan",
-    "new-prod-cooler-fan": "new-prod-cooler-fan",
-    "new-prod-table-fan-12": "new-prod-table-fan-12",
-    "new-prod-geyser": "new-prod-geyser",
-    "finolex-wire-075": "finolex-wire-075",
-    "finolex-wire-series": "finolex-wire-series",
-    "new-modular-mcb": "new-modular-mcb",
-    "new-switch-mcb": "new-switch-mcb",
-    "smps-pritam": "smps-pritam",
-    "taparia-tester": "taparia-tester",
-    "gi-box-sec": "gi-box-sec",
-    "zip-tie-sec": "zip-tie-sec",
-    "shuttle-clips-sec": "shuttle-clips-sec",
-    "needles-sec": "needles-sec",
-    "capwasher-sec": "capwasher-sec",
-    "ac-starter": "ac-starter",
-    "dp-switch": "dp-switch",
-    "sub-meter": "sub-meter",
-    "6a-3pin-top": "6a-3pin-top",
-    "16a-3pin-top": "16a-3pin-top",
-    "6a-3pin-top-zubbix": "6a-3pin-top",
-    "16a-3pin-top-zubbix": "16a-3pin-top",
-    "sw-2pin-top": "sw-2pin-top",
-    "lt-capsule": "lt-capsule",
-    "bl-10w-sf": "bl-10w-sf",
-    "bl-10w-pr": "bl-10w-pr",
-    "bl-10w-jj": "bl-10w-jj",
-    "bl-12w-sf": "bl-12w-sf",
-    "bl-12w-pr": "bl-12w-pr",
-    "bl-12w-jj": "bl-12w-jj",
-    "bl-14w-sf": "bl-14w-sf",
-    "bl-14w-pr": "bl-14w-pr",
-    "bl-14w-jj": "bl-14w-jj",
-    "bl-15w-sf": "bl-15w-sf",
-    "bl-15w-pr": "bl-15w-pr",
-    "bl-15w-jj": "bl-15w-jj",
-    "bl-16w-sf": "bl-16w-sf",
-    "bl-16w-pr": "bl-16w-pr",
-    "bl-16w-jj": "bl-16w-jj",
-    "bl-18w-sf": "bl-18w-sf",
-    "bl-18w-pr": "bl-18w-pr",
-    "bl-18w-jj": "bl-18w-jj",
-    "bl-20w-sf": "bl-20w-sf",
-    "bl-20w-pr": "bl-20w-pr",
-    "bl-20w-jj": "bl-20w-jj",
-    "bl-22w-sf": "bl-22w-sf",
-    "bl-22w-pr": "bl-22w-pr",
-    "bl-22w-jj": "bl-22w-jj",
-    "bl-30w-sf": "bl-30w-sf",
-    "bl-30w-pr": "bl-30w-pr",
-    "bl-30w-jj": "bl-30w-jj",
-    "bl-42w-sf": "bl-42w-sf",
-    "bl-42w-pr": "bl-42w-pr",
-    "bl-42w-jj": "bl-42w-jj",
-    "bl-50w-sf": "bl-50w-sf",
-    "bl-50w-pr": "bl-50w-pr",
-    "bl-50w-jj": "bl-50w-jj",
-    "bl-52w-sf": "bl-52w-sf",
-    "bl-52w-pr": "bl-52w-pr",
-    "tl-20w-ph": "tl-20w-ph",
-    "tl-20w-jj": "tl-20w-jj",
-    "tl-20w-pr": "tl-20w-pr",
-    "tl-22w-ph": "tl-22w-ph",
-    "tl-22w-jj": "tl-22w-jj",
-    "tl-22w-pr": "tl-22w-pr",
-    "tl-24w-ph": "tl-24w-ph",
-    "tl-24w-jj": "tl-24w-jj",
-    "tl-24w-pr": "tl-24w-pr",
-    "tl-25w-ph": "tl-25w-ph",
-    "tl-25w-jj": "tl-25w-jj",
-    "tl-25w-pr": "tl-25w-pr",
-    "tl-26w-ph": "tl-26w-ph",
-    "tl-26w-jj": "tl-26w-jj",
-    "tl-26w-pr": "tl-26w-pr",
-    "tl-30w-ph": "tl-30w-ph",
-    "tl-30w-jj": "tl-30w-jj",
-    "tl-30w-pr": "tl-30w-pr",
-    "tl-32w-ph": "tl-32w-ph",
-    "tl-32w-jj": "tl-32w-jj",
-    "tl-32w-pr": "tl-32w-pr",
-    "tl-35w-ph": "tl-35w-ph",
-    "tl-35w-jj": "tl-35w-jj",
-    "tl-35w-pr": "tl-35w-pr",
-    "tl-40w-ph": "tl-40w-ph",
-    "tl-40w-jj": "tl-40w-jj",
-    "tl-40w-pr": "tl-40w-pr",
-    "acdc-9w-ph": "acdc-9w-ph",
-    "acdc-9w-el": "acdc-9w-el",
-    "acdc-12w-ph": "acdc-12w-ph",
-    "acdc-12w-el": "acdc-12w-el",
-    "acdc-14w-ph": "acdc-14w-ph",
-    "acdc-14w-el": "acdc-14w-el",
-    "st-rgb-800": "st-rgb-800",
-    "st-5m-single": "st-5m-single",
-    "st-neon-sc1": "st-neon-sc1",
-    "st-neon-sc2": "st-neon-sc2",
-    "st-neon-sc3": "st-neon-sc3",
-    "st-neon-sc4": "st-neon-sc4",
-    "rc-single-80": "rc-single-80",
-    "rc-flex-350": "rc-flex-350",
-    "wr-bt-08": "wr-bt-08",
-    "wr-bt-10": "wr-bt-10",
-    "wr-bt-1": "wr-bt-1",
-    "wr-bt-2": "wr-bt-2",
-    "wr-cn": "wr-cn",
-    "wr-jc": "wr-jc",
-    "wr-fl": "wr-fl",
-    "wr-fx-2340": "wr-fx-2340",
-    "wr-fx-4076": "wr-fx-4076",
-    "wr-fx-4040": "wr-fx-4040",
-    "wr-fx1": "wr-fx1",
-    "wr-fx2": "wr-fx2",
-    "sw-ms16": "sw-ms16",
-    "sw-ms32": "sw-ms32",
-    "sw-1": "sw-1",
-    "sw-2": "sw-2",
-    "sw-3": "sw-3",
-    "sw-4": "sw-4",
-    "sw-so1": "sw-so1",
-    "sw-so2": "sw-so2",
-    "sw-bs": "sw-bs",
-    "sw-5": "sw-5",
-    "sw-6": "sw-6",
-    "sw-7": "sw-7",
-    "sw-9": "sw-9",
-    "sw-10": "sw-10",
-    "sw-11": "sw-11",
-    "sw-12": "sw-12",
-    "in-mcb1": "in-mcb1",
-    "in-mcb2": "in-mcb2",
-    "in-mcb3": "in-mcb3",
-    "in-mcb4": "in-mcb4",
-    "in-ldr": "in-ldr",
-    "pv-cp-jj": "pv-cp-jj",
-    "pv-pp-6ft": "pv-pp-6ft",
-    "pv-pp-10ft": "pv-pp-10ft",
-    "gb-1": "gb-1",
-    "gb-2": "gb-2",
-    "gb-3": "gb-3",
-    "gb-4": "gb-4",
-    "gb-5": "gb-5",
-    "gb-6": "gb-6",
-    "gb-8": "gb-8",
-    "gb-12": "gb-12",
-    "sb-2": "sb-2",
-    "sb-3": "sb-3",
-    "sb-4": "sb-4",
-    "sb-6": "sb-6",
-    "sb-8": "sb-8",
-    "sb-12": "sb-12",
-    "pv-cp": "pv-cp",
-    "pv-pp": "pv-pp",
-    "pv-db": "pv-db",
-    "pv-j4": "pv-j4",
-    "pv-j6": "pv-j6",
-    "pv-el": "pv-el",
-    "pv-te": "pv-te",
-    "lt-t20": "lt-t20",
-    "lt-t40": "lt-t40",
-    "lt-tk": "lt-tk",
-    "lt-ts": "lt-ts",
-    "lt-l3": "lt-l3",
-    "lt-l9": "lt-l9",
-    "lt-l30": "lt-l30",
-    "lt-p3": "lt-p3",
-    "lt-p6": "lt-p6",
-    "lt-3d": "lt-3d",
-    "pr-ty": "pr-ty",
-    "pr-mn": "pr-mn",
-    "pr-at": "pr-at",
-    "pr-dl": "pr-dl",
-    "pr-tw": "pr-tw",
-    "pr-rp": "pr-rp",
-    "pr-es": "pr-es",
-    "lt-fs": "lt-fs",
-    "lt-sd": "lt-sd",
-    "lt-fc": "lt-fc",
-    "lt-nl": "lt-nl",
-    "lt-ft": "lt-ft",
-    "ac-bh": "ac-bh",
-    "ac-ah": "ac-ah",
-    "ac-ah-sf": "ac-ah",
-    "ac-ah-pp": "ac-ah",
-    "ac-oh": "ac-oh",
-    "ac-ph": "ac-ph",
-    "ac-ja": "ac-ja",
-    "ac-cr": "ac-cr",
-    "ac-m5": "ac-m5",
-    "ac-mr": "ac-mr",
-    "ac-cb": "ac-cb",
-    "ac-t1": "ac-t1",
-    "ac-t2": "ac-t2",
-    "ac-br": "ac-br",
-    "sw-3pin-top": "sw-3pin-top",
-    "wr-p075": "wr-p075",
-    "wr-p10": "wr-p10",
-    "wr-p15": "wr-p15",
-    "wr-p25": "wr-p25",
-    "wr-f25": "wr-f25",
-    "wr-h15": "wr-h15",
-    "fireflex-wire-100": "fireflex-wire-100",
-    "fireflex-wire-150": "fireflex-wire-150",
-    "fireflex-wire-250": "fireflex-wire-250",
-    "zubbix-male-female": "zubbix-male-female",
-    "pritam-male-female": "pritam-male-female",
-    "jj-ultra-two-pin-parallel-adapter": "jj-ultra-two-pin-parallel-adapter",
-    "zubbix-jumbo-multi-adapter": "zubbix-jumbo-multi-adapter",
-    "zubbix-jumbo-multi-pendant-holder": "zubbix-jumbo-multi-pendant-holder",
-    "zubbix-brass-holder": "zubbix-brass-holder",
-    "generic-earthing-rod": "generic-earthing-rod",
-    "nitcap-gems-screws": "nitcap-gems-screws",
-    "paramarsh-brass-screw": "paramarsh-brass-screw",
-    "generic-modular-blank-covers": "generic-modular-blank-covers",
-    "aroma-plus-extension-cord-5m": "aroma-plus-extension-cord-5m",
-    "aroma-plus-computer-extension-board": "aroma-plus-computer-extension-board",
-    "pritam-glow-led-par-light": "pritam-glow-led-par-light",
-    "pritam-beam-street-light": "pritam-beam-street-light",
-    "generic-earthing-copper-wire": "generic-earthing-copper-wire",
-    "aroma-artica-core-1m": "aroma-artica-core-1m",
-    "aroma-artica-trak-1m": "aroma-artica-trak-1m",
-    "aroma-artica-flat-1m": "aroma-artica-flat-1m",
-    "aroma-artica-chrome-1m": "aroma-artica-chrome-1m",
-    "aroma-artica-10a-2m": "aroma-artica-10a-2m",
-    "aroma-artica-20-32a-2m": "aroma-artica-20-32a-2m",
-    "aroma-6a-sockets": "aroma-6a-sockets",
-    "aroma-multi-power-sockets": "aroma-multi-power-sockets",
-    "aroma-support-modules": "aroma-support-modules",
-    "aroma-fan-regulators-std": "aroma-fan-regulators-std",
-    "aroma-fan-regulators-stripe": "aroma-fan-regulators-stripe",
-    "aroma-protection-devices": "aroma-protection-devices",
-    "aroma-enzo-modular-plates": "aroma-enzo-plate-main",
-    "aroma-flat-modular-plates": "aroma-flat-plates-showcase",
-    "aroma-flat-white-plate": "aroma-flat-white",
-    "aroma-flat-metallic-gold-plate": "aroma-flat-metallic-gold",
-    "aroma-flat-metallic-red-plate": "aroma-flat-metallic-red",
-    "aroma-flat-texture-grey-wood-plate": "aroma-flat-texture-grey-wood",
-    "aroma-flat-texture-dark-walnut-plate": "aroma-flat-texture-dark-walnut",
-    "aroma-flat-texture-light-oak-plate": "aroma-flat-texture-light-oak",
-    "aroma-black-master-switches-1m": "aroma-black-a1101-master.webp",
-    "aroma-black-master-20a-switches-1m": "aroma-black-a1106.webp",
-    "aroma-black-decent-switches-1m": "aroma-black-b1101-decent.webp",
-    "aroma-black-decent-20a-switches-1m": "aroma-black-b1106.webp",
-    "aroma-black-chrome-switches-1m": "aroma-black-c1101.webp",
-    "aroma-black-decent-10a-switches-2m": "aroma-black-b1114.webp",
-    "aroma-black-decent-switches-2m": "aroma-black-b1119.webp",
-    "aroma-black-sparkle-switches-2m": "aroma-black-a1118.webp",
-    "aroma-black-6a-sockets": "aroma-black-a1123.webp",
-    "aroma-black-multi-power-sockets": "aroma-black-a1126.webp",
-    "aroma-black-fan-regulators": "aroma-black-a1129.webp",
-    "aroma-black-support-modules": "aroma-black-a1133.webp",
-    "aroma-black-motor-starter-mcb": "aroma-black-a1147.webp",
-    "aroma-grey-master-switches-1m": "aroma-grey-a1101-master.webp",
-    "aroma-grey-master-20a-switches-1m": "aroma-grey-a1106.webp",
-    "aroma-grey-decent-switches-1m": "aroma-grey-b1101-decent.webp",
-    "aroma-grey-decent-20a-switches-1m": "aroma-grey-b1106.webp",
-    "aroma-grey-chrome-switches-1m": "aroma-grey-c1101.webp",
-    "aroma-grey-decent-10a-switches-2m": "aroma-grey-b1114.webp",
-    "aroma-grey-decent-switches-2m": "aroma-grey-b1119.webp",
-    "aroma-grey-sparkle-switches-2m": "aroma-grey-a1118.webp",
-    "aroma-grey-6a-sockets": "aroma-grey-a1123.webp",
-    "aroma-grey-multi-power-sockets": "aroma-grey-a1126.webp",
-    "aroma-grey-fan-regulators": "aroma-grey-a1129.webp",
-    "aroma-grey-support-modules": "aroma-grey-a1133.webp",
-    "aroma-grey-motor-starter-mcb": "aroma-grey-a1147.webp",
-    "aroma-smarto-modular-plates": "aroma-smarto-a1173.webp",
-    "aroma-smarto-color-plates": "aroma-smarto-plate-white-silver.webp",
-    "aroma-smarto-white-silver-plate": "aroma-smarto-plate-white-silver.webp",
-    "aroma-smarto-pure-red-plate": "aroma-smarto-plate-pure-red.webp",
-    "aroma-smarto-peacock-blue-plate": "aroma-smarto-plate-peacock-blue.webp",
-    "aroma-smarto-metallic-grey-plate": "aroma-smarto-plate-metallic-grey.webp",
-    "aroma-smarto-carbon-black-plate": "aroma-smarto-plate-carbon-black.webp",
-    "aroma-creon-modular-plates": "aroma-creon-a1183.webp",
-    "aroma-creon-color-plates": "aroma-creon-plate-white-silver.webp",
-    "aroma-creon-white-silver-plate": "aroma-creon-plate-white-silver.webp",
-    "aroma-creon-pure-red-plate": "aroma-creon-plate-pure-red.webp",
-    "aroma-creon-peacock-blue-plate": "aroma-creon-plate-peacock-blue.webp",
-    "aroma-creon-metallic-grey-plate": "aroma-creon-plate-metallic-grey.webp",
-    "aroma-creon-carbon-black-plate": "aroma-creon-plate-carbon-black.webp",
-    "aroma-crystal-modular-plates": "aroma-crystal-hero-white.webp",
-    "aroma-crystal-color-plates": "aroma-crystal-hero-blue.webp",
-    "aroma-crystal-pure-red-plate": "aroma-crystal-plate-pure-red-silver.webp",
-    "aroma-crystal-peacock-blue-plate": "aroma-crystal-plate-peacock-blue-silver.webp",
-    "aroma-crystal-copper-silver-plate": "aroma-crystal-plate-copper-silver.webp",
-    "aroma-crystal-metallic-grey-plate": "aroma-crystal-plate-metallic-grey-silver.webp",
-    "aroma-crystal-matt-black-plate": "aroma-crystal-plate-matt-black-silver.webp",
-    "aroma-kroma-modular-plates": "aroma-kroma-a1203.webp",
-    "aroma-kroma-curved-plates-showcase": "aroma-kroma-hero-3d.webp",
-    "aroma-axon-modular-plates": "aroma-axon-a1213.webp",
-    "aroma-axon-wood-texture-plate": "aroma-axon-hero-wood.webp"
-};
-
-        /**
-         * How to configure images:
-         * 1) Preferred: Put image paths inside the product definition:
-         *    images: ["product-images/my-image.webp"]
-         *
-         * 2) Backward compatible / external map:
-         *    Set the filename/base-name in PRODUCT_IMAGES above.
-         *    Example: PRODUCT_IMAGES['fn-1'] = 'fn-1.jpg';
-         *    Put the image at: product-images/fn-1.jpg
-         *    The website will load it automatically after deployment.
-         *    If no extension is written, .jpg/.jpeg/.png/.webp/.avif are tried.
-         */
-        const PRODUCT_IMAGE_FOLDER = "product-images/";
-        const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
-
-        function getEmbeddedProductImage(product) {
-            if (!product || !product.id) return "";
-            if (Array.isArray(product.images) && product.images.length > 0) return product.images[0];
-            const configured = PRODUCT_IMAGES[product.id];
-            if (typeof configured !== "string" || !configured.trim()) return "";
-            const fileName = configured.trim();
-            if (/^(data:|https?:|blob:|\.\.|\/)/i.test(fileName)) return fileName;
-            if (/\.(webp|jpe?g|png|avif)$/i.test(fileName)) return PRODUCT_IMAGE_FOLDER + fileName;
-            return PRODUCT_IMAGE_FOLDER + fileName + ".webp";
-        }
-
-        function tryNextProductImage(img) {
-            if (!img) return;
-            const base = img.dataset.imageBase || "";
-            let index = parseInt(img.dataset.extIndex || "0", 10);
-            if (!base || index >= PRODUCT_IMAGE_EXTENSIONS.length) {
-                img.style.display = "none";
-                const parent = img.parentElement;
-                if (parent && !parent.querySelector('.product-image-fallback')) {
-                    parent.classList.add('bg-teal-50');
-                    const span = document.createElement('span');
-                    span.className = 'product-image-fallback text-4xl';
-                    span.textContent = img.dataset.emoji || '💡';
-                    parent.appendChild(span);
-                }
-                return;
-            }
-            img.dataset.extIndex = String(index + 1);
-            img.src = PRODUCT_IMAGE_FOLDER + base + PRODUCT_IMAGE_EXTENSIONS[index];
-        }
-
-        if (typeof window !== "undefined") {
-            window.originalProducts = originalProducts;
-            window.PRODUCT_IMAGES = PRODUCT_IMAGES;
-            window.getEmbeddedProductImage = getEmbeddedProductImage;
-            window.tryNextProductImage = tryNextProductImage;
-        }
+// Export for use in other files
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { originalProducts };
+}

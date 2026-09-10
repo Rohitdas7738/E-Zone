@@ -407,34 +407,46 @@
 
         function initProductPage() {
             const productId = getQueryProductId();
-            currentProduct = products.find(p => p.id === productId) || products[0];
+            currentProduct = (typeof products !== 'undefined' && Array.isArray(products)) 
+                ? (products.find(p => p.id === productId) || products[0])
+                : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? (originalProducts.find(p => p.id === productId) || originalProducts[0]) : null);
+            
             if (!currentProduct) return;
 
             // Page Title
             document.title = `${currentProduct.name} | E-ZONE Electric`;
 
+            // ID Tag
+            const idTag = document.getElementById('product-id-tag');
+            if (idTag) idTag.innerText = `ID: ${currentProduct.id}`;
+
             // Breadcrumbs
-            document.getElementById('bc-category').innerText = currentProduct.category || 'General';
-            document.getElementById('bc-product-name').innerText = currentProduct.name;
+            const bcCat = document.getElementById('bc-category');
+            if (bcCat) bcCat.innerText = currentProduct.category || 'General';
+            const bcProd = document.getElementById('bc-product-name');
+            if (bcProd) bcProd.innerText = currentProduct.name;
 
             // Core Details
-            document.getElementById('product-title').innerText = getLocalizedProductName(currentProduct.name);
-            document.getElementById('product-short-spec').innerText = currentProduct.spec || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
+            const titleEl = document.getElementById('product-title');
+            if (titleEl) titleEl.innerText = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(currentProduct.name) : currentProduct.name;
+            const specEl = document.getElementById('product-short-spec');
+            if (specEl) specEl.innerText = currentProduct.spec || currentProduct.description || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
             const brandBadge = document.getElementById('detail-brand-name');
             if (brandBadge) brandBadge.innerText = currentProduct.brand || 'E-ZONE';
             const catBadge = document.getElementById('product-category-badge');
             if (catBadge) catBadge.innerText = currentProduct.category || 'General';
 
             // Image Setup
-            const embeddedImage = getEmbeddedProductImage(currentProduct);
-            const configuredImageName = typeof PRODUCT_IMAGES !== 'undefined' && typeof PRODUCT_IMAGES[currentProduct.id] === 'string' ? PRODUCT_IMAGES[currentProduct.id].trim() : '';
-            const productImage = currentProduct.customImage || embeddedImage;
+            const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(currentProduct) : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(currentProduct) : '');
+            const productImage = currentProduct.customImage || (Array.isArray(currentProduct.images) && currentProduct.images.length > 0 && currentProduct.images[0]) || currentProduct.image || embeddedImage;
             const imgEl = document.getElementById('product-main-image');
 
-            if (productImage) {
-                imgEl.src = productImage;
-            } else {
-                imgEl.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${currentProduct.emoji || '💡'}</text></svg>`;
+            if (imgEl) {
+                if (productImage) {
+                    imgEl.src = productImage;
+                } else {
+                    imgEl.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${currentProduct.emoji || '💡'}</text></svg>`;
+                }
             }
 
             // Setup Gallery Views / Angles
@@ -604,6 +616,7 @@
         }
 
         function updateProductPriceDisplay() {
+            if (!currentProduct) return;
             const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
             const isUnknownPrice = (unitPrice === '??' || isNaN(Number(unitPrice)));
             
@@ -616,16 +629,23 @@
                 const waMsg = `Hi E-ZONE Electric, I want to check pricing & availability for:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\nPlease share quote!`;
                 document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
             } else {
-                const subtotal = unitPrice * currentQuantity;
-                const fakeMrp = Math.round(unitPrice * 1.22);
+                const numericUnit = Number(unitPrice);
+                const subtotalVal = numericUnit * currentQuantity;
+                const formattedSubtotal = (subtotalVal % 1 === 0) ? subtotalVal : subtotalVal.toFixed(2);
+                const formattedUnit = (numericUnit % 1 === 0) ? numericUnit : numericUnit.toFixed(2);
+                
+                let mrpVal = currentProduct.originalPrice || currentProduct.mrp;
+                if (!mrpVal || isNaN(Number(mrpVal))) {
+                    mrpVal = Math.round(numericUnit * 1.3);
+                }
 
-                document.getElementById('product-display-price').innerText = `₹${unitPrice}/-`;
-                document.getElementById('product-mrp-price').innerText = `MRP: ₹${fakeMrp}`;
-                document.getElementById('detail-subtotal-price').innerText = `₹${subtotal}/- (${currentQuantity} pcs)`;
+                document.getElementById('product-display-price').innerText = `₹${formattedUnit}/-`;
+                document.getElementById('product-mrp-price').innerText = `MRP: ₹${mrpVal}`;
+                document.getElementById('detail-subtotal-price').innerText = `₹${formattedSubtotal}/- (${currentQuantity} pcs)`;
 
                 // Update WhatsApp Link
                 const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
-                const waMsg = `Hi E-ZONE Electric, I want to order:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\n- Total Price: ₹${subtotal}/-\nPlease confirm availability!`;
+                const waMsg = `Hi E-ZONE Electric, I want to order:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\n- Total Price: ₹${formattedSubtotal}/-\nPlease confirm availability!`;
                 document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
             }
         }

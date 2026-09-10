@@ -206,11 +206,11 @@
                 let displayName = getLocalizedProductName(p.name);
 
                 const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(p) : '');
-                const imgMap = (typeof PRODUCT_IMAGES !== 'undefined') ? PRODUCT_IMAGES : (window.PRODUCT_IMAGES || {});
+                const imgMap = (typeof PRODUCT_IMAGES !== 'undefined') ? PRODUCT_IMAGES : (typeof window !== 'undefined' && window.PRODUCT_IMAGES ? window.PRODUCT_IMAGES : {});
                 const configuredImageName = (typeof imgMap[p.id] === 'string') ? imgMap[p.id].trim() : '';
-                const productImage = p.customImage || embeddedImage;
+                const productImage = p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embeddedImage;
                 const imageBase = configuredImageName && !/^(data:|https?:|blob:|\.\.\/|\/)/i.test(configuredImageName)
-                    ? configuredImageName.replace(/\.(jpe?g|png|webp|avif)$/i, '') : '';
+                    ? configuredImageName.replace(/\.(jpe?g|png|webp|avif)$/i, '') : (p.id || '');
 
                 const secondaryAngle = (Array.isArray(p.images) && p.images.length > 1) ? p.images[1] : '';
 

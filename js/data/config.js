@@ -1,7 +1,8 @@
 // ================================================================
-// E-ZONE ROX AI & APP CONFIGURATION
+// E-ZONE ROX AI, PRODUCT IMAGES & APP CONFIGURATION
 // ================================================================
-window.EZONE_CONFIG = {
+
+const EZONE_CONFIG = {
     GROQ_API_KEY: "", // Add your Groq API Key here or set via localStorage
     GROQ_MODEL: "openai/gpt-oss-120b",
     FIREBASE_CONFIG: {
@@ -28,3 +29,336 @@ window.EZONE_CONFIG = {
         services: "Electrical Wiring Calculation, House Wiring Solutions, Inverter/Battery, Light Fittings, AC Wiring, Genuine Wholesale and Retail Sales"
     }
 };
+
+const PRODUCT_IMAGES = {
+    "new-cob-light": "new-cob-light",
+    "new-3d-creative-light": "new-3d-creative-light",
+    "new-modern-glob-wall-lamp": "new-modern-glob-wall-lamp",
+    "new-modern-chandalier-light": "new-modern-chandalier-light",
+    "new-modern-pendant-light": "new-modern-pendant-light",
+    "new-modern-gold-wall-light": "new-modern-gold-wall-light",
+    "new-12w-sconce-lamp": "new-12w-sconce-lamp",
+    "new-modern-mesh-wall-lamp": "new-modern-mesh-wall-lamp",
+    "new-oval-crystal-light": "new-oval-crystal-light",
+    "new-crystal-led-panel": "new-crystal-led-panel",
+    "new-golden-deer-wall-light": "new-golden-deer-wall-light",
+    "new-tree-design-wall-light": "new-tree-design-wall-light",
+    "new-techpride-leaf-curtain": "new-techpride-leaf-curtain",
+    "new-lexton-star-curtain": "new-lexton-star-curtain",
+    "new-led-33-shadow-light": "new-led-33-shadow-light",
+    "new-led-quad-shadow-light": "new-led-quad-shadow-light",
+    "new-bedroom-shadow-light": "new-bedroom-shadow-light",
+    "new-outdoor-gate-lamp": "new-outdoor-gate-lamp",
+    "new-modern-table-lamp": "new-modern-table-lamp",
+    "new-touch-table-lamp": "new-touch-table-lamp",
+    "new-dec-glass-pendant": "new-dec-glass-pendant",
+    "fn-1": "fn-1",
+    "fn-2": "fn-2",
+    "fn-3": "fn-3",
+    "fn-4": "fn-4",
+    "fn-5": "fn-5",
+    "fn-6": "fn-6",
+    "fn-7": "fn-7",
+    "fn-8": "fn-8",
+    "fn-9": "fn-9",
+    "fn-10": "fn-10",
+    "fn-11": "fn-11",
+    "fn-12": "fn-12",
+    "fn-13": "fn-13",
+    "new-prod-mcb-db": "new-prod-mcb-db",
+    "new-prod-duracell": "new-prod-duracell",
+    "new-prod-solor-light": "new-prod-solor-light",
+    "new-prod-fan-36": "new-prod-fan-36",
+    "new-prod-fan-24": "new-prod-fan-24",
+    "new-prod-cooler": "new-prod-cooler",
+    "new-prod-heater": "new-prod-heater",
+    "new-prod-tower-fan": "new-prod-tower-fan",
+    "new-prod-cooler-fan": "new-prod-cooler-fan",
+    "new-prod-table-fan-12": "new-prod-table-fan-12",
+    "new-prod-geyser": "new-prod-geyser",
+    "finolex-wire-075": "finolex-wire-075",
+    "finolex-wire-series": "finolex-wire-series",
+    "new-modular-mcb": "new-modular-mcb",
+    "new-switch-mcb": "new-switch-mcb",
+    "smps-pritam": "smps-pritam",
+    "taparia-tester": "taparia-tester",
+    "gi-box-sec": "gi-box-sec",
+    "zip-tie-sec": "zip-tie-sec",
+    "shuttle-clips-sec": "shuttle-clips-sec",
+    "needles-sec": "needles-sec",
+    "capwasher-sec": "capwasher-sec",
+    "ac-starter": "ac-starter",
+    "dp-switch": "dp-switch",
+    "sub-meter": "sub-meter",
+    "6a-3pin-top": "6a-3pin-top",
+    "16a-3pin-top": "16a-3pin-top",
+    "6a-3pin-top-zubbix": "6a-3pin-top",
+    "16a-3pin-top-zubbix": "16a-3pin-top",
+    "sw-2pin-top": "sw-2pin-top",
+    "lt-capsule": "lt-capsule",
+    "bl-10w-sf": "bl-10w-sf",
+    "bl-10w-pr": "bl-10w-pr",
+    "bl-10w-jj": "bl-10w-jj",
+    "bl-12w-sf": "bl-12w-sf",
+    "bl-12w-pr": "bl-12w-pr",
+    "bl-12w-jj": "bl-12w-jj",
+    "bl-14w-sf": "bl-14w-sf",
+    "bl-14w-pr": "bl-14w-pr",
+    "bl-14w-jj": "bl-14w-jj",
+    "bl-15w-sf": "bl-15w-sf",
+    "bl-15w-pr": "bl-15w-pr",
+    "bl-15w-jj": "bl-15w-jj",
+    "bl-16w-sf": "bl-16w-sf",
+    "bl-16w-pr": "bl-16w-pr",
+    "bl-16w-jj": "bl-16w-jj",
+    "bl-18w-sf": "bl-18w-sf",
+    "bl-18w-pr": "bl-18w-pr",
+    "bl-18w-jj": "bl-18w-jj",
+    "bl-20w-sf": "bl-20w-sf",
+    "bl-20w-pr": "bl-20w-pr",
+    "bl-20w-jj": "bl-20w-jj",
+    "bl-22w-sf": "bl-22w-sf",
+    "bl-22w-pr": "bl-22w-pr",
+    "bl-22w-jj": "bl-22w-jj",
+    "bl-30w-sf": "bl-30w-sf",
+    "bl-30w-pr": "bl-30w-pr",
+    "bl-30w-jj": "bl-30w-jj",
+    "bl-42w-sf": "bl-42w-sf",
+    "bl-42w-pr": "bl-42w-pr",
+    "bl-42w-jj": "bl-42w-jj",
+    "bl-50w-sf": "bl-50w-sf",
+    "bl-50w-pr": "bl-50w-pr",
+    "bl-50w-jj": "bl-50w-jj",
+    "bl-52w-sf": "bl-52w-sf",
+    "bl-52w-pr": "bl-52w-pr",
+    "tl-20w-ph": "tl-20w-ph",
+    "tl-20w-jj": "tl-20w-jj",
+    "tl-20w-pr": "tl-20w-pr",
+    "tl-22w-ph": "tl-22w-ph",
+    "tl-22w-jj": "tl-22w-jj",
+    "tl-22w-pr": "tl-22w-pr",
+    "tl-24w-ph": "tl-24w-ph",
+    "tl-24w-jj": "tl-24w-jj",
+    "tl-24w-pr": "tl-24w-pr",
+    "tl-25w-ph": "tl-25w-ph",
+    "tl-25w-jj": "tl-25w-jj",
+    "tl-25w-pr": "tl-25w-pr",
+    "tl-26w-ph": "tl-26w-ph",
+    "tl-26w-jj": "tl-26w-jj",
+    "tl-26w-pr": "tl-26w-pr",
+    "tl-30w-ph": "tl-30w-ph",
+    "tl-30w-jj": "tl-30w-jj",
+    "tl-30w-pr": "tl-30w-pr",
+    "tl-32w-ph": "tl-32w-ph",
+    "tl-32w-jj": "tl-32w-jj",
+    "tl-32w-pr": "tl-32w-pr",
+    "tl-35w-ph": "tl-35w-ph",
+    "tl-35w-jj": "tl-35w-jj",
+    "tl-35w-pr": "tl-35w-pr",
+    "tl-40w-ph": "tl-40w-ph",
+    "tl-40w-jj": "tl-40w-jj",
+    "tl-40w-pr": "tl-40w-pr",
+    "acdc-9w-ph": "acdc-9w-ph",
+    "acdc-9w-el": "acdc-9w-el",
+    "acdc-12w-ph": "acdc-12w-ph",
+    "acdc-12w-el": "acdc-12w-el",
+    "acdc-14w-ph": "acdc-14w-ph",
+    "acdc-14w-el": "acdc-14w-el",
+    "st-rgb-800": "st-rgb-800",
+    "st-5m-single": "st-5m-single",
+    "st-neon-sc1": "st-neon-sc1",
+    "st-neon-sc2": "st-neon-sc2",
+    "st-neon-sc3": "st-neon-sc3",
+    "st-neon-sc4": "st-neon-sc4",
+    "rc-single-80": "rc-single-80",
+    "rc-flex-350": "rc-flex-350",
+    "wr-bt-08": "wr-bt-08",
+    "wr-bt-10": "wr-bt-10",
+    "wr-bt-1": "wr-bt-1",
+    "wr-bt-2": "wr-bt-2",
+    "wr-cn": "wr-cn",
+    "wr-jc": "wr-jc",
+    "wr-fl": "wr-fl",
+    "wr-fx-2340": "wr-fx-2340",
+    "wr-fx-4076": "wr-fx-4076",
+    "wr-fx-4040": "wr-fx-4040",
+    "wr-fx1": "wr-fx1",
+    "wr-fx2": "wr-fx2",
+    "sw-ms16": "sw-ms16",
+    "sw-ms32": "sw-ms32",
+    "sw-1": "sw-1",
+    "sw-2": "sw-2",
+    "sw-3": "sw-3",
+    "sw-4": "sw-4",
+    "sw-so1": "sw-so1",
+    "sw-so2": "sw-so2",
+    "sw-bs": "sw-bs",
+    "sw-5": "sw-5",
+    "sw-6": "sw-6",
+    "sw-7": "sw-7",
+    "sw-9": "sw-9",
+    "sw-10": "sw-10",
+    "sw-11": "sw-11",
+    "sw-12": "sw-12",
+    "in-mcb1": "in-mcb1",
+    "in-mcb2": "in-mcb2",
+    "in-mcb3": "in-mcb3",
+    "in-mcb4": "in-mcb4",
+    "in-ldr": "in-ldr",
+    "pv-cp-jj": "pv-cp-jj",
+    "pv-pp-6ft": "pv-pp-6ft",
+    "pv-pp-10ft": "pv-pp-10ft",
+    "gb-1": "gb-1",
+    "gb-2": "gb-2",
+    "gb-3": "gb-3",
+    "gb-4": "gb-4",
+    "gb-5": "gb-5",
+    "gb-6": "gb-6",
+    "gb-8": "gb-8",
+    "gb-12": "gb-12",
+    "sb-2": "sb-2",
+    "sb-3": "sb-3",
+    "sb-4": "sb-4",
+    "sb-6": "sb-6",
+    "sb-8": "sb-8",
+    "sb-12": "sb-12",
+    "pv-cp": "pv-cp",
+    "pv-pp": "pv-pp",
+    "pv-db": "pv-db",
+    "pv-j4": "pv-j4",
+    "pv-j6": "pv-j6",
+    "pv-el": "pv-el",
+    "pv-te": "pv-te",
+    "lt-t20": "lt-t20",
+    "lt-t40": "lt-t40",
+    "lt-tk": "lt-tk",
+    "lt-ts": "lt-ts",
+    "lt-l3": "lt-l3",
+    "lt-l9": "lt-l9",
+    "lt-l30": "lt-l30",
+    "lt-p3": "lt-p3",
+    "lt-p6": "lt-p6",
+    "lt-3d": "lt-3d",
+    "pr-ty": "pr-ty",
+    "pr-mn": "pr-mn",
+    "pr-at": "pr-at",
+    "pr-dl": "pr-dl",
+    "pr-tw": "pr-tw",
+    "pr-rp": "pr-rp",
+    "pr-es": "pr-es",
+    "lt-fs": "lt-fs",
+    "lt-sd": "lt-sd",
+    "lt-fc": "lt-fc",
+    "lt-nl": "lt-nl",
+    "lt-ft": "lt-ft",
+    "ac-bh": "ac-bh",
+    "ac-ah": "ac-ah",
+    "ac-ah-sf": "ac-ah",
+    "ac-ah-pp": "ac-ah",
+    "ac-oh": "ac-oh",
+    "ac-ph": "ac-ph",
+    "ac-ja": "ac-ja",
+    "ac-cr": "ac-cr",
+    "ac-m5": "ac-m5",
+    "ac-mr": "ac-mr",
+    "ac-cb": "ac-cb",
+    "ac-t1": "ac-t1",
+    "ac-t2": "ac-t2",
+    "ac-br": "ac-br",
+    "wr-p075": "wr-p075",
+    "wr-p10": "wr-p10",
+    "wr-p15": "wr-p15",
+    "wr-p25": "wr-p25",
+    "wr-f25": "wr-f25",
+    "wr-h15": "wr-h15",
+    "fireflex-wire-100": "fireflex-wire-100",
+    "fireflex-wire-150": "fireflex-wire-150",
+    "fireflex-wire-250": "fireflex-wire-250"
+};
+
+const PRODUCT_IMAGE_FOLDER = "product-images/";
+const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
+
+/**
+ * Universal Image Resolver for all products
+ */
+function getEmbeddedProductImage(product) {
+    if (!product || !product.id) return "";
+
+    // 1. Direct array in product definition
+    if (Array.isArray(product.images) && product.images.length > 0 && product.images[0]) {
+        return product.images[0];
+    }
+    // 2. Direct string on product
+    if (product.image && typeof product.image === 'string' && product.image.trim()) {
+        return product.image.trim();
+    }
+    if (product.customImage && typeof product.customImage === 'string' && product.customImage.trim()) {
+        return product.customImage.trim();
+    }
+    // 3. Variant images
+    if (product.variantImages && typeof product.variantImages === 'object') {
+        const firstVal = Object.values(product.variantImages)[0];
+        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+    }
+    if (product.subVariantImages && typeof product.subVariantImages === 'object') {
+        const firstVal = Object.values(product.subVariantImages)[0];
+        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+    }
+    // 4. Configured in PRODUCT_IMAGES dictionary
+    const imgMap = (typeof PRODUCT_IMAGES !== 'undefined') ? PRODUCT_IMAGES : (typeof window !== 'undefined' && window.PRODUCT_IMAGES ? window.PRODUCT_IMAGES : {});
+    const configured = imgMap[product.id];
+    if (typeof configured === "string" && configured.trim()) {
+        const fileName = configured.trim();
+        if (/^(data:|https?:|blob:|../|/)/i.test(fileName)) return fileName;
+        if (/\.(jpe?g|png|webp|avif|svg)$/i.test(fileName)) return PRODUCT_IMAGE_FOLDER + fileName;
+        return PRODUCT_IMAGE_FOLDER + fileName + ".webp";
+    }
+
+    return "";
+}
+
+/**
+ * Image Error Fallback Handler
+ */
+function tryNextProductImage(img) {
+    if (!img) return;
+    const base = img.dataset.imageBase || "";
+    let index = parseInt(img.dataset.extIndex || "0", 10);
+    if (!base || index >= PRODUCT_IMAGE_EXTENSIONS.length) {
+        img.style.display = "none";
+        const parent = img.parentElement;
+        if (parent && !parent.querySelector('.product-image-fallback')) {
+            parent.classList.add('bg-teal-50');
+            const span = document.createElement('span');
+            span.className = 'product-image-fallback text-4xl';
+            span.textContent = img.dataset.emoji || '💡';
+            parent.appendChild(span);
+        }
+        return;
+    }
+    img.dataset.extIndex = String(index + 1);
+    img.src = PRODUCT_IMAGE_FOLDER + base + PRODUCT_IMAGE_EXTENSIONS[index];
+}
+
+// Global browser window bindings
+if (typeof window !== 'undefined') {
+    window.EZONE_CONFIG = EZONE_CONFIG;
+    window.PRODUCT_IMAGES = PRODUCT_IMAGES;
+    window.PRODUCT_IMAGE_FOLDER = PRODUCT_IMAGE_FOLDER;
+    window.PRODUCT_IMAGE_EXTENSIONS = PRODUCT_IMAGE_EXTENSIONS;
+    window.getEmbeddedProductImage = getEmbeddedProductImage;
+    window.tryNextProductImage = tryNextProductImage;
+}
+
+// Node.js module exports
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        EZONE_CONFIG,
+        PRODUCT_IMAGES,
+        PRODUCT_IMAGE_FOLDER,
+        PRODUCT_IMAGE_EXTENSIONS,
+        getEmbeddedProductImage,
+        tryNextProductImage
+    };
+}
