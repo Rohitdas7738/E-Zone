@@ -16,10 +16,10 @@
                 };
 
                 let imgContent = "";
-                const customImg = savedCategoryImages[cat.name];
+                const customImg = (savedCategoryImages && savedCategoryImages[cat.name]) || cat.image;
                 if(customImg) {
                     imgContent = `<div class="w-full h-20 bg-gray-100 rounded-lg overflow-hidden relative group">
-                        <img src="${customImg}" class="w-full h-full object-cover">
+                        <img src="${customImg}" alt="${cat.label || cat.name}" class="w-full h-full object-cover">
                         ${!isPermanentlySaved ? `<div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center">
                             <button onclick="triggerUpload('category', '${cat.name}')" class="bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow">Change Image</button>
                         </div>` : ''}
