@@ -59,6 +59,8 @@ const server = http.createServer((req, res) => {
 
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
+  } else if (reqUrl === '/cart') {
+    reqUrl = '/cart.html';
   }
 
   let filePath = path.join(BASE_DIR, reqUrl);

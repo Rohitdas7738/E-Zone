@@ -104,21 +104,22 @@
   pointer-events: auto;
   transform: scale(1);
   display: inline-flex;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #roxx-ai-widget.roxx-pill-mode .roxx-chat-box {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(0.3) translateY(60px) translateX(-40px);
-  transform-origin: bottom left;
+  transform: scale(0.65) translateY(35px);
+  transform-origin: center bottom;
   max-height: 0;
   width: 0;
   overflow: hidden;
   position: absolute;
   bottom: 0;
   left: 0;
-  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, max-height 0.32s ease;
 }
 
 /* Expanded Mode: Pill fades/scales away, Chatbox unfolds seamlessly in the middle */
@@ -151,7 +152,21 @@
   max-width: calc(100vw - 20px);
   height: min(600px, calc(100vh - 90px));
   position: relative;
-  transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Active Product Context Banner inside Chatbox */
+.roxx-active-product-banner {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+  border-bottom: 1.5px solid #ccfbf1;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 /* ----------------- EXPANDED CHATBOX STYLING ----------------- */
@@ -657,11 +672,12 @@ body:has(#rox-product-modal.rox-open) #roxx-ai-widget {
   transform: scale(0.8) !important;
 }
 
-/* Mobile Responsive */
-@media (max-width: 767px) {
-  #roxx-ai-widget {
-    left: 12px;
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+/* Mobile & Tablet Responsive */
+@media (max-width: 1199px) {
+  #roxx-ai-widget,
+  #roxx-ai-widget.roxx-pill-mode {
+    left: 16px !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   #roxx-ai-widget.roxx-expanded-mode {

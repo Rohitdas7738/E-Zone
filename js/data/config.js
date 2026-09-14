@@ -3,7 +3,7 @@
 // ================================================================
 
 const EZONE_CONFIG = {
-    GROQ_API_KEY: "", // Add your Groq API Key here or set via localStorage
+    GROQ_API_KEY: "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",
     GROQ_MODEL: "openai/gpt-oss-120b",
     FIREBASE_CONFIG: {
         apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",
@@ -310,7 +310,7 @@ function getEmbeddedProductImage(product) {
     const configured = imgMap[product.id];
     if (typeof configured === "string" && configured.trim()) {
         const fileName = configured.trim();
-        if (/^(data:|https?:|blob:|../|/)/i.test(fileName)) return fileName;
+        if (/^(data:|https?:|blob:|\.\.\/|\/)/i.test(fileName)) return fileName;
         if (/\.(jpe?g|png|webp|avif|svg)$/i.test(fileName)) return PRODUCT_IMAGE_FOLDER + fileName;
         return PRODUCT_IMAGE_FOLDER + fileName + ".webp";
     }

@@ -161,24 +161,90 @@
                 </div>`;
         }
 
-        function placeOrderOnWhatsApp() {
-            if (cart.length === 0) {
+        let selectedPaymentMethod = 'online'; // 'online' (Pay Now) or 'cod' (Cash on Delivery)
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method === 'cod' ? 'cod' : 'online';
+            window.selectedPaymentMethod = selectedPaymentMethod;
+
+            const codBtn = document.getElementById('pay-option-cod');
+            const onlineBtn = document.getElementById('pay-option-online');
+            const qrBox = document.getElementById('payment-qr-container') || document.getElementById('payment-qr-wrapper');
+            const codBox = document.getElementById('cod-info-container');
+
+            if (selectedPaymentMethod === 'online') {
+                // Highlight Pay Now
+                if (onlineBtn) {
+                    onlineBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-teal-600 bg-teal-50/80 shadow-sm ring-2 ring-teal-600/20";
+                    const radio = onlineBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-teal-600";
+                    const radioBorder = onlineBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-teal-600 flex items-center justify-center bg-white";
+                }
+                // Unhighlight COD
+                if (codBtn) {
+                    codBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-slate-200 bg-slate-50/70 hover:border-teal-400 hover:bg-teal-50/30";
+                    const radio = codBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-transparent";
+                    const radioBorder = codBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                }
+
+                // Show QR & hide COD box
+                if (qrBox) qrBox.classList.remove('hidden');
+                if (codBox) codBox.classList.add('hidden');
+            } else {
+                // Highlight COD
+                if (codBtn) {
+                    codBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-amber-600 bg-amber-50/80 shadow-sm ring-2 ring-amber-500/20";
+                    const radio = codBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-amber-600";
+                    const radioBorder = codBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-amber-600 flex items-center justify-center bg-white";
+                }
+                // Unhighlight Pay Now
+                if (onlineBtn) {
+                    onlineBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-slate-200 bg-slate-50/70 hover:border-teal-400 hover:bg-teal-50/30";
+                    const radio = onlineBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-transparent";
+                    const radioBorder = onlineBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                }
+
+                // Hide QR & show COD box
+                if (qrBox) qrBox.classList.add('hidden');
+                if (codBox) codBox.classList.remove('hidden');
+            }
+        }
+
+        function placeOrderOnWhatsApp(customMethod) {
+            if (!cart || cart.length === 0) {
                 alert("Your cart is empty! Please add products first.");
                 return;
             }
 
-            const customerName = document.getElementById('order-customer-name').value.trim();
-            const customerPhone = document.getElementById('order-customer-phone').value.trim();
-            const customerAddress = document.getElementById('order-customer-address').value.trim();
+            const method = customMethod || selectedPaymentMethod || window.selectedPaymentMethod || 'online';
+
+            const nameEl = document.getElementById('order-customer-name');
+            const phoneEl = document.getElementById('order-customer-phone');
+            const addressEl = document.getElementById('order-customer-address');
+
+            const customerName = nameEl ? nameEl.value.trim() : '';
+            const customerPhone = phoneEl ? phoneEl.value.trim() : '';
+            const customerAddress = addressEl ? addressEl.value.trim() : '';
 
             if (!customerName || !customerPhone || !customerAddress) {
-                alert("Please enter your Name, Phone Number and Proper Address before placing the order.");
+                alert("Please enter your Name, Phone Number and Proper Delivery Address before proceeding.");
+                if (!customerName && nameEl) nameEl.focus();
+                else if (!customerPhone && phoneEl) phoneEl.focus();
+                else if (!customerAddress && addressEl) addressEl.focus();
                 return;
             }
 
             const digitsOnly = customerPhone.replace(/\D/g, '');
             if (digitsOnly.length < 10) {
-                alert("Please enter a valid phone number.");
+                alert("Please enter a valid 10-digit phone number.");
+                if (phoneEl) phoneEl.focus();
                 return;
             }
 
@@ -186,8 +252,8 @@
             msg += "👤 CUSTOMER DETAILS:\n";
             msg += `• Name: ${customerName}\n`;
             msg += `• Phone: ${customerPhone}\n`;
-            msg += `• Address: ${customerAddress}\n\n`;
-            msg += "🛒 FINAL PRODUCT SUMMARY WITH DISCOUNT:\n";
+            msg += `• Delivery Address: ${customerAddress}\n\n`;
+            msg += "🛒 ORDER SUMMARY WITH DISCOUNT:\n";
 
             let mrpGrandTotal = 0;
             let grandTotal = 0;
@@ -195,7 +261,7 @@
 
             cart.forEach((item, index) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
-                const info = getDiscountInfo(item);
+                const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(item) : { salePrice: Number(item.price) || 0, mrp: Number(item.price) || 0, savings: 0, discountPercent: 0 };
                 const itemTotal = info.salePrice * qty;
                 const itemMrpTotal = info.mrp * qty;
                 const itemSavings = info.savings * qty;
@@ -210,9 +276,9 @@
                 msg += `\n   Quantity: ${qty} Pcs\n`;
                 if (info.discountPercent > 0) {
                     msg += `   MRP: ₹${Math.round(info.mrp)}/-\n`;
-                    msg += `   Discount: ${info.discountPercent}% OFF (Save ₹${Math.round(info.savings)}/- per piece)\n`;
+                    msg += `   Discount: ${info.discountPercent}% OFF\n`;
                 }
-                msg += `   Selling Price: ₹${info.salePrice}/-\n`;
+                msg += `   Unit Price: ₹${info.salePrice}/-\n`;
                 msg += `   Item Total: ₹${Math.round(itemTotal)}/-\n\n`;
             });
 
@@ -220,17 +286,40 @@
             msg += `Total MRP: ₹${Math.round(mrpGrandTotal)}/-\n`;
             msg += `Total Discount: ₹${Math.round(totalSavings)}/-\n`;
             msg += `FINAL PAYABLE AMOUNT: ₹${Math.round(grandTotal)}/-\n\n`;
-            msg += "💳 PAYMENT & UPI DETAILS:\n";
-            msg += "• UPI ID: 9330507738@ybl\n";
-            msg += "• Receiver Name: ROHIT DAS\n";
-            msg += "• Payment QR Code is displayed on the final order summary page.\n";
-            msg += "• After payment, please share the payment screenshot here to confirm the order.";
+
+            if (method === 'online') {
+                const utrInput = document.getElementById('order-upi-utr');
+                const utrValue = utrInput ? utrInput.value.trim() : '';
+
+                msg += "💳 PAYMENT DETAILS (PAID ONLINE):\n";
+                msg += "• Method: Pay Now (Instant UPI QR)\n";
+                msg += "• Payment Status: ✅ SUCCESSFUL (Paid via UPI)\n";
+                msg += "• UPI ID Paid To: 9330507738@ybl (ROHIT DAS)\n";
+                msg += `• Amount Paid: ₹${Math.round(grandTotal).toLocaleString('en-IN')}/-\n`;
+                if (utrValue) {
+                    msg += `• UPI Reference / UTR No: ${utrValue}\n`;
+                }
+                msg += "• Note: Payment completed successfully. Screenshot is attached in this WhatsApp chat for immediate confirmation and fast dispatch!";
+            } else {
+                msg += "💵 PAYMENT DETAILS (CASH ON DELIVERY):\n";
+                msg += "• Method: Cash on Delivery (COD)\n";
+                msg += "• Payment Status: ⏳ PENDING (To be paid in cash on delivery/pickup)\n";
+                msg += `• Total Cash to Collect: ₹${Math.round(grandTotal).toLocaleString('en-IN')}/-\n`;
+                msg += "• Advance Paid: ₹0 (No advance payment needed)\n";
+                msg += "• Note: Please confirm delivery schedule and dispatch my order!";
+            }
 
             const encoded = encodeURIComponent(msg);
             window.open(`https://wa.me/919330507738?text=${encoded}`, '_blank');
+
+            if (typeof showToastMessage === 'function') {
+                showToastMessage(method === 'online' ? "✅ Order & Payment details sent to WhatsApp!" : "📦 COD Order details sent to WhatsApp!");
+            }
         }
 
         if (typeof window !== "undefined") {
+            window.selectedPaymentMethod = selectedPaymentMethod;
+            window.selectPaymentMethod = selectPaymentMethod;
             window.renderCartSummary = renderCartSummary;
             window.updateDynamicPaymentQR = updateDynamicPaymentQR;
             window.placeOrderOnWhatsApp = placeOrderOnWhatsApp;

@@ -372,10 +372,10 @@
         const pName = p ? p.name : 'Product';
         const lang = normalizeLang();
         const msg = lang === 'bn' 
-          ? '✅ <strong>' + pName + '</strong> আপনার শপিং ব্যাগে যুক্ত হয়েছে!'
-          : (lang === 'hi' ? '✅ <strong>' + pName + '</strong> आपके शॉपिंग बैग में जोड़ दिया गया है!' : '✅ <strong>' + pName + '</strong> has been added to your shopping bag!');
+          ? '✅ <strong>' + pName + '</strong> আপনার শপিং কার্টে যুক্ত হয়েছে!'
+          : (lang === 'hi' ? '✅ <strong>' + pName + '</strong> आपके शॉपिंग कार्ट में जोड़ दिया गया है!' : '✅ <strong>' + pName + '</strong> has been added to your shopping cart!');
         addRoxxMessage(msg, false, true);
-        speakRox(lang === 'bn' ? 'পণ্য কার্টে যোগ করা হয়েছে' : (lang === 'hi' ? 'प्रोडक्ट बैग में जोड़ दिया गया है' : 'Product added to bag'), lang);
+        speakRox(lang === 'bn' ? 'পণ্য কার্টে যোগ করা হয়েছে' : (lang === 'hi' ? 'प्रोडक्ट कार्ट में जोड़ दिया गया है' : 'Product added to cart'), lang);
       }
     };
 
@@ -507,7 +507,7 @@
           </div>
           <div class="roxx-product-card-btns">
             <button type="button" class="roxx-product-card-add-btn" onclick="addRoxxProductToCartFromChat('${p.id}', event)" title="Add to Cart">
-              <i class="fas fa-cart-plus"></i> Bag
+              <i class="fas fa-cart-plus"></i> Cart
             </button>
             <button type="button" class="roxx-product-card-action" onclick="openRoxProductFromChat('${p.id}', event)" title="View Specs">
               <i class="fas fa-eye"></i> Specs
@@ -584,17 +584,33 @@
       if (roxChatHistory.length > 8) roxChatHistory.shift();
 
       const config = window.EZONE_CONFIG || {};
-      const apiKey = localStorage.getItem('ezone_groq_api_key') || config.GROQ_API_KEY;
-      const model = localStorage.getItem('ezone_groq_model') || config.GROQ_MODEL || 'openai/gpt-oss-120b';
+      const apiKey = config.GROQ_API_KEY || localStorage.getItem('ezone_groq_api_key');
+      const model = config.GROQ_MODEL || localStorage.getItem('ezone_groq_model') || 'openai/gpt-oss-120b';
 
       // If Groq API Key is available, invoke Groq LLM
       if (apiKey && apiKey.startsWith('gsk_')) {
         try {
+          localStorage.setItem('ezone_groq_api_key', apiKey);
           const catalogText = buildRoxCatalogSummary();
           const store = config.STORE_INFO || {};
 
           const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
           const forcedLanguage = langNames[currentL] || 'Bengali (বাংলা)';
+
+          let focusedProductContext = "";
+          const activeProd = window.currentProduct || (typeof currentProduct !== 'undefined' ? currentProduct : null);
+          if (activeProd) {
+            focusedProductContext = `
+ACTIVE FOCUSED PRODUCT ON SCREEN:
+- Product ID: ${activeProd.id}
+- Name: ${activeProd.name}
+- Brand: ${activeProd.brand || 'E-ZONE'}
+- Category: ${activeProd.category || 'General'}
+- Price: ₹${activeProd.price}/- (MRP: ₹${Math.round(activeProd.price * 1.25)}/-)
+- Specification & Technical Details: ${activeProd.spec || activeProd.details || 'Genuine standard product'}
+- Operating Voltage: 220V - 240V AC, 50Hz
+- Context Note: The customer is currently browsing this exact product page and opened the "Ask Rox AI" floating pill button. Answer their questions with deep technical accuracy about this product's wire sizing, power rating, durability, warranty, and WhatsApp order placement!`;
+          }
 
           const systemPrompt = `You are Rox AI, the ultra-smart, professional, friendly electrical engineering & sales assistant for "E-ZONE ELECTRIC" shop.
 Store Details:
@@ -603,7 +619,7 @@ Store Details:
 - Phone / WhatsApp: ${store.phone1 || '8276969741'} / ${store.phone2 || '9330507738'}
 - Payment: Dynamic UPI QR Code scanner (PhonePe, GPay, Paytm) & WhatsApp ordering.
 - Trusted Brands: ${store.brands || 'Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg'}
-
+${focusedProductContext}
 Live Product Inventory:
 ${catalogText}
 
@@ -629,7 +645,7 @@ Language Instruction:
           ];
 
           const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 9000);
+          const timeoutId = setTimeout(() => controller.abort(), 15000);
 
           const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
@@ -641,7 +657,7 @@ Language Instruction:
               model: model,
               messages: messages,
               temperature: 0.6,
-              max_tokens: 550
+              max_tokens: 650
             }),
             signal: controller.signal
           });
@@ -650,7 +666,8 @@ Language Instruction:
 
           if (response.ok) {
             const data = await response.json();
-            const rawReply = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+            const msg = data.choices && data.choices[0] && data.choices[0].message;
+            const rawReply = (msg && msg.content) ? msg.content : (msg && msg.reasoning ? msg.reasoning : '');
             
             if (rawReply) {
               roxChatHistory.push({ role: 'assistant', content: rawReply });
@@ -718,10 +735,10 @@ Language Instruction:
         // 3. How to Order / Website Ordering Process
         if (lower.includes('how to order') || lower.includes('order') || lower.includes('buy') || lower.includes('কিভাবে অর্ডার') || lower.includes('অর্ডার') || lower.includes('ऑर्डर')) {
           const res = currentL === 'bn'
-            ? '🛍️ <strong>E-ZONE-এ সহজে অর্ডার করার উপায়:</strong><br>১. যেকোনো পণ্যের নিচে <strong>"Add to Bag"</strong> বোতামে চাপুন।<br>২. স্ক্রিনের নিচে বা উপরে <strong>Shopping Bag / Cart</strong> খুলুন।<br>৩. আপনার নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।<br>৪. <strong>"Order on WhatsApp"</strong> চাপুন অথবা <strong>UPI QR কোড স্ক্যান</strong> করে সরাসরি পেমেন্ট করুন!'
+            ? '🛍️ <strong>E-ZONE-এ সহজে অর্ডার করার উপায়:</strong><br>১. যেকোনো পণ্যের নিচে <strong>"Add to Cart"</strong> বোতামে চাপুন।<br>২. স্ক্রিনের নিচে বা উপরে <strong>Shopping Cart</strong> খুলুন।<br>৩. আপনার নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।<br>৪. <strong>"Order on WhatsApp"</strong> চাপুন অথবা <strong>UPI QR কোড স্ক্যান</strong> করে সরাসরি পেমেন্ট করুন!'
             : (currentL === 'hi'
-              ? '🛍️ <strong>E-ZONE पर ऑर्डर कैसे करें:</strong><br>1. किसी भी प्रोडक्ट के नीचे <strong>"Add to Bag"</strong> बटन दबाएं।<br>2. नीचे या ऊपर दिए गए <strong>Shopping Bag / Cart</strong> को खोलें।<br>3. अपना नाम, मोबाइल नंबर और पता दर्ज करें।<br>4. <strong>"Order on WhatsApp"</strong> दबाएं या <strong>UPI QR कोड</strong> से तुरंत भुगतान करें!'
-              : '🛍️ <strong>How to Place an Order:</strong><br>1. Click <strong>"Add to Bag"</strong> under any product.<br>2. Open your <strong>Shopping Bag / Cart</strong>.<br>3. Enter your Name, Mobile Number, and Delivery Address.<br>4. Click <strong>"Order on WhatsApp"</strong> or scan the <strong>Instant UPI QR Code</strong> for payment!');
+              ? '🛍️ <strong>E-ZONE पर ऑर्डर कैसे करें:</strong><br>1. किसी भी प्रोडक्ट के नीचे <strong>"Add to Cart"</strong> बटन दबाएं।<br>2. नीचे या ऊपर दिए गए <strong>Shopping Cart</strong> को खोलें।<br>3. अपना नाम, मोबाइल नंबर और पता दर्ज करें।<br>4. <strong>"Order on WhatsApp"</strong> दबाएं या <strong>UPI QR कोड</strong> से तुरंत भुगतान करें!'
+              : '🛍️ <strong>How to Place an Order:</strong><br>1. Click <strong>"Add to Cart"</strong> under any product.<br>2. Open your <strong>Shopping Cart</strong>.<br>3. Enter your Name, Mobile Number, and Delivery Address.<br>4. Click <strong>"Order on WhatsApp"</strong> or scan the <strong>Instant UPI QR Code</strong> for payment!');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;

@@ -238,15 +238,28 @@
                     `;
                 }
 
+                const isWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(p.id) : false;
+
+                card.className = `product-card relative group bg-white border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-500/40 transition-all duration-300 flex flex-col justify-between cursor-pointer active:scale-[0.99] select-none ${deleteModeActive ? 'border-red-500 ring-2 ring-red-300 bg-red-50/10' : 'border-slate-200/90'}`;
+
                 card.innerHTML = `
                     ${deleteBadgeOrButton}
                     <div class="flex flex-col h-full justify-between">
                         <div class="relative w-full overflow-hidden bg-slate-50 border-b border-slate-100">
                             ${imgHtml}
-                            <!-- Top Right: Brand Mention -->
-                            <span class="product-card-brand-badge absolute top-2.5 right-2.5 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2.5 py-0.5 rounded-full shadow uppercase tracking-wider max-w-[130px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
+                            <!-- Top Left: Brand Mention -->
+                            <span class="product-card-brand-badge absolute top-2.5 left-2.5 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2.5 py-0.5 rounded-full shadow uppercase tracking-wider max-w-[120px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
                                 ${p.brand || 'E-ZONE'}
                             </span>
+                            <!-- Top Right: Wishlist Button -->
+                            <button type="button" 
+                                    class="product-wishlist-btn absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${isWish ? 'wishlisted' : ''}" 
+                                    data-wishlist-id="${p.id}" 
+                                    onclick="toggleWishlistItem('${p.id}', event)" 
+                                    title="${isWish ? 'Remove from Wishlist' : 'Add to Wishlist'}" 
+                                    aria-label="Wishlist">
+                                <i class="${isWish ? 'fas fa-heart text-rose-600' : 'far fa-heart text-slate-500'} text-sm"></i>
+                            </button>
                         </div>
                         <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                             <div>

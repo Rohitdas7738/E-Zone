@@ -335,8 +335,8 @@
                         </button>
                         <button type="button" onclick="closeAuthModal(); if(typeof openCartWhatsApp === 'function') openCartWhatsApp();" class="p-3.5 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
                             <div class="flex items-center gap-2 text-amber-600 font-bold text-xs mb-1">
-                                <i class="fas fa-shopping-bag text-sm group-hover:scale-110 transition-transform"></i>
-                                <span>Cart / Bag</span>
+                                <i class="fas fa-shopping-cart text-sm group-hover:scale-110 transition-transform"></i>
+                                <span>Cart</span>
                             </div>
                             <p class="text-[10.5px] text-slate-500">View items & checkout</p>
                         </button>

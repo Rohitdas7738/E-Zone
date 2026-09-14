@@ -149,7 +149,7 @@
                     </div>
                     <div class="flex sm:flex-col gap-1.5 w-full sm:w-auto shrink-0 justify-end">
                         <button type="button" onclick="moveWishlistToCart('${p.id}', event)" class="flex-1 sm:flex-none bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-1.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow transition cursor-pointer">
-                            <i class="fas fa-cart-plus"></i> Add to Bag
+                            <i class="fas fa-cart-plus"></i> Add to Cart
                         </button>
                         <div class="flex gap-1.5 w-full">
                             <button type="button" onclick="if(window.shareProduct) window.shareProduct('${p.id}', event)" class="flex-1 bg-slate-100 hover:bg-teal-50 text-teal-800 text-xs font-bold py-1.5 px-2.5 rounded-xl border border-slate-200 flex items-center justify-center gap-1 shadow-sm transition cursor-pointer" title="Share Product">
@@ -193,7 +193,7 @@
         saveWishlist();
         renderWishlistItems();
         if (typeof showToastMessage === 'function') {
-            showToastMessage("🎉 All wishlist items moved to your shopping bag!");
+            showToastMessage("🎉 All wishlist items moved to your shopping cart!");
         }
     };
 
@@ -231,6 +231,7 @@
     }
     window.showToastMessage = showToastMessage;
 
+    loadWishlist();
     document.addEventListener('DOMContentLoaded', loadWishlist);
     window.loadWishlist = loadWishlist;
 })();

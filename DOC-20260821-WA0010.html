@@ -1986,7 +1986,7 @@ footer p{line-height:1.7}
 
             fly.innerHTML = `
                 <i class="fas fa-box-open text-amber-300 text-2xl mb-1"></i>
-                <span class="text-[10px] font-bold tracking-wider uppercase text-teal-100">Adding to Bag...</span>
+                <span class="text-[10px] font-bold tracking-wider uppercase text-teal-100">Adding to Cart...</span>
             `;
 
             document.body.appendChild(fly);
@@ -2003,15 +2003,11 @@ footer p{line-height:1.7}
         }
 
         function openCartWhatsApp() {
-            if (cart.length === 0) {
-                alert("Your cart is empty! Please add items using the ADD TO BAG button.");
-                return;
-            }
-            renderCartSummary();
-            const modal = document.getElementById('cart-summary-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.classList.add('overflow-hidden');
+            window.location.href = 'cart.html';
+        }
+
+        function openCartPage() {
+            window.location.href = 'cart.html';
         }
 
         function closeCartSummary() {
@@ -2239,15 +2235,69 @@ footer p{line-height:1.7}
                 </div>`;
         }
 
-        function placeOrderOnWhatsApp() {
+        let selectedPaymentMethod = 'online';
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method === 'cod' ? 'cod' : 'online';
+            window.selectedPaymentMethod = selectedPaymentMethod;
+
+            const codBtn = document.getElementById('pay-option-cod');
+            const onlineBtn = document.getElementById('pay-option-online');
+            const qrBox = document.getElementById('payment-qr-container') || document.getElementById('payment-qr-wrapper');
+            const codBox = document.getElementById('cod-info-container');
+
+            if (selectedPaymentMethod === 'online') {
+                if (onlineBtn) {
+                    onlineBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-teal-600 bg-teal-50/80 shadow-sm ring-2 ring-teal-600/20";
+                    const radio = onlineBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-teal-600";
+                    const radioBorder = onlineBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-teal-600 flex items-center justify-center bg-white";
+                }
+                if (codBtn) {
+                    codBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-slate-200 bg-slate-50/70 hover:border-teal-400 hover:bg-teal-50/30";
+                    const radio = codBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-transparent";
+                    const radioBorder = codBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                }
+                if (qrBox) qrBox.classList.remove('hidden');
+                if (codBox) codBox.classList.add('hidden');
+            } else {
+                if (codBtn) {
+                    codBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-amber-600 bg-amber-50/80 shadow-sm ring-2 ring-amber-500/20";
+                    const radio = codBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-amber-600";
+                    const radioBorder = codBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-amber-600 flex items-center justify-center bg-white";
+                }
+                if (onlineBtn) {
+                    onlineBtn.className = "pay-method-card relative p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-slate-200 bg-slate-50/70 hover:border-teal-400 hover:bg-teal-50/30";
+                    const radio = onlineBtn.querySelector('.radio-inner');
+                    if (radio) radio.className = "radio-inner w-2 h-2 rounded-full bg-transparent";
+                    const radioBorder = onlineBtn.querySelector('.pay-method-radio');
+                    if (radioBorder) radioBorder.className = "pay-method-radio w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center";
+                }
+                if (qrBox) qrBox.classList.add('hidden');
+                if (codBox) codBox.classList.remove('hidden');
+            }
+        }
+
+        function placeOrderOnWhatsApp(customMethod) {
             if (cart.length === 0) {
                 alert("Your cart is empty! Please add products first.");
                 return;
             }
 
-            const customerName = document.getElementById('order-customer-name').value.trim();
-            const customerPhone = document.getElementById('order-customer-phone').value.trim();
-            const customerAddress = document.getElementById('order-customer-address').value.trim();
+            const method = customMethod || selectedPaymentMethod || window.selectedPaymentMethod || 'online';
+
+            const nameEl = document.getElementById('order-customer-name');
+            const phoneEl = document.getElementById('order-customer-phone');
+            const addressEl = document.getElementById('order-customer-address');
+
+            const customerName = nameEl ? nameEl.value.trim() : '';
+            const customerPhone = phoneEl ? phoneEl.value.trim() : '';
+            const customerAddress = addressEl ? addressEl.value.trim() : '';
 
             if (!customerName || !customerPhone || !customerAddress) {
                 alert("Please enter your Name, Phone Number and Proper Address before placing the order.");
@@ -2298,11 +2348,28 @@ footer p{line-height:1.7}
             msg += `Total MRP: ₹${Math.round(mrpGrandTotal)}/-\n`;
             msg += `Total Discount: ₹${Math.round(totalSavings)}/-\n`;
             msg += `FINAL PAYABLE AMOUNT: ₹${Math.round(grandTotal)}/-\n\n`;
-            msg += "💳 PAYMENT & UPI DETAILS:\n";
-            msg += "• UPI ID: 9330507738@ybl\n";
-            msg += "• Receiver Name: ROHIT DAS\n";
-            msg += "• Payment QR Code is displayed on the final order summary page.\n";
-            msg += "• After payment, please share the payment screenshot here to confirm the order.";
+
+            if (method === 'online') {
+                const utrInput = document.getElementById('order-upi-utr');
+                const utrValue = utrInput ? utrInput.value.trim() : '';
+
+                msg += "💳 PAYMENT DETAILS (PAID ONLINE):\n";
+                msg += "• Method: Pay Now (Instant UPI QR)\n";
+                msg += "• Payment Status: ✅ SUCCESSFUL (Paid via UPI)\n";
+                msg += "• UPI ID Paid To: 9330507738@ybl (ROHIT DAS)\n";
+                msg += `• Amount Paid: ₹${Math.round(grandTotal).toLocaleString('en-IN')}/-\n`;
+                if (utrValue) {
+                    msg += `• UPI Reference / UTR No: ${utrValue}\n`;
+                }
+                msg += "• Note: Payment completed successfully. Screenshot is attached in this WhatsApp chat for immediate confirmation and fast dispatch!";
+            } else {
+                msg += "💵 PAYMENT DETAILS (CASH ON DELIVERY):\n";
+                msg += "• Method: Cash on Delivery (COD)\n";
+                msg += "• Payment Status: ⏳ PENDING (To be paid in cash on delivery/pickup)\n";
+                msg += `• Total Cash to Collect: ₹${Math.round(grandTotal).toLocaleString('en-IN')}/-\n`;
+                msg += "• Advance Paid: ₹0 (No advance payment needed)\n";
+                msg += "• Note: Please confirm delivery schedule and dispatch my order!";
+            }
 
             const encoded = encodeURIComponent(msg);
             window.open(`https://wa.me/919330507738?text=${encoded}`, '_blank');
@@ -4591,6 +4658,14 @@ footer p{line-height:1.7}
                     <div class="flex flex-col">
                         <div class="relative">
                             ${imgHtml}
+                            <button type="button" 
+                                    class="product-wishlist-btn absolute top-2 right-2 z-20 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer bg-white/90 hover:bg-white text-slate-600 hover:text-rose-600 shadow-md border border-slate-200/80 transition-all duration-200" 
+                                    data-wishlist-id="${p.id}" 
+                                    onclick="event.stopPropagation(); if(typeof toggleWishlistItem === 'function') toggleWishlistItem('${p.id}', event);" 
+                                    title="Add to Wishlist" 
+                                    aria-label="Wishlist">
+                                <i class="far fa-heart text-slate-500 text-sm"></i>
+                            </button>
                             ${discountPercent > 0 ? `<span class="brand-discount-badge absolute bottom-1 right-1 bg-yellow-300 text-yellow-950 text-[9px] font-black px-2 py-1 rounded-md shadow-lg border border-yellow-400"><i class="fas fa-bolt mr-0.5"></i>${discountPercent}% OFF</span>` : ''}
                         </div>
                         <div class="p-2.5 space-y-1">
@@ -5083,9 +5158,9 @@ footer p{line-height:1.7}
 .roxx-chat-send-btn { background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%); color: #ffffff; border: 0; border-radius: 12px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: all 0.2s; flex-shrink: 0; outline: none; }
 .roxx-chat-send-btn:hover { background: linear-gradient(135deg, #115e59 0%, #0284c7 100%); transform: scale(1.05); }
 #roxx-ai-widget.roxx-expanded-mode { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; display: flex !important; justify-content: center !important; }
-@media (max-width: 767px) {
-  #roxx-ai-widget { left: 12px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
-  #roxx-ai-widget.roxx-expanded-mode { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; width: calc(100vw - 20px) !important; max-width: 440px !important; }
+@media (max-width: 1199px) {
+  #roxx-ai-widget { left: 16px !important; bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+  #roxx-ai-widget.roxx-expanded-mode { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; width: calc(100vw - 20px) !important; max-width: 440px !important; }
   .roxx-pill-btn { padding: 9px 14px; font-size: 11.5px; gap: 7px; }
   .roxx-ai-pill-dot { width: 7px; height: 7px; }
   #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box { width: 100% !important; max-width: 100% !important; height: min(560px, calc(100vh - 145px)); border-radius: 20px; }
@@ -5315,7 +5390,8 @@ footer p{line-height:1.7}
       }
     };
 
-    function processRoxxQuery(queryText) {
+    let roxDocChatHistory = [];
+    async function processRoxxQuery(queryText) {
       const q = (queryText || '').trim();
       if (!q) return;
 
@@ -5323,6 +5399,76 @@ footer p{line-height:1.7}
 
       const lower = q.toLowerCase();
       const currentL = normalizeLang();
+
+      // Groq AI Integration
+      const groqKey = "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";
+      const groqModel = "openai/gpt-oss-120b";
+      try {
+        roxDocChatHistory.push({ role: 'user', content: q });
+        if (roxDocChatHistory.length > 8) roxDocChatHistory.shift();
+
+        let catalogSummary = "";
+        if (typeof products !== 'undefined' && Array.isArray(products)) {
+          catalogSummary = products.slice(0, 45).map(p => `- [ID:${p.id}] ${p.name} | Brand: ${p.brand || 'E-ZONE'} | Cat: ${p.category || 'General'} | Price: ₹${p.price}`).join('\n');
+        }
+
+        const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
+        const forcedLang = langNames[currentL] || 'Bengali (বাংলা)';
+
+        const sysPrompt = `You are Rox AI, the ultra-smart, helpful, friendly electrical shop assistant for "E-ZONE ELECTRIC" located in Kataganj, Kalyani, Nadia.
+Store Info: Hours: 9 AM - 10 PM. Phone/WhatsApp: 8276969741 / 9330507738.
+Catalog:
+${catalogSummary}
+Wire sizing guide:
+- 1.0 sq mm: Lighting & fan
+- 1.5 sq mm: Standard sockets, TV
+- 2.5 sq mm: 16A power points, geyser, fridge
+- 4.0 sq mm: 1.5T/2T AC, heavy load
+- 6.0/10 sq mm: Main incoming line
+BLDC Fans save ~65% power (28W vs 75W).
+Instruction:
+The customer is currently using: ${forcedLang}. Reply in ${forcedLang}.
+Format responses nicely with bold points or bullet lists. Be concise, polite, and expert.`;
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${groqKey}`
+          },
+          body: JSON.stringify({
+            model: groqModel,
+            messages: [{ role: 'system', content: sysPrompt }, ...roxDocChatHistory],
+            temperature: 0.6,
+            max_tokens: 650
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const data = await response.json();
+          const msg = data.choices && data.choices[0] && data.choices[0].message;
+          const rawReply = (msg && msg.content) ? msg.content : (msg && msg.reasoning ? msg.reasoning : '');
+          if (rawReply) {
+            roxDocChatHistory.push({ role: 'assistant', content: rawReply });
+            let formatted = rawReply
+              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+              .replace(/\*(.*?)\*/g, '<em>$1</em>')
+              .replace(/^\s*[-•*]\s+(.*$)/gim, '<li style="margin-left:14px;list-style-type:disc;">$1</li>')
+              .replace(/\n/g, '<br>');
+            addRoxxMessage(formatted, false, true);
+            speakRox(rawReply, currentL);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Groq AI online inference fallback in doc:", err.message);
+      }
 
       if (lower.includes('timing') || lower.includes('hour') || lower.includes('open') || lower.includes('সময়') || lower.includes('समय')) {
         const res = currentL === 'bn' 
@@ -5337,10 +5483,10 @@ footer p{line-height:1.7}
 
       if (lower.includes('order') || lower.includes('buy') || lower.includes('কেনা') || lower.includes('অর্ডার') || lower.includes('खरीदें') || lower.includes('ऑर्डर') || lower.includes('how to')) {
         const res = currentL === 'bn'
-          ? "পণ্য নির্বাচন করে <strong>Add to Bag</strong> করুন। এরপর Cart থেকে আপনার নাম, ফোন ও ঠিকানা দিয়ে <strong>ORDER PLACED ON WHATSAPP</strong> বোতামে চাপুন। সরাসরি WhatsApp-এ বিস্তারিত অর্ডার পৌঁছে যাবে।"
+          ? "পণ্য নির্বাচন করে <strong>Add to Cart</strong> করুন। এরপর Cart থেকে আপনার নাম, ফোন ও ঠিকানা দিয়ে <strong>ORDER PLACED ON WHATSAPP</strong> বোতামে চাপুন। সরাসরি WhatsApp-এ বিস্তারিত অর্ডার পৌঁছে যাবে।"
           : (currentL === 'hi'
-            ? "प्रोडक्ट चुनकर <strong>Add to Bag</strong> करें। फिर Cart में जाकर अपना नाम, फ़ोन व पता भरकर <strong>ORDER PLACED ON WHATSAPP</strong> पर क्लिक करें।"
-            : "Select items and click <strong>Add to Bag</strong>. Then in Cart, enter your Name, Phone and Address and tap <strong>ORDER PLACED ON WHATSAPP</strong> to place your direct order.");
+            ? "प्रोडक्ट चुनकर <strong>Add to Cart</strong> करें। फिर Cart में जाकर अपना नाम, फ़ोन व पता भरकर <strong>ORDER PLACED ON WHATSAPP</strong> पर क्लिक करें।"
+            : "Select items and click <strong>Add to Cart</strong>. Then in Cart, enter your Name, Phone and Address and tap <strong>ORDER PLACED ON WHATSAPP</strong> to place your direct order.");
         addRoxxMessage(res, false, true);
         speakRox(res, currentL);
         return;

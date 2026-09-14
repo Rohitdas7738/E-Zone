@@ -306,9 +306,55 @@ nav:not([aria-label="Breadcrumb"]).nav-scrolled {
   transform: scale(1.12) !important;
 }
 
+.product-wishlist-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #64748b !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.product-wishlist-btn:hover {
+  background: #ffffff !important;
+  color: #e11d48 !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.24) !important;
+  transform: scale(1.14) !important;
+}
+
+.product-wishlist-btn:active {
+  transform: scale(0.92) !important;
+}
+
+.product-wishlist-btn.wishlisted {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #e11d48 !important;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2) !important;
+}
+
+.product-wishlist-btn.wishlisted i {
+  color: #e11d48 !important;
+}
+
+.product-wishlist-btn.wishlisted:hover {
+  background: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  transform: scale(1.16) !important;
+}
+
 #product-brand-badge {
   background: linear-gradient(135deg, #0f172a 0%, #064e49 100%) !important;
   box-shadow: 0 4px 15px rgba(2, 47, 46, 0.25) !important;
+}
+
+#product-top-category-badge {
+  background: linear-gradient(135deg, #042f2e 0%, #0f766e 100%) !important;
+  color: #ccfbf1 !important;
+  border: 1px solid rgba(45, 212, 191, 0.45) !important;
+  box-shadow: 0 4px 15px rgba(15, 118, 110, 0.25) !important;
 }
 
 #detail-share-btn-bottom {
@@ -537,9 +583,10 @@ footer {
 
 
   #roxx-ai-launcher,
+  #roxx-ai-widget,
   #roxx-ai-widget.roxx-pill-mode {
     left: 12px !important;
-    bottom: calc(72px + var(--safe-bottom)) !important;
+    bottom: calc(74px + var(--safe-bottom)) !important;
     padding: 8px 14px !important;
     font-size: 11px !important;
   }
@@ -554,9 +601,10 @@ footer {
 /* Medium smartphones (481px to 767px, ~6.5" to 7" screens and landscape phones) */
 @media (min-width: 481px) and (max-width: 767px) {
   #roxx-ai-launcher,
+  #roxx-ai-widget,
   #roxx-ai-widget.roxx-pill-mode {
     left: 14px !important;
-    bottom: calc(72px + var(--safe-bottom)) !important;
+    bottom: calc(76px + var(--safe-bottom)) !important;
   }
 
   #products-grid-container {
@@ -794,4 +842,126 @@ footer {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* =========================================================
+   CONSTANT BOTTOM NAVIGATION DOCK (SMARTPHONES & TABLETS)
+   Features: Home, Products, Services, Wishlist, Cart
+   ========================================================= */
+#mobile-bottom-nav {
+  display: flex !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  background: rgba(4, 18, 22, 0.96) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(13, 148, 136, 0.6) !important;
+  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+#mobile-bottom-nav .bottom-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#mobile-bottom-nav a,
+#mobile-bottom-nav button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* On large desktops (1200px and wider), hide the bottom dock */
+@media (min-width: 1200px) {
+  #mobile-bottom-nav {
+    display: none !important;
+  }
+}
+
+/* Content padding clearance on smartphones and tablets */
+@media (max-width: 1199px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* =========================================================
+   TABLET & IPAD HOMESCREEN HEADER OPTIMIZATION (768px - 1199px)
+   - Hide duplicate items (Home, Products, Services, Wishlist, Cart) from top header
+   - Keep Logo, Search Bar (expanded & comfortable), and Login Button
+   - Strictly active for all tablets and iPads
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Hide the 5 duplicate top navigation items in header on tablets */
+  #main-navbar .desktop-nav-link-item {
+    display: none !important;
+  }
+
+  /* Single horizontal row layout on tablets */
+  #main-navbar {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Search bar expands to take the full available center width without squishing */
+  #main-navbar .header-search-container {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    margin-left: 0.75rem !important;
+    margin-right: 0.75rem !important;
+  }
+
+  /* Keep the right container visible containing only the Login button */
+  #main-navbar .header-right-nav {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  #main-navbar #nav-login-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    padding: 0.45rem 0.85rem !important;
+    border-radius: 0.75rem !important;
+    background: rgba(4, 47, 46, 0.85) !important;
+    border: 1px solid rgba(13, 148, 136, 0.8) !important;
+    color: #f1f5f9 !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  #main-navbar #nav-login-btn:hover {
+    background: rgba(15, 118, 110, 0.95) !important;
+    color: #ffffff !important;
+  }
+
+  /* Rox AI Button Clearance above Bottom Dock on Tablets & iPads */
+  #roxx-ai-launcher,
+  #roxx-ai-widget,
+  #roxx-ai-widget.roxx-pill-mode {
+    left: 20px !important;
+    bottom: calc(82px + var(--safe-bottom, 0px)) !important;
+  }
+
+  #roxx-ai-widget.roxx-expanded-mode {
+    bottom: calc(76px + var(--safe-bottom, 0px)) !important;
+  }
+}
+
+
 

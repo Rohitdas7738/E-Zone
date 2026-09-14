@@ -42,7 +42,7 @@
             </div>
         </div>
 
-        <!-- RIGHT SIDE: Categories (desktop), Sign In & Bag -->
+        <!-- RIGHT SIDE: Categories (desktop), Sign In & Cart -->
         <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold uppercase tracking-wider text-gray-300">
             <!-- Categories Link (visible on sm+) -->
             <button type="button" onclick="goBackToStore(true)" class="hover:text-amber-400 items-center gap-1.5 transition hidden sm:inline-flex px-2 py-1.5 shrink-0 cursor-pointer">
@@ -57,8 +57,8 @@
 
             <!-- Cart Trigger -->
             <button type="button" onclick="openCartWhatsApp()" class="hover:text-amber-400 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer relative bg-teal-900/70 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]">
-                <i class="fas fa-shopping-bag text-sm text-amber-400 shrink-0"></i>
-                <span class="whitespace-nowrap inline-block leading-none">Bag</span>
+                <i class="fas fa-shopping-cart text-sm text-amber-400 shrink-0"></i>
+                <span class="whitespace-nowrap inline-block leading-none">Cart</span>
                 <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full ml-1 leading-none">0</span>
             </button>
         </div>
@@ -82,16 +82,24 @@
             <!-- LEFT COLUMN: IMAGE DISPLAY & ZOOM -->
             <div class="lg:col-span-6 space-y-4">
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 relative overflow-hidden group">
-                    <!-- Top Right Corner: Brand Mention -->
-                    <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+                    <!-- Top Left Corner: Brand Mention -->
+                    <div class="absolute top-4 left-4 z-10 flex items-center gap-2">
                         <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-amber-300 border border-teal-500/40 text-[11px] sm:text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 select-none" id="product-brand-badge" title="Brand">
                             <i class="fas fa-tag text-[10px] text-amber-400"></i>
                             <span id="detail-brand-name">Brand</span>
                         </div>
                     </div>
 
+                    <!-- Top Right Corner: Category Badge -->
+                    <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+                        <div class="bg-gradient-to-r from-teal-900 to-cyan-950 text-cyan-200 border border-teal-500/40 text-[11px] sm:text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 select-none" id="product-top-category-badge" title="Category">
+                            <i class="fas fa-layer-group text-[10px] text-teal-400"></i>
+                            <span id="detail-category-name">Category</span>
+                        </div>
+                    </div>
+
                     <!-- Main Image Display -->
-                    <div class="w-full aspect-square max-h-[420px] rounded-2xl bg-slate-50 flex items-center justify-center overflow-hidden relative cursor-zoom-in" id="main-image-container" onclick="openFullscreenImage()">
+                    <div class="w-full aspect-square max-h-[420px] rounded-2xl bg-slate-50 flex items-center justify-center overflow-hidden relative" id="main-image-container">
                         <img id="product-main-image" src="" alt="Product Image" class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" onerror="handleProductImageFallback(this)">
                         
                         <!-- Bottom Left Corner: Share Button -->
@@ -100,10 +108,15 @@
                             <span class="font-bold">Share</span>
                         </button>
 
-                        <!-- Bottom Right Corner: Tap to Enlarge -->
-                        <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur text-white text-[11px] font-bold px-3 py-1 rounded-full shadow pointer-events-none flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition">
-                            <i class="fas fa-search-plus"></i> <span>Tap to Enlarge</span>
-                        </div>
+                        <!-- Bottom Right Corner: Wishlist Button (Opposite side of Share) -->
+                        <button type="button" 
+                                class="product-wishlist-btn absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-90 shadow-md bg-white/95 hover:bg-rose-50 border border-slate-200/90 transition backdrop-blur" 
+                                id="detail-wishlist-btn"
+                                onclick="event.stopPropagation(); toggleWishlistItem(currentProduct ? currentProduct.id : getQueryProductId(), event)" 
+                                title="Add to Wishlist" 
+                                aria-label="Add to Wishlist">
+                            <i class="far fa-heart text-slate-500 text-base"></i>
+                        </button>
                     </div>
 
                     <!-- Multi-Angle Image Gallery Strip -->
@@ -119,7 +132,9 @@
                 <!-- Product Trust Highlights Strip -->
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-white border border-slate-200 rounded-2xl p-3 text-center">
-                        <i class="fas fa-shield-check text-teal-700 text-xl mb-1 block"></i>
+                        <div class="h-7 flex items-center justify-center mb-1">
+                            <img src="images/genuine-badge.svg" alt="100% Genuine Guaranteed" class="w-5 h-5 object-contain block">
+                        </div>
                         <p class="text-[11px] font-bold text-slate-800">100% Genuine</p>
                         <p class="text-[9px] text-slate-500">Official Brand Tested</p>
                     </div>
@@ -223,71 +238,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- ROX AI INTERACTIVE PRODUCT ASSISTANT CARD -->
-                <div class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2.5">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100/80 text-teal-700 flex items-center justify-center text-sm shadow-2xs">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-tight">ROX AI Product Advisor</h3>
-                                <p class="text-[10px] text-slate-500 font-medium">Smart Specifications, Safety & Compatibility</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <!-- Language Selector inside ROX AI -->
-                            <div class="relative inline-block text-left" id="lang-dropdown-container">
-                                <button type="button" onclick="toggleLangMenu(event)" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs" aria-label="Select Language">
-                                    <i class="fas fa-globe text-teal-600 text-xs"></i> 
-                                    <span id="current-lang-label">English</span>
-                                    <i class="fas fa-chevron-down text-[9px] opacity-70 ml-0.5"></i>
-                                </button>
-                                <div id="lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden text-xs">
-                                    <button type="button" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                                        <span>English</span>
-                                        <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
-                                    </button>
-                                    <button type="button" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                                        <span>Bengali</span>
-                                        <span class="text-[11px] text-teal-700">বাঙালী</span>
-                                    </button>
-                                    <button type="button" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                                        <span>Hindi</span>
-                                        <span class="text-[11px] text-teal-700">हिंदी</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Voice Button -->
-                            <button type="button" onclick="speakRoxProductSummary()" id="rox-voice-btn" class="bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-xl border border-slate-200/90 flex items-center gap-1.5 transition cursor-pointer shadow-2xs">
-                                <i class="fas fa-volume-up text-teal-600 text-[11px]"></i> <span id="rox-voice-btn-label">Listen (Voice)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- AI Product Explanation Box -->
-                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 text-xs sm:text-[13px] text-slate-600 leading-relaxed shadow-2xs" id="rox-product-explanation">
-                        <div class="flex items-center gap-2 text-slate-500 font-medium">
-                            <i class="fas fa-spinner fa-spin text-teal-600"></i> Generating intelligent product guidance...
-                        </div>
-                    </div>
-
-                    <!-- Quick Query Input for ROX AI -->
-                    <div class="space-y-2">
-                        <div class="flex gap-2">
-                            <input type="text" id="rox-inline-query" placeholder="Ask anything about this product (e.g. wattage, wire compatibility)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200/90 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition shadow-2xs">
-                            <button type="button" onclick="handleInlineRoxQuery()" class="bg-teal-700 hover:bg-teal-800 text-white font-medium text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0 shadow-2xs active:scale-95">
-                                Ask ROX
-                            </button>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px]" id="rox-quick-prompts">
-                            <!-- Dynamic prompt chips -->
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
 
@@ -343,9 +293,9 @@
                 <div id="cart-summary-items" class="space-y-3"></div>
                 <div id="cart-summary-empty" class="hidden text-center py-10">
                     <div class="w-16 h-16 mx-auto rounded-full bg-teal-50 text-teal-800 flex items-center justify-center text-2xl mb-3">
-                        <i class="fas fa-shopping-bag"></i>
+                        <i class="fas fa-shopping-cart"></i>
                     </div>
-                    <p class="font-black text-cyan-950">Your bag is empty</p>
+                    <p class="font-black text-cyan-950">Your cart is empty</p>
                     <p class="text-xs text-gray-500 mt-1">Add products from the catalogue first.</p>
                 </div>
                 <div id="cart-summary-total" class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
@@ -435,6 +385,24 @@
             if (brandBadge) brandBadge.innerText = currentProduct.brand || 'E-ZONE';
             const catBadge = document.getElementById('product-category-badge');
             if (catBadge) catBadge.innerText = currentProduct.category || 'General';
+            const topCatBadge = document.getElementById('detail-category-name');
+            if (topCatBadge) topCatBadge.innerText = currentProduct.category || 'General';
+
+            // Wishlist Button Sync
+            const detailWishBtn = document.getElementById('detail-wishlist-btn');
+            if (detailWishBtn && currentProduct) {
+                detailWishBtn.setAttribute('data-wishlist-id', currentProduct.id);
+                const isWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(currentProduct.id) : false;
+                if (isWish) {
+                    detailWishBtn.classList.add('wishlisted');
+                    detailWishBtn.innerHTML = '<i class="fas fa-heart text-rose-600 text-base"></i>';
+                    detailWishBtn.title = 'Remove from Wishlist';
+                } else {
+                    detailWishBtn.classList.remove('wishlisted');
+                    detailWishBtn.innerHTML = '<i class="far fa-heart text-slate-500 text-base"></i>';
+                    detailWishBtn.title = 'Add to Wishlist';
+                }
+            }
 
             // Image Setup
             const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(currentProduct) : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(currentProduct) : '');
@@ -458,8 +426,8 @@
             // Quantity & Price
             updateProductPriceDisplay();
 
-            // Setup ROX AI Explanation
-            setupRoxProductAssistant();
+            // Setup ROX AI Floating Assistant
+            setupProductRoxWidget();
 
             // Setup Technical Specifications Table
             renderTechSpecs();
@@ -678,81 +646,99 @@
                 if (typeof openCartWhatsApp === 'function') {
                     openCartWhatsApp();
                 } else {
-                    window.location.href = 'index.html#cart';
+                    window.location.href = 'cart.html';
                 }
             }, 150);
         }
 
-        function setupRoxProductAssistant() {
-            const explanationEl = document.getElementById('rox-product-explanation');
-            const promptChipsEl = document.getElementById('rox-quick-prompts');
+        function setupProductRoxWidget() {
             if (!currentProduct) return;
+            window.currentProduct = currentProduct;
 
-            let promptList = [
-                `💡 What is this used for?`,
-                `⚡ Wire gauge & power?`,
-                `🛡️ Durability & Warranty?`,
-                `📦 How to install?`
-            ];
+            // Update active product banner inside chatbox
+            const nameEl = document.getElementById('roxx-banner-product-name');
+            const specEl = document.getElementById('roxx-banner-product-spec');
+            const priceEl = document.getElementById('roxx-banner-product-price');
+            if (nameEl) nameEl.innerText = currentProduct.name;
+            if (specEl) specEl.innerText = `${currentProduct.brand || 'E-ZONE'} • ${currentProduct.category || 'Electric'}`;
+            if (priceEl) priceEl.innerText = `₹${currentProduct.price}/-`;
 
-            promptChipsEl.innerHTML = "";
-            promptList.forEach(pText => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'bg-white hover:bg-slate-100 hover:border-slate-300 border border-slate-200/90 px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-medium transition cursor-pointer shadow-2xs active:scale-95';
-                btn.innerText = pText;
-                btn.onclick = () => { askRoxQuickQuestion(pText.replace(/^[^\w]+/, '')); };
-                promptChipsEl.appendChild(btn);
-            });
+            // Setup customized message in chat container
+            initProductRoxMessages();
 
-            // Generate Instant AI Overview
-            let summaryText = "";
-            if (currentLang === 'bn') {
-                summaryText = `<strong>${currentProduct.name}</strong> (${currentProduct.brand}) হলো একটি নির্ভরযোগ্য ইলেকট্রিক্যাল পণ্য। এটি ${currentProduct.category} ক্যাটাগরির অন্তর্ভুক্ত। ${currentProduct.spec || ''} নতুন ওয়্যারিং অথবা প্রতিস্থাপনের জন্য এটি অত্যন্ত উপযোগী ও বিদ্যুৎ সাশ্রয়ী।`;
-            } else if (currentLang === 'hi') {
-                summaryText = `<strong>${currentProduct.name}</strong> (${currentProduct.brand}) एक प्रीमियम व टिकाऊ इलेक्ट्रिकल उत्पाद है। यह ${currentProduct.category} श्रेणी में आता है। ${currentProduct.spec || ''} यह सुरक्षित उपयोग और उच्च दक्षता प्रदान करता है।`;
+            // Setup customized suggestion chips
+            updateProductSuggestionChips();
+        }
+
+        function initProductRoxMessages() {
+            const container = document.getElementById('roxx-chat-msg-container');
+            if (!container || !currentProduct) return;
+            container.innerHTML = '';
+
+            const p = currentProduct;
+            const l = (typeof currentLang !== 'undefined' ? currentLang : 'en');
+            const mrp = Math.round(p.price * 1.25);
+
+            let greeting = '';
+            if (l === 'bn') {
+                greeting = `নমস্কার! আমি <strong>Rox Ai</strong> — <strong>${p.name}</strong> (${p.brand}) সম্পর্কিত আপনার ডেডিকেটেড প্রোডাক্ট অ্যাডভাইজার।<br><br>
+⚡ <strong>ক্যাটাগরি:</strong> ${p.category} | 💵 <strong>মূল্য:</strong> ₹${p.price}/- <span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹${mrp}</span><br>
+${p.spec ? `📋 <strong>স্পেসিফিকেশন:</strong> ${p.spec}<br>` : ''}<br>
+এই পণ্যটির সঠিক তারের সাইজ (Wire Gauge), বিদ্যুৎ খরচ, দীর্ঘস্থায়িত্ব বা সরাসরি WhatsApp অর্ডারের ব্যাপারে আপনি আমাকে যেকোনো প্রশ্ন করতে পারেন!`;
+            } else if (l === 'hi') {
+                greeting = `नमस्ते! मैं <strong>Rox Ai</strong> हूँ — <strong>${p.name}</strong> (${p.brand}) के लिए आपका पर्सनल प्रोडक्ट एक्सपर्ट।<br><br>
+⚡ <strong>श्रेणी:</strong> ${p.category} | 💵 <strong>कीमत:</strong> ₹${p.price}/- <span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹${mrp}</span><br>
+${p.spec ? `📋 <strong>विवरण:</strong> ${p.spec}<br>` : ''}<br>
+इस प्रोडक्ट की वायरिंग, पावर, इंस्टॉलेशन या ऑर्डर के संबंध में कोई भी सवाल पूछें!`;
             } else {
-                summaryText = `<strong>${currentProduct.name}</strong> by ${currentProduct.brand} is a certified electrical solution under the ${currentProduct.category} category. ${currentProduct.spec || ''} Built with high durability standards for residential and commercial installations.`;
+                greeting = `Hello! I am <strong>Rox Ai</strong> — your dedicated product advisor for <strong>${p.name}</strong> by <strong>${p.brand}</strong>.<br><br>
+⚡ <strong>Category:</strong> ${p.category} | 💵 <strong>Price:</strong> ₹${p.price}/- <span style="text-decoration:line-through;color:#94a3b8;font-size:11px;">₹${mrp}</span><br>
+${p.spec ? `📋 <strong>Specs:</strong> ${p.spec}<br>` : ''}<br>
+I have full technical details for this item. Ask me about wire sizing, load compatibility, warranty, or ordering on WhatsApp!`;
             }
 
-            explanationEl.innerHTML = summaryText;
+            const div = document.createElement('div');
+            div.className = 'roxx-msg roxx-msg-ai';
+            div.innerHTML = greeting;
+            container.appendChild(div);
         }
 
-        function speakRoxProductSummary() {
-            const textToSpeak = document.getElementById('rox-product-explanation').innerText;
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(textToSpeak);
-                utterance.lang = currentLang === 'bn' ? 'bn-IN' : (currentLang === 'hi' ? 'hi-IN' : 'en-US');
-                utterance.rate = 0.95;
-                window.speechSynthesis.speak(utterance);
+        function updateProductSuggestionChips() {
+            const container = document.getElementById('roxx-chat-suggestions');
+            if (!container || !currentProduct) return;
+            const p = currentProduct;
+            const l = (typeof currentLang !== 'undefined' ? currentLang : 'en');
+
+            let chips = [];
+            if (l === 'bn') {
+                chips = [
+                    { query: `${p.name} তারের সাইজ কত লাগবে?`, label: '⚡ তারের সাইজ ও লোড?' },
+                    { query: `${p.name} এর স্পেসিফিকেশন ও সুবিধা কী?`, label: '💡 বিস্তারিত স্পেক্স' },
+                    { query: `${p.name} এর ওয়ারেন্টি ও কোয়ালিটি কেমন?`, label: '🛡️ ওয়ারেন্টি ও কোয়ালিটি' },
+                    { query: `${p.name} কীভাবে ইনস্টল করব?`, label: '🔧 ইনস্টলেশন গাইড' },
+                    { query: `আমি ${p.name} সরাসরি WhatsApp-এ অর্ডার করতে চাই`, label: '📦 WhatsApp অর্ডার' }
+                ];
+            } else if (l === 'hi') {
+                chips = [
+                    { query: `${p.name} के लिए कौन सा वायर साइज सही है?`, label: '⚡ वायर साइज व लोड?' },
+                    { query: `${p.name} के फीचर्स और डिटेल्स बताएं`, label: '💡 फीचर्स व डिटेल्स' },
+                    { query: `${p.name} की वारंटी और ड्यूरेबिलिटी क्या है?`, label: '🛡️ वारंटी व ब्रांड' },
+                    { query: `${p.name} का सुरक्षित इंस्टॉलेशन कैसे करें?`, label: '🔧 इंस्टॉलेशन सहायता' },
+                    { query: `मैं ${p.name} WhatsApp पर ऑर्डर करना चाहता हूँ`, label: '📦 WhatsApp ऑर्डर' }
+                ];
             } else {
-                alert("Voice speech is not supported in this browser.");
+                chips = [
+                    { query: `What wire size and MCB rating is recommended for ${p.name}?`, label: '⚡ Wire Size & MCB' },
+                    { query: `Tell me detailed specifications and features of ${p.name}`, label: '💡 Specs & Features' },
+                    { query: `What is the warranty and authenticity of ${p.name}?`, label: '🛡️ Warranty & Brand' },
+                    { query: `How to install ${p.name} safely?`, label: '🔧 Installation Guide' },
+                    { query: `How to order ${p.name} on WhatsApp?`, label: '📦 WhatsApp Order' }
+                ];
             }
-        }
 
-        function askRoxQuickQuestion(question) {
-            document.getElementById('rox-inline-query').value = question;
-            handleInlineRoxQuery();
-        }
-
-        function handleInlineRoxQuery() {
-            const input = document.getElementById('rox-inline-query');
-            const query = input.value.trim();
-            if (!query) return;
-
-            const explanationEl = document.getElementById('rox-product-explanation');
-            explanationEl.innerHTML = `<div class="flex items-center gap-2 text-slate-600 font-medium text-xs"><i class="fas fa-spinner fa-spin text-teal-600"></i> ROX AI analyzing "${query}"...</div>`;
-
-            setTimeout(() => {
-                let answer = `Regarding <strong>${currentProduct.name}</strong>: ${query} — This ${currentProduct.brand} product operates under standard 220V-240V 50Hz electrical layout. For safety and performance, always follow authentic installation codes and ensure appropriate fuse/MCB load distribution.`;
-                if (currentLang === 'bn') {
-                    answer = `<strong>${currentProduct.name}</strong> সম্পর্কিত "${query}" তথ্য: এটি ${currentProduct.brand} এর তৈরি উচ্চ মানের পণ্য। সাধারণ ২২০V-২৪০V মেইন লাইনে নিরাপদে কাজ করে এবং সঠিক লোড অনুযায়ী ব্যবহার করলে দীর্ঘস্থায়ী সার্ভিস প্রদান করে।`;
-                } else if (currentLang === 'hi') {
-                    answer = `<strong>${currentProduct.name}</strong> के लिए "${query}": यह ${currentProduct.brand} का विश्वसनीय उत्पाद है, जो 220V-240V लाइन के अनुकूल है और उत्कृष्ट सुरक्षा प्रदान करता है।`;
-                }
-                explanationEl.innerHTML = answer;
-            }, 600);
+            container.innerHTML = chips.map(c => 
+                `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}">${c.label}</button>`
+            ).join('');
         }
 
         function renderTechSpecs() {
@@ -769,32 +755,73 @@
 
         function renderRelatedProducts() {
             const relatedGrid = document.getElementById('related-products-grid');
+            if (!relatedGrid || !currentProduct) return;
             relatedGrid.innerHTML = "";
             
-            const related = products
-                .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
-                .slice(0, 6);
+            const allList = (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0)
+                ? products 
+                : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
 
-            related.forEach(p => {
+            if (allList.length === 0) return;
+
+            const curCat = String(currentProduct.category || '').toLowerCase().trim();
+            const curBrand = String(currentProduct.brand || '').toLowerCase().trim();
+
+            // 1. Same category matches
+            let related = allList.filter(p => p.id !== currentProduct.id && String(p.category || '').toLowerCase().trim() === curCat);
+
+            // 2. If fewer than 6, supplement with same brand
+            if (related.length < 6) {
+                const brandMatches = allList.filter(p => p.id !== currentProduct.id && !related.some(r => r.id === p.id) && String(p.brand || '').toLowerCase().trim() === curBrand);
+                related = related.concat(brandMatches);
+            }
+
+            // 3. If still fewer than 6, supplement with other catalog products
+            if (related.length < 6) {
+                const generalMatches = allList.filter(p => p.id !== currentProduct.id && !related.some(r => r.id === p.id));
+                related = related.concat(generalMatches);
+            }
+
+            const finalRelated = related.slice(0, 6);
+
+            finalRelated.forEach(p => {
                 const card = document.createElement('div');
                 card.className = "bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer group relative";
                 card.onclick = () => { window.location.href = `product.html?id=${encodeURIComponent(p.id)}`; };
 
-                const embedded = getEmbeddedProductImage(p);
-                const pImg = p.customImage || embedded;
-                const imgTag = pImg ? `<img src="${pImg}" alt="${p.name}" class="w-full h-28 object-contain rounded-xl mb-2 group-hover:scale-105 transition">` : `<div class="w-full h-28 bg-teal-50 rounded-xl flex items-center justify-center text-3xl mb-2">${p.emoji || '💡'}</div>`;
+                const embedded = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
+                const pImg = p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embedded;
+                const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${encodeURIComponent(p.emoji || '💡')}</text></svg>`;
+                const imgTag = pImg 
+                    ? `<img src="${pImg}" alt="${p.name}" class="w-full h-28 object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">` 
+                    : `<div class="w-full h-28 bg-teal-50 rounded-xl flex items-center justify-center text-3xl mb-2">${p.emoji || '💡'}</div>`;
+
+                const isRelWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(p.id) : false;
+                const isUnknown = (p.price === '??' || isNaN(Number(p.price)));
+                const priceText = isUnknown ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`;
+                const displayName = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(p.name) : p.name;
 
                 card.innerHTML = `
                     <div class="relative">
-                        <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="absolute top-1 right-1 z-10 w-6 h-6 rounded-full bg-white/90 hover:bg-white shadow text-gray-500 hover:text-teal-700 flex items-center justify-center transition text-[10px]" title="Share Product" aria-label="Share Product">
-                            <i class="fas fa-share-alt"></i>
-                        </button>
+                        <div class="absolute top-1 right-1 z-10 flex items-center gap-1">
+                            <button type="button" 
+                                    class="product-wishlist-btn w-6 h-6 text-[10px] rounded-full flex items-center justify-center cursor-pointer ${isRelWish ? 'wishlisted' : ''}" 
+                                    data-wishlist-id="${p.id}" 
+                                    onclick="toggleWishlistItem('${p.id}', event)" 
+                                    title="${isRelWish ? 'Remove from Wishlist' : 'Add to Wishlist'}" 
+                                    aria-label="Wishlist">
+                                <i class="${isRelWish ? 'fas text-rose-600' : 'far text-slate-500'} fa-heart text-[10px]"></i>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="w-6 h-6 rounded-full bg-white/90 hover:bg-white shadow text-gray-500 hover:text-teal-700 flex items-center justify-center transition text-[10px]" title="Share Product" aria-label="Share Product">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
                         ${imgTag}
-                        <p class="text-[10px] font-bold text-teal-700 uppercase tracking-wide">${p.brand}</p>
-                        <h4 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${p.name}</h4>
+                        <p class="text-[10px] font-bold text-teal-700 uppercase tracking-wide truncate">${p.brand || 'E-ZONE'}</p>
+                        <h4 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${displayName}</h4>
                     </div>
                     <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="font-black text-xs text-teal-800">₹${p.price}/-</span>
+                        <span class="font-black text-xs text-teal-800">${priceText}</span>
                         <span class="text-[10px] bg-teal-50 text-teal-700 font-bold px-2 py-0.5 rounded-md">View</span>
                     </div>
                 `;
@@ -840,7 +867,7 @@
 
             if (currentProduct) {
                 document.getElementById('product-title').innerText = getLocalizedProductName(currentProduct.name);
-                setupRoxProductAssistant();
+                setupProductRoxWidget();
             }
         }
 
@@ -895,27 +922,173 @@
             initProductPage();
         });
     </script>
-    <!-- MOBILE SMARTPHONE BOTTOM NAVIGATION DOCK -->
-    <div id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
-        <button type="button" onclick="goBackToStore()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
-            <i class="fas fa-home text-lg mb-0.5"></i>
-            <span>Home</span>
+    <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
+    <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
+        <!-- PILL BUTTON TRIGGER (Visible when collapsed) -->
+        <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Ask Rox Ai" class="roxx-pill-btn">
+            <span class="roxx-ai-pill-dot"></span>
+            <i class="fas fa-robot text-teal-300"></i>
+            <span class="roxx-ai-pill-text">Ask Rox Ai</span>
+            <span class="roxx-ai-pill-sparkle"><i class="fas fa-sparkles"></i></span>
         </button>
-        <button type="button" onclick="goBackToStore(true)" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
-            <i class="fas fa-boxes text-lg mb-0.5"></i>
-            <span>Products</span>
-        </button>
-        <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
-            <i class="fas fa-tools text-lg mb-0.5"></i>
-            <span>Services</span>
-        </a>
-        <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[10.5px] font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer">
-            <div class="relative">
-                <i class="fas fa-shopping-bag text-lg mb-0.5 text-amber-400"></i>
-                <span id="mobile-bottom-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
+
+        <!-- CHATBOX EXPANDED STATE (Smoothly morphs from the pill button) -->
+        <div id="roxx-ai-chatbox" class="roxx-chat-box" role="dialog" aria-modal="true" aria-label="Rox Ai Chatbox" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="roxx-chat-header">
+                <div class="roxx-chat-header-left">
+                    <div class="roxx-chat-avatar">
+                        <i class="fas fa-robot"></i>
+                        <span class="roxx-avatar-status"></span>
+                    </div>
+                    <div class="roxx-chat-header-info">
+                        <div class="roxx-chat-header-title">
+                            <h3>Rox Ai</h3>
+                            <span class="roxx-badge-pro">PRODUCT ADVISOR</span>
+                        </div>
+                        <p class="roxx-chat-header-subtitle">
+                            <span class="roxx-online-dot"></span>
+                            <span id="roxx-header-status-text">Online • Product Expert</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="roxx-chat-header-actions">
+                    <button type="button" class="roxx-hdr-btn roxx-lang-btn" id="roxx-lang-toggle-btn" onclick="cycleRoxxLanguage(event)" title="Change Language (বাংলা / English / हिन्दी)" aria-label="Change Language">
+                        <i class="fas fa-globe"></i>
+                        <span id="roxx-current-lang-pill">EN</span>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox Ai" aria-label="Minimize Rox Ai">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
             </div>
-            <span>Cart</span>
-        </button>
+
+            <!-- Language Quick Switcher Bar -->
+            <div class="roxx-chat-lang-bar" id="roxx-chat-lang-bar">
+                <div class="roxx-lang-chips-group">
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
+                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">English</button>
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+                </div>
+                <div class="roxx-dev-badge" title="Developed by Rohit Das">
+                    <i class="fas fa-award roxx-dev-icon"></i>
+                    <span>Developed by Rohit Das</span>
+                </div>
+            </div>
+
+            <!-- Active Product Context Banner inside Chatbox -->
+            <div class="roxx-active-product-banner" id="roxx-active-product-banner">
+                <div class="flex items-center gap-2 overflow-hidden">
+                    <span class="w-6 h-6 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0 text-[10px] font-black shadow-xs">AI</span>
+                    <div class="truncate text-left">
+                        <span class="font-bold text-[12px] text-slate-900 block truncate" id="roxx-banner-product-name">Loading Product...</span>
+                        <span class="text-[10px] text-teal-700 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
+                    </div>
+                </div>
+                <span class="text-[11px] font-black bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-200" id="roxx-banner-product-price">₹0/-</span>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="roxx-chat-messages" id="roxx-chat-msg-container">
+                <!-- Product specific greeting injected here -->
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="roxx-chat-suggestions" id="roxx-chat-suggestions">
+                <!-- Dynamically injected based on currentProduct -->
+            </div>
+
+            <!-- Footer Input with Voice Mic & Send -->
+            <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
+                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask anything about this product..." autocomplete="off">
+                <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
+                    <i class="fas fa-microphone" id="roxx-mic-icon"></i>
+                </button>
+                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlist-modal" class="fixed inset-0 bg-black/80 z-[1000000] hidden items-center justify-center p-3 md:p-6" onclick="closeWishlistModal()">
+        <div class="w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border-4 border-rose-600 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-rose-700 via-rose-600 to-pink-600 text-white px-5 py-4 flex items-center justify-between shadow-md shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
+                        <i class="fas fa-heart text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-black uppercase tracking-wide">My Wishlist</h3>
+                        <p class="text-xs text-rose-100 font-medium"><span id="wishlist-items-count-text">0 items saved</span></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="addAllWishlistToCart()" id="wishlist-add-all-btn" class="bg-white hover:bg-rose-50 text-rose-700 text-xs font-black px-3 py-1.5 rounded-xl shadow transition cursor-pointer hidden">
+                        <i class="fas fa-cart-plus mr-1"></i> Add All to Cart
+                    </button>
+                    <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white text-base cursor-pointer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body Items -->
+            <div id="wishlist-items-container" class="p-4 md:p-6 overflow-y-auto flex-1 space-y-3 bg-gray-50">
+                <!-- Dynamic Items or Empty State -->
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-between shrink-0">
+                <button type="button" onclick="clearWishlist()" class="text-xs font-bold text-gray-500 hover:text-rose-600 transition cursor-pointer">
+                    <i class="fas fa-trash-alt mr-1"></i> Clear Wishlist
+                </button>
+                <button type="button" onclick="closeWishlistModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION DOCK (FIXED/CONSTANT FOR SMARTPHONES & TABLETS: HOME, PRODUCTS, SERVICES, WISHLIST, CART) -->
+    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+        <div class="bottom-nav-inner">
+            <button type="button" onclick="goBackToStore()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
+                <i class="fas fa-home text-lg sm:text-xl mb-0.5"></i>
+                <span>Home</span>
+            </button>
+            <button type="button" onclick="goBackToStore(true)" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
+                <i class="fas fa-boxes text-lg sm:text-xl mb-0.5"></i>
+                <span>Products</span>
+            </button>
+            <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
+                <span>Services</span>
+            </a>
+            <button type="button" onclick="openWishlistModal()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
+                <div class="relative">
+                    <i class="fas fa-heart text-lg sm:text-xl mb-0.5 text-rose-500"></i>
+                    <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
+                </div>
+                <span>Wishlist</span>
+            </button>
+            <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Cart">
+                <div class="relative">
+                    <i class="fas fa-shopping-cart text-lg sm:text-xl mb-0.5 text-amber-400"></i>
+                    <span id="mobile-bottom-cart-count" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
+                </div>
+                <span>Cart</span>
+            </button>
+        </div>
     </div>
 </body>
 </html>
