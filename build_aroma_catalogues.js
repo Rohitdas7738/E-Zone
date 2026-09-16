@@ -144,7 +144,8 @@ const redundantParentIds = new Set([
   'aroma-decent-switches-1m',
   'aroma-chrome-switches-1m',
   'aroma-sparkle-10a-switches-2m',
-  'aroma-sparkle-20a-switches-2m'
+  'aroma-sparkle-20a-switches-2m',
+  'aroma-enzo-modular-plates'
 ]);
 
 const cleanedProducts = aromaProducts.filter(p => !redundantParentIds.has(p.id));
@@ -157,7 +158,7 @@ const articaIds = new Set([
   'aroma-a1015-2m-1way', 'aroma-a1016-2m-2way', 'aroma-a1017-2m-bell', 'aroma-a1018-2m-bell-ind',
   'aroma-a1019-2m-20a-1way', 'aroma-a1020-2m-20a-2way', 'aroma-a1021-2m-20a-ind', 'aroma-a1022-2m-32a-dp',
   'aroma-a1023-1m-2pin-socket', 'aroma-a1024-2m-6a-5pin', 'aroma-a1025-2m-6a-3pin',
-  'aroma-a1027-2m-6a-multi-shutter', 'aroma-a1028-2m-universal-multi-shutter',
+  'aroma-a1026-2m-6a-3pin-shutter', 'aroma-a1027-2m-6a-multi-shutter', 'aroma-a1028-2m-universal-multi-shutter',
   'aroma-a1029-2m-10a-20a-heavyduty', 'aroma-a1030-2m-16a-25a-power-shutter',
   'aroma-a1031-1m-indicator-red', 'aroma-a1032-1m-dummy-blank', 'aroma-a1033-1m-tv-socket',
   'aroma-a1034-1m-rj45-computer-socket', 'aroma-a1035-1m-usb-charger', 'aroma-a1036-1m-fuse-switch-module',
@@ -166,6 +167,10 @@ const articaIds = new Set([
   'aroma-a1042-2m-regulator-red-stripe', 'aroma-a1043-1m-4step-regulator-red-stripe',
   'aroma-a1044-2m-4step-regulator-red-stripe', 'aroma-a1045-2m-motor-starter-25a',
   'aroma-a1046-1m-mini-tripper-c16', 'aroma-a1047-2m-mini-tripper-c32a',
+  'aroma-a1051-1m-enzo-plate', 'aroma-a1052-2m-enzo-plate', 'aroma-a1053-3m-enzo-plate',
+  'aroma-a1054-4m-enzo-plate', 'aroma-a1055-6m-enzo-plate', 'aroma-a1056-8m-hz-enzo-plate',
+  'aroma-a1057-8m-sq-enzo-plate', 'aroma-a1058-12m-enzo-plate', 'aroma-a1059-16m-enzo-plate',
+  'aroma-a1060-18m-enzo-plate',
   'aroma-b1001-flat-1way', 'aroma-b1002-flat-2way', 'aroma-b1003-flat-bell', 'aroma-b1004-flat-bell-ind',
   'aroma-b1005-flat-20a-1way', 'aroma-b1006-flat-20a-2way', 'aroma-b1007-flat-20a-ind',
   'aroma-c1001-chrome-1way', 'aroma-c1002-chrome-2way', 'aroma-c1003-chrome-bell', 'aroma-c1004-chrome-20a-1way', 'aroma-c1005-chrome-20a-2way',

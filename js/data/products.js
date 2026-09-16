@@ -5913,6 +5913,18 @@ const originalProducts = [
             "A-1058: 12 Module (12M)": 202.5,
             "A-1059: 16 Module (16M)": 258.75,
             "A-1060: 18 Module (18M)": 266.25
+        },
+        "variantImages": {
+            "A-1051: 1 Module (1M)": "product-images/aroma-a1051.webp",
+            "A-1052: 2 Module (2M)": "product-images/aroma-a1052.webp",
+            "A-1053: 3 Module (3M)": "product-images/aroma-a1053.webp",
+            "A-1054: 4 Module (4M)": "product-images/aroma-a1054.webp",
+            "A-1055: 6 Module (6M)": "product-images/aroma-a1055.webp",
+            "A-1056: 8 Module Horizontal (8M Hz)": "product-images/aroma-a1056.webp",
+            "A-1057: 8 Module Square (8M Sq)": "product-images/aroma-a1057.webp",
+            "A-1058: 12 Module (12M)": "product-images/aroma-a1058.webp",
+            "A-1059: 16 Module (16M)": "product-images/aroma-a1059.webp",
+            "A-1060: 18 Module (18M)": "product-images/aroma-a1060.webp"
         }
     },
     {
@@ -10438,318 +10450,580 @@ const originalProducts = [
         "images": [
             "product-images/aroma-a1022.webp"
         ]
-    }
-,
+    },
     {
         "id": "aroma-a1023-1m-2pin-socket",
-        "name": "Aroma Plus Artica 2 Pin Socket 1M [A-1023]",
+        "name": "Aroma Plus Artica [A-1023] 6 Amp. 2 Pin Round Socket 1M",
         "code": "A-1023",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 45,
-        "emoji": "\ud83d\udd0c",
-        "spec": "1 Module (1M) 2-Pin power socket with smooth brass contacts \u2022 Packaging: 20 pcs",
+        "price": 63.75,
+        "emoji": "🔌",
+        "spec": "1 Module (1M) 6 Amp. 2-Pin round socket with smooth brass contacts • Packaging: 20 pcs • MRP: ₹85.00",
         "images": [
-                "product-images/aroma-a1023.webp"
-        ]
-},
+            "product-images/aroma-a1023.webp"
+        ],
+        "originalPrice": 85,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1024-2m-6a-5pin",
-        "name": "Aroma Plus Artica 6A 5 Pin Socket 2M [A-1024]",
+        "name": "Aroma Plus Artica [A-1024] 6 Amp. 2 in 1 Socket 2M",
         "code": "A-1024",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 95,
-        "emoji": "\ud83d\udd0c",
-        "spec": "2 Module (2M) 6 Amp 5-Pin multi socket with brass terminals \u2022 Packaging: 10 pcs",
+        "price": 67.5,
+        "emoji": "🔌",
+        "spec": "2 Module (2M) 6 Amp. 2-in-1 multi-pin modular socket with robust grip • Packaging: 10 pcs • MRP: ₹90.00",
         "images": [
-                "product-images/aroma-a1024.webp"
-        ]
-},
+            "product-images/aroma-a1024.webp"
+        ],
+        "originalPrice": 90,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1025-2m-6a-3pin",
-        "name": "Aroma Plus Artica 6A 3 Pin Socket 2M [A-1025]",
+        "name": "Aroma Plus Artica [A-1025] 6 Amp. 3 Pin Socket 2M (ISI)",
         "code": "A-1025",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 90,
-        "emoji": "\ud83d\udd0c",
-        "spec": "2 Module (2M) 6 Amp 3-Pin socket with safety grounding \u2022 Packaging: 10 pcs",
+        "price": 67.5,
+        "emoji": "🔌",
+        "spec": "2 Module (2M) 6 Amp. 3 Pin ISI certified modular socket • Packaging: 10 pcs • MRP: ₹90.00",
         "images": [
-                "product-images/aroma-a1025.webp"
-        ]
-},
+            "product-images/aroma-a1025.webp"
+        ],
+        "originalPrice": 90,
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-a1026-2m-6a-3pin-shutter",
+        "name": "Aroma Plus Artica [A-1026] 6 Amp. 3 Pin Socket With Shutter 2M",
+        "code": "A-1026",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 82.5,
+        "emoji": "🔌",
+        "spec": "2 Module (2M) 6 Amp. 3 Pin socket with internal child-safety shutter • Packaging: 10 pcs • MRP: ₹110.00",
+        "images": [
+            "product-images/aroma-a1026.webp"
+        ],
+        "originalPrice": 110,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1027-2m-6a-multi-shutter",
-        "name": "Aroma Plus Artica 6A Multi Socket with Shutter 2M [A-1027]",
+        "name": "Aroma Plus Artica [A-1027] 6 Amp. Multi Socket With Shutter 2M (Cell Charger)",
         "code": "A-1027",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 110,
-        "emoji": "\ud83d\udd0c",
-        "spec": "2 Module (2M) 6 Amp multi socket with red safety child shutters \u2022 Packaging: 10 pcs",
+        "price": 120,
+        "emoji": "🔌",
+        "spec": "2 Module (2M) 6 Amp. Multi socket with safety shutter (suitable for cell phone chargers) • Packaging: 10 pcs • MRP: ₹160.00",
         "images": [
-                "product-images/aroma-a1027.webp"
-        ]
-},
+            "product-images/aroma-a1027.webp"
+        ],
+        "originalPrice": 160,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1028-2m-universal-multi-shutter",
-        "name": "Aroma Plus Artica Universal Multi Socket with Shutter 2M [A-1028]",
+        "name": "Aroma Plus Artica [A-1028] 6A / 13A International Socket With Shutter 2M (ISI)",
         "code": "A-1028",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 145,
-        "emoji": "\ud83d\udd0c",
-        "spec": "2 Module (2M) 6/16A universal international multi socket with safety shutter \u2022 Packaging: 10 pcs",
+        "price": 131.25,
+        "emoji": "🔌",
+        "spec": "2 Module (2M) 6A/13A International multi-standard socket with safety shutter • Packaging: 10 pcs • MRP: ₹175.00",
         "images": [
-                "product-images/aroma-a1028.webp"
-        ]
-},
+            "product-images/aroma-a1028.webp"
+        ],
+        "originalPrice": 175,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1029-2m-10a-20a-heavyduty",
-        "name": "Aroma Plus Artica 10A/20A Heavy Duty Socket 2M [A-1029]",
+        "name": "Aroma Plus Artica [A-1029] 6A & 16A Universal Socket With Shutter 2M (ISI)",
         "code": "A-1029",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 155,
-        "emoji": "\u26a1",
-        "spec": "2 Module (2M) 10A / 20A heavy-duty power socket \u2022 Packaging: 10 pcs",
+        "price": 138.75,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) 6A & 16A Universal power socket with safety shutter • Packaging: 10 pcs • MRP: ₹185.00",
         "images": [
-                "product-images/aroma-a1029.webp"
-        ]
-},
+            "product-images/aroma-a1029.webp"
+        ],
+        "originalPrice": 185,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1030-2m-16a-25a-power-shutter",
-        "name": "Aroma Plus Artica 16A/25A Power Socket with Shutter 2M [A-1030]",
+        "name": "Aroma Plus Artica [A-1030] 25 Amp. Universal Socket With Shutter 2M",
         "code": "A-1030",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 175,
-        "emoji": "\u26a1",
-        "spec": "2 Module (2M) 16A / 25A high-power socket with red safety shutter & indicator \u2022 Packaging: 10 pcs",
+        "price": 150,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) 25 Amp. Heavy-duty universal AC power socket with safety shutter • Packaging: 10 pcs • MRP: ₹200.00",
         "images": [
-                "product-images/aroma-a1030.webp"
-        ]
-},
+            "product-images/aroma-a1030.webp"
+        ],
+        "originalPrice": 200,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1031-1m-indicator-red",
-        "name": "Aroma Plus Artica Indicator Lamp 1M [A-1031]",
+        "name": "Aroma Plus Artica [A-1031] 6 Amp. Neon Indicator 1M",
         "code": "A-1031",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 55,
-        "emoji": "\ud83d\udca1",
-        "spec": "1 Module (1M) vertical red neon luminous indicator module \u2022 Packaging: 20 pcs",
+        "price": 63.75,
+        "emoji": "💡",
+        "spec": "1 Module (1M) 6 Amp. Neon indicator module with high-visibility red lens • Packaging: 20 pcs • MRP: ₹85.00",
         "images": [
-                "product-images/aroma-a1031.webp"
-        ]
-},
+            "product-images/aroma-a1031.webp"
+        ],
+        "originalPrice": 85,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1032-1m-dummy-blank",
-        "name": "Aroma Plus Artica Dummy Blank Module 1M [A-1032]",
+        "name": "Aroma Plus Artica [A-1032] Blank Plate Module 1M",
         "code": "A-1032",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 25,
-        "emoji": "\u2b1c",
-        "spec": "1 Module (1M) dummy blank plate filler module \u2022 Packaging: 20 pcs",
+        "price": 18,
+        "emoji": "⬜",
+        "spec": "1 Module (1M) blank dummy filler plate module • Packaging: 40 pcs • MRP: ₹24.00",
         "images": [
-                "product-images/aroma-a1032.webp"
-        ]
-},
+            "product-images/aroma-a1032.webp"
+        ],
+        "originalPrice": 24,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1033-1m-tv-socket",
-        "name": "Aroma Plus Artica TV Coaxial Socket 1M [A-1033]",
+        "name": "Aroma Plus Artica [A-1033] T. V. Antenna Socket 1M",
         "code": "A-1033",
         "brand": "Aroma plus",
         "category": "switch and sockets",
         "price": 75,
-        "emoji": "\ud83d\udcfa",
-        "spec": "1 Module (1M) TV antenna / coaxial RF cable connector socket \u2022 Packaging: 20 pcs",
+        "emoji": "📺",
+        "spec": "1 Module (1M) TV coaxial antenna socket module • Packaging: 20 pcs • MRP: ₹100.00",
         "images": [
-                "product-images/aroma-a1033.webp"
-        ]
-},
+            "product-images/aroma-a1033.webp"
+        ],
+        "originalPrice": 100,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1034-1m-rj45-computer-socket",
-        "name": "Aroma Plus Artica RJ-45 Computer Data Socket 1M [A-1034]",
+        "name": "Aroma Plus Artica [A-1034] 2 Line Tel. Jack With Shutter 1M (Telephone)",
         "code": "A-1034",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 95,
-        "emoji": "\ud83d\udcbb",
-        "spec": "1 Module (1M) RJ-45 CAT-6 computer / LAN network socket \u2022 Packaging: 20 pcs",
+        "price": 75,
+        "emoji": "💻",
+        "spec": "1 Module (1M) 2 Line Telephone RJ-11 jack socket with protective shutter • Packaging: 20 pcs • MRP: ₹100.00",
         "images": [
-                "product-images/aroma-a1034.webp"
-        ]
-},
+            "product-images/aroma-a1034.webp"
+        ],
+        "originalPrice": 100,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1035-1m-usb-charger",
-        "name": "Aroma Plus Artica USB Charging Socket 1M [A-1035]",
+        "name": "Aroma Plus Artica [A-1035] USB Charger Socket 1M",
         "code": "A-1035",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 210,
-        "emoji": "\ud83d\udd0b",
-        "spec": "1 Module (1M) USB fast charger port module for mobile & devices \u2022 Packaging: 10 pcs",
+        "price": 525,
+        "emoji": "🔋",
+        "spec": "1 Module (1M) High-efficiency USB charging socket • Packaging: 10 pcs • MRP: ₹700.00",
         "images": [
-                "product-images/aroma-a1035.webp"
-        ]
-},
+            "product-images/aroma-a1035.webp"
+        ],
+        "originalPrice": 700,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1036-1m-fuse-switch-module",
-        "name": "Aroma Plus Artica Electronic Switch / Fuse Module 1M [A-1036]",
+        "name": "Aroma Plus Artica [A-1036] 10 Amp. Kit Kat Fuse Module 1M",
         "code": "A-1036",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 85,
-        "emoji": "\ud83d\udee1\ufe0f",
-        "spec": "1 Module (1M) electronic safety fuse / push circuit module \u2022 Packaging: 20 pcs",
+        "price": 108.75,
+        "emoji": "🛡️",
+        "spec": "1 Module (1M) 10 Amp. modular kit kat fuse safety module • Packaging: 10 pcs • MRP: ₹145.00",
         "images": [
-                "product-images/aroma-a1036.webp"
-        ]
-},
+            "product-images/aroma-a1036.webp"
+        ],
+        "originalPrice": 145,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1037-1m-fan-regulator",
-        "name": "Aroma Plus Artica 1M Fan Regulator [A-1037]",
+        "name": "Aroma Plus Artica [A-1037] Mini Dimmer Fan Regulator 1M",
         "code": "A-1037",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 150,
-        "emoji": "\ud83c\udf00",
-        "spec": "1 Module (1M) rotary stepless fan speed regulator with OFF & fan icon \u2022 Packaging: 10 pcs",
+        "price": 202.5,
+        "emoji": "🌀",
+        "spec": "1 Module (1M) Rotary mini dimmer 360-degree fan speed controller (White knob) • Packaging: 10 pcs • MRP: ₹270.00",
         "images": [
-                "product-images/aroma-a1037.webp"
-        ]
-},
+            "product-images/aroma-a1037.webp"
+        ],
+        "originalPrice": 270,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1038-2m-fan-regulator",
-        "name": "Aroma Plus Artica 2M Fan Regulator [A-1038]",
+        "name": "Aroma Plus Artica [A-1038] Medium Dimmer Fan Regulator 2M",
         "code": "A-1038",
         "brand": "Aroma plus",
         "category": "switch and sockets",
         "price": 210,
-        "emoji": "\ud83c\udf00",
-        "spec": "2 Module (2M) large rotary fan speed regulator with 0 / OFF dial \u2022 Packaging: 10 pcs",
+        "emoji": "🌀",
+        "spec": "2 Module (2M) Rotary medium dimmer fan speed controller (White knob) • Packaging: 10 pcs • MRP: ₹280.00",
         "images": [
-                "product-images/aroma-a1038.webp"
-        ]
-},
+            "product-images/aroma-a1038.webp"
+        ],
+        "originalPrice": 280,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1039-1m-4step-fan-regulator",
-        "name": "Aroma Plus Artica 1M 4-Step Fan Regulator [A-1039]",
+        "name": "Aroma Plus Artica [A-1039] 4 Step Fan Regulator 1M",
         "code": "A-1039",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 170,
-        "emoji": "\ud83c\udf00",
-        "spec": "1 Module (1M) 4-step calibrated fan speed regulator (1, 2, 3, 4, OFF) \u2022 Packaging: 10 pcs",
+        "price": 236.25,
+        "emoji": "🌀",
+        "spec": "1 Module (1M) 4-Step step-type hum-free fan regulator (White knob) • Packaging: 10 pcs • MRP: ₹315.00",
         "images": [
-                "product-images/aroma-a1039.webp"
-        ]
-},
+            "product-images/aroma-a1039.webp"
+        ],
+        "originalPrice": 315,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1040-2m-5step-fan-regulator",
-        "name": "Aroma Plus Artica 2M 5-Step Fan Regulator [A-1040]",
+        "name": "Aroma Plus Artica [A-1040] 5 Step Fan Regulator 2M",
         "code": "A-1040",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 235,
-        "emoji": "\ud83c\udf00",
-        "spec": "2 Module (2M) 5-step calibrated fan speed regulator (1, 2, 3, 4, 5, OFF) \u2022 Packaging: 10 pcs",
+        "price": 255,
+        "emoji": "🌀",
+        "spec": "2 Module (2M) 5-Step step-type hum-free fan regulator (White knob) • Packaging: 10 pcs • MRP: ₹340.00",
         "images": [
-                "product-images/aroma-a1040.webp"
-        ]
-},
+            "product-images/aroma-a1040.webp"
+        ],
+        "originalPrice": 340,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1041-1m-regulator-red-stripe",
-        "name": "Aroma Plus Artica 1M Designer Fan Regulator with Red Stripe [A-1041]",
+        "name": "Aroma Plus Artica [A-1041] Mini Dimmer Fan Regulator with Red Stripe 1M",
         "code": "A-1041",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 165,
-        "emoji": "\ud83c\udf00",
-        "spec": "1 Module (1M) designer rotary fan regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "price": 202.5,
+        "emoji": "🌀",
+        "spec": "1 Module (1M) Rotary mini dimmer fan controller with designer red accent stripe • Packaging: 10 pcs • MRP: ₹270.00",
         "images": [
-                "product-images/aroma-a1041.webp"
-        ]
-},
+            "product-images/aroma-a1041.webp"
+        ],
+        "originalPrice": 270,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1042-2m-regulator-red-stripe",
-        "name": "Aroma Plus Artica 2M Designer Fan Regulator with Red Stripe [A-1042]",
+        "name": "Aroma Plus Artica [A-1042] Medium Dimmer Fan Regulator with Red Stripe 2M",
         "code": "A-1042",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 225,
-        "emoji": "\ud83c\udf00",
-        "spec": "2 Module (2M) designer rotary fan regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "price": 210,
+        "emoji": "🌀",
+        "spec": "2 Module (2M) Rotary medium dimmer fan controller with designer red accent stripe • Packaging: 10 pcs • MRP: ₹280.00",
         "images": [
-                "product-images/aroma-a1042.webp"
-        ]
-},
+            "product-images/aroma-a1042.webp"
+        ],
+        "originalPrice": 280,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1043-1m-4step-regulator-red-stripe",
-        "name": "Aroma Plus Artica 1M 4-Step Fan Regulator with Red Stripe [A-1043]",
+        "name": "Aroma Plus Artica [A-1043] 4 Step Fan Regulator with Red Stripe 1M",
         "code": "A-1043",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 185,
-        "emoji": "\ud83c\udf00",
-        "spec": "1 Module (1M) 4-step fan speed regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "price": 236.25,
+        "emoji": "🌀",
+        "spec": "1 Module (1M) 4-Step fan regulator with designer red accent stripe • Packaging: 10 pcs • MRP: ₹315.00",
         "images": [
-                "product-images/aroma-a1043.webp"
-        ]
-},
+            "product-images/aroma-a1043.webp"
+        ],
+        "originalPrice": 315,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1044-2m-4step-regulator-red-stripe",
-        "name": "Aroma Plus Artica 2M 4-Step Fan Regulator with Red Stripe [A-1044]",
+        "name": "Aroma Plus Artica [A-1044] 5 Step Fan Regulator with Red Stripe 2M",
         "code": "A-1044",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 245,
-        "emoji": "\ud83c\udf00",
-        "spec": "2 Module (2M) 4-step fan speed regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "price": 255,
+        "emoji": "🌀",
+        "spec": "2 Module (2M) 5-Step fan regulator with designer red accent stripe • Packaging: 10 pcs • MRP: ₹340.00",
         "images": [
-                "product-images/aroma-a1044.webp"
-        ]
-},
+            "product-images/aroma-a1044.webp"
+        ],
+        "originalPrice": 340,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1045-2m-motor-starter-25a",
-        "name": "Aroma Plus Artica 25A Single Phase Motor Starter 2M [A-1045]",
+        "name": "Aroma Plus Artica [A-1045] 25A to 32 Amp. Motor Starter 2M",
         "code": "A-1045",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 260,
-        "emoji": "\u26a1",
-        "spec": "2 Module (2M) 25A 240V AC single phase motor starter with Start [I] / Stop [O] push buttons \u2022 Packaging: 5 pcs",
+        "price": 281.25,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) 25A to 32 Amp. heavy-duty single-phase motor starter switch with start/stop buttons and indicator • Packaging: 10 pcs • MRP: ₹375.00",
         "images": [
-                "product-images/aroma-a1045.webp"
-        ]
-},
+            "product-images/aroma-a1045.webp"
+        ],
+        "originalPrice": 375,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1046-1m-mini-tripper-c16",
-        "name": "Aroma Plus Artica Mini Tripper MCB C16 1M [A-1046]",
+        "name": "Aroma Plus Artica [A-1046] 6A to 32 Amp. S. P. Tiny Tripper 1M",
         "code": "A-1046",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 160,
-        "emoji": "\u26a1",
-        "spec": "1 Module (1M) 240V~ 50Hz C16 Single Pole mini tripper circuit breaker MCB \u2022 Packaging: 10 pcs",
+        "price": 198.75,
+        "emoji": "⚡",
+        "spec": "1 Module (1M) 6A to 32 Amp. Single Pole (S.P.) Tiny Tripper MCB • Packaging: 10 pcs • MRP: ₹265.00",
         "images": [
-                "product-images/aroma-a1046.webp"
-        ]
-},
+            "product-images/aroma-a1046.webp"
+        ],
+        "originalPrice": 265,
+        "discountPercent": 25
+    },
     {
         "id": "aroma-a1047-2m-mini-tripper-c32a",
-        "name": "Aroma Plus Artica Mini Tripper MCB C32A 2M [A-1047]",
+        "name": "Aroma Plus Artica [A-1047] 6A to 32 Amp. D. P. Tiny Tripper 2M",
         "code": "A-1047",
         "brand": "Aroma plus",
         "category": "switch and sockets",
-        "price": 290,
-        "emoji": "\u26a1",
-        "spec": "2 Module (2M) 240V~ 50Hz C32A Double Pole mini tripper circuit breaker MCB \u2022 Packaging: 5 pcs",
+        "price": 375,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) 6A to 32 Amp. Double Pole (D.P.) Tiny Tripper MCB • Packaging: 10 pcs • MRP: ₹500.00",
         "images": [
-                "product-images/aroma-a1047.webp"
-        ]
-}
+            "product-images/aroma-a1047.webp"
+        ],
+        "originalPrice": 500,
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-a1060-18m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1060] 18 Module Plate with Base (18M)",
+        "code": "A-1060",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 266.25,
+        "originalPrice": 355,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "18 Module (18M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 5 pcs • MRP: ₹355.00",
+        "images": [
+            "product-images/aroma-a1060.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 266.25,
+            "Metallic Finish": 382.5,
+            "Texture Finish": 532.5
+        }
+    },
+    {
+        "id": "aroma-a1059-16m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1059] 16 Module Plate with Base (16M)",
+        "code": "A-1059",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 258.75,
+        "originalPrice": 345,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "16 Module (16M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 5 pcs • MRP: ₹345.00",
+        "images": [
+            "product-images/aroma-a1059.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 258.75,
+            "Metallic Finish": 356.25,
+            "Texture Finish": 491.25
+        }
+    },
+    {
+        "id": "aroma-a1058-12m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1058] 12 Module Plate with Base (12M)",
+        "code": "A-1058",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 202.5,
+        "originalPrice": 270,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "12 Module (12M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 5 pcs • MRP: ₹270.00",
+        "images": [
+            "product-images/aroma-a1058.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 202.5,
+            "Metallic Finish": 303.75,
+            "Texture Finish": 401.25
+        }
+    },
+    {
+        "id": "aroma-a1057-8m-sq-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1057] 8 Module Square Plate with Base (8M Sq)",
+        "code": "A-1057",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Square (8M Sq) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-a1057.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 153.75,
+            "Metallic Finish": 236.25,
+            "Texture Finish": 306
+        }
+    },
+    {
+        "id": "aroma-a1056-8m-hz-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1056] 8 Module Horizontal Plate with Base (8M Hz)",
+        "code": "A-1056",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Horizontal (8M Hz) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-a1056.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 153.75,
+            "Metallic Finish": 236.25,
+            "Texture Finish": 306
+        }
+    },
+    {
+        "id": "aroma-a1055-6m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1055] 6 Module Plate with Base (6M)",
+        "code": "A-1055",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 131.25,
+        "originalPrice": 175,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "6 Module (6M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-a1055.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 131.25,
+            "Metallic Finish": 191.25,
+            "Texture Finish": 258.75
+        }
+    },
+    {
+        "id": "aroma-a1054-4m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1054] 4 Module Plate with Base (4M)",
+        "code": "A-1054",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 102.75,
+        "originalPrice": 137,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "4 Module (4M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹137.00",
+        "images": [
+            "product-images/aroma-a1054.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 102.75,
+            "Metallic Finish": 147.75,
+            "Texture Finish": 204
+        }
+    },
+    {
+        "id": "aroma-a1053-3m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1053] 3 Module Plate with Base (3M)",
+        "code": "A-1053",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 87.75,
+        "originalPrice": 117,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "3 Module (3M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹117.00",
+        "images": [
+            "product-images/aroma-a1053.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 87.75,
+            "Metallic Finish": 129,
+            "Texture Finish": 174
+        }
+    },
+    {
+        "id": "aroma-a1052-2m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1052] 2 Module Plate with Base (2M)",
+        "code": "A-1052",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "2 Module (2M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-a1052.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 69,
+            "Metallic Finish": 95.25,
+            "Texture Finish": 136.5
+        }
+    },
+    {
+        "id": "aroma-a1051-1m-enzo-plate",
+        "name": "Aroma Plus Artica Enzo [A-1051] 1 Module Plate with Base (1M)",
+        "code": "A-1051",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "1 Module (1M) Enzo slim athletic cover plate with inner base & white accents • Packaging: 10 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-a1051.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver (Standard)": 69,
+            "Metallic Finish": 95.25,
+            "Texture Finish": 136.5
+        }
+    }
 ];
