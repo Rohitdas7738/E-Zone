@@ -109,12 +109,19 @@
                     ? `<div class="text-[10px] text-teal-700 font-bold mt-0.5">${String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]))}</div>`
                     : '';
 
+                const pList = (typeof products !== 'undefined' && Array.isArray(products)) ? products :
+                              ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+                const baseProd = pList.find(x => x.id === item.id);
+                const safeImg = (item.image && typeof item.image === 'string' && item.image.trim()) 
+                    ? item.image.trim() 
+                    : ((typeof getProductCartImage === 'function' && baseProd) ? getProductCartImage(baseProd, item.selectedVariant) : (baseProd ? (baseProd.images?.[0] || baseProd.image || `product-images/${item.id}.webp`) : `product-images/${item.id}.webp`));
+
                 return `
                     <div class="rounded-2xl border border-gray-200 bg-white p-3 md:p-4 shadow-sm flex gap-3 items-center">
                         <div class="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-slate-100 overflow-hidden flex-shrink-0 flex items-center justify-center relative">
-                            ${item.image
-                                ? `<img src="${item.image}" alt="" class="w-full h-full object-contain">`
-                                : `<span class="text-2xl">${item.emoji || '📦'}`}
+                            ${safeImg
+                                ? `<img src="${safeImg}" alt="" class="w-full h-full object-contain" onerror="if(window.handleCartImageError){handleCartImageError(this, '${item.emoji || '💡'}');}else{this.style.display='none';}">`
+                                : `<span class="text-2xl">${item.emoji || '📦'}</span>`}
                             ${info.discountPercent > 0 ? `<span class="absolute top-0.5 right-0.5 bg-yellow-300 text-yellow-950 text-[8px] font-black px-1.5 py-0.5 rounded shadow">${info.discountPercent}% OFF</span>` : ''}
                         </div>
                         <div class="min-w-0 flex-1">

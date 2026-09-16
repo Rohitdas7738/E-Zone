@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aroma Plus - Artica Series New Products Catalogue (Ascending Order)</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap');
+    
+    @page {
+      size: A4 portrait;
+      margin: 8mm 8mm 10mm 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9px;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .banner-actions-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #dc2626;
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .banner-text {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-download {
+      background: #ffffff;
+      color: #b91c1c;
+    }
+    .btn-download:hover {
+      background: #fef2f2;
+    }
+
+    .btn-secondary-dl {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .btn-secondary-dl:hover {
+      background: #fee2e2;
+    }
+
+    .btn-print {
+      background: #991b1b;
+      color: #ffffff;
+    }
+    .btn-print:hover {
+      background: #7f1d1d;
+    }
+
+    .btn-home {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    .btn-home:hover {
+      color: #ffffff;
+      background: #0f172a;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 6px solid #f59e0b;
+    }
+
+    .header-title h1 {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title p {
+      font-size: 10px;
+      color: #fecaca;
+      font-weight: 600;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 8.5px;
+      color: #fef2f2;
+      line-height: 1.45;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .stat-card .label {
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #991b1b;
+    }
+
+    .stat-card .value {
+      font-size: 13px;
+      font-weight: 800;
+      color: #7f1d1d;
+      margin-top: 1px;
+    }
+
+    .catalogue-table-wrap {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+      background: #ffffff;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 6px 6px;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: left;
+    }
+
+    td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    .col-num {
+      width: 26px;
+      color: #94a3b8;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .col-code {
+      width: 65px;
+      white-space: nowrap;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .col-img {
+      width: 44px;
+      text-align: center;
+    }
+
+    .prod-thumb {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 1px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .col-product {
+      width: 210px;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.5px;
+    }
+
+    .col-spec {
+      font-size: 8px;
+      color: #64748b;
+      margin-top: 1px;
+      font-weight: 400;
+    }
+
+    .col-pkg {
+      width: 75px;
+      font-size: 8.5px;
+      color: #475569;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 8px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .col-variants {
+      font-size: 8px;
+    }
+
+    .variant-tag {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin: 1px 1px;
+      white-space: nowrap;
+    }
+
+    .variant-tag b {
+      color: #0f172a;
+    }
+
+    .col-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #b91c1c;
+      text-align: right;
+      white-space: nowrap;
+      width: 65px;
+      font-size: 10px;
+    }
+
+    .section-divider-row td {
+      background: #f1f5f9 !important;
+      border-top: 2px solid #dc2626;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 7px 10px;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: #fef2f2;
+      border: 1px dashed #fecaca;
+      border-radius: 6px;
+      font-size: 8px;
+      color: #991b1b;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+  
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <div class="banner-actions-bar">
+    <div class="banner-text">
+      🌟 <strong>Aroma Plus Artica Series – Official New Products Catalogue</strong> (All 34 Models in Ascending Code Order)
+    </div>
+    <div class="banner-actions">
+      <a href="/download-artica-pdf" class="btn btn-download" download="Aroma_Plus_Artica_New_Products.pdf">
+        ⬇️ Download Artica PDF
+      </a>
+      <a href="/download-aroma-pdf" class="btn btn-secondary-dl" download="Aroma_Plus_New_Products_Catalogue.pdf">
+        📚 Download Complete Catalogue PDF
+      </a>
+      <button onclick="window.print()" class="btn btn-print">
+        🖨️ Print / Save
+      </button>
+      <a href="/" class="btn btn-home">
+        🏠 Return to Store
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-title">
+    <h1>🌟 AROMA PLUS — ARTICA SERIES (NEW PRODUCTS)</h1>
+    <p>Official Page 01 Catalogue: Core, Trak, Flat, Chrome & 2M Heavy Duty Switches (Ascending Codes)</p>
+  </div>
+  <div class="header-meta">
+    <div><strong>Series:</strong> Artica Modular Collection</div>
+    <div><strong>Total Models:</strong> 34 Switch Models (Page 01)</div>
+    <div><strong>Order:</strong> Ascending Codes (A1001 → T1007)</div>
+    <div><strong>Standard:</strong> IS:3854 ISI Certified</div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="label">Core Series (1M)</div>
+    <div class="value">A1001 – A1007</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">2M Heavy Duty</div>
+    <div class="value">A-1015 – A-1022</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Flat Series (1M)</div>
+    <div class="value">B1001 – B1007</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Chrome & Trak (1M)</div>
+    <div class="value">C1001 & T1007</div>
+  </div>
+</div>
+
+<div class="catalogue-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="col-num">#</th>
+        <th class="col-code">Code</th>
+        <th class="col-img">Image</th>
+        <th>Product Model & Description</th>
+        <th style="width: 80px; text-align: center;">Packaging</th>
+        <th style="width: 70px; text-align: center;">Module</th>
+        <th style="text-align: right; width: 70px;">Price (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 Core Series Modular Switches (1M) — A1001 to A1007</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">1</td>
+      <td class="col-code">
+        <span class="code-badge">A1001</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1001.webp" alt="Aroma Plus Artica Core 10A 1 Way Switch [A1001]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 10A 1 Way Switch [A1001]</div>
+        <div class="col-spec">Core series 10 Amp 1 Way modular switch (1M) • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹55</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">2</td>
+      <td class="col-code">
+        <span class="code-badge">A1002</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1002.webp" alt="Aroma Plus Artica Core 10A 2 Way Switch [A1002]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 10A 2 Way Switch [A1002]</div>
+        <div class="col-spec">Core series 10 Amp 2 Way modular switch (1M) with up/down arrows • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">3</td>
+      <td class="col-code">
+        <span class="code-badge">A1003</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1003.webp" alt="Aroma Plus Artica Core 10A Bell Push Switch [A1003]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 10A Bell Push Switch [A1003]</div>
+        <div class="col-spec">Core series 10 Amp Bell Push modular switch (1M) with bell icon • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">4</td>
+      <td class="col-code">
+        <span class="code-badge">A1004</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1004.webp" alt="Aroma Plus Artica Core 10A Bell Push Switch with Indicator [A1004]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 10A Bell Push Switch with Indicator [A1004]</div>
+        <div class="col-spec">Core series 10 Amp Bell Push modular switch (1M) with bell icon & indicator • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹100</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">5</td>
+      <td class="col-code">
+        <span class="code-badge">A1005</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1005.webp" alt="Aroma Plus Artica Core 20A 1 Way Switch [A1005]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 20A 1 Way Switch [A1005]</div>
+        <div class="col-spec">Core series 20 Amp 1 Way heavy duty modular switch (1M) • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹116</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">6</td>
+      <td class="col-code">
+        <span class="code-badge">A1006</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1006.webp" alt="Aroma Plus Artica Core 20A 2 Way Switch [A1006]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 20A 2 Way Switch [A1006]</div>
+        <div class="col-spec">Core series 20 Amp 2 Way heavy duty modular switch (1M) with up/down arrows • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹145</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">7</td>
+      <td class="col-code">
+        <span class="code-badge">A1007</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1007.webp" alt="Aroma Plus Artica Core 20A 1 Way Switch with Indicator [A1007]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Core 20A 1 Way Switch with Indicator [A1007]</div>
+        <div class="col-spec">Core series 20 Amp 1 Way modular switch (1M) with red indicator & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹140</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 10 Amp. Modular Switches & Bell Push (2M Wide) — A-1015 to A-1018</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">8</td>
+      <td class="col-code">
+        <span class="code-badge">A-1015</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1015.webp" alt="Aroma Plus Artica 10A 1 Way Switch 2M [A-1015]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 10A 1 Way Switch 2M [A-1015]</div>
+        <div class="col-spec">2 Module (2M) wide size 10 Amp 1 Way modular switch • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹110</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">9</td>
+      <td class="col-code">
+        <span class="code-badge">A-1016</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1016.webp" alt="Aroma Plus Artica 10A 2 Way Switch 2M [A-1016]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 10A 2 Way Switch 2M [A-1016]</div>
+        <div class="col-spec">2 Module (2M) wide size 10 Amp 2 Way modular switch with up/down arrows • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹140</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">10</td>
+      <td class="col-code">
+        <span class="code-badge">A-1017</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1017.webp" alt="Aroma Plus Artica 10A Bell Push Switch 2M [A-1017]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 10A Bell Push Switch 2M [A-1017]</div>
+        <div class="col-spec">2 Module (2M) wide size 10 Amp Bell Push modular switch with bell icon • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹130</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">11</td>
+      <td class="col-code">
+        <span class="code-badge">A-1018</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1018.webp" alt="Aroma Plus Artica 10A Bell Push Switch with Indicator 2M [A-1018]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 10A Bell Push Switch with Indicator 2M [A-1018]</div>
+        <div class="col-spec">2 Module (2M) wide size 10 Amp Bell Push switch with bell icon & indicator • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹148</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 20 Amp. & 32 Amp. DP Modular Switches (2M Wide) — A-1019 to A-1022</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">12</td>
+      <td class="col-code">
+        <span class="code-badge">A-1019</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1019.webp" alt="Aroma Plus Artica 20A 1 Way Switch 2M [A-1019]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 20A 1 Way Switch 2M [A-1019]</div>
+        <div class="col-spec">2 Module (2M) heavy-duty 20 Amp 1 Way power switch with 20A label • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹150</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">13</td>
+      <td class="col-code">
+        <span class="code-badge">A-1020</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1020.webp" alt="Aroma Plus Artica 20A 2 Way Switch 2M [A-1020]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 20A 2 Way Switch 2M [A-1020]</div>
+        <div class="col-spec">2 Module (2M) heavy-duty 20 Amp 2 Way power switch with up/down arrows • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹160</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">14</td>
+      <td class="col-code">
+        <span class="code-badge">A-1021</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1021.webp" alt="Aroma Plus Artica 20A 1 Way Switch with Indicator 2M [A-1021]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 20A 1 Way Switch with Indicator 2M [A-1021]</div>
+        <div class="col-spec">2 Module (2M) heavy-duty 20 Amp 1 Way power switch with indicator & 20A label • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹165</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">15</td>
+      <td class="col-code">
+        <span class="code-badge">A-1022</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1022.webp" alt="Aroma Plus Artica 32A DP Switch with Indicator 2M [A-1022]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 32A DP Switch with Indicator 2M [A-1022]</div>
+        <div class="col-spec">2 Module (2M) heavy-duty 32 Amp Double Pole (DP) power switch with red indicator & 32A.DP label • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹270</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 Artica Series Switches</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">16</td>
+      <td class="col-code">
+        <span class="code-badge">A-1023</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1023.webp" alt="Aroma Plus Artica 2 Pin Socket 1M [A-1023]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 2 Pin Socket 1M [A-1023]</div>
+        <div class="col-spec">1 Module (1M) 2-Pin power socket with smooth brass contacts • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹45</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">17</td>
+      <td class="col-code">
+        <span class="code-badge">A-1024</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1024.webp" alt="Aroma Plus Artica 6A 5 Pin Socket 2M [A-1024]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 6A 5 Pin Socket 2M [A-1024]</div>
+        <div class="col-spec">2 Module (2M) 6 Amp 5-Pin multi socket with brass terminals • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹95</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">18</td>
+      <td class="col-code">
+        <span class="code-badge">A-1025</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1025.webp" alt="Aroma Plus Artica 6A 3 Pin Socket 2M [A-1025]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 6A 3 Pin Socket 2M [A-1025]</div>
+        <div class="col-spec">2 Module (2M) 6 Amp 3-Pin socket with safety grounding • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹90</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">19</td>
+      <td class="col-code">
+        <span class="code-badge">A-1027</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1027.webp" alt="Aroma Plus Artica 6A Multi Socket with Shutter 2M [A-1027]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 6A Multi Socket with Shutter 2M [A-1027]</div>
+        <div class="col-spec">2 Module (2M) 6 Amp multi socket with red safety child shutters • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹110</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">20</td>
+      <td class="col-code">
+        <span class="code-badge">A-1028</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1028.webp" alt="Aroma Plus Artica Universal Multi Socket with Shutter 2M [A-1028]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Universal Multi Socket with Shutter 2M [A-1028]</div>
+        <div class="col-spec">2 Module (2M) 6/16A universal international multi socket with safety shutter • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹145</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">21</td>
+      <td class="col-code">
+        <span class="code-badge">A-1029</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1029.webp" alt="Aroma Plus Artica 10A/20A Heavy Duty Socket 2M [A-1029]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 10A/20A Heavy Duty Socket 2M [A-1029]</div>
+        <div class="col-spec">2 Module (2M) 10A / 20A heavy-duty power socket • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        2 Module (2M)
+      </td>
+      <td class="col-price">₹155</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">22</td>
+      <td class="col-code">
+        <span class="code-badge">A-1030</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1030.webp" alt="Aroma Plus Artica 16A/25A Power Socket with Shutter 2M [A-1030]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 16A/25A Power Socket with Shutter 2M [A-1030]</div>
+        <div class="col-spec">2 Module (2M) 16A / 25A high-power socket with red safety shutter & indicator • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹175</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">23</td>
+      <td class="col-code">
+        <span class="code-badge">A-1031</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1031.webp" alt="Aroma Plus Artica Indicator Lamp 1M [A-1031]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Indicator Lamp 1M [A-1031]</div>
+        <div class="col-spec">1 Module (1M) vertical red neon luminous indicator module • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹55</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">24</td>
+      <td class="col-code">
+        <span class="code-badge">A-1032</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1032.webp" alt="Aroma Plus Artica Dummy Blank Module 1M [A-1032]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Dummy Blank Module 1M [A-1032]</div>
+        <div class="col-spec">1 Module (1M) dummy blank plate filler module • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹25</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">25</td>
+      <td class="col-code">
+        <span class="code-badge">A-1033</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1033.webp" alt="Aroma Plus Artica TV Coaxial Socket 1M [A-1033]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica TV Coaxial Socket 1M [A-1033]</div>
+        <div class="col-spec">1 Module (1M) TV antenna / coaxial RF cable connector socket • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹75</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">26</td>
+      <td class="col-code">
+        <span class="code-badge">A-1034</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1034.webp" alt="Aroma Plus Artica RJ-45 Computer Data Socket 1M [A-1034]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica RJ-45 Computer Data Socket 1M [A-1034]</div>
+        <div class="col-spec">1 Module (1M) RJ-45 CAT-6 computer / LAN network socket • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹95</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">27</td>
+      <td class="col-code">
+        <span class="code-badge">A-1035</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1035.webp" alt="Aroma Plus Artica USB Charging Socket 1M [A-1035]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica USB Charging Socket 1M [A-1035]</div>
+        <div class="col-spec">1 Module (1M) USB fast charger port module for mobile & devices • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹210</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">28</td>
+      <td class="col-code">
+        <span class="code-badge">A-1036</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1036.webp" alt="Aroma Plus Artica Electronic Switch / Fuse Module 1M [A-1036]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Electronic Switch / Fuse Module 1M [A-1036]</div>
+        <div class="col-spec">1 Module (1M) electronic safety fuse / push circuit module • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹85</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">29</td>
+      <td class="col-code">
+        <span class="code-badge">A-1037</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1037.webp" alt="Aroma Plus Artica 1M Fan Regulator [A-1037]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 1M Fan Regulator [A-1037]</div>
+        <div class="col-spec">1 Module (1M) rotary stepless fan speed regulator with OFF & fan icon • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹150</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">30</td>
+      <td class="col-code">
+        <span class="code-badge">A-1038</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1038.webp" alt="Aroma Plus Artica 2M Fan Regulator [A-1038]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 2M Fan Regulator [A-1038]</div>
+        <div class="col-spec">2 Module (2M) large rotary fan speed regulator with 0 / OFF dial • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹210</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">31</td>
+      <td class="col-code">
+        <span class="code-badge">A-1039</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1039.webp" alt="Aroma Plus Artica 1M 4-Step Fan Regulator [A-1039]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 1M 4-Step Fan Regulator [A-1039]</div>
+        <div class="col-spec">1 Module (1M) 4-step calibrated fan speed regulator (1, 2, 3, 4, OFF) • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹170</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">32</td>
+      <td class="col-code">
+        <span class="code-badge">A-1040</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1040.webp" alt="Aroma Plus Artica 2M 5-Step Fan Regulator [A-1040]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 2M 5-Step Fan Regulator [A-1040]</div>
+        <div class="col-spec">2 Module (2M) 5-step calibrated fan speed regulator (1, 2, 3, 4, 5, OFF) • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹235</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">33</td>
+      <td class="col-code">
+        <span class="code-badge">A-1041</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1041.webp" alt="Aroma Plus Artica 1M Designer Fan Regulator with Red Stripe [A-1041]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 1M Designer Fan Regulator with Red Stripe [A-1041]</div>
+        <div class="col-spec">1 Module (1M) designer rotary fan regulator with red pointer stripe • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹165</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">34</td>
+      <td class="col-code">
+        <span class="code-badge">A-1042</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1042.webp" alt="Aroma Plus Artica 2M Designer Fan Regulator with Red Stripe [A-1042]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 2M Designer Fan Regulator with Red Stripe [A-1042]</div>
+        <div class="col-spec">2 Module (2M) designer rotary fan regulator with red pointer stripe • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹225</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">35</td>
+      <td class="col-code">
+        <span class="code-badge">A-1043</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1043.webp" alt="Aroma Plus Artica 1M 4-Step Fan Regulator with Red Stripe [A-1043]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 1M 4-Step Fan Regulator with Red Stripe [A-1043]</div>
+        <div class="col-spec">1 Module (1M) 4-step fan speed regulator with red pointer stripe • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹185</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">36</td>
+      <td class="col-code">
+        <span class="code-badge">A-1044</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1044.webp" alt="Aroma Plus Artica 2M 4-Step Fan Regulator with Red Stripe [A-1044]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 2M 4-Step Fan Regulator with Red Stripe [A-1044]</div>
+        <div class="col-spec">2 Module (2M) 4-step fan speed regulator with red pointer stripe • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹245</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">37</td>
+      <td class="col-code">
+        <span class="code-badge">A-1045</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1045.webp" alt="Aroma Plus Artica 25A Single Phase Motor Starter 2M [A-1045]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica 25A Single Phase Motor Starter 2M [A-1045]</div>
+        <div class="col-spec">2 Module (2M) 25A 240V AC single phase motor starter with Start [I] / Stop [O] push buttons • Packaging: 5 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">5 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹260</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">38</td>
+      <td class="col-code">
+        <span class="code-badge">A-1046</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1046.webp" alt="Aroma Plus Artica Mini Tripper MCB C16 1M [A-1046]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Mini Tripper MCB C16 1M [A-1046]</div>
+        <div class="col-spec">1 Module (1M) 240V~ 50Hz C16 Single Pole mini tripper circuit breaker MCB • Packaging: 10 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">10 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹160</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">39</td>
+      <td class="col-code">
+        <span class="code-badge">A-1047</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-a1047.webp" alt="Aroma Plus Artica Mini Tripper MCB C32A 2M [A-1047]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Mini Tripper MCB C32A 2M [A-1047]</div>
+        <div class="col-spec">2 Module (2M) 240V~ 50Hz C32A Double Pole mini tripper circuit breaker MCB • Packaging: 5 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">5 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹290</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 Flat Series Minimalist Modern Switches (1M) — B1001 to B1007</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">40</td>
+      <td class="col-code">
+        <span class="code-badge">B1001</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1001.webp" alt="Aroma Plus Artica Flat 10A 1 Way Switch [B1001]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 10A 1 Way Switch [B1001]</div>
+        <div class="col-spec">Flat series 10 Amp 1 Way minimalist flat modular switch (1M) • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹55</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">41</td>
+      <td class="col-code">
+        <span class="code-badge">B1002</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1002.webp" alt="Aroma Plus Artica Flat 10A 2 Way Switch [B1002]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 10A 2 Way Switch [B1002]</div>
+        <div class="col-spec">Flat series 10 Amp 2 Way flat modular switch (1M) with up/down arrows • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">42</td>
+      <td class="col-code">
+        <span class="code-badge">B1003</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1003.webp" alt="Aroma Plus Artica Flat 10A Bell Push Switch [B1003]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 10A Bell Push Switch [B1003]</div>
+        <div class="col-spec">Flat series 10 Amp Bell Push switch (1M) with bell icon • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">43</td>
+      <td class="col-code">
+        <span class="code-badge">B1004</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1004.webp" alt="Aroma Plus Artica Flat 10A Bell Push Switch with Indicator [B1004]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 10A Bell Push Switch with Indicator [B1004]</div>
+        <div class="col-spec">Flat series 10 Amp Bell Push switch (1M) with bell icon & indicator • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹100</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">44</td>
+      <td class="col-code">
+        <span class="code-badge">B1005</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1005.webp" alt="Aroma Plus Artica Flat 20A 1 Way Switch [B1005]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 20A 1 Way Switch [B1005]</div>
+        <div class="col-spec">Flat series 20 Amp 1 Way power switch (1M) with 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹116</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">45</td>
+      <td class="col-code">
+        <span class="code-badge">B1006</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1006.webp" alt="Aroma Plus Artica Flat 20A 2 Way Switch [B1006]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 20A 2 Way Switch [B1006]</div>
+        <div class="col-spec">Flat series 20 Amp 2 Way power switch (1M) with up/down arrows & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹145</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">46</td>
+      <td class="col-code">
+        <span class="code-badge">B1007</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-b1007.webp" alt="Aroma Plus Artica Flat 20A 1 Way Switch with Indicator [B1007]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Flat 20A 1 Way Switch with Indicator [B1007]</div>
+        <div class="col-spec">Flat series 20 Amp 1 Way power switch (1M) with neon indicator & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹140</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 Chrome Series Vertical Stripe Luxury Switches (1M) — C1001 to C1005</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">47</td>
+      <td class="col-code">
+        <span class="code-badge">C1001</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-c1001.webp" alt="Aroma Plus Artica Chrome 10A 1 Way Switch [C1001]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Chrome 10A 1 Way Switch [C1001]</div>
+        <div class="col-spec">Chrome series 10 Amp 1 Way switch (1M) with luxury chrome vertical stripe • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹65</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">48</td>
+      <td class="col-code">
+        <span class="code-badge">C1002</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-c1002.webp" alt="Aroma Plus Artica Chrome 10A 2 Way Switch [C1002]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Chrome 10A 2 Way Switch [C1002]</div>
+        <div class="col-spec">Chrome series 10 Amp 2 Way switch (1M) with chrome vertical stripe & up/down arrows • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹130</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">49</td>
+      <td class="col-code">
+        <span class="code-badge">C1003</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-c1003.webp" alt="Aroma Plus Artica Chrome 10A Bell Push Switch [C1003]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Chrome 10A Bell Push Switch [C1003]</div>
+        <div class="col-spec">Chrome series 10 Amp Bell Push switch (1M) with chrome vertical stripe & bell icon • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹130</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">50</td>
+      <td class="col-code">
+        <span class="code-badge">C1004</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-c1004.webp" alt="Aroma Plus Artica Chrome 20A 1 Way Switch [C1004]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Chrome 20A 1 Way Switch [C1004]</div>
+        <div class="col-spec">Chrome series 20 Amp 1 Way power switch (1M) with chrome vertical stripe & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹135</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">51</td>
+      <td class="col-code">
+        <span class="code-badge">C1005</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-c1005.webp" alt="Aroma Plus Artica Chrome 20A 2 Way Switch [C1005]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Chrome 20A 2 Way Switch [C1005]</div>
+        <div class="col-spec">Chrome series 20 Amp 2 Way power switch (1M) with chrome stripe, up/down arrows & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹150</td>
+    </tr>
+  
+      <tr class="section-divider-row">
+        <td colspan="7">🔹 Trak Series Aerodynamic Curved Switches (1M) — T1001 to T1007</td>
+      </tr>
+    
+    <tr>
+      <td class="col-num">52</td>
+      <td class="col-code">
+        <span class="code-badge">T1001</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1001.webp" alt="Aroma Plus Artica Trak 10A 1 Way Switch [T1001]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 10A 1 Way Switch [T1001]</div>
+        <div class="col-spec">Trak series 10 Amp 1 Way aerodynamic curved modular switch (1M) • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹55</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">53</td>
+      <td class="col-code">
+        <span class="code-badge">T1002</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1002.webp" alt="Aroma Plus Artica Trak 10A 2 Way Switch [T1002]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 10A 2 Way Switch [T1002]</div>
+        <div class="col-spec">Trak series 10 Amp 2 Way aerodynamic modular switch (1M) with up/down arrows • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">54</td>
+      <td class="col-code">
+        <span class="code-badge">T1003</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1003.webp" alt="Aroma Plus Artica Trak 10A Bell Push Switch [T1003]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 10A Bell Push Switch [T1003]</div>
+        <div class="col-spec">Trak series 10 Amp Bell Push aerodynamic modular switch (1M) with bell icon • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹91</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">55</td>
+      <td class="col-code">
+        <span class="code-badge">T1004</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1004.webp" alt="Aroma Plus Artica Trak 10A Bell Push Switch with Indicator [T1004]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 10A Bell Push Switch with Indicator [T1004]</div>
+        <div class="col-spec">Trak series 10 Amp Bell Push switch (1M) with bell icon & indicator • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹100</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">56</td>
+      <td class="col-code">
+        <span class="code-badge">T1005</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1005.webp" alt="Aroma Plus Artica Trak 20A 1 Way Switch [T1005]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 20A 1 Way Switch [T1005]</div>
+        <div class="col-spec">Trak series 20 Amp 1 Way heavy-duty power switch (1M) • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹116</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">57</td>
+      <td class="col-code">
+        <span class="code-badge">T1006</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1006.webp" alt="Aroma Plus Artica Trak 20A 2 Way Switch [T1006]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 20A 2 Way Switch [T1006]</div>
+        <div class="col-spec">Trak series 20 Amp 2 Way power switch (1M) with up/down arrows & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹145</td>
+    </tr>
+  
+    <tr>
+      <td class="col-num">58</td>
+      <td class="col-code">
+        <span class="code-badge">T1007</span>
+      </td>
+      <td class="col-img">
+        <img src="product-images/aroma-t1007.webp" alt="Aroma Plus Artica Trak 20A 1 Way Switch with Indicator [T1007]" class="prod-thumb" onerror="this.style.display='none'">
+      </td>
+      <td class="col-product">
+        <div>Aroma Plus Artica Trak 20A 1 Way Switch with Indicator [T1007]</div>
+        <div class="col-spec">Trak series 20 Amp 1 Way power switch (1M) with neon indicator & 20A label • Packaging: 20 pcs</div>
+      </td>
+      <td class="col-pkg">
+        <span class="pkg-badge">20 pcs</span>
+      </td>
+      <td style="text-align: center; font-size: 8px; font-weight: 700; color: #475569;">
+        1 Module (1M)
+      </td>
+      <td class="col-price">₹140</td>
+    </tr>
+  
+    </tbody>
+  </table>
+</div>
+
+<div class="footer-note">
+  <strong>Aroma Plus Artica Series</strong> • Page 01 New Products Official Price List. IS:3854 ISI Certified Heavy Duty Silver Inlay Contacts.
+</div>
+
+</body>
+</html>

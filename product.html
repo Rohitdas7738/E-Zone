@@ -621,16 +621,18 @@
         function addProductToBag(silent = false) {
             if (!currentProduct) return;
             const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
+            const mainImgEl = document.getElementById('product-main-image');
+            const activeImage = (mainImgEl && mainImgEl.src && !mainImgEl.src.startsWith('data:image/svg')) ? mainImgEl.src : '';
             
             if (selectedVariantName) {
                 if (typeof addToCartWithVariant === 'function') {
                     currentProduct.qty = currentQuantity;
-                    addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice);
+                    addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice, null, activeImage);
                 }
             } else {
                 if (typeof addToCart === 'function') {
                     currentProduct.qty = currentQuantity;
-                    addToCart(currentProduct.id);
+                    addToCart(currentProduct.id, null, activeImage);
                 }
             }
 

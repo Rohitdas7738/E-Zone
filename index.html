@@ -95,13 +95,29 @@
         </div>
 
         <!-- FULL-WIDTH SEARCH BAR (EXPANDED TO 100% ON SMARTPHONES, GENEROUS WIDTH ON TABLETS) -->
-        <div class="header-search-container w-full md:flex-1 md:max-w-xl lg:max-w-2xl mx-0 md:mx-4">
-            <div class="flex w-full shadow-sm rounded-xl overflow-hidden border border-teal-700 bg-white">
-                <input type="text" id="search-input" placeholder="Search decorative lights, fans, wires, MCBs..." class="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:ring-1 focus:ring-teal-600 bg-white text-gray-900 text-xs sm:text-sm placeholder-gray-400 font-medium">
+        <div class="header-search-container relative w-full md:flex-1 md:max-w-xl lg:max-w-2xl mx-0 md:mx-4">
+            <div class="flex w-full shadow-sm rounded-xl overflow-hidden border border-teal-700 bg-white relative z-30">
+                <input type="text" id="search-input" autocomplete="off" placeholder="Search decorative lights, fans, wires, MCBs..." class="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:ring-1 focus:ring-teal-600 bg-white text-gray-900 text-xs sm:text-sm placeholder-gray-400 font-medium">
+                <button id="search-clear-btn" type="button" onclick="clearSearchInput()" title="Clear search" class="hidden px-2.5 text-gray-400 hover:text-gray-600 transition cursor-pointer flex items-center justify-center shrink-0"><i class="fas fa-times-circle text-xs"></i></button>
                 <button id="search-mic-btn" type="button" title="Search by voice" aria-label="Search by voice" class="bg-white border-l border-gray-200 text-teal-800 px-3 hover:bg-teal-50 transition cursor-pointer flex items-center justify-center shrink-0"><i class="fas fa-microphone text-sm"></i></button>
                 <button onclick="triggerSearch()" class="bg-gradient-to-r from-teal-700 to-teal-800 text-white px-4 sm:px-5 hover:from-teal-800 hover:to-teal-900 transition cursor-pointer shrink-0 flex items-center justify-center font-bold text-xs sm:text-sm"><i class="fas fa-search"></i></button>
             </div>
             <div id="search-voice-status" class="search-voice-status" aria-live="polite"></div>
+
+            <!-- LIVE SEARCH RECOMMENDATIONS DROPDOWN -->
+            <div id="search-recommendations-box" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white/98 backdrop-blur-lg rounded-2xl shadow-2xl border border-teal-600/30 overflow-hidden z-[99999] max-h-[460px] flex flex-col transition-all duration-200">
+                <div class="px-3.5 py-2 bg-gradient-to-r from-teal-50 to-cyan-50/60 border-b border-teal-100 flex items-center justify-between text-[11px] font-bold text-teal-900">
+                    <span class="flex items-center gap-1.5"><i class="fas fa-lightbulb text-amber-500 text-xs"></i> Matching Products</span>
+                    <span id="search-rec-count-badge" class="text-[10px] text-teal-700 bg-white/80 px-2 py-0.5 rounded-full border border-teal-200 shadow-2xs font-mono font-bold">0 found</span>
+                </div>
+                <div id="search-recommendations-list" class="overflow-y-auto divide-y divide-slate-100/80 max-h-[380px] p-1.5 space-y-1">
+                    <!-- Populated dynamically -->
+                </div>
+                <div id="search-recommendations-footer" class="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-teal-800 font-bold hover:bg-teal-50 cursor-pointer transition" onclick="triggerSearch()">
+                    <span class="truncate flex items-center gap-1.5"><i class="fas fa-magnifying-glass text-teal-600 text-xs"></i> <span id="search-view-all-label">View all matching products</span></span>
+                    <span class="text-[10px] bg-teal-700 text-white px-2 py-0.5 rounded-md shadow-2xs shrink-0 flex items-center gap-1">Search <i class="fas fa-arrow-right text-[8px]"></i></span>
+                </div>
+            </div>
         </div>
 
         <!-- RIGHT SIDE NAVIGATION (TABLETS SHOW ONLY LOGIN; DESKTOPS SHOW ALL 6 FEATURES) -->
@@ -109,6 +125,7 @@
             <!-- These 5 duplicate items are HIDDEN on tablets/iPads (< 1200px) because they are in the bottom dock, and VISIBLE on desktop (xl+) -->
             <a href="index.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
             <a href="#categories-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
+            <a href="Aroma_Plus_New_Products_Catalogue.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-300 flex-col items-center transition text-amber-400 font-bold" title="Aroma Plus Official Catalogue & PDF"><i class="fas fa-file-pdf text-base mb-0.5 text-red-500"></i> <span>Catalogue</span></a>
             <a href="#services-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
             <button type="button" id="nav-wishlist-btn" onclick="openWishlistModal()" class="desktop-nav-link-item hidden xl:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
                 <div class="relative">
@@ -143,6 +160,10 @@
             <a href="#categories-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
                 <i class="fas fa-boxes text-lg sm:text-xl mb-0.5"></i>
                 <span data-key="nav-products">Products</span>
+            </a>
+            <a href="Aroma_Plus_New_Products_Catalogue.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-red-400 text-red-400 transition-colors" title="Aroma Plus PDF Catalogue">
+                <i class="fas fa-file-pdf text-lg sm:text-xl mb-0.5"></i>
+                <span>PDF</span>
             </a>
             <a href="#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
                 <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>

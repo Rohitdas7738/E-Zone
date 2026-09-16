@@ -5282,35 +5282,76 @@ const originalProducts = [
     },
     {
         "id": "aroma-rocker-switches-1m",
-        "name": "Aroma Plus Rocker Switches (1M)",
+        "name": "Aroma Plus Core Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 45,
+        "price": 55,
         "emoji": "🎛️",
-        "spec": "1M Rocker modular switches with ISI certification (A1101 - A1105)",
+        "spec": "1M Artica Core modular switches with ISI certification (A1001 - A1007)",
         "images": [
-            "product-images/aroma-rocker-switches-1m.webp",
-            "product-images/aroma-a1101-master.webp",
-            "product-images/aroma-a1101-solo.webp",
-            "product-images/aroma-a1102.webp",
-            "product-images/aroma-a1104.webp",
-            "product-images/aroma-a1105.webp"
+            "product-images/aroma-core-switches-1m.webp",
+            "product-images/aroma-a1001.webp",
+            "product-images/aroma-a1002.webp",
+            "product-images/aroma-a1003.webp",
+            "product-images/aroma-a1004.webp",
+            "product-images/aroma-a1005.webp",
+            "product-images/aroma-a1006.webp",
+            "product-images/aroma-a1007.webp"
         ],
         "subVariantPrices": {
-            "A1101: 10A. Master 1 Way Switch": 45,
-            "A1101: 10A. Solo 1 Way Switch": 45,
-            "A1102: 10A. 2 Way Switch": 62,
-            "A1103: 10A. Bell Push": 62,
-            "A1104: 10A. 1 Way Switch With Indicator": 55,
-            "A1105: 10A. Bell Push With Indicator": 67
+            "A1001: 10 Amp. 1 Way Switch (Pkg 20)": 55,
+            "A1002: 10 Amp. 2 Way Switch (Pkg 20)": 91,
+            "A1003: 10 Amp. Bell Push (Pkg 20)": 91,
+            "A1004: 10 Amp. Bell Push With Indicator (Pkg 20)": 100,
+            "A1005: 20 Amp. 1 Way Switch (Pkg 20)": 116,
+            "A1006: 20 Amp. 2 Way Switch (Pkg 20)": 145,
+            "A1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": 140
         },
         "variantImages": {
-            "A1101: 10A. Master 1 Way Switch": "product-images/aroma-a1101-master.webp",
-            "A1101: 10A. Solo 1 Way Switch": "product-images/aroma-a1101-solo.webp",
-            "A1102: 10A. 2 Way Switch": "product-images/aroma-a1102.webp",
-            "A1103: 10A. Bell Push": "product-images/aroma-a1105.webp",
-            "A1104: 10A. 1 Way Switch With Indicator": "product-images/aroma-a1104.webp",
-            "A1105: 10A. Bell Push With Indicator": "product-images/aroma-a1105.webp"
+            "A1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-a1001.webp",
+            "A1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-a1002.webp",
+            "A1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-a1003.webp",
+            "A1004: 10 Amp. Bell Push With Indicator (Pkg 20)": "product-images/aroma-a1004.webp",
+            "A1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-a1005.webp",
+            "A1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-a1006.webp",
+            "A1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-a1007.webp"
+        }
+    },
+    {
+        "id": "aroma-trak-switches-1m",
+        "name": "Aroma Plus Trak Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": 55,
+        "emoji": "🎛️",
+        "spec": "1M Artica Trak aerodynamic modular switches with ISI certification (T1001 - T1007)",
+        "images": [
+            "product-images/aroma-trak-switches-1m.webp",
+            "product-images/aroma-t1001.webp",
+            "product-images/aroma-t1002.webp",
+            "product-images/aroma-t1003.webp",
+            "product-images/aroma-t1004.webp",
+            "product-images/aroma-t1005.webp",
+            "product-images/aroma-t1006.webp",
+            "product-images/aroma-t1007.webp"
+        ],
+        "subVariantPrices": {
+            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": 55,
+            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": 91,
+            "T1003: 10 Amp. Bell Push (Pkg 20)": 91,
+            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": 100,
+            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": 116,
+            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": 145,
+            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": 140
+        },
+        "variantImages": {
+            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1001.webp",
+            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1002.webp",
+            "T1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-t1003.webp",
+            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": "product-images/aroma-t1004.webp",
+            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1005.webp",
+            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1006.webp",
+            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-t1007.webp"
         }
     },
     {
@@ -5346,35 +5387,39 @@ const originalProducts = [
     },
     {
         "id": "aroma-decent-switches-1m",
-        "name": "Aroma Plus Decent Switches (1M)",
+        "name": "Aroma Plus Flat Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 45,
+        "price": 55,
         "emoji": "🎛️",
-        "spec": "1M Decent smooth surface modular switches with ISI certification (B1101 - B1105)",
+        "spec": "1M Artica Flat minimalist modular switches with ISI certification (B1001 - B1007)",
         "images": [
-            "product-images/aroma-decent-switches-1m.webp",
-            "product-images/aroma-b1101-decent.webp",
-            "product-images/aroma-b1101-rock.webp",
-            "product-images/aroma-b1102.webp",
-            "product-images/aroma-b1104.webp",
-            "product-images/aroma-b1105.webp"
+            "product-images/aroma-flat-switches-1m.webp",
+            "product-images/aroma-b1001.webp",
+            "product-images/aroma-b1002.webp",
+            "product-images/aroma-b1003.webp",
+            "product-images/aroma-b1004.webp",
+            "product-images/aroma-b1005.webp",
+            "product-images/aroma-b1006.webp",
+            "product-images/aroma-b1007.webp"
         ],
         "subVariantPrices": {
-            "B1101: 10A. Decent 1 Way Switch": 45,
-            "B1101: 10A. Rock 1 Way Switch": 45,
-            "B1102: 10A. 2 Way Switch": 62,
-            "B1103: 10A. Bell Push": 62,
-            "B1104: 10A. 1 Way Switch With Indicator": 55,
-            "B1105: 10A. Bell Push With Indicator": 67
+            "B1001: 10 Amp. 1 Way Switch (Pkg 20)": 55,
+            "B1002: 10 Amp. 2 Way Switch (Pkg 20)": 91,
+            "B1003: 10 Amp. Bell Push (Pkg 20)": 91,
+            "B1004: 10 Amp. Bell Push With Indicator (Pkg 20)": 100,
+            "B1005: 20 Amp. 1 Way Switch (Pkg 20)": 116,
+            "B1006: 20 Amp. 2 Way Switch (Pkg 20)": 145,
+            "B1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": 140
         },
         "variantImages": {
-            "B1101: 10A. Decent 1 Way Switch": "product-images/aroma-b1101-decent.webp",
-            "B1101: 10A. Rock 1 Way Switch": "product-images/aroma-b1101-rock.webp",
-            "B1102: 10A. 2 Way Switch": "product-images/aroma-b1102.webp",
-            "B1103: 10A. Bell Push": "product-images/aroma-b1105.webp",
-            "B1104: 10A. 1 Way Switch With Indicator": "product-images/aroma-b1104.webp",
-            "B1105: 10A. Bell Push With Indicator": "product-images/aroma-b1105.webp"
+            "B1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-b1001.webp",
+            "B1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-b1002.webp",
+            "B1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-b1003.webp",
+            "B1004: 10 Amp. Bell Push With Indicator (Pkg 20)": "product-images/aroma-b1004.webp",
+            "B1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-b1005.webp",
+            "B1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-b1006.webp",
+            "B1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-b1007.webp"
         }
     },
     {
@@ -5444,30 +5489,30 @@ const originalProducts = [
         "name": "Aroma Plus Chrome Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 60,
+        "price": 65,
         "emoji": "🎛️",
-        "spec": "1M Chrome line premium designer modular switches (C1101 - C1107)",
+        "spec": "1M Artica Chrome vertical stripe luxury modular switches (C1001 - C1005)",
         "images": [
             "product-images/aroma-chrome-switches-1m.webp",
-            "product-images/aroma-c1101.webp",
-            "product-images/aroma-c1102.webp",
-            "product-images/aroma-c1103.webp",
-            "product-images/aroma-c1106.webp",
-            "product-images/aroma-c1107.webp"
+            "product-images/aroma-c1001.webp",
+            "product-images/aroma-c1002.webp",
+            "product-images/aroma-c1003.webp",
+            "product-images/aroma-c1004.webp",
+            "product-images/aroma-c1005.webp"
         ],
         "subVariantPrices": {
-            "C1101: 10A. 1 Way Switch": 60,
-            "C1102: 10A. 2 Way Switch": 72,
-            "C1103: 10A. Bell Push": 72,
-            "C1106: 20A. 1 Way Switch": 82,
-            "C1107: 20A. 2 Way Switch": 92
+            "C1001: 10 Amp. 1 Way Switch (Pkg 20)": 65,
+            "C1002: 10 Amp. 2 Way Switch (Pkg 20)": 130,
+            "C1003: 10 Amp. Bell Push (Pkg 20)": 130,
+            "C1004: 20 Amp. 1 Way Switch (Pkg 20)": 135,
+            "C1005: 20 Amp. 2 Way Switch (Pkg 20)": 150
         },
         "variantImages": {
-            "C1101: 10A. 1 Way Switch": "product-images/aroma-c1101.webp",
-            "C1102: 10A. 2 Way Switch": "product-images/aroma-c1102.webp",
-            "C1103: 10A. Bell Push": "product-images/aroma-c1103.webp",
-            "C1106: 20A. 1 Way Switch": "product-images/aroma-c1106.webp",
-            "C1107: 20A. 2 Way Switch": "product-images/aroma-c1107.webp"
+            "C1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-c1001.webp",
+            "C1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-c1002.webp",
+            "C1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-c1003.webp",
+            "C1004: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-c1004.webp",
+            "C1005: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-c1005.webp"
         }
     },
     {
@@ -5510,51 +5555,58 @@ const originalProducts = [
     },
     {
         "id": "aroma-sparkle-20a-switches-2m",
-        "name": "Aroma Plus Sparkle 20A / 32A Switches (2M)",
+        "name": "Aroma Plus 20A / 32A DP Modular Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 95,
+        "price": 150,
         "emoji": "🎛️",
-        "spec": "2M Heavy load 20A & 32A DP Sparkle modular switches with indicator (A1119 - A1122)",
+        "spec": "2M Heavy load 20A & 32A DP Artica switches with indicator (A-1019 - A-1022)",
         "images": [
             "product-images/aroma-sparkle-20a-switches-2m.webp",
-            "product-images/aroma-a1119.webp",
-            "product-images/aroma-a1121.webp",
-            "product-images/aroma-a1122.webp"
+            "product-images/aroma-a1019.webp",
+            "product-images/aroma-a1020.webp",
+            "product-images/aroma-a1021.webp",
+            "product-images/aroma-a1022.webp"
         ],
         "subVariantPrices": {
-            "A1119: 20A. 1 Way Switch": 95,
-            "A1120: 20A. 2 Way Switch": 115,
-            "A1121: 20A. 1 Way Switch With Indicator": 105,
-            "A1122: 32 Amp. D. P. Switch With Indicator": 205
+            "A-1019: 20 Amp. 1 Way Switch (Pkg 10)": 150,
+            "A-1020: 20 Amp. 2 Way Switch (Pkg 10)": 160,
+            "A-1021: 20 Amp. 1 Way Switch With Indicator (Pkg 10)": 165,
+            "A-1022: 32 Amp. D. P. Switch With Indicator (Pkg 10)": 270
         },
         "variantImages": {
-            "A1119: 20A. 1 Way Switch": "product-images/aroma-a1119.webp",
-            "A1120: 20A. 2 Way Switch": "product-images/aroma-a1119.webp",
-            "A1121: 20A. 1 Way Switch With Indicator": "product-images/aroma-a1121.webp",
-            "A1122: 32 Amp. D. P. Switch With Indicator": "product-images/aroma-a1122.webp"
+            "A-1019: 20 Amp. 1 Way Switch (Pkg 10)": "product-images/aroma-a1019.webp",
+            "A-1020: 20 Amp. 2 Way Switch (Pkg 10)": "product-images/aroma-a1020.webp",
+            "A-1021: 20 Amp. 1 Way Switch With Indicator (Pkg 10)": "product-images/aroma-a1021.webp",
+            "A-1022: 32 Amp. D. P. Switch With Indicator (Pkg 10)": "product-images/aroma-a1022.webp"
         }
     },
     {
         "id": "aroma-sparkle-10a-switches-2m",
-        "name": "Aroma Plus Sparkle 10A Switches (2M)",
+        "name": "Aroma Plus 10 Amp. Modular Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 78,
+        "price": 110,
         "emoji": "🎛️",
-        "spec": "2M Large size 10 Amp. Sparkle modular switches with ISI certification (A1117 - A1118)",
+        "spec": "2M Wide size 10 Amp. Artica switches & bell push with indicator (A-1015 - A-1018)",
         "images": [
             "product-images/aroma-sparkle-10a-switches-2m.webp",
-            "product-images/aroma-a1117.webp",
-            "product-images/aroma-a1118.webp"
+            "product-images/aroma-a1015.webp",
+            "product-images/aroma-a1016.webp",
+            "product-images/aroma-a1017.webp",
+            "product-images/aroma-a1018.webp"
         ],
         "subVariantPrices": {
-            "A1117: 10A. 1 Way Switch": 78,
-            "A1118: 10A. Bell Push With Indicator": 95
+            "A-1015: 10 Amp. 1 Way Switch (Pkg 10)": 110,
+            "A-1016: 10 Amp. 2 Way Switch (Pkg 10)": 140,
+            "A-1017: 10 Amp. Bell Push (Pkg 10)": 130,
+            "A-1018: 10 Amp. Bell Push With Indicator (Pkg 10)": 148
         },
         "variantImages": {
-            "A1117: 10A. 1 Way Switch": "product-images/aroma-a1117.webp",
-            "A1118: 10A. Bell Push With Indicator": "product-images/aroma-a1118.webp"
+            "A-1015: 10 Amp. 1 Way Switch (Pkg 10)": "product-images/aroma-a1015.webp",
+            "A-1016: 10 Amp. 2 Way Switch (Pkg 10)": "product-images/aroma-a1016.webp",
+            "A-1017: 10 Amp. Bell Push (Pkg 10)": "product-images/aroma-a1017.webp",
+            "A-1018: 10 Amp. Bell Push With Indicator (Pkg 10)": "product-images/aroma-a1018.webp"
         }
     },
     {
@@ -9944,10 +9996,760 @@ const originalProducts = [
             "500g": 649,
             "1 Kg": 1299
         }
+    },
+    {
+        "id": "aroma-a1001-core-1way",
+        "name": "Aroma Plus Artica Core 10A 1 Way Switch [A1001]",
+        "code": "A1001",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 55,
+        "emoji": "🎛️",
+        "spec": "Core series 10 Amp 1 Way modular switch (1M) • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1001.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1002-core-2way",
+        "name": "Aroma Plus Artica Core 10A 2 Way Switch [A1002]",
+        "code": "A1002",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🎛️",
+        "spec": "Core series 10 Amp 2 Way modular switch (1M) with up/down arrows • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1002.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1003-core-bell",
+        "name": "Aroma Plus Artica Core 10A Bell Push Switch [A1003]",
+        "code": "A1003",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🔔",
+        "spec": "Core series 10 Amp Bell Push modular switch (1M) with bell icon • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1003.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1004-core-bell-ind",
+        "name": "Aroma Plus Artica Core 10A Bell Push Switch with Indicator [A1004]",
+        "code": "A1004",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 100,
+        "emoji": "🔔",
+        "spec": "Core series 10 Amp Bell Push modular switch (1M) with bell icon & indicator • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1004.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1005-core-20a-1way",
+        "name": "Aroma Plus Artica Core 20A 1 Way Switch [A1005]",
+        "code": "A1005",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 116,
+        "emoji": "⚡",
+        "spec": "Core series 20 Amp 1 Way heavy duty modular switch (1M) • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1005.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1006-core-20a-2way",
+        "name": "Aroma Plus Artica Core 20A 2 Way Switch [A1006]",
+        "code": "A1006",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 145,
+        "emoji": "⚡",
+        "spec": "Core series 20 Amp 2 Way heavy duty modular switch (1M) with up/down arrows • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1006.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1007-core-20a-ind",
+        "name": "Aroma Plus Artica Core 20A 1 Way Switch with Indicator [A1007]",
+        "code": "A1007",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 140,
+        "emoji": "⚡",
+        "spec": "Core series 20 Amp 1 Way modular switch (1M) with red indicator & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-a1007.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1001-trak-1way",
+        "name": "Aroma Plus Artica Trak 10A 1 Way Switch [T1001]",
+        "code": "T1001",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 55,
+        "emoji": "🎛️",
+        "spec": "Trak series 10 Amp 1 Way aerodynamic curved modular switch (1M) • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1001.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1002-trak-2way",
+        "name": "Aroma Plus Artica Trak 10A 2 Way Switch [T1002]",
+        "code": "T1002",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🎛️",
+        "spec": "Trak series 10 Amp 2 Way aerodynamic modular switch (1M) with up/down arrows • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1002.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1003-trak-bell",
+        "name": "Aroma Plus Artica Trak 10A Bell Push Switch [T1003]",
+        "code": "T1003",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🔔",
+        "spec": "Trak series 10 Amp Bell Push aerodynamic modular switch (1M) with bell icon • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1003.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1004-trak-bell-ind",
+        "name": "Aroma Plus Artica Trak 10A Bell Push Switch with Indicator [T1004]",
+        "code": "T1004",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 100,
+        "emoji": "🔔",
+        "spec": "Trak series 10 Amp Bell Push switch (1M) with bell icon & indicator • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1004.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1005-trak-20a-1way",
+        "name": "Aroma Plus Artica Trak 20A 1 Way Switch [T1005]",
+        "code": "T1005",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 116,
+        "emoji": "⚡",
+        "spec": "Trak series 20 Amp 1 Way heavy-duty power switch (1M) • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1005.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1006-trak-20a-2way",
+        "name": "Aroma Plus Artica Trak 20A 2 Way Switch [T1006]",
+        "code": "T1006",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 145,
+        "emoji": "⚡",
+        "spec": "Trak series 20 Amp 2 Way power switch (1M) with up/down arrows & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1006.webp"
+        ]
+    },
+    {
+        "id": "aroma-t1007-trak-20a-ind",
+        "name": "Aroma Plus Artica Trak 20A 1 Way Switch with Indicator [T1007]",
+        "code": "T1007",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 140,
+        "emoji": "⚡",
+        "spec": "Trak series 20 Amp 1 Way power switch (1M) with neon indicator & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-t1007.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1001-flat-1way",
+        "name": "Aroma Plus Artica Flat 10A 1 Way Switch [B1001]",
+        "code": "B1001",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 55,
+        "emoji": "🎛️",
+        "spec": "Flat series 10 Amp 1 Way minimalist flat modular switch (1M) • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1001.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1002-flat-2way",
+        "name": "Aroma Plus Artica Flat 10A 2 Way Switch [B1002]",
+        "code": "B1002",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🎛️",
+        "spec": "Flat series 10 Amp 2 Way flat modular switch (1M) with up/down arrows • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1002.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1003-flat-bell",
+        "name": "Aroma Plus Artica Flat 10A Bell Push Switch [B1003]",
+        "code": "B1003",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 91,
+        "emoji": "🔔",
+        "spec": "Flat series 10 Amp Bell Push switch (1M) with bell icon • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1003.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1004-flat-bell-ind",
+        "name": "Aroma Plus Artica Flat 10A Bell Push Switch with Indicator [B1004]",
+        "code": "B1004",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 100,
+        "emoji": "🔔",
+        "spec": "Flat series 10 Amp Bell Push switch (1M) with bell icon & indicator • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1004.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1005-flat-20a-1way",
+        "name": "Aroma Plus Artica Flat 20A 1 Way Switch [B1005]",
+        "code": "B1005",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 116,
+        "emoji": "⚡",
+        "spec": "Flat series 20 Amp 1 Way power switch (1M) with 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1005.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1006-flat-20a-2way",
+        "name": "Aroma Plus Artica Flat 20A 2 Way Switch [B1006]",
+        "code": "B1006",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 145,
+        "emoji": "⚡",
+        "spec": "Flat series 20 Amp 2 Way power switch (1M) with up/down arrows & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1006.webp"
+        ]
+    },
+    {
+        "id": "aroma-b1007-flat-20a-ind",
+        "name": "Aroma Plus Artica Flat 20A 1 Way Switch with Indicator [B1007]",
+        "code": "B1007",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 140,
+        "emoji": "⚡",
+        "spec": "Flat series 20 Amp 1 Way power switch (1M) with neon indicator & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-b1007.webp"
+        ]
+    },
+    {
+        "id": "aroma-c1001-chrome-1way",
+        "name": "Aroma Plus Artica Chrome 10A 1 Way Switch [C1001]",
+        "code": "C1001",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 65,
+        "emoji": "🎛️",
+        "spec": "Chrome series 10 Amp 1 Way switch (1M) with luxury chrome vertical stripe • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-c1001.webp"
+        ]
+    },
+    {
+        "id": "aroma-c1002-chrome-2way",
+        "name": "Aroma Plus Artica Chrome 10A 2 Way Switch [C1002]",
+        "code": "C1002",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 130,
+        "emoji": "🎛️",
+        "spec": "Chrome series 10 Amp 2 Way switch (1M) with chrome vertical stripe & up/down arrows • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-c1002.webp"
+        ]
+    },
+    {
+        "id": "aroma-c1003-chrome-bell",
+        "name": "Aroma Plus Artica Chrome 10A Bell Push Switch [C1003]",
+        "code": "C1003",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 130,
+        "emoji": "🔔",
+        "spec": "Chrome series 10 Amp Bell Push switch (1M) with chrome vertical stripe & bell icon • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-c1003.webp"
+        ]
+    },
+    {
+        "id": "aroma-c1004-chrome-20a-1way",
+        "name": "Aroma Plus Artica Chrome 20A 1 Way Switch [C1004]",
+        "code": "C1004",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 135,
+        "emoji": "⚡",
+        "spec": "Chrome series 20 Amp 1 Way power switch (1M) with chrome vertical stripe & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-c1004.webp"
+        ]
+    },
+    {
+        "id": "aroma-c1005-chrome-20a-2way",
+        "name": "Aroma Plus Artica Chrome 20A 2 Way Switch [C1005]",
+        "code": "C1005",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 150,
+        "emoji": "⚡",
+        "spec": "Chrome series 20 Amp 2 Way power switch (1M) with chrome stripe, up/down arrows & 20A label • Packaging: 20 pcs",
+        "images": [
+            "product-images/aroma-c1005.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1015-2m-1way",
+        "name": "Aroma Plus Artica 10A 1 Way Switch 2M [A-1015]",
+        "code": "A-1015",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 110,
+        "emoji": "🎛️",
+        "spec": "2 Module (2M) wide size 10 Amp 1 Way modular switch • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1015.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1016-2m-2way",
+        "name": "Aroma Plus Artica 10A 2 Way Switch 2M [A-1016]",
+        "code": "A-1016",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 140,
+        "emoji": "🎛️",
+        "spec": "2 Module (2M) wide size 10 Amp 2 Way modular switch with up/down arrows • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1016.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1017-2m-bell",
+        "name": "Aroma Plus Artica 10A Bell Push Switch 2M [A-1017]",
+        "code": "A-1017",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 130,
+        "emoji": "🔔",
+        "spec": "2 Module (2M) wide size 10 Amp Bell Push modular switch with bell icon • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1017.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1018-2m-bell-ind",
+        "name": "Aroma Plus Artica 10A Bell Push Switch with Indicator 2M [A-1018]",
+        "code": "A-1018",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 148,
+        "emoji": "🔔",
+        "spec": "2 Module (2M) wide size 10 Amp Bell Push switch with bell icon & indicator • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1018.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1019-2m-20a-1way",
+        "name": "Aroma Plus Artica 20A 1 Way Switch 2M [A-1019]",
+        "code": "A-1019",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 150,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) heavy-duty 20 Amp 1 Way power switch with 20A label • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1019.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1020-2m-20a-2way",
+        "name": "Aroma Plus Artica 20A 2 Way Switch 2M [A-1020]",
+        "code": "A-1020",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 160,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) heavy-duty 20 Amp 2 Way power switch with up/down arrows • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1020.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1021-2m-20a-ind",
+        "name": "Aroma Plus Artica 20A 1 Way Switch with Indicator 2M [A-1021]",
+        "code": "A-1021",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 165,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) heavy-duty 20 Amp 1 Way power switch with indicator & 20A label • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1021.webp"
+        ]
+    },
+    {
+        "id": "aroma-a1022-2m-32a-dp",
+        "name": "Aroma Plus Artica 32A DP Switch with Indicator 2M [A-1022]",
+        "code": "A-1022",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 270,
+        "emoji": "⚡",
+        "spec": "2 Module (2M) heavy-duty 32 Amp Double Pole (DP) power switch with red indicator & 32A.DP label • Packaging: 10 pcs",
+        "images": [
+            "product-images/aroma-a1022.webp"
+        ]
     }
-];
-
-// Export for use in other files
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { originalProducts };
+,
+    {
+        "id": "aroma-a1023-1m-2pin-socket",
+        "name": "Aroma Plus Artica 2 Pin Socket 1M [A-1023]",
+        "code": "A-1023",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 45,
+        "emoji": "\ud83d\udd0c",
+        "spec": "1 Module (1M) 2-Pin power socket with smooth brass contacts \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1023.webp"
+        ]
+},
+    {
+        "id": "aroma-a1024-2m-6a-5pin",
+        "name": "Aroma Plus Artica 6A 5 Pin Socket 2M [A-1024]",
+        "code": "A-1024",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 95,
+        "emoji": "\ud83d\udd0c",
+        "spec": "2 Module (2M) 6 Amp 5-Pin multi socket with brass terminals \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1024.webp"
+        ]
+},
+    {
+        "id": "aroma-a1025-2m-6a-3pin",
+        "name": "Aroma Plus Artica 6A 3 Pin Socket 2M [A-1025]",
+        "code": "A-1025",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 90,
+        "emoji": "\ud83d\udd0c",
+        "spec": "2 Module (2M) 6 Amp 3-Pin socket with safety grounding \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1025.webp"
+        ]
+},
+    {
+        "id": "aroma-a1027-2m-6a-multi-shutter",
+        "name": "Aroma Plus Artica 6A Multi Socket with Shutter 2M [A-1027]",
+        "code": "A-1027",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 110,
+        "emoji": "\ud83d\udd0c",
+        "spec": "2 Module (2M) 6 Amp multi socket with red safety child shutters \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1027.webp"
+        ]
+},
+    {
+        "id": "aroma-a1028-2m-universal-multi-shutter",
+        "name": "Aroma Plus Artica Universal Multi Socket with Shutter 2M [A-1028]",
+        "code": "A-1028",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 145,
+        "emoji": "\ud83d\udd0c",
+        "spec": "2 Module (2M) 6/16A universal international multi socket with safety shutter \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1028.webp"
+        ]
+},
+    {
+        "id": "aroma-a1029-2m-10a-20a-heavyduty",
+        "name": "Aroma Plus Artica 10A/20A Heavy Duty Socket 2M [A-1029]",
+        "code": "A-1029",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 155,
+        "emoji": "\u26a1",
+        "spec": "2 Module (2M) 10A / 20A heavy-duty power socket \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1029.webp"
+        ]
+},
+    {
+        "id": "aroma-a1030-2m-16a-25a-power-shutter",
+        "name": "Aroma Plus Artica 16A/25A Power Socket with Shutter 2M [A-1030]",
+        "code": "A-1030",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 175,
+        "emoji": "\u26a1",
+        "spec": "2 Module (2M) 16A / 25A high-power socket with red safety shutter & indicator \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1030.webp"
+        ]
+},
+    {
+        "id": "aroma-a1031-1m-indicator-red",
+        "name": "Aroma Plus Artica Indicator Lamp 1M [A-1031]",
+        "code": "A-1031",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 55,
+        "emoji": "\ud83d\udca1",
+        "spec": "1 Module (1M) vertical red neon luminous indicator module \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1031.webp"
+        ]
+},
+    {
+        "id": "aroma-a1032-1m-dummy-blank",
+        "name": "Aroma Plus Artica Dummy Blank Module 1M [A-1032]",
+        "code": "A-1032",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 25,
+        "emoji": "\u2b1c",
+        "spec": "1 Module (1M) dummy blank plate filler module \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1032.webp"
+        ]
+},
+    {
+        "id": "aroma-a1033-1m-tv-socket",
+        "name": "Aroma Plus Artica TV Coaxial Socket 1M [A-1033]",
+        "code": "A-1033",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 75,
+        "emoji": "\ud83d\udcfa",
+        "spec": "1 Module (1M) TV antenna / coaxial RF cable connector socket \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1033.webp"
+        ]
+},
+    {
+        "id": "aroma-a1034-1m-rj45-computer-socket",
+        "name": "Aroma Plus Artica RJ-45 Computer Data Socket 1M [A-1034]",
+        "code": "A-1034",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 95,
+        "emoji": "\ud83d\udcbb",
+        "spec": "1 Module (1M) RJ-45 CAT-6 computer / LAN network socket \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1034.webp"
+        ]
+},
+    {
+        "id": "aroma-a1035-1m-usb-charger",
+        "name": "Aroma Plus Artica USB Charging Socket 1M [A-1035]",
+        "code": "A-1035",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 210,
+        "emoji": "\ud83d\udd0b",
+        "spec": "1 Module (1M) USB fast charger port module for mobile & devices \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1035.webp"
+        ]
+},
+    {
+        "id": "aroma-a1036-1m-fuse-switch-module",
+        "name": "Aroma Plus Artica Electronic Switch / Fuse Module 1M [A-1036]",
+        "code": "A-1036",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 85,
+        "emoji": "\ud83d\udee1\ufe0f",
+        "spec": "1 Module (1M) electronic safety fuse / push circuit module \u2022 Packaging: 20 pcs",
+        "images": [
+                "product-images/aroma-a1036.webp"
+        ]
+},
+    {
+        "id": "aroma-a1037-1m-fan-regulator",
+        "name": "Aroma Plus Artica 1M Fan Regulator [A-1037]",
+        "code": "A-1037",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 150,
+        "emoji": "\ud83c\udf00",
+        "spec": "1 Module (1M) rotary stepless fan speed regulator with OFF & fan icon \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1037.webp"
+        ]
+},
+    {
+        "id": "aroma-a1038-2m-fan-regulator",
+        "name": "Aroma Plus Artica 2M Fan Regulator [A-1038]",
+        "code": "A-1038",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 210,
+        "emoji": "\ud83c\udf00",
+        "spec": "2 Module (2M) large rotary fan speed regulator with 0 / OFF dial \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1038.webp"
+        ]
+},
+    {
+        "id": "aroma-a1039-1m-4step-fan-regulator",
+        "name": "Aroma Plus Artica 1M 4-Step Fan Regulator [A-1039]",
+        "code": "A-1039",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 170,
+        "emoji": "\ud83c\udf00",
+        "spec": "1 Module (1M) 4-step calibrated fan speed regulator (1, 2, 3, 4, OFF) \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1039.webp"
+        ]
+},
+    {
+        "id": "aroma-a1040-2m-5step-fan-regulator",
+        "name": "Aroma Plus Artica 2M 5-Step Fan Regulator [A-1040]",
+        "code": "A-1040",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 235,
+        "emoji": "\ud83c\udf00",
+        "spec": "2 Module (2M) 5-step calibrated fan speed regulator (1, 2, 3, 4, 5, OFF) \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1040.webp"
+        ]
+},
+    {
+        "id": "aroma-a1041-1m-regulator-red-stripe",
+        "name": "Aroma Plus Artica 1M Designer Fan Regulator with Red Stripe [A-1041]",
+        "code": "A-1041",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 165,
+        "emoji": "\ud83c\udf00",
+        "spec": "1 Module (1M) designer rotary fan regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1041.webp"
+        ]
+},
+    {
+        "id": "aroma-a1042-2m-regulator-red-stripe",
+        "name": "Aroma Plus Artica 2M Designer Fan Regulator with Red Stripe [A-1042]",
+        "code": "A-1042",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 225,
+        "emoji": "\ud83c\udf00",
+        "spec": "2 Module (2M) designer rotary fan regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1042.webp"
+        ]
+},
+    {
+        "id": "aroma-a1043-1m-4step-regulator-red-stripe",
+        "name": "Aroma Plus Artica 1M 4-Step Fan Regulator with Red Stripe [A-1043]",
+        "code": "A-1043",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 185,
+        "emoji": "\ud83c\udf00",
+        "spec": "1 Module (1M) 4-step fan speed regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1043.webp"
+        ]
+},
+    {
+        "id": "aroma-a1044-2m-4step-regulator-red-stripe",
+        "name": "Aroma Plus Artica 2M 4-Step Fan Regulator with Red Stripe [A-1044]",
+        "code": "A-1044",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 245,
+        "emoji": "\ud83c\udf00",
+        "spec": "2 Module (2M) 4-step fan speed regulator with red pointer stripe \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1044.webp"
+        ]
+},
+    {
+        "id": "aroma-a1045-2m-motor-starter-25a",
+        "name": "Aroma Plus Artica 25A Single Phase Motor Starter 2M [A-1045]",
+        "code": "A-1045",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 260,
+        "emoji": "\u26a1",
+        "spec": "2 Module (2M) 25A 240V AC single phase motor starter with Start [I] / Stop [O] push buttons \u2022 Packaging: 5 pcs",
+        "images": [
+                "product-images/aroma-a1045.webp"
+        ]
+},
+    {
+        "id": "aroma-a1046-1m-mini-tripper-c16",
+        "name": "Aroma Plus Artica Mini Tripper MCB C16 1M [A-1046]",
+        "code": "A-1046",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 160,
+        "emoji": "\u26a1",
+        "spec": "1 Module (1M) 240V~ 50Hz C16 Single Pole mini tripper circuit breaker MCB \u2022 Packaging: 10 pcs",
+        "images": [
+                "product-images/aroma-a1046.webp"
+        ]
+},
+    {
+        "id": "aroma-a1047-2m-mini-tripper-c32a",
+        "name": "Aroma Plus Artica Mini Tripper MCB C32A 2M [A-1047]",
+        "code": "A-1047",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 290,
+        "emoji": "\u26a1",
+        "spec": "2 Module (2M) 240V~ 50Hz C32A Double Pole mini tripper circuit breaker MCB \u2022 Packaging: 5 pcs",
+        "images": [
+                "product-images/aroma-a1047.webp"
+        ]
 }
+];

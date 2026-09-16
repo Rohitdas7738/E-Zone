@@ -306,6 +306,10 @@
             const categoryTokens = searchTokens(category);
             const idTokens = searchTokens(id);
             const detailsTokens = searchTokens(details);
+            
+            const variantText = product.subVariantPrices ? Object.keys(product.subVariantPrices).join(' ') : '';
+            const variantNormalized = normalizeSearchText(variantText);
+            const variantTokens = searchTokens(variantNormalized);
 
             const nameExact = name === queryText || localizedName === queryText;
             const namePhrase = name.includes(queryText) || localizedName.includes(queryText);
@@ -314,6 +318,7 @@
             const specPhrase = spec.includes(queryText);
             const categoryPhrase = category.includes(queryText);
             const idExact = id === queryText;
+            const variantHit = variantNormalized.includes(queryText);
 
             let matchedTokens = 0;
             let tokenQuality = 0;
@@ -325,7 +330,8 @@
                     fuzzyTokenMatch(q, specTokens),
                     fuzzyTokenMatch(q, categoryTokens),
                     fuzzyTokenMatch(q, idTokens),
-                    fuzzyTokenMatch(q, detailsTokens)
+                    fuzzyTokenMatch(q, detailsTokens),
+                    fuzzyTokenMatch(q, variantTokens)
                 );
                 if (best >= 0.55) matchedTokens++;
                 tokenQuality += best;
@@ -338,15 +344,41 @@
             const brandTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, brandTokens) >= 0.72).length;
             const specTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, specTokens) >= 0.72).length;
             const categoryTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, categoryTokens) >= 0.72).length;
+            const variantTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, variantTokens) >= 0.72).length;
 
             // Direct = the customer clearly searched for this product/brand/category.
             // Similar = only a weaker/related match was found.
             let direct = false;
             let score = 0;
 
+            // Dedicated Exact Code & Model Match Boost
+            const cleanQueryAlnum = queryText.replace(/[^a-z0-9]/gi, '').toUpperCase();
+            const cleanCodeAlnum = (product.code || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+            const cleanNameAlnum = (product.name || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+            const cleanIdAlnum = (product.id || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+
+            if (cleanQueryAlnum.length >= 3) {
+                if (cleanCodeAlnum && cleanCodeAlnum === cleanQueryAlnum) {
+                    direct = true;
+                    score += 50000;
+                } else if (cleanNameAlnum.includes('[' + cleanQueryAlnum + ']') || cleanIdAlnum === cleanQueryAlnum || (cleanQueryAlnum.length >= 4 && cleanNameAlnum.includes(cleanQueryAlnum))) {
+                    if (product.code && cleanCodeAlnum === cleanQueryAlnum) {
+                        direct = true;
+                        score += 50000;
+                    } else if (!product.subVariantPrices) {
+                        direct = true;
+                        score += 45000;
+                    } else {
+                        direct = true;
+                        score += 30000;
+                    }
+                }
+            }
+
             if (idExact) { direct = true; score += 15000; }
             if (nameExact) { direct = true; score += 14000; }
             if (namePhrase) { direct = true; score += 10500; }
+            if (variantHit) { direct = true; score += 11500; }
             if (brandExact) { direct = true; score += 9000; }
             if (brandPhrase && queryText.length >= 3) { direct = true; score += 7800; }
             if (categoryPhrase && queryText.length >= 3) { direct = true; score += 6200; }
@@ -389,3 +421,309 @@
                 </div>`;
             return wrapper;
         }
+
+        /* ================================================================
+         * AUTOCOMPLETE SEARCH RECOMMENDATIONS (LIVE AS USER TYPES)
+         * ================================================================ */
+        let currentHighlightedRecIndex = -1;
+        let currentRecItems = [];
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+        }
+
+        function highlightMatch(text, query) {
+            if (!query || !text) return escapeHtml(text);
+            const rawText = String(text);
+            const q = query.trim();
+            if (!q) return escapeHtml(rawText);
+
+            // Case-insensitive match on exact query
+            const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            if (regex.test(rawText)) {
+                return rawText.replace(regex, '<mark class="bg-amber-200 text-slate-950 font-black px-0.5 rounded">$1</mark>');
+            }
+
+            // Word token match
+            const tokens = q.split(/\s+/).filter(t => t.length > 1);
+            if (tokens.length) {
+                const tokenRegex = new RegExp(`(${tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+                return rawText.replace(tokenRegex, '<mark class="bg-amber-200 text-slate-950 font-black px-0.5 rounded">$1</mark>');
+            }
+
+            return escapeHtml(rawText);
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('search-clear-btn');
+            const box = document.getElementById('search-recommendations-box');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (box) box.classList.add('hidden');
+            currentHighlightedRecIndex = -1;
+            currentRecItems = [];
+            if (typeof renderProducts === 'function') {
+                renderProducts();
+            }
+        }
+
+        function closeSearchRecommendations() {
+            const box = document.getElementById('search-recommendations-box');
+            if (box) box.classList.add('hidden');
+            currentHighlightedRecIndex = -1;
+        }
+
+        function updateRecommendationsHighlight() {
+            const listEl = document.getElementById('search-recommendations-list');
+            if (!listEl) return;
+            const items = listEl.querySelectorAll('.search-rec-item');
+            items.forEach((el, idx) => {
+                if (idx === currentHighlightedRecIndex) {
+                    el.classList.add('bg-teal-50', 'border-teal-300', 'ring-1', 'ring-teal-400');
+                    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                } else {
+                    el.classList.remove('bg-teal-50', 'border-teal-300', 'ring-1', 'ring-teal-400');
+                }
+            });
+        }
+
+        function renderRecommendationsDropdown(query) {
+            const box = document.getElementById('search-recommendations-box');
+            const listEl = document.getElementById('search-recommendations-list');
+            const countBadge = document.getElementById('search-rec-count-badge');
+            const viewAllLabel = document.getElementById('search-view-all-label');
+            const clearBtn = document.getElementById('search-clear-btn');
+            if (!box || !listEl) return;
+
+            const q = normalizeSearchText(query);
+            const qClean = q.replace(/[^a-z0-9]/g, '');
+
+            if (clearBtn) {
+                if (query.trim()) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+
+            if (!q) {
+                box.classList.add('hidden');
+                currentRecItems = [];
+                currentHighlightedRecIndex = -1;
+                return;
+            }
+
+            const prodList = window.products || (typeof products !== 'undefined' ? products : []);
+            if (!prodList || !prodList.length) return;
+
+            // Score and rank all products for the recommendations dropdown
+            let scored = [];
+            prodList.forEach(p => {
+                const meta = (typeof getSearchMeta === 'function') ? getSearchMeta(p, q) : { direct: false, score: 0 };
+                let score = meta.score || 0;
+
+                const pNameNorm = normalizeSearchText(p.name);
+                const pCodeNorm = normalizeSearchText(p.code || '');
+                const pCodeClean = pCodeNorm.replace(/[^a-z0-9]/g, '');
+
+                // Code exact and prefix matches get top boost
+                if (pCodeClean && qClean && pCodeClean === qClean) {
+                    score += 55000;
+                } else if (pCodeClean && qClean && pCodeClean.startsWith(qClean)) {
+                    score += 42000;
+                } else if (pCodeClean && qClean && pCodeClean.includes(qClean)) {
+                    score += 30000;
+                }
+
+                // Name starts with query
+                if (pNameNorm.startsWith(q)) {
+                    score += 25000;
+                } else if (pNameNorm.includes(q)) {
+                    score += 15000;
+                }
+
+                // Word boundary match in name
+                if (new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(p.name)) {
+                    score += 12000;
+                }
+
+                if (score > 300 || meta.direct) {
+                    scored.push({ product: p, score });
+                }
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            currentRecItems = scored.slice(0, 8).map(s => s.product);
+
+            if (countBadge) {
+                countBadge.innerText = `${scored.length} found`;
+            }
+            if (viewAllLabel) {
+                viewAllLabel.innerText = `View all ${scored.length} matching products for "${escapeHtml(query.trim())}"`;
+            }
+
+            if (!currentRecItems.length) {
+                listEl.innerHTML = `
+                    <div class="py-5 px-3 text-center text-xs text-slate-500">
+                        <i class="fas fa-search text-gray-300 text-lg mb-1.5 block"></i>
+                        No direct recommendations for "<b>${escapeHtml(query.trim())}</b>".<br>
+                        <span class="text-[11px] text-teal-700 font-bold">Press Enter to search full catalogue.</span>
+                    </div>
+                `;
+                box.classList.remove('hidden');
+                currentHighlightedRecIndex = -1;
+                return;
+            }
+
+            listEl.innerHTML = currentRecItems.map((p, idx) => {
+                // Determine clean thumbnail image
+                let thumbSrc = '';
+                if (p.images && p.images.length > 0 && p.images[0]) thumbSrc = p.images[0];
+                else if (p.image) thumbSrc = p.image;
+                else if (p.customImage) thumbSrc = p.customImage;
+                else if (p.variantImages && typeof p.variantImages === 'object') thumbSrc = Object.values(p.variantImages)[0];
+                else if (p.id) thumbSrc = `product-images/${p.id}.webp`;
+
+                const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
+                const priceDisplay = isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`;
+                const codeBadge = p.code ? `<span class="inline-flex items-center text-[9.5px] font-black font-mono bg-teal-100 text-teal-900 border border-teal-200 px-1.5 py-0.2 rounded-md">${p.code}</span>` : '';
+                const brandText = String(p.brand || 'E-ZONE').toUpperCase();
+                const catText = String(p.category || 'General');
+
+                const highlightedName = highlightMatch(p.name, query);
+
+                return `
+                    <div class="search-rec-item group flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-teal-50/90 border border-transparent hover:border-teal-200 transition-all duration-150 cursor-pointer select-none" data-product-id="${encodeURIComponent(p.id)}" data-index="${idx}" onclick="selectSearchRecommendation('${encodeURIComponent(p.id)}')">
+                        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                            <!-- Thumbnail -->
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center p-0.5 group-hover:border-teal-400 group-hover:scale-105 transition-all">
+                                ${thumbSrc 
+                                    ? `<img src="${thumbSrc}" alt="" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%230f766e\\'/><text x=\\'50%\\' y=\\'50%\\' font-size=\\'18\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\' fill=\\'%23ffffff\\'>💡</text></svg>'">`
+                                    : `<span class="text-base">${p.emoji || '💡'}</span>`}
+                            </div>
+
+                            <!-- Details -->
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${codeBadge}
+                                    <span class="text-[9.5px] font-bold text-teal-700 uppercase tracking-wider">${brandText}</span>
+                                    <span class="text-[9.5px] text-gray-400">•</span>
+                                    <span class="text-[9.5px] text-gray-500 font-medium truncate">${catText}</span>
+                                </div>
+                                <div class="text-xs font-bold text-slate-900 group-hover:text-teal-900 truncate leading-snug mt-0.5">
+                                    ${highlightedName}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price & Arrow Action -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-xs font-black text-slate-900 group-hover:text-teal-800">${priceDisplay}</span>
+                            <span class="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-teal-700 group-hover:text-white text-slate-400 flex items-center justify-center text-[10px] transition-colors shadow-2xs">
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            box.classList.remove('hidden');
+            currentHighlightedRecIndex = -1;
+        }
+
+        function selectSearchRecommendation(productId) {
+            const id = decodeURIComponent(productId);
+            closeSearchRecommendations();
+            if (typeof openProductPage === 'function') {
+                openProductPage(id);
+            } else {
+                window.location.href = `product.html?id=${encodeURIComponent(id)}`;
+            }
+        }
+
+        (function initSearchRecommendationsListener() {
+            let debounceTimer = null;
+
+            function setupSearchListeners() {
+                const searchInput = document.getElementById('search-input');
+                if (!searchInput) return;
+
+                searchInput.addEventListener('input', function(e) {
+                    const val = searchInput.value;
+                    clearTimeout(debounceTimer);
+
+                    // Real-time recommendation dropdown
+                    debounceTimer = setTimeout(() => {
+                        renderRecommendationsDropdown(val);
+                        // Also update background products grid smoothly
+                        if (typeof renderProducts === 'function') {
+                            renderProducts();
+                        }
+                    }, 70);
+                });
+
+                searchInput.addEventListener('keydown', function(e) {
+                    const box = document.getElementById('search-recommendations-box');
+                    const isBoxVisible = box && !box.classList.contains('hidden');
+
+                    if (e.key === 'ArrowDown') {
+                        if (!isBoxVisible) {
+                            renderRecommendationsDropdown(searchInput.value);
+                            return;
+                        }
+                        e.preventDefault();
+                        if (currentRecItems.length > 0) {
+                            currentHighlightedRecIndex = (currentHighlightedRecIndex + 1) % currentRecItems.length;
+                            updateRecommendationsHighlight();
+                        }
+                    } else if (e.key === 'ArrowUp') {
+                        if (!isBoxVisible) return;
+                        e.preventDefault();
+                        if (currentRecItems.length > 0) {
+                            currentHighlightedRecIndex = (currentHighlightedRecIndex - 1 + currentRecItems.length) % currentRecItems.length;
+                            updateRecommendationsHighlight();
+                        }
+                    } else if (e.key === 'Enter') {
+                        if (isBoxVisible && currentHighlightedRecIndex >= 0 && currentHighlightedRecIndex < currentRecItems.length) {
+                            e.preventDefault();
+                            selectSearchRecommendation(currentRecItems[currentHighlightedRecIndex].id);
+                            return;
+                        }
+                        closeSearchRecommendations();
+                        triggerSearch();
+                    } else if (e.key === 'Escape') {
+                        closeSearchRecommendations();
+                    }
+                });
+
+                searchInput.addEventListener('focus', function() {
+                    if (searchInput.value.trim()) {
+                        renderRecommendationsDropdown(searchInput.value);
+                    }
+                });
+
+                // Dismiss recommendations when clicking outside
+                document.addEventListener('click', function(e) {
+                    const container = document.querySelector('.header-search-container');
+                    if (container && !container.contains(e.target)) {
+                        closeSearchRecommendations();
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupSearchListeners);
+            } else {
+                setupSearchListeners();
+            }
+        })();
+
+        // Global exports
+        if (typeof window !== 'undefined') {
+            window.selectSearchRecommendation = selectSearchRecommendation;
+            window.clearSearchInput = clearSearchInput;
+            window.closeSearchRecommendations = closeSearchRecommendations;
+            window.renderRecommendationsDropdown = renderRecommendationsDropdown;
+        }
+

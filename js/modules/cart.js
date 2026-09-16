@@ -132,17 +132,57 @@
             updateCartCount();
         }
 
-        function getProductCartImage(p) {
+        function getProductCartImage(p, variantName, activeImage) {
+            if (activeImage && typeof activeImage === 'string' && activeImage.trim() && !activeImage.startsWith('data:image/svg')) {
+                return activeImage.trim();
+            }
             if (!p) return '';
+
+            // Check variant-specific images first if variant is chosen
+            if (variantName) {
+                if (p.variantImages && p.variantImages[variantName] && typeof p.variantImages[variantName] === 'string') {
+                    return p.variantImages[variantName].trim();
+                }
+                if (p.subVariantImages && p.subVariantImages[variantName] && typeof p.subVariantImages[variantName] === 'string') {
+                    return p.subVariantImages[variantName].trim();
+                }
+            }
+
+            // Direct custom or primary images
+            if (p.customImage && typeof p.customImage === 'string' && p.customImage.trim()) {
+                return p.customImage.trim();
+            }
+            if (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) {
+                return String(p.images[0]).trim();
+            }
+            if (p.image && typeof p.image === 'string' && p.image.trim()) {
+                return p.image.trim();
+            }
+
+            // Variant image map first entry fallback
+            if (p.variantImages && typeof p.variantImages === 'object') {
+                const firstVal = Object.values(p.variantImages)[0];
+                if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+            }
+            if (p.subVariantImages && typeof p.subVariantImages === 'object') {
+                const firstVal = Object.values(p.subVariantImages)[0];
+                if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+            }
+
             const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(p) : '');
-            return p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embeddedImage || '';
+            if (embeddedImage && typeof embeddedImage === 'string' && embeddedImage.trim()) {
+                return embeddedImage.trim();
+            }
+
+            return p.id ? `product-images/${p.id}.webp` : '';
         }
 
-        function addToCart(id, event) {
-            const p = products.find(item => item.id === id);
+        function addToCart(id, event, activeImage) {
+            const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
+                      (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;
             const currentQty = p.qty || 1;
-            const prodImg = getProductCartImage(p);
+            const prodImg = getProductCartImage(p, null, activeImage);
             
             let existing = cart.find(item => item.id === id && !item.selectedVariant);
             if(existing) {
@@ -156,11 +196,12 @@
             animateToBagMacGenie(event ? event.currentTarget : null);
         }
 
-        function addToCartWithVariant(id, variantName, variantPrice, event) {
-            const p = products.find(item => item.id === id);
+        function addToCartWithVariant(id, variantName, variantPrice, event, activeImage) {
+            const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
+                      (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;
             const currentQty = p.qty || 1;
-            const prodImg = getProductCartImage(p);
+            const prodImg = getProductCartImage(p, variantName, activeImage);
             
             let variantLabel = `[Option: ${variantName}]`;
             let existing = cart.find(item => item.id === id && item.selectedVariant === variantName);
@@ -459,6 +500,8 @@
             window.toggleSubSectionInputs = toggleSubSectionInputs;
             window.handleCardClickForVariants = handleCardClickForVariants;
             window.addToCart = addToCart;
+            window.addToCartWithVariant = addToCartWithVariant;
+            window.getProductCartImage = getProductCartImage;
             window.buyNow = buyNow;
             window.updateCartCount = updateCartCount;
             window.openCartWhatsApp = openCartWhatsApp;

@@ -420,6 +420,43 @@
             });
         }
 
+        function resolveCartItemImage(item) {
+            if (!item) return '';
+            if (item.image && typeof item.image === 'string' && item.image.trim()) {
+                return item.image.trim();
+            }
+            const pList = (typeof products !== 'undefined' && Array.isArray(products)) ? products :
+                          ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+            const p = pList.find(x => x.id === item.id);
+            if (p) {
+                if (item.selectedVariant) {
+                    if (p.variantImages && p.variantImages[item.selectedVariant]) return p.variantImages[item.selectedVariant];
+                    if (p.subVariantImages && p.subVariantImages[item.selectedVariant]) return p.subVariantImages[item.selectedVariant];
+                }
+                if (p.customImage) return p.customImage;
+                if (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) return p.images[0];
+                if (p.image) return p.image;
+                if (p.variantImages && typeof p.variantImages === 'object') {
+                    const first = Object.values(p.variantImages)[0];
+                    if (first) return first;
+                }
+                if (typeof getEmbeddedProductImage === 'function') {
+                    const emb = getEmbeddedProductImage(p);
+                    if (emb) return emb;
+                }
+            }
+            return item.id ? `product-images/${item.id}.webp` : '';
+        }
+
+        window.handleCartImageError = function(img, emoji) {
+            if (!img) return;
+            img.onerror = null;
+            const fallbackSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="#0f766e" rx="16"/><text x="50%" y="54%" font-size="44" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">${emoji || '💡'}</text></svg>`
+            );
+            img.src = fallbackSvg;
+        };
+
         function renderCartPage() {
             const listEl = document.getElementById('cart-page-items-list');
             const emptyEl = document.getElementById('cart-page-empty');
@@ -473,7 +510,8 @@
                     ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md mt-1"><i class="fas fa-layer-group text-[9px]"></i> ${String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]))}</span>` 
                     : '';
 
-                const safeImg = item.image ? String(item.image).replace(/"/g, '&quot;') : '';
+                const resolvedImg = resolveCartItemImage(item);
+                const safeImg = resolvedImg ? String(resolvedImg).replace(/"/g, '&quot;') : '';
 
                 return `
                     <div class="cart-item-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
@@ -481,7 +519,7 @@
                             <!-- Product Image / Emoji -->
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden relative p-1.5">
                                 ${safeImg 
-                                    ? `<img src="${safeImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100\\' height=\\'100\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%230f766e\\'/><text x=\\'50%\\' y=\\'50%\\' font-size=\\'40\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\' fill=\\'%23ffffff\\'>💡</text></svg>'">` 
+                                    ? `<img src="${safeImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="handleCartImageError(this, '${item.emoji || '💡'}')">` 
                                     : `<span class="text-3xl">${item.emoji || '📦'}</span>`}
                                 ${info.discountPercent > 0 ? `<span class="absolute top-1 right-1 bg-amber-400 text-slate-950 text-[8px] font-black px-1.5 py-0.2 rounded shadow-xs">${info.discountPercent}%</span>` : ''}
                             </div>

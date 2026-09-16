@@ -57,6 +57,21 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  // Dedicated download endpoint for Artica New Products Only PDF (Page 01)
+  if (reqUrl === '/download-artica-pdf' || reqUrl === '/artica-pdf') {
+    const pdfFile = path.join(BASE_DIR, 'Aroma_Plus_Artica_New_Products.pdf');
+    if (fs.existsSync(pdfFile)) {
+      const stat = fs.statSync(pdfFile);
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': 'attachment; filename="Aroma_Plus_Artica_New_Products.pdf"',
+        'Content-Length': stat.size
+      });
+      const readStream = fs.createReadStream(pdfFile);
+      return readStream.pipe(res);
+    }
+  }
+
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
   } else if (reqUrl === '/cart') {
