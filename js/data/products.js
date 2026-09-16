@@ -1,5 +1,982 @@
 const originalProducts = [
     {
+        "id": "aroma-a1101-master-1way",
+        "name": "Aroma Plus Rocker [A1101] 10A Master 1 Way Modular Switch (1M)",
+        "code": "A1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 33.75,
+        "originalPrice": 45,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Master modular rocker switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-a1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1101-solo-1way",
+        "name": "Aroma Plus Rocker [A1101-S] 10A Solo 1 Way Modular Switch (1M)",
+        "code": "A1101-S",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 33.75,
+        "originalPrice": 45,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Solo modular rocker switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-a1101-solo.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1102-10a-2way",
+        "name": "Aroma Plus Rocker [A1102] 10A 2 Way Modular Switch (1M)",
+        "code": "A1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 2 Way modular rocker switch (1M) with dual circle dots • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-a1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1103-10a-bell",
+        "name": "Aroma Plus Rocker [A1103] 10A Bell Push Modular Switch (1M)",
+        "code": "A1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push modular rocker switch (1M) • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-a1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1104-10a-1way-ind",
+        "name": "Aroma Plus Rocker [A1104] 10A 1 Way Modular Switch with Indicator (1M)",
+        "code": "A1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way modular rocker switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-a1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1105-10a-bell-ind",
+        "name": "Aroma Plus Rocker [A1105] 10A Bell Push Modular Switch with Indicator (1M)",
+        "code": "A1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 50.25,
+        "originalPrice": 67,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push modular rocker switch with bell icon & luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹67.00",
+        "images": [
+            "product-images/aroma-a1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1106-20a-1way",
+        "name": "Aroma Plus Rocker [A1106] 20A 1 Way Modular Switch (1M)",
+        "code": "A1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way heavy duty modular rocker switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-a1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1107-20a-2way",
+        "name": "Aroma Plus Rocker [A1107] 20A 2 Way Modular Switch (1M)",
+        "code": "A1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 2 Way heavy duty modular rocker switch (1M) with dual circle dots • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-a1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1108-20a-1way-ind",
+        "name": "Aroma Plus Rocker [A1108] 20A 1 Way Modular Switch with Indicator (1M)",
+        "code": "A1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way modular rocker switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-a1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1109-25a-porcelain",
+        "name": "Aroma Plus Rocker [A1109] 25A 1 Way Modular Switch with Porcelain (1M)",
+        "code": "A1109",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 75,
+        "originalPrice": 100,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "25 Amp. 1 Way heavy duty switch with heat-resistant porcelain housing & heavy brass terminals (1M) • Packaging: 20 pcs • MRP: ₹100.00",
+        "images": [
+            "product-images/aroma-a1109.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Heavy Duty",
+            "Current Rating": "25 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Base": "Heat-Resistant Porcelain",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-a1110-25a-porcelain-ind",
+        "name": "Aroma Plus Rocker [A1110] 25A 1 Way Switch with Indicator & Porcelain (1M)",
+        "code": "A1110",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 82.5,
+        "originalPrice": 110,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "25 Amp. 1 Way heavy duty switch with luminous indicator & porcelain housing (1M) • Packaging: 20 pcs • MRP: ₹110.00",
+        "images": [
+            "product-images/aroma-a1110.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Rocker Heavy Duty",
+            "Current Rating": "25 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Base": "Heat-Resistant Porcelain with Indicator",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1101-decent-1way",
+        "name": "Aroma Plus Decent [B1101] 10A Decent 1 Way Modular Switch (1M)",
+        "code": "B1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 33.75,
+        "originalPrice": 45,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Decent wave modular switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-b1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1101-rock-1way",
+        "name": "Aroma Plus Decent [B1101-R] 10A Rock 1 Way Modular Switch (1M)",
+        "code": "B1101-R",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 33.75,
+        "originalPrice": 45,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Rock design modular switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-b1101-rock.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1102-10a-2way",
+        "name": "Aroma Plus Decent [B1102] 10A 2 Way Modular Switch (1M)",
+        "code": "B1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 2 Way Decent modular switch with dual horizontal dash bars (1M) • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-b1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1103-10a-bell",
+        "name": "Aroma Plus Decent [B1103] 10A Bell Push Modular Switch (1M)",
+        "code": "B1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push Decent modular switch (1M) • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-b1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1104-10a-1way-ind",
+        "name": "Aroma Plus Decent [B1104] 10A 1 Way Modular Switch with Indicator (1M)",
+        "code": "B1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Decent modular switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-b1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1105-10a-bell-ind",
+        "name": "Aroma Plus Decent [B1105] 10A Bell Push Modular Switch with Indicator (1M)",
+        "code": "B1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 50.25,
+        "originalPrice": 67,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push Decent modular switch with bell icon & luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹67.00",
+        "images": [
+            "product-images/aroma-b1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1106-20a-1way",
+        "name": "Aroma Plus Decent [B1106] 20A 1 Way Modular Switch (1M)",
+        "code": "B1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way heavy duty Decent modular switch (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-b1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1107-20a-2way",
+        "name": "Aroma Plus Decent [B1107] 20A 2 Way Modular Switch (1M)",
+        "code": "B1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 2 Way heavy duty Decent modular switch with dual dash bars (1M) • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-b1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1108-20a-1way-ind",
+        "name": "Aroma Plus Decent [B1108] 20A 1 Way Modular Switch with Indicator (1M)",
+        "code": "B1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way Decent modular switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-b1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1101-namo-1way",
+        "name": "Aroma Plus Namo [N1101] 10A 1 Way Modular Switch (1M)",
+        "code": "N1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 45,
+        "originalPrice": 60,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Namo designer modular switch (1M) with sleek beveled profile • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-n1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1102-namo-2way",
+        "name": "Aroma Plus Namo [N1102] 10A 2 Way Modular Switch (1M)",
+        "code": "N1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 2 Way Namo modular switch with dual circle dots (1M) • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-n1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1103-namo-bell",
+        "name": "Aroma Plus Namo [N1103] 10A Bell Push Modular Switch (1M)",
+        "code": "N1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push Namo modular switch with bell icon (1M) • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-n1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1104-namo-1way-ind",
+        "name": "Aroma Plus Namo [N1104] 10A 1 Way Modular Switch with Indicator (1M)",
+        "code": "N1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 48.75,
+        "originalPrice": 65,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way Namo modular switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-n1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1105-namo-bell-ind",
+        "name": "Aroma Plus Namo [N1105] 10A Bell Push Modular Switch with Indicator (1M)",
+        "code": "N1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 56.25,
+        "originalPrice": 75,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push Namo modular switch with bell icon & indicator (1M) • Packaging: 20 pcs • MRP: ₹75.00",
+        "images": [
+            "product-images/aroma-n1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1106-namo-20a-1way",
+        "name": "Aroma Plus Namo [N1106] 20A 1 Way Modular Switch (1M)",
+        "code": "N1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way Namo heavy duty modular switch (1M) • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-n1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1107-namo-20a-2way",
+        "name": "Aroma Plus Namo [N1107] 20A 2 Way Modular Switch (1M)",
+        "code": "N1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 2 Way Namo heavy duty modular switch (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-n1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-n1108-namo-20a-1way-ind",
+        "name": "Aroma Plus Namo [N1108] 20A 1 Way Modular Switch with Indicator (1M)",
+        "code": "N1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 63,
+        "originalPrice": 84,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way Namo heavy duty switch with luminous indicator (1M) • Packaging: 20 pcs • MRP: ₹84.00",
+        "images": [
+            "product-images/aroma-n1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Namo Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-c1101-chrome-1way",
+        "name": "Aroma Plus Chrome [C1101] 10A 1 Way Modular Switch (1M)",
+        "code": "C1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 45,
+        "originalPrice": 60,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way modular switch with premium chrome vertical accent stripe (1M) • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-c1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Chrome Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-c1102-chrome-2way",
+        "name": "Aroma Plus Chrome [C1102] 10A 2 Way Modular Switch (1M)",
+        "code": "C1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 2 Way modular switch with chrome accent & directional triangle markers (1M) • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-c1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Chrome Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-c1103-chrome-bell",
+        "name": "Aroma Plus Chrome [C1103] 10A Bell Push Modular Switch (1M)",
+        "code": "C1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push modular switch with chrome accent & bell symbol (1M) • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-c1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Chrome Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-c1106-chrome-20a-1way",
+        "name": "Aroma Plus Chrome [C1106] 20A 1 Way Modular Switch (1M)",
+        "code": "C1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way heavy duty modular switch with chrome accent stripe (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-c1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Chrome Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-c1107-chrome-20a-2way",
+        "name": "Aroma Plus Chrome [C1107] 20A 2 Way Modular Switch (1M)",
+        "code": "C1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 2 Way heavy duty switch with chrome accent & directional triangles (1M) • Packaging: 20 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-c1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Chrome Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1114-decent-2m-1way",
+        "name": "Aroma Plus Decent [B1114] 10A 1 Way Modular Switch (2M)",
+        "code": "B1114",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 56.25,
+        "originalPrice": 75,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way wide modular switch (2M) • Packaging: 10 pcs • IS:3854 ISI Certified • MRP: ₹75.00",
+        "images": [
+            "product-images/aroma-b1114.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1115-decent-2m-2way",
+        "name": "Aroma Plus Decent [B1115] 10A 2 Way Modular Switch (2M)",
+        "code": "B1115",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 63.75,
+        "originalPrice": 85,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 2 Way wide modular switch (2M) • Packaging: 10 pcs • MRP: ₹85.00",
+        "images": [
+            "product-images/aroma-b1115.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1116-decent-2m-bell",
+        "name": "Aroma Plus Decent [B1116] 10A Bell Push Modular Switch (2M)",
+        "code": "B1116",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 67.5,
+        "originalPrice": 90,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push wide modular switch (2M) • Packaging: 10 pcs • MRP: ₹90.00",
+        "images": [
+            "product-images/aroma-b1116.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1117-decent-2m-1way-ind",
+        "name": "Aroma Plus Decent [B1117] 10A 1 Way Modular Switch with Indicator (2M)",
+        "code": "B1117",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 58.5,
+        "originalPrice": 78,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "10 Amp. 1 Way wide modular switch with luminous indicator (2M) • Packaging: 10 pcs • MRP: ₹78.00",
+        "images": [
+            "product-images/aroma-b1117.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1118-decent-2m-bell-ind",
+        "name": "Aroma Plus Decent [B1118] 10A Bell Push Modular Switch with Indicator (2M)",
+        "code": "B1118",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 71.25,
+        "originalPrice": 95,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "10 Amp. Bell Push wide modular switch with bell icon & indicator (2M) • Packaging: 10 pcs • MRP: ₹95.00",
+        "images": [
+            "product-images/aroma-b1118.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1119-decent-2m-20a-1way",
+        "name": "Aroma Plus Decent [B1119] 20A 1 Way Modular Switch (2M)",
+        "code": "B1119",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 71.25,
+        "originalPrice": 95,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way wide modular switch (2M) • Packaging: 10 pcs • MRP: ₹95.00",
+        "images": [
+            "product-images/aroma-b1119.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1120-decent-2m-20a-2way",
+        "name": "Aroma Plus Decent [B1120] 20A 2 Way Modular Switch (2M)",
+        "code": "B1120",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 86.25,
+        "originalPrice": 115,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 2 Way wide modular switch (2M) • Packaging: 10 pcs • MRP: ₹115.00",
+        "images": [
+            "product-images/aroma-b1120.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1121-decent-2m-20a-1way-ind",
+        "name": "Aroma Plus Decent [B1121] 20A 1 Way Modular Switch with Indicator (2M)",
+        "code": "B1121",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 78.75,
+        "originalPrice": 105,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "20 Amp. 1 Way wide modular switch with luminous indicator (2M) • Packaging: 10 pcs • MRP: ₹105.00",
+        "images": [
+            "product-images/aroma-b1121.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-b1122-decent-2m-32a-dp-ind",
+        "name": "Aroma Plus Decent [B1122] 32A D.P. Modular Switch with Indicator (2M)",
+        "code": "B1122",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "32 Amp. Heavy Duty Double Pole (D.P.) main power switch with luminous indicator (2M) • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-b1122.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Decent 2M Series",
+            "Current Rating": "32 Amp DP",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-surface-ac-box-mcb-socket",
         "name": "Aroma Plus Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug",
         "brand": "Aroma plus",
@@ -5356,10 +6333,10 @@ const originalProducts = [
     },
     {
         "id": "aroma-rocker-20-25a-switches-1m",
-        "name": "Aroma Plus Rocker 20A / 25A Switches (1M)",
+        "name": "Aroma Plus Rocker [A1106-A1110] 20A / 25A Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 62,
+        "price": 46.5,
         "emoji": "🎛️",
         "spec": "1M Heavy duty 20A / 25A Rocker switches & porcelain variants (A1106 - A1110)",
         "images": [
@@ -5371,11 +6348,11 @@ const originalProducts = [
             "product-images/aroma-a1110.webp"
         ],
         "subVariantPrices": {
-            "A1106: 20A. 1 Way Switch": 62,
-            "A1107: 20A. 2 Way Switch": 70,
-            "A1108: 20A. 1 Way Switch With Indicator": 72,
-            "A1109: 25A. 1 Way Switch With Porcelain": 100,
-            "A1110: 25A. 1 Way Switch With Ind. & Porcelain": 110
+            "A1106: 20A. 1 Way Switch": 46.5,
+            "A1107: 20A. 2 Way Switch": 52.5,
+            "A1108: 20A. 1 Way Switch With Indicator": 54,
+            "A1109: 25A. 1 Way Switch With Porcelain": 75,
+            "A1110: 25A. 1 Way Switch With Ind. & Porcelain": 82.5
         },
         "variantImages": {
             "A1106: 20A. 1 Way Switch": "product-images/aroma-a1106.webp",
@@ -5383,7 +6360,10 @@ const originalProducts = [
             "A1108: 20A. 1 Way Switch With Indicator": "product-images/aroma-a1108.webp",
             "A1109: 25A. 1 Way Switch With Porcelain": "product-images/aroma-a1109.webp",
             "A1110: 25A. 1 Way Switch With Ind. & Porcelain": "product-images/aroma-a1110.webp"
-        }
+        },
+        "code": "A1106",
+        "originalPrice": 62,
+        "discountPercent": 25
     },
     {
         "id": "aroma-decent-switches-1m",
@@ -5424,10 +6404,10 @@ const originalProducts = [
     },
     {
         "id": "aroma-decent-20a-switches-1m",
-        "name": "Aroma Plus Decent 20A Switches (1M)",
+        "name": "Aroma Plus Decent [B1106-B1108] 20A Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 62,
+        "price": 46.5,
         "emoji": "🎛️",
         "spec": "1M Decent 20A heavy load switches with indicator option (B1106 - B1108)",
         "images": [
@@ -5437,22 +6417,25 @@ const originalProducts = [
             "product-images/aroma-b1108.webp"
         ],
         "subVariantPrices": {
-            "B1106: 20A. 1 Way Switch": 62,
-            "B1107: 20A. 2 Way Switch": 70,
-            "B1108: 20A. 1 Way Switch With Indicator": 72
+            "B1106: 20A. 1 Way Switch": 46.5,
+            "B1107: 20A. 2 Way Switch": 52.5,
+            "B1108: 20A. 1 Way Switch With Indicator": 54
         },
         "variantImages": {
             "B1106: 20A. 1 Way Switch": "product-images/aroma-b1106.webp",
             "B1107: 20A. 2 Way Switch": "product-images/aroma-b1107.webp",
             "B1108: 20A. 1 Way Switch With Indicator": "product-images/aroma-b1108.webp"
-        }
+        },
+        "code": "B1106",
+        "originalPrice": 62,
+        "discountPercent": 25
     },
     {
         "id": "aroma-namo-switches-1m",
-        "name": "Aroma Plus Namo Designer Switches (1M)",
+        "name": "Aroma Plus Namo [N1101-N1108] Designer Switches (1M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 60,
+        "price": 45,
         "emoji": "🎛️",
         "spec": "1M Namo modern curved step switches (N1101 - N1108)",
         "images": [
@@ -5464,14 +6447,14 @@ const originalProducts = [
             "product-images/aroma-n1108.webp"
         ],
         "subVariantPrices": {
-            "N1101: 10A. 1 Way Switch": 60,
-            "N1102: 10A. 2 Way Switch": 70,
-            "N1103: 10A. Bell Push": 70,
-            "N1104: 10A. 1 Way Switch With Indicator": 65,
-            "N1105: 10A. Bell Push With Indicator": 75,
-            "N1106: 20A. 1 Way Switch": 70,
-            "N1107: 20A. 2 Way Switch": 82,
-            "N1108: 20A. 1 Way Switch With Indicator": 84
+            "N1101: 10A. 1 Way Switch": 45,
+            "N1102: 10A. 2 Way Switch": 52.5,
+            "N1103: 10A. Bell Push": 52.5,
+            "N1104: 10A. 1 Way Switch With Indicator": 48.75,
+            "N1105: 10A. Bell Push With Indicator": 56.25,
+            "N1106: 20A. 1 Way Switch": 52.5,
+            "N1107: 20A. 2 Way Switch": 61.5,
+            "N1108: 20A. 1 Way Switch With Indicator": 63
         },
         "variantImages": {
             "N1101: 10A. 1 Way Switch": "product-images/aroma-n1101.webp",
@@ -5482,7 +6465,10 @@ const originalProducts = [
             "N1106: 20A. 1 Way Switch": "product-images/aroma-n1106.webp",
             "N1107: 20A. 2 Way Switch": "product-images/aroma-n1106.webp",
             "N1108: 20A. 1 Way Switch With Indicator": "product-images/aroma-n1108.webp"
-        }
+        },
+        "code": "N1101",
+        "originalPrice": 60,
+        "discountPercent": 25
     },
     {
         "id": "aroma-chrome-switches-1m",
@@ -5517,10 +6503,10 @@ const originalProducts = [
     },
     {
         "id": "aroma-decent-switches-2m",
-        "name": "Aroma Plus Decent Switches (2M)",
+        "name": "Aroma Plus Decent [B1114-B1122] Switches (2M)",
         "category": "switch and sockets",
         "brand": "Aroma plus",
-        "price": 75,
+        "price": 56.25,
         "emoji": "🎛️",
         "spec": "2M Large size Decent modular switches & 32A DP switch (B1114 - B1122)",
         "images": [
@@ -5531,15 +6517,15 @@ const originalProducts = [
             "product-images/aroma-b1122.webp"
         ],
         "subVariantPrices": {
-            "B1114: 10A. 1 Way Switch": 75,
-            "B1115: 10A. 2 Way Switch": 85,
-            "B1116: 10A. Bell Push": 90,
-            "B1117: 10A. 1 Way Switch With Indicator": 78,
-            "B1118: 10A. Bell Push With Indicator": 95,
-            "B1119: 20A. 1 Way Switch": 95,
-            "B1120: 20A. 2 Way Switch": 115,
-            "B1121: 20A. 1 Way Switch With Indicator": 105,
-            "B1122: 32A. D. P. Switch With Indicator": 205
+            "B1114: 10A. 1 Way Switch": 56.25,
+            "B1115: 10A. 2 Way Switch": 63.75,
+            "B1116: 10A. Bell Push": 67.5,
+            "B1117: 10A. 1 Way Switch With Indicator": 58.5,
+            "B1118: 10A. Bell Push With Indicator": 71.25,
+            "B1119: 20A. 1 Way Switch": 71.25,
+            "B1120: 20A. 2 Way Switch": 86.25,
+            "B1121: 20A. 1 Way Switch With Indicator": 78.75,
+            "B1122: 32A. D. P. Switch With Indicator": 153.75
         },
         "variantImages": {
             "B1114: 10A. 1 Way Switch": "product-images/aroma-b1114.webp",
@@ -5551,7 +6537,10 @@ const originalProducts = [
             "B1120: 20A. 2 Way Switch": "product-images/aroma-b1121.webp",
             "B1121: 20A. 1 Way Switch With Indicator": "product-images/aroma-b1121.webp",
             "B1122: 32A. D. P. Switch With Indicator": "product-images/aroma-b1122.webp"
-        }
+        },
+        "code": "B1114",
+        "originalPrice": 75,
+        "discountPercent": 25
     },
     {
         "id": "aroma-sparkle-20a-switches-2m",
@@ -5929,20 +6918,14 @@ const originalProducts = [
     },
     {
         "id": "aroma-flat-modular-plates",
-        "name": "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1061] Showcase Modular Cover Plate (Trak Concept)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 69,
         "emoji": "🔲",
         "spec": "Ultra-flat modular cover plates with base. Available in Pure White, Metallic (Gold / Red), and Wooden Textures (Grey Wood, Dark Walnut, Light Oak) (A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-plates-showcase.webp",
-            "product-images/aroma-flat-white.webp",
-            "product-images/aroma-flat-metallic-gold.webp",
-            "product-images/aroma-flat-metallic-red.webp",
-            "product-images/aroma-flat-texture-grey-wood.webp",
-            "product-images/aroma-flat-texture-dark-walnut.webp",
-            "product-images/aroma-flat-texture-light-oak.webp"
+            "product-images/aroma-a1061.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - White / Metallic / Texture": 69,
@@ -5955,18 +6938,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - White / Metallic / Texture": 202.5,
             "A-1069: 16 Module (16M) - White / Metallic / Texture": 258.75,
             "A-1070: 18 Module (18M) - White / Metallic / Texture": 266.25
-        }
+        },
+        "code": "A-1061"
     },
     {
         "id": "aroma-flat-white-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Pure White (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1062] Pure White Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 69,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Pure Glossy White finish. Slim profile aesthetic (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-white.webp"
+            "product-images/aroma-a1062.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - White Plate": 69,
@@ -5979,18 +6963,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - White Plate": 202.5,
             "A-1069: 16 Module (16M) - White Plate": 258.75,
             "A-1070: 18 Module (18M) - White Plate": 266.25
-        }
+        },
+        "code": "A-1062"
     },
     {
         "id": "aroma-flat-metallic-gold-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Metallic Gold (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1063] Royal Metallic Gold Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 95.25,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Royal Metallic Gold finish. Modern premium styling (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-metallic-gold.webp"
+            "product-images/aroma-a1063.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - Metallic Gold Plate": 95.25,
@@ -6003,18 +6988,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - Metallic Gold Plate": 303.75,
             "A-1069: 16 Module (16M) - Metallic Gold Plate": 356.25,
             "A-1070: 18 Module (18M) - Metallic Gold Plate": 382.5
-        }
+        },
+        "code": "A-1063"
     },
     {
         "id": "aroma-flat-metallic-red-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Metallic Red (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1064] Crimson Metallic Red Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 95.25,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Crimson Metallic Red finish. Distinctive luxury accent (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-metallic-red.webp"
+            "product-images/aroma-a1064.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - Metallic Red Plate": 95.25,
@@ -6027,18 +7013,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - Metallic Red Plate": 303.75,
             "A-1069: 16 Module (16M) - Metallic Red Plate": 356.25,
             "A-1070: 18 Module (18M) - Metallic Red Plate": 382.5
-        }
+        },
+        "code": "A-1064"
     },
     {
         "id": "aroma-flat-texture-grey-wood-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Textured Grey Wood (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1065] Textured Grey Wood Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Natural Textured Grey Slate Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-texture-grey-wood.webp"
+            "product-images/aroma-a1065.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - Grey Wood Plate": 136.5,
@@ -6051,18 +7038,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - Grey Wood Plate": 401.25,
             "A-1069: 16 Module (16M) - Grey Wood Plate": 491.25,
             "A-1070: 18 Module (18M) - Grey Wood Plate": 532.5
-        }
+        },
+        "code": "A-1065"
     },
     {
         "id": "aroma-flat-texture-dark-walnut-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Textured Dark Walnut (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1066] Textured Dark Walnut Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Rich Textured Dark Walnut / Wenge Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-texture-dark-walnut.webp"
+            "product-images/aroma-a1066.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - Dark Walnut Plate": 136.5,
@@ -6075,18 +7063,19 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - Dark Walnut Plate": 401.25,
             "A-1069: 16 Module (16M) - Dark Walnut Plate": 491.25,
             "A-1070: 18 Module (18M) - Dark Walnut Plate": 532.5
-        }
+        },
+        "code": "A-1066"
     },
     {
         "id": "aroma-flat-texture-light-oak-plate",
-        "name": "Aroma Plus Flat Modular Cover Plate - Textured Light Oak (1M - 18M)",
+        "name": "Aroma Plus Artica Flat [A-1067] Textured Light Oak Modular Cover Plate (1M - 18M)",
         "category": "Modular Plates",
         "brand": "Aroma plus",
         "price": 136.5,
         "emoji": "🔲",
         "spec": "Flat modular cover plate with inner base in Warm Textured Light Oak / Natural Teak Wood grain finish (Code: A-1061 to A-1070)",
         "images": [
-            "product-images/aroma-flat-texture-light-oak.webp"
+            "product-images/aroma-a1067.webp"
         ],
         "subVariantPrices": {
             "A-1061: 1 Module (1M) - Light Oak Plate": 136.5,
@@ -6099,7 +7088,8 @@ const originalProducts = [
             "A-1068: 12 Module (12M) - Light Oak Plate": 401.25,
             "A-1069: 16 Module (16M) - Light Oak Plate": 491.25,
             "A-1070: 18 Module (18M) - Light Oak Plate": 532.5
-        }
+        },
+        "code": "A-1067"
     },
     {
         "id": "fn-7",
@@ -10844,6 +11834,206 @@ const originalProducts = [
             "White Silver (Standard)": 266.25,
             "Metallic Finish": 382.5,
             "Texture Finish": 532.5
+        }
+    },
+    {
+        "id": "aroma-a1070-18m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1070] 18 Module Plate with Base (18M)",
+        "code": "A-1070",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 266.25,
+        "originalPrice": 355,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "18 Module (18M) Flat ultra-slim modular cover plate with inner base • Packaging: 5 pcs • MRP: ₹355.00",
+        "images": [
+            "product-images/aroma-a1070.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 266.25,
+            "Metallic (Gold / Red)": 382.5,
+            "Textured Wood (Grey / Walnut / Oak)": 532.5
+        }
+    },
+    {
+        "id": "aroma-a1069-16m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1069] 16 Module Plate with Base (16M)",
+        "code": "A-1069",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 258.75,
+        "originalPrice": 345,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "16 Module (16M) Flat ultra-slim modular cover plate with inner base • Packaging: 5 pcs • MRP: ₹345.00",
+        "images": [
+            "product-images/aroma-a1069.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 258.75,
+            "Metallic (Gold / Red)": 356.25,
+            "Textured Wood (Grey / Walnut / Oak)": 491.25
+        }
+    },
+    {
+        "id": "aroma-a1068-12m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1068] 12 Module Plate with Base (12M)",
+        "code": "A-1068",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 202.5,
+        "originalPrice": 270,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "12 Module (12M) Flat ultra-slim modular cover plate with inner base • Packaging: 5 pcs • MRP: ₹270.00",
+        "images": [
+            "product-images/aroma-a1068.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 202.5,
+            "Metallic (Gold / Red)": 303.75,
+            "Textured Wood (Grey / Walnut / Oak)": 401.25
+        }
+    },
+    {
+        "id": "aroma-a1067-8m-sq-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1067] 8 Module Square Plate with Base (8M Sq)",
+        "code": "A-1067",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Square (8M Sq) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-a1067.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 153.75,
+            "Metallic (Gold / Red)": 236.25,
+            "Textured Wood (Grey / Walnut / Oak)": 306
+        }
+    },
+    {
+        "id": "aroma-a1066-8m-hz-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1066] 8 Module Horizontal Plate with Base (8M Hz)",
+        "code": "A-1066",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Horizontal (8M Hz) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-a1066.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 153.75,
+            "Metallic (Gold / Red)": 236.25,
+            "Textured Wood (Grey / Walnut / Oak)": 306
+        }
+    },
+    {
+        "id": "aroma-a1065-6m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1065] 6 Module Plate with Base (6M)",
+        "code": "A-1065",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 131.25,
+        "originalPrice": 175,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "6 Module (6M) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-a1065.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 131.25,
+            "Metallic (Gold / Red)": 191.25,
+            "Textured Wood (Grey / Walnut / Oak)": 258.75
+        }
+    },
+    {
+        "id": "aroma-a1064-4m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1064] 4 Module Plate with Base (4M)",
+        "code": "A-1064",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 102.75,
+        "originalPrice": 137,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "4 Module (4M) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹137.00",
+        "images": [
+            "product-images/aroma-a1064.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 102.75,
+            "Metallic (Gold / Red)": 147.75,
+            "Textured Wood (Grey / Walnut / Oak)": 204
+        }
+    },
+    {
+        "id": "aroma-a1063-3m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1063] 3 Module Plate with Base (3M)",
+        "code": "A-1063",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 87.75,
+        "originalPrice": 117,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "3 Module (3M) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹117.00",
+        "images": [
+            "product-images/aroma-a1063.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 87.75,
+            "Metallic (Gold / Red)": 129,
+            "Textured Wood (Grey / Walnut / Oak)": 174
+        }
+    },
+    {
+        "id": "aroma-a1062-2m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1062] 2 Module Plate with Base (2M)",
+        "code": "A-1062",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "2 Module (2M) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-a1062.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 69,
+            "Metallic (Gold / Red)": 95.25,
+            "Textured Wood (Grey / Walnut / Oak)": 136.5
+        }
+    },
+    {
+        "id": "aroma-a1061-1m-flat-plate",
+        "name": "Aroma Plus Artica Flat [A-1061] 1 Module Plate with Base (1M)",
+        "code": "A-1061",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "1 Module (1M) Flat ultra-slim modular cover plate with inner base • Packaging: 10 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-a1061.webp"
+        ],
+        "subVariantPrices": {
+            "Pure White": 69,
+            "Metallic (Gold / Red)": 95.25,
+            "Textured Wood (Grey / Walnut / Oak)": 136.5
         }
     },
     {

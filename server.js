@@ -44,7 +44,11 @@ const server = http.createServer((req, res) => {
 
   // Dedicated download endpoint for Aroma Plus New Products PDF
   if (reqUrl === '/download-aroma-pdf' || reqUrl === '/aroma-pdf') {
-    const pdfFile = path.join(BASE_DIR, 'Aroma_Plus_New_Products_Catalogue.pdf');
+    let pdfFile = path.join(BASE_DIR, 'Aroma_Plus_New_Products_Catalogue.pdf');
+    const freshPdf = path.join(BASE_DIR, 'Aroma_Plus_New_Products_Catalogue.fresh.pdf');
+    if (fs.existsSync(freshPdf) && (!fs.existsSync(pdfFile) || fs.statSync(freshPdf).mtimeMs > fs.statSync(pdfFile).mtimeMs)) {
+      pdfFile = freshPdf;
+    }
     if (fs.existsSync(pdfFile)) {
       const stat = fs.statSync(pdfFile);
       res.writeHead(200, {
@@ -59,7 +63,11 @@ const server = http.createServer((req, res) => {
 
   // Dedicated download endpoint for Artica New Products Only PDF (Page 01)
   if (reqUrl === '/download-artica-pdf' || reqUrl === '/artica-pdf') {
-    const pdfFile = path.join(BASE_DIR, 'Aroma_Plus_Artica_New_Products.pdf');
+    let pdfFile = path.join(BASE_DIR, 'Aroma_Plus_Artica_New_Products.pdf');
+    const freshPdf = path.join(BASE_DIR, 'Aroma_Plus_Artica_New_Products.fresh.pdf');
+    if (fs.existsSync(freshPdf) && (!fs.existsSync(pdfFile) || fs.statSync(freshPdf).mtimeMs > fs.statSync(pdfFile).mtimeMs)) {
+      pdfFile = freshPdf;
+    }
     if (fs.existsSync(pdfFile)) {
       const stat = fs.statSync(pdfFile);
       res.writeHead(200, {

@@ -137,7 +137,7 @@ function compareCodes(c1, c2) {
   return p1.suffix.localeCompare(p2.suffix);
 }
 
-// Omit the 6 redundant parent bundle cards from the PDF table so each product has 1 distinct card
+// Omit the redundant parent bundle cards from the PDF table so each product has 1 distinct card
 const redundantParentIds = new Set([
   'aroma-rocker-switches-1m',
   'aroma-trak-switches-1m',
@@ -145,7 +145,18 @@ const redundantParentIds = new Set([
   'aroma-chrome-switches-1m',
   'aroma-sparkle-10a-switches-2m',
   'aroma-sparkle-20a-switches-2m',
-  'aroma-enzo-modular-plates'
+  'aroma-enzo-modular-plates',
+  'aroma-flat-modular-plates',
+  'aroma-flat-white-plate',
+  'aroma-flat-metallic-gold-plate',
+  'aroma-flat-metallic-red-plate',
+  'aroma-flat-texture-grey-wood-plate',
+  'aroma-flat-texture-dark-walnut-plate',
+  'aroma-flat-texture-light-oak-plate',
+  'aroma-rocker-20-25a-switches-1m',
+  'aroma-namo-switches-1m',
+  'aroma-decent-20a-switches-1m',
+  'aroma-decent-switches-2m'
 ]);
 
 const cleanedProducts = aromaProducts.filter(p => !redundantParentIds.has(p.id));
@@ -171,6 +182,10 @@ const articaIds = new Set([
   'aroma-a1054-4m-enzo-plate', 'aroma-a1055-6m-enzo-plate', 'aroma-a1056-8m-hz-enzo-plate',
   'aroma-a1057-8m-sq-enzo-plate', 'aroma-a1058-12m-enzo-plate', 'aroma-a1059-16m-enzo-plate',
   'aroma-a1060-18m-enzo-plate',
+  'aroma-a1061-1m-flat-plate', 'aroma-a1062-2m-flat-plate', 'aroma-a1063-3m-flat-plate',
+  'aroma-a1064-4m-flat-plate', 'aroma-a1065-6m-flat-plate', 'aroma-a1066-8m-hz-flat-plate',
+  'aroma-a1067-8m-sq-flat-plate', 'aroma-a1068-12m-flat-plate', 'aroma-a1069-16m-flat-plate',
+  'aroma-a1070-18m-flat-plate',
   'aroma-b1001-flat-1way', 'aroma-b1002-flat-2way', 'aroma-b1003-flat-bell', 'aroma-b1004-flat-bell-ind',
   'aroma-b1005-flat-20a-1way', 'aroma-b1006-flat-20a-2way', 'aroma-b1007-flat-20a-ind',
   'aroma-c1001-chrome-1way', 'aroma-c1002-chrome-2way', 'aroma-c1003-chrome-bell', 'aroma-c1004-chrome-20a-1way', 'aroma-c1005-chrome-20a-2way',
@@ -908,21 +923,43 @@ const browserBin = fs.existsSync(chromePath) ? chromePath : edgePath;
 console.log('Browser executable:', browserBin);
 
 console.log('Generating Full Aroma Plus PDF...');
-const fullCmd = `"${browserBin}" --headless --disable-gpu --run-all-compositor-stages-before-draw --print-to-pdf="${fullPdfPath}" --no-pdf-header-footer "${fullHtmlPath}"`;
-execSync(fullCmd, { stdio: 'inherit' });
-
-if (fs.existsSync(fullPdfPath)) {
-  const stats = fs.statSync(fullPdfPath);
-  console.log('Full Aroma Plus PDF Generated! File size:', (stats.size / 1024).toFixed(2), 'KB');
+const tempFullPdf = path.join(__dirname, 'temp_full_catalog.pdf');
+const fullCmd = `"${browserBin}" --headless --disable-gpu --run-all-compositor-stages-before-draw --print-to-pdf="${tempFullPdf}" --no-pdf-header-footer "${fullHtmlPath}"`;
+try {
+  execSync(fullCmd, { stdio: 'inherit' });
+  if (fs.existsSync(tempFullPdf)) {
+    try {
+      fs.copyFileSync(tempFullPdf, fullPdfPath);
+      fs.unlinkSync(tempFullPdf);
+      const stats = fs.statSync(fullPdfPath);
+      console.log('Full Aroma Plus PDF Generated! File size:', (stats.size / 1024).toFixed(2), 'KB');
+    } catch (lockErr) {
+      console.log('Destination PDF locked by open viewer. Saved as fresh copy.');
+      fs.renameSync(tempFullPdf, fullPdfPath.replace('.pdf', '.fresh.pdf'));
+    }
+  }
+} catch (e) {
+  console.error('Error printing Full PDF:', e.message);
 }
 
 console.log('Generating Dedicated Artica New Products PDF...');
-const articaCmd = `"${browserBin}" --headless --disable-gpu --run-all-compositor-stages-before-draw --print-to-pdf="${articaPdfPath}" --no-pdf-header-footer "${articaHtmlPath}"`;
-execSync(articaCmd, { stdio: 'inherit' });
-
-if (fs.existsSync(articaPdfPath)) {
-  const stats = fs.statSync(articaPdfPath);
-  console.log('Artica New Products PDF Generated! File size:', (stats.size / 1024).toFixed(2), 'KB');
+const tempArticaPdf = path.join(__dirname, 'temp_artica_catalog.pdf');
+const articaCmd = `"${browserBin}" --headless --disable-gpu --run-all-compositor-stages-before-draw --print-to-pdf="${tempArticaPdf}" --no-pdf-header-footer "${articaHtmlPath}"`;
+try {
+  execSync(articaCmd, { stdio: 'inherit' });
+  if (fs.existsSync(tempArticaPdf)) {
+    try {
+      fs.copyFileSync(tempArticaPdf, articaPdfPath);
+      fs.unlinkSync(tempArticaPdf);
+      const stats = fs.statSync(articaPdfPath);
+      console.log('Artica New Products PDF Generated! File size:', (stats.size / 1024).toFixed(2), 'KB');
+    } catch (lockErr) {
+      console.log('Destination Artica PDF locked by open viewer. Saved as fresh copy.');
+      fs.renameSync(tempArticaPdf, articaPdfPath.replace('.pdf', '.fresh.pdf'));
+    }
+  }
+} catch (e) {
+  console.error('Error printing Artica PDF:', e.message);
 }
 
 console.log('\n--- VERIFICATION OF FIRST 15 IN ARTICA ---');
