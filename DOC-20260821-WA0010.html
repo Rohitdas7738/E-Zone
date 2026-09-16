@@ -5122,8 +5122,8 @@ footer p{line-height:1.7}
   border-radius: 50%;
 }
 .roxx-chat-header-info { display: flex; flex-direction: column; gap: 2px; }
-.roxx-chat-header-title { display: flex; align-items: center; gap: 6px; }
-.roxx-chat-header-title h3 { font-size: 15px; font-weight: 900; line-height: 1.1; margin: 0; letter-spacing: 0.03em; color: #ffffff; }
+.roxx-chat-header-title { display: flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+.roxx-chat-header-title h3 { font-size: 15px; font-weight: 900; line-height: 1.1; margin: 0; letter-spacing: 0.03em; color: #ffffff; white-space: nowrap; }
 .roxx-badge-pro { background: rgba(45, 212, 191, 0.2); border: 1px solid rgba(45, 212, 191, 0.6); color: #5eead4; font-size: 8.5px; font-weight: 900; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.05em; }
 .roxx-chat-header-subtitle { font-size: 10.5px; color: #99f6e4; margin: 0; font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .roxx-online-dot { width: 5px; height: 5px; border-radius: 50%; background: #34d399; }
@@ -5157,13 +5157,13 @@ footer p{line-height:1.7}
 .roxx-chat-input:focus { border-color: #0f766e; background: #ffffff; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15); }
 .roxx-chat-send-btn { background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%); color: #ffffff; border: 0; border-radius: 12px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: all 0.2s; flex-shrink: 0; outline: none; }
 .roxx-chat-send-btn:hover { background: linear-gradient(135deg, #115e59 0%, #0284c7 100%); transform: scale(1.05); }
-#roxx-ai-widget.roxx-expanded-mode { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; display: flex !important; justify-content: center !important; }
+#roxx-ai-widget.roxx-expanded-mode { left: 18px !important; right: auto !important; transform: none !important; display: block !important; padding: 0 !important; }
 @media (max-width: 1199px) {
   #roxx-ai-widget { left: 16px !important; bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
-  #roxx-ai-widget.roxx-expanded-mode { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; width: calc(100vw - 20px) !important; max-width: 440px !important; }
+  #roxx-ai-widget.roxx-expanded-mode { left: 16px !important; right: auto !important; transform: none !important; bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; width: min(420px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; display: block !important; padding: 0 !important; }
   .roxx-pill-btn { padding: 9px 14px; font-size: 11.5px; gap: 7px; }
   .roxx-ai-pill-dot { width: 7px; height: 7px; }
-  #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box { width: 100% !important; max-width: 100% !important; height: min(560px, calc(100vh - 145px)); border-radius: 20px; }
+  #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box { width: 100% !important; max-width: 100% !important; height: min(560px, calc(100vh - 145px)); border-radius: 20px; transform-origin: bottom left; }
 }
 .roxx-chat-lang-bar { overflow-x: auto; scrollbar-width: none; }
 .roxx-chat-lang-bar::-webkit-scrollbar { display: none; }

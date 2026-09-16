@@ -587,8 +587,19 @@ footer {
   #roxx-ai-widget.roxx-pill-mode {
     left: 12px !important;
     bottom: calc(74px + var(--safe-bottom)) !important;
+  }
+
+  .roxx-pill-btn {
     padding: 8px 14px !important;
     font-size: 11px !important;
+  }
+
+  #roxx-ai-widget.roxx-expanded-mode {
+    left: 12px !important;
+    right: auto !important;
+    transform: none !important;
+    bottom: calc(74px + var(--safe-bottom, 0px)) !important;
+    padding: 0 !important;
   }
 
   footer {
@@ -959,7 +970,11 @@ footer {
   }
 
   #roxx-ai-widget.roxx-expanded-mode {
+    left: 20px !important;
+    right: auto !important;
+    transform: none !important;
     bottom: calc(76px + var(--safe-bottom, 0px)) !important;
+    padding: 0 !important;
   }
 }
 

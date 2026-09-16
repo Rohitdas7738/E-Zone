@@ -120,12 +120,11 @@
             </div>
         </div>
 
-        <!-- RIGHT SIDE NAVIGATION (TABLETS SHOW ONLY LOGIN; DESKTOPS SHOW ALL 6 FEATURES) -->
+        <!-- RIGHT SIDE NAVIGATION (TABLETS SHOW ONLY LOGIN; DESKTOPS SHOW ALL 5 FEATURES) -->
         <div class="header-right-nav hidden md:flex items-center gap-3 lg:gap-6 text-xs font-bold uppercase tracking-wider text-gray-300 shrink-0">
-            <!-- These 5 duplicate items are HIDDEN on tablets/iPads (< 1200px) because they are in the bottom dock, and VISIBLE on desktop (xl+) -->
+            <!-- These 4 duplicate items are HIDDEN on tablets/iPads (< 1200px) because they are in the bottom dock, and VISIBLE on desktop (xl+) -->
             <a href="index.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
             <a href="#categories-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
-            <a href="Aroma_Plus_New_Products_Catalogue.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-300 flex-col items-center transition text-amber-400 font-bold" title="Aroma Plus Official Catalogue & PDF"><i class="fas fa-file-pdf text-base mb-0.5 text-red-500"></i> <span>Catalogue</span></a>
             <a href="#services-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
             <button type="button" id="nav-wishlist-btn" onclick="openWishlistModal()" class="desktop-nav-link-item hidden xl:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
                 <div class="relative">
@@ -160,10 +159,6 @@
             <a href="#categories-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
                 <i class="fas fa-boxes text-lg sm:text-xl mb-0.5"></i>
                 <span data-key="nav-products">Products</span>
-            </a>
-            <a href="Aroma_Plus_New_Products_Catalogue.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-red-400 text-red-400 transition-colors" title="Aroma Plus PDF Catalogue">
-                <i class="fas fa-file-pdf text-lg sm:text-xl mb-0.5"></i>
-                <span>PDF</span>
             </a>
             <a href="#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
                 <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
@@ -566,7 +561,7 @@
                         <i class="fas fa-shopping-bag"></i>
                     </div>
                     <p class="font-black text-cyan-950">Your bag is empty</p>
-                    <p class="text-xs text-gray-500 mt-1">Add products from the catalogue first.</p>
+                    <p class="text-xs text-gray-500 mt-1">Add products from the store first.</p>
                 </div>
 
                 <div id="cart-summary-total" class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
