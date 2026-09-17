@@ -3339,662 +3339,6 @@ const originalProducts = [
         }
     },
     {
-        "id": "aroma-crystal-modular-plates",
-        "name": "Aroma Plus Crystal Series - Luxury Glass Modular Cover Plates (with Base)",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 5,
-        "reviews": 46,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Ultra-Luxury Toughened Glass Modular Cover Plates with heavy base frame. Precision chamfered diamond-cut bevel borders with brushed silver inner bezel.",
-        "features": [
-            "Ultra-Clear Toughened Diamond-Cut Glass",
-            "CRYSTAL Polished Chamfered Bevel Outer Border",
-            "Sleek Brushed Silver Inner Bezel Ring",
-            "Shatterproof & Scratch Resistant Surface",
-            "Compatible with Standard Modular Gang Boxes (1M to 18M)"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Material": "Toughened Crystal Glass & Metallic Inlay",
-            "Standard": "IS:3854 ISI Certified",
-            "Packaging": "05 - 10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-crystal-hero-white.webp",
-            "product-images/aroma-crystal-hero-blue.webp",
-            "product-images/aroma-crystal-a1193.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module Crystal Glass Plate": 270,
-            "A 1192: 2 Module Crystal Glass Plate (White Silver)": 270,
-            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": 315,
-            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": 352.5,
-            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": 427.5,
-            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": 540,
-            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": 540,
-            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": 690,
-            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": 772.5,
-            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": 900
-        },
-        "variantImages": {
-            "A 1191: 1 Module Crystal Glass Plate": "product-images/aroma-crystal-a1191.webp",
-            "A 1192: 2 Module Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-a1192.webp",
-            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1193.webp",
-            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1194.webp",
-            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1195.webp",
-            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1196.webp",
-            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1197.webp",
-            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1198.webp",
-            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-a1199.webp",
-            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-a1200.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-color-plates",
-        "name": "Aroma Plus Crystal Series - Designer Color Glass Cover Plates",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 5,
-        "reviews": 49,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Designer Glass Plates. Available in White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, and Matt Black Silver.",
-        "features": [
-            "Deep Jewel Glass Reflection & Contrast Silver Bezel",
-            "CRYSTAL High-Gloss Chamfered Finish",
-            "Impervious to Water, Dust, & Scratches",
-            "Includes Heavy Galvanized Base Grid",
-            "Supreme Aesthetic for Master Bedrooms & Living Rooms"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL Designer Colors",
-            "Color Options": "White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, Matt Black Silver",
-            "Packaging": "05 - 10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-crystal-hero-blue.webp",
-            "product-images/aroma-crystal-plate-pure-red-silver.webp",
-            "product-images/aroma-crystal-plate-copper-silver.webp"
-        ],
-        "subVariantPrices": {
-            "Crystal Glass Plate: White Silver Glass": 270,
-            "Crystal Glass Plate: Pure Red Silver Glass": 270,
-            "Crystal Glass Plate: Peacock Blue Silver Glass": 270,
-            "Crystal Glass Plate: Copper Silver Glass": 270,
-            "Crystal Glass Plate: Metallic Grey Silver Glass": 270,
-            "Crystal Glass Plate: Matt Black Silver Glass": 270
-        },
-        "variantImages": {
-            "Crystal Glass Plate: White Silver Glass": "product-images/aroma-crystal-plate-white-silver.webp",
-            "Crystal Glass Plate: Pure Red Silver Glass": "product-images/aroma-crystal-plate-pure-red-silver.webp",
-            "Crystal Glass Plate: Peacock Blue Silver Glass": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
-            "Crystal Glass Plate: Copper Silver Glass": "product-images/aroma-crystal-plate-copper-silver.webp",
-            "Crystal Glass Plate: Metallic Grey Silver Glass": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
-            "Crystal Glass Plate: Matt Black Silver Glass": "product-images/aroma-crystal-plate-matt-black-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-pure-red-plate",
-        "name": "Aroma Plus Crystal Series - Pure Red Silver Glass Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 4.9,
-        "reviews": 31,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Pure Red Toughened Glass plate with silver inner bezel.",
-        "features": [
-            "Vibrant Pure Red Toughened Glass",
-            "Silver Inner Accent Border",
-            "Complete with Base Frame"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Color": "Pure Red Silver Glass",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-crystal-plate-pure-red-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module (1M) - Pure Red Silver Glass": 270,
-            "A 1192: 2 Module (2M) - Pure Red Silver Glass": 270,
-            "A 1193: 3 Module (3M) - Pure Red Silver Glass": 315,
-            "A 1194: 4 Module (4M) - Pure Red Silver Glass": 352.5,
-            "A 1195: 6 Module (6M) - Pure Red Silver Glass": 427.5,
-            "A 1196: 8 Module Horizontal (8M Hz) - Pure Red Silver Glass": 540,
-            "A 1197: 8 Module Square (8M Sq) - Pure Red Silver Glass": 540,
-            "A 1198: 12 Module (12M) - Pure Red Silver Glass": 690,
-            "A 1199: 16 Module (16M) - Pure Red Silver Glass": 772.5,
-            "A 1200: 18 Module (18M) - Pure Red Silver Glass": 900
-        },
-        "variantImages": {
-            "1M / 2M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
-            "3M / 4M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
-            "6M / 8M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
-            "12M / 18M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-peacock-blue-plate",
-        "name": "Aroma Plus Crystal Series - Peacock Blue Silver Glass Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 5,
-        "reviews": 35,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Peacock Blue Glass plate with ocean luster and silver frame.",
-        "features": [
-            "Luminous Peacock Blue Glass",
-            "Diamond-Polished Beveled Glass",
-            "Supplied with Base Frame"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Color": "Peacock Blue Silver Glass",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module (1M) - Peacock Blue Silver Glass": 270,
-            "A 1192: 2 Module (2M) - Peacock Blue Silver Glass": 270,
-            "A 1193: 3 Module (3M) - Peacock Blue Silver Glass": 315,
-            "A 1194: 4 Module (4M) - Peacock Blue Silver Glass": 352.5,
-            "A 1195: 6 Module (6M) - Peacock Blue Silver Glass": 427.5,
-            "A 1196: 8 Module Horizontal (8M Hz) - Peacock Blue Silver Glass": 540,
-            "A 1197: 8 Module Square (8M Sq) - Peacock Blue Silver Glass": 540,
-            "A 1198: 12 Module (12M) - Peacock Blue Silver Glass": 690,
-            "A 1199: 16 Module (16M) - Peacock Blue Silver Glass": 772.5,
-            "A 1200: 18 Module (18M) - Peacock Blue Silver Glass": 900
-        },
-        "variantImages": {
-            "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
-            "3M / 4M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
-            "6M / 8M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
-            "12M / 18M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-copper-silver-plate",
-        "name": "Aroma Plus Crystal Series - Copper Silver Glass Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 4.9,
-        "reviews": 29,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Copper / Bronze Glass plate with silver inner bezel.",
-        "features": [
-            "Warm Metallic Copper Amber Glass",
-            "CRYSTAL Chamfered Edges",
-            "Heavy Duty Base Frame"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Color": "Copper Silver Glass",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-crystal-plate-copper-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module (1M) - Copper Silver Glass": 270,
-            "A 1192: 2 Module (2M) - Copper Silver Glass": 270,
-            "A 1193: 3 Module (3M) - Copper Silver Glass": 315,
-            "A 1194: 4 Module (4M) - Copper Silver Glass": 352.5,
-            "A 1195: 6 Module (6M) - Copper Silver Glass": 427.5,
-            "A 1196: 8 Module Horizontal (8M Hz) - Copper Silver Glass": 540,
-            "A 1197: 8 Module Square (8M Sq) - Copper Silver Glass": 540,
-            "A 1198: 12 Module (12M) - Copper Silver Glass": 690,
-            "A 1199: 16 Module (16M) - Copper Silver Glass": 772.5,
-            "A 1200: 18 Module (18M) - Copper Silver Glass": 900
-        },
-        "variantImages": {
-            "1M / 2M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
-            "3M / 4M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
-            "6M / 8M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
-            "12M / 18M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-metallic-grey-plate",
-        "name": "Aroma Plus Crystal Series - Metallic Grey Silver Glass Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 4.9,
-        "reviews": 37,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Grey (Gunmetal) Glass plate with silver inner bezel.",
-        "features": [
-            "Gunmetal Grey Glass Lustre",
-            "Sleek Silver Inner Frame Inlay",
-            "Toughened Glass Core"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Color": "Metallic Grey Silver Glass",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module (1M) - Metallic Grey Silver Glass": 270,
-            "A 1192: 2 Module (2M) - Metallic Grey Silver Glass": 270,
-            "A 1193: 3 Module (3M) - Metallic Grey Silver Glass": 315,
-            "A 1194: 4 Module (4M) - Metallic Grey Silver Glass": 352.5,
-            "A 1195: 6 Module (6M) - Metallic Grey Silver Glass": 427.5,
-            "A 1196: 8 Module Horizontal (8M Hz) - Metallic Grey Silver Glass": 540,
-            "A 1197: 8 Module Square (8M Sq) - Metallic Grey Silver Glass": 540,
-            "A 1198: 12 Module (12M) - Metallic Grey Silver Glass": 690,
-            "A 1199: 16 Module (16M) - Metallic Grey Silver Glass": 772.5,
-            "A 1200: 18 Module (18M) - Metallic Grey Silver Glass": 900
-        },
-        "variantImages": {
-            "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
-            "3M / 4M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
-            "6M / 8M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
-            "12M / 18M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-crystal-matt-black-plate",
-        "name": "Aroma Plus Crystal Series - Matt Black Silver Glass Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 270,
-        "originalPrice": 360,
-        "rating": 5,
-        "reviews": 44,
-        "badge": "CRYSTAL Glass Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CRYSTAL Deep Black Glass plate with silver accent border.",
-        "features": [
-            "Midnight Black Toughened Glass",
-            "Silver Inner Bezel Contrast",
-            "Complete with Base Frame"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CRYSTAL",
-            "Color": "Matt Black Silver Glass",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-crystal-plate-matt-black-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1191: 1 Module (1M) - Matt Black Silver Glass": 270,
-            "A 1192: 2 Module (2M) - Matt Black Silver Glass": 270,
-            "A 1193: 3 Module (3M) - Matt Black Silver Glass": 315,
-            "A 1194: 4 Module (4M) - Matt Black Silver Glass": 352.5,
-            "A 1195: 6 Module (6M) - Matt Black Silver Glass": 427.5,
-            "A 1196: 8 Module Horizontal (8M Hz) - Matt Black Silver Glass": 540,
-            "A 1197: 8 Module Square (8M Sq) - Matt Black Silver Glass": 540,
-            "A 1198: 12 Module (12M) - Matt Black Silver Glass": 690,
-            "A 1199: 16 Module (16M) - Matt Black Silver Glass": 772.5,
-            "A 1200: 18 Module (18M) - Matt Black Silver Glass": 900
-        },
-        "variantImages": {
-            "1M / 2M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
-            "3M / 4M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
-            "6M / 8M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
-            "12M / 18M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-modular-plates",
-        "name": "Aroma Plus Creon Series - Modular Cover Plates (White with Base)",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 45,
-        "originalPrice": 60,
-        "rating": 4.9,
-        "reviews": 38,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Series Modular Cover Plates with high-durability inner mounting base. Features a clean squared surround in brilliant gloss white, providing effortless snap-fit switch alignment.",
-        "features": [
-            "CREON Contemporary Squared Minimalist Profile",
-            "Heavy Duty Galvanized & Polycarbonate Base Frame",
-            "UV-Stabilized Anti-Discoloration Polymer",
-            "Universal Standard Box Compatibility (1M to 18M)",
-            "Smooth Dust-Free High Gloss Surface"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Finish": "Gloss White with Inner Base",
-            "Standard": "IS:3854 ISI Certified",
-            "Packaging": "05 - 10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-creon-a1183.webp",
-            "product-images/aroma-creon-a1181.webp",
-            "product-images/aroma-creon-a1186.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module Creon Plate (White)": 45,
-            "A 1182: 2 Module Creon Plate (White)": 45,
-            "A 1183: 3 Module Creon Plate (White)": 52.5,
-            "A 1184: 4 Module Creon Plate (White)": 71.25,
-            "A 1185: 6 Module Creon Plate (White)": 90,
-            "A 1186: 8 Module Horizontal Creon Plate (White)": 105,
-            "A 1187: 8 Module Square Creon Plate (White)": 105,
-            "A 1188: 12 Module Creon Plate (White)": 131.25,
-            "A 1189: 16 Module Creon Plate (White)": 161.25,
-            "A 1190: 18 Module Creon Plate (White)": 165
-        },
-        "variantImages": {
-            "A 1181: 1 Module Creon Plate (White)": "product-images/aroma-creon-a1181.webp",
-            "A 1182: 2 Module Creon Plate (White)": "product-images/aroma-creon-a1182.webp",
-            "A 1183: 3 Module Creon Plate (White)": "product-images/aroma-creon-a1183.webp",
-            "A 1184: 4 Module Creon Plate (White)": "product-images/aroma-creon-a1184.webp",
-            "A 1185: 6 Module Creon Plate (White)": "product-images/aroma-creon-a1185.webp",
-            "A 1186: 8 Module Horizontal Creon Plate (White)": "product-images/aroma-creon-a1186.webp",
-            "A 1187: 8 Module Square Creon Plate (White)": "product-images/aroma-creon-a1187.webp",
-            "A 1188: 12 Module Creon Plate (White)": "product-images/aroma-creon-a1188.webp",
-            "A 1189: 16 Module Creon Plate (White)": "product-images/aroma-creon-a1189.webp",
-            "A 1190: 18 Module Creon Plate (White)": "product-images/aroma-creon-a1190.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-color-plates",
-        "name": "Aroma Plus Creon Series - Designer Color & Metallic Cover Plates",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 52.5,
-        "originalPrice": 70,
-        "rating": 5,
-        "reviews": 45,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Series Designer Accent Plates. Available in rich luxury colors: White Black, White Silver, Pure Red, Peacock Blue, Metallic Grey, and Carbon Black.",
-        "features": [
-            "Rich Metallic Lustre & Textured Accents",
-            "CREON Modern Squared Outer Edge Profile",
-            "Scratch & Smudge Resistant Nano-Coating",
-            "Includes High Strength Base Grid",
-            "Instant Visual Upgrade for Luxury Walls"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON Designer Colors",
-            "Finish Options": "Pure Red, Peacock Blue, Metallic Grey, Carbon Black, White Silver, White Black",
-            "Packaging": "05 - 10 Units / Box"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-white-silver.webp",
-            "product-images/aroma-creon-plate-pure-red.webp",
-            "product-images/aroma-creon-plate-peacock-blue.webp"
-        ],
-        "subVariantPrices": {
-            "Creon Plate: White Black Accent": 86.25,
-            "Creon Plate: White Silver Accent": 52.5,
-            "Creon Plate: Pure Red Metallic": 86.25,
-            "Creon Plate: Peacock Blue Metallic": 86.25,
-            "Creon Plate: Metallic Grey (Gunmetal)": 86.25,
-            "Creon Plate: Carbon Black Gloss": 93.75
-        },
-        "variantImages": {
-            "Creon Plate: White Black Accent": "product-images/aroma-creon-plate-white-black.webp",
-            "Creon Plate: White Silver Accent": "product-images/aroma-creon-plate-white-silver.webp",
-            "Creon Plate: Pure Red Metallic": "product-images/aroma-creon-plate-pure-red.webp",
-            "Creon Plate: Peacock Blue Metallic": "product-images/aroma-creon-plate-peacock-blue.webp",
-            "Creon Plate: Metallic Grey (Gunmetal)": "product-images/aroma-creon-plate-metallic-grey.webp",
-            "Creon Plate: Carbon Black Gloss": "product-images/aroma-creon-plate-carbon-black.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-white-silver-plate",
-        "name": "Aroma Plus Creon Series - White Silver Modular Cover Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 52.5,
-        "originalPrice": 70,
-        "rating": 4.9,
-        "reviews": 22,
-        "badge": "CREON Series",
-        "isBestSeller": false,
-        "description": "Aroma Plus ELEVE11+ CREON White Silver plate with elegant metallic silver inner bezel.",
-        "features": [
-            "CREON Dual-Tone Silver Bezel",
-            "High Gloss White Polycarbonate",
-            "Complete with Base Frame"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Color": "White Silver",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-white-silver.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module (1M) - White Silver": 52.5,
-            "A 1182: 2 Module (2M) - White Silver": 52.5,
-            "A 1183: 3 Module (3M) - White Silver": 60,
-            "A 1184: 4 Module (4M) - White Silver": 78.75,
-            "A 1185: 6 Module (6M) - White Silver": 120,
-            "A 1186: 8 Module Horizontal (8M Hz) - White Silver": 142.5,
-            "A 1187: 8 Module Square (8M Sq) - White Silver": 142.5,
-            "A 1188: 12 Module (12M) - White Silver": 180,
-            "A 1189: 16 Module (16M) - White Silver": 217.5,
-            "A 1190: 18 Module (18M) - White Silver": 225
-        },
-        "variantImages": {
-            "1M / 2M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
-            "3M / 4M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
-            "6M / 8M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
-            "12M / 18M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-pure-red-plate",
-        "name": "Aroma Plus Creon Series - Pure Red Metallic Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 86.25,
-        "originalPrice": 115,
-        "rating": 4.9,
-        "reviews": 29,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Pure Red metallic gloss plate for bold, vibrant feature walls.",
-        "features": [
-            "Vibrant Pure Red Metallic Gloss",
-            "CREON Squared Edge Profile",
-            "Scratch Resistant Coating"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Color": "Pure Red Metallic",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-pure-red.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module (1M) - Pure Red Metallic": 86.25,
-            "A 1182: 2 Module (2M) - Pure Red Metallic": 86.25,
-            "A 1183: 3 Module (3M) - Pure Red Metallic": 97.5,
-            "A 1184: 4 Module (4M) - Pure Red Metallic": 112.5,
-            "A 1185: 6 Module (6M) - Pure Red Metallic": 150,
-            "A 1186: 8 Module Horizontal (8M Hz) - Pure Red Metallic": 206.25,
-            "A 1187: 8 Module Square (8M Sq) - Pure Red Metallic": 206.25,
-            "A 1188: 12 Module (12M) - Pure Red Metallic": 292.5,
-            "A 1189: 16 Module (16M) - Pure Red Metallic": 300,
-            "A 1190: 18 Module (18M) - Pure Red Metallic": 303.75
-        },
-        "variantImages": {
-            "1M / 2M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
-            "3M / 4M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
-            "6M / 8M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
-            "12M / 18M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-peacock-blue-plate",
-        "name": "Aroma Plus Creon Series - Peacock Blue Metallic Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 86.25,
-        "originalPrice": 115,
-        "rating": 4.9,
-        "reviews": 27,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Peacock Blue plate with deep ocean metallic shimmer.",
-        "features": [
-            "Deep Peacock Blue Metallic Shimmer",
-            "CREON Modern Bevel",
-            "Supplied with Base Grid"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Color": "Peacock Blue Metallic",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-peacock-blue.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module (1M) - Peacock Blue Metallic": 86.25,
-            "A 1182: 2 Module (2M) - Peacock Blue Metallic": 86.25,
-            "A 1183: 3 Module (3M) - Peacock Blue Metallic": 97.5,
-            "A 1184: 4 Module (4M) - Peacock Blue Metallic": 112.5,
-            "A 1185: 6 Module (6M) - Peacock Blue Metallic": 150,
-            "A 1186: 8 Module Horizontal (8M Hz) - Peacock Blue Metallic": 206.25,
-            "A 1187: 8 Module Square (8M Sq) - Peacock Blue Metallic": 206.25,
-            "A 1188: 12 Module (12M) - Peacock Blue Metallic": 292.5,
-            "A 1189: 16 Module (16M) - Peacock Blue Metallic": 300,
-            "A 1190: 18 Module (18M) - Peacock Blue Metallic": 303.75
-        },
-        "variantImages": {
-            "1M / 2M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
-            "3M / 4M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
-            "6M / 8M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
-            "12M / 18M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-metallic-grey-plate",
-        "name": "Aroma Plus Creon Series - Metallic Grey Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 86.25,
-        "originalPrice": 115,
-        "rating": 4.9,
-        "reviews": 33,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Metallic Grey (Gunmetal) plate, perfectly matching the Grey & Black series switches.",
-        "features": [
-            "Gunmetal Metallic Grey Finish",
-            "Architectural Modern Styling",
-            "High Impact Polycarbonate"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Color": "Metallic Grey",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-metallic-grey.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module (1M) - Metallic Grey": 86.25,
-            "A 1182: 2 Module (2M) - Metallic Grey": 86.25,
-            "A 1183: 3 Module (3M) - Metallic Grey": 97.5,
-            "A 1184: 4 Module (4M) - Metallic Grey": 112.5,
-            "A 1185: 6 Module (6M) - Metallic Grey": 150,
-            "A 1186: 8 Module Horizontal (8M Hz) - Metallic Grey": 206.25,
-            "A 1187: 8 Module Square (8M Sq) - Metallic Grey": 206.25,
-            "A 1188: 12 Module (12M) - Metallic Grey": 292.5,
-            "A 1189: 16 Module (16M) - Metallic Grey": 300,
-            "A 1190: 18 Module (18M) - Metallic Grey": 303.75
-        },
-        "variantImages": {
-            "1M / 2M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
-            "3M / 4M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
-            "6M / 8M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
-            "12M / 18M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp"
-        }
-    },
-    {
-        "id": "aroma-creon-carbon-black-plate",
-        "name": "Aroma Plus Creon Series - Carbon Black Modular Plate",
-        "brand": "Aroma plus",
-        "category": "Modular Plates",
-        "price": 93.75,
-        "originalPrice": 125,
-        "rating": 5,
-        "reviews": 41,
-        "badge": "CREON Series",
-        "isBestSeller": true,
-        "description": "Aroma Plus ELEVE11+ CREON Carbon Black glossy plate for ultra-modern dark interior themes.",
-        "features": [
-            "Deep Carbon Black Gloss Finish",
-            "CREON Flush Contour",
-            "Snap-Fit Alignment"
-        ],
-        "specifications": {
-            "Brand": "Aroma Plus",
-            "Series": "CREON",
-            "Color": "Carbon Black",
-            "Sizes": "1M to 18M"
-        },
-        "images": [
-            "product-images/aroma-creon-plate-carbon-black.webp"
-        ],
-        "subVariantPrices": {
-            "A 1181: 1 Module (1M) - Carbon Black": 93.75,
-            "A 1182: 2 Module (2M) - Carbon Black": 93.75,
-            "A 1183: 3 Module (3M) - Carbon Black": 108.75,
-            "A 1184: 4 Module (4M) - Carbon Black": 127.5,
-            "A 1185: 6 Module (6M) - Carbon Black": 202.5,
-            "A 1186: 8 Module Horizontal (8M Hz) - Carbon Black": 225,
-            "A 1187: 8 Module Square (8M Sq) - Carbon Black": 225,
-            "A 1188: 12 Module (12M) - Carbon Black": 307.5,
-            "A 1189: 16 Module (16M) - Carbon Black": 337.5,
-            "A 1190: 18 Module (18M) - Carbon Black": 341.25
-        },
-        "variantImages": {
-            "1M / 2M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
-            "3M / 4M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
-            "6M / 8M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
-            "12M / 18M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp"
-        }
-    },
-    {
         "id": "aroma-smarto-modular-plates",
         "name": "Aroma Plus Smarto Series - Modular Cover Plates (White with Base)",
         "brand": "Aroma plus",
@@ -16284,6 +15628,1228 @@ const originalProducts = [
             "T1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1005.webp",
             "T1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1006.webp",
             "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-t1007.webp"
+        }
+    },
+    {
+        "id": "aroma-a1181-1m-creon-plate",
+        "name": "Aroma Plus Creon [A1181] 1 Module Plate with Base (1M)",
+        "code": "A1181",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 45,
+        "originalPrice": 60,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "1 Module (1M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-creon-a1181.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 45,
+            "White Silver": 52.5,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 86.25,
+            "Texture (Carbon Black / White Black)": 93.75
+        }
+    },
+    {
+        "id": "aroma-creon-modular-plates",
+        "name": "Aroma Plus Creon Series - Modular Cover Plates (White with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 45,
+        "originalPrice": 60,
+        "rating": 4.9,
+        "reviews": 38,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Series Modular Cover Plates with high-durability inner mounting base. Features a clean squared surround in brilliant gloss white, providing effortless snap-fit switch alignment.",
+        "features": [
+            "CREON Contemporary Squared Minimalist Profile",
+            "Heavy Duty Galvanized & Polycarbonate Base Frame",
+            "UV-Stabilized Anti-Discoloration Polymer",
+            "Universal Standard Box Compatibility (1M to 18M)",
+            "Smooth Dust-Free High Gloss Surface"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Finish": "Gloss White with Inner Base",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-creon-a1183.webp",
+            "product-images/aroma-creon-a1181.webp",
+            "product-images/aroma-creon-a1186.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module Creon Plate (White)": 45,
+            "A 1182: 2 Module Creon Plate (White)": 45,
+            "A 1183: 3 Module Creon Plate (White)": 52.5,
+            "A 1184: 4 Module Creon Plate (White)": 71.25,
+            "A 1185: 6 Module Creon Plate (White)": 90,
+            "A 1186: 8 Module Horizontal Creon Plate (White)": 105,
+            "A 1187: 8 Module Square Creon Plate (White)": 105,
+            "A 1188: 12 Module Creon Plate (White)": 131.25,
+            "A 1189: 16 Module Creon Plate (White)": 161.25,
+            "A 1190: 18 Module Creon Plate (White)": 165
+        },
+        "variantImages": {
+            "A 1181: 1 Module Creon Plate (White)": "product-images/aroma-creon-a1181.webp",
+            "A 1182: 2 Module Creon Plate (White)": "product-images/aroma-creon-a1182.webp",
+            "A 1183: 3 Module Creon Plate (White)": "product-images/aroma-creon-a1183.webp",
+            "A 1184: 4 Module Creon Plate (White)": "product-images/aroma-creon-a1184.webp",
+            "A 1185: 6 Module Creon Plate (White)": "product-images/aroma-creon-a1185.webp",
+            "A 1186: 8 Module Horizontal Creon Plate (White)": "product-images/aroma-creon-a1186.webp",
+            "A 1187: 8 Module Square Creon Plate (White)": "product-images/aroma-creon-a1187.webp",
+            "A 1188: 12 Module Creon Plate (White)": "product-images/aroma-creon-a1188.webp",
+            "A 1189: 16 Module Creon Plate (White)": "product-images/aroma-creon-a1189.webp",
+            "A 1190: 18 Module Creon Plate (White)": "product-images/aroma-creon-a1190.webp"
+        },
+        "code": "A1181-A1190",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-creon-color-plates",
+        "name": "Aroma Plus Creon Series - Designer Color & Metallic Cover Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 52.5,
+        "originalPrice": 70,
+        "rating": 5,
+        "reviews": 45,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Series Designer Accent Plates. Available in rich luxury colors: White Black, White Silver, Pure Red, Peacock Blue, Metallic Grey, and Carbon Black.",
+        "features": [
+            "Rich Metallic Lustre & Textured Accents",
+            "CREON Modern Squared Outer Edge Profile",
+            "Scratch & Smudge Resistant Nano-Coating",
+            "Includes High Strength Base Grid",
+            "Instant Visual Upgrade for Luxury Walls"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON Designer Colors",
+            "Finish Options": "Pure Red, Peacock Blue, Metallic Grey, Carbon Black, White Silver, White Black",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-white-silver.webp",
+            "product-images/aroma-creon-plate-pure-red.webp",
+            "product-images/aroma-creon-plate-peacock-blue.webp",
+            "product-images/aroma-creon-plate-white-black.webp"
+        ],
+        "subVariantPrices": {
+            "Creon Plate: White Black Accent": 93.75,
+            "Creon Plate: White Silver Accent": 52.5,
+            "Creon Plate: Pure Red Metallic": 86.25,
+            "Creon Plate: Peacock Blue Metallic": 86.25,
+            "Creon Plate: Metallic Grey (Gunmetal)": 86.25,
+            "Creon Plate: Carbon Black Gloss": 93.75
+        },
+        "variantImages": {
+            "Creon Plate: White Black Accent": "product-images/aroma-creon-plate-white-black.webp",
+            "Creon Plate: White Silver Accent": "product-images/aroma-creon-plate-white-silver.webp",
+            "Creon Plate: Pure Red Metallic": "product-images/aroma-creon-plate-pure-red.webp",
+            "Creon Plate: Peacock Blue Metallic": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "Creon Plate: Metallic Grey (Gunmetal)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "Creon Plate: Carbon Black Gloss": "product-images/aroma-creon-plate-carbon-black.webp"
+        },
+        "code": "A1181-COLORS",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-a1182-2m-creon-plate",
+        "name": "Aroma Plus Creon [A1182] 2 Module Plate with Base (2M)",
+        "code": "A1182",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 45,
+        "originalPrice": 60,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "2 Module (2M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-creon-a1182.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 45,
+            "White Silver": 52.5,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 86.25,
+            "Texture (Carbon Black / White Black)": 93.75
+        }
+    },
+    {
+        "id": "aroma-a1183-3m-creon-plate",
+        "name": "Aroma Plus Creon [A1183] 3 Module Plate with Base (3M)",
+        "code": "A1183",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "3 Module (3M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-creon-a1183.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 52.5,
+            "White Silver": 60,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 97.5,
+            "Texture (Carbon Black / White Black)": 108.75
+        }
+    },
+    {
+        "id": "aroma-creon-carbon-black-plate",
+        "name": "Aroma Plus Creon Series - Carbon Black Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 93.75,
+        "originalPrice": 125,
+        "rating": 5,
+        "reviews": 41,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Carbon Black glossy plate for ultra-modern dark interior themes.",
+        "features": [
+            "Deep Carbon Black Gloss Finish",
+            "CREON Flush Contour",
+            "Snap-Fit Alignment"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Carbon Black",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-carbon-black.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - Carbon Black": 93.75,
+            "A 1182: 2 Module (2M) - Carbon Black": 93.75,
+            "A 1183: 3 Module (3M) - Carbon Black": 108.75,
+            "A 1184: 4 Module (4M) - Carbon Black": 127.5,
+            "A 1185: 6 Module (6M) - Carbon Black": 202.5,
+            "A 1186: 8 Module Horizontal (8M Hz) - Carbon Black": 225,
+            "A 1187: 8 Module Square (8M Sq) - Carbon Black": 225,
+            "A 1188: 12 Module (12M) - Carbon Black": 307.5,
+            "A 1189: 16 Module (16M) - Carbon Black": 337.5,
+            "A 1190: 18 Module (18M) - Carbon Black": 341.25
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "3M / 4M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "6M / 8M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp",
+            "12M / 18M Creon Plate (Carbon Black)": "product-images/aroma-creon-plate-carbon-black.webp"
+        },
+        "code": "A1183-CB",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-creon-metallic-grey-plate",
+        "name": "Aroma Plus Creon Series - Metallic Grey Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 86.25,
+        "originalPrice": 115,
+        "rating": 4.9,
+        "reviews": 33,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Metallic Grey (Gunmetal) plate, perfectly matching the Grey & Black series switches.",
+        "features": [
+            "Gunmetal Metallic Grey Finish",
+            "Architectural Modern Styling",
+            "High Impact Polycarbonate"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Metallic Grey",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-metallic-grey.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - Metallic Grey": 86.25,
+            "A 1182: 2 Module (2M) - Metallic Grey": 86.25,
+            "A 1183: 3 Module (3M) - Metallic Grey": 97.5,
+            "A 1184: 4 Module (4M) - Metallic Grey": 112.5,
+            "A 1185: 6 Module (6M) - Metallic Grey": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Metallic Grey": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Metallic Grey": 206.25,
+            "A 1188: 12 Module (12M) - Metallic Grey": 292.5,
+            "A 1189: 16 Module (16M) - Metallic Grey": 300,
+            "A 1190: 18 Module (18M) - Metallic Grey": 303.75
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "3M / 4M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "6M / 8M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp",
+            "12M / 18M Creon Plate (Metallic Grey)": "product-images/aroma-creon-plate-metallic-grey.webp"
+        },
+        "code": "A1183-MG",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-creon-peacock-blue-plate",
+        "name": "Aroma Plus Creon Series - Peacock Blue Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 86.25,
+        "originalPrice": 115,
+        "rating": 4.9,
+        "reviews": 27,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Peacock Blue plate with deep ocean metallic shimmer.",
+        "features": [
+            "Deep Peacock Blue Metallic Shimmer",
+            "CREON Modern Bevel",
+            "Supplied with Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Peacock Blue Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-peacock-blue.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - Peacock Blue Metallic": 86.25,
+            "A 1182: 2 Module (2M) - Peacock Blue Metallic": 86.25,
+            "A 1183: 3 Module (3M) - Peacock Blue Metallic": 97.5,
+            "A 1184: 4 Module (4M) - Peacock Blue Metallic": 112.5,
+            "A 1185: 6 Module (6M) - Peacock Blue Metallic": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Peacock Blue Metallic": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Peacock Blue Metallic": 206.25,
+            "A 1188: 12 Module (12M) - Peacock Blue Metallic": 292.5,
+            "A 1189: 16 Module (16M) - Peacock Blue Metallic": 300,
+            "A 1190: 18 Module (18M) - Peacock Blue Metallic": 303.75
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "3M / 4M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "6M / 8M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp",
+            "12M / 18M Creon Plate (Peacock Blue)": "product-images/aroma-creon-plate-peacock-blue.webp"
+        },
+        "code": "A1183-PB",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-creon-pure-red-plate",
+        "name": "Aroma Plus Creon Series - Pure Red Metallic Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 86.25,
+        "originalPrice": 115,
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON Pure Red metallic gloss plate for bold, vibrant feature walls.",
+        "features": [
+            "Vibrant Pure Red Metallic Gloss",
+            "CREON Squared Edge Profile",
+            "Scratch Resistant Coating"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "Pure Red Metallic",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-pure-red.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - Pure Red Metallic": 86.25,
+            "A 1182: 2 Module (2M) - Pure Red Metallic": 86.25,
+            "A 1183: 3 Module (3M) - Pure Red Metallic": 97.5,
+            "A 1184: 4 Module (4M) - Pure Red Metallic": 112.5,
+            "A 1185: 6 Module (6M) - Pure Red Metallic": 150,
+            "A 1186: 8 Module Horizontal (8M Hz) - Pure Red Metallic": 206.25,
+            "A 1187: 8 Module Square (8M Sq) - Pure Red Metallic": 206.25,
+            "A 1188: 12 Module (12M) - Pure Red Metallic": 292.5,
+            "A 1189: 16 Module (16M) - Pure Red Metallic": 300,
+            "A 1190: 18 Module (18M) - Pure Red Metallic": 303.75
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "3M / 4M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "6M / 8M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp",
+            "12M / 18M Creon Plate (Pure Red)": "product-images/aroma-creon-plate-pure-red.webp"
+        },
+        "code": "A1183-PR",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-creon-white-black-plate",
+        "name": "Aroma Plus Creon Series - White Black Modular Plate",
+        "code": "A1183-WB",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 93.75,
+        "originalPrice": 125,
+        "discountPercent": 25,
+        "rating": 4.9,
+        "reviews": 35,
+        "badge": "CREON Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CREON White Black accent plate featuring a glossy white squared frame with inner black contour border for striking architectural contrast.",
+        "features": [
+            "High Gloss White Frame with Inner Black Contour",
+            "CREON Modern Squared Edge Styling",
+            "UV-Stabilized High Grade Polymer",
+            "Supplied with Heavy Duty Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "White Black Accent",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-white-black.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - White Black": 93.75,
+            "A 1182: 2 Module (2M) - White Black": 93.75,
+            "A 1183: 3 Module (3M) - White Black": 108.75,
+            "A 1184: 4 Module (4M) - White Black": 127.5,
+            "A 1185: 6 Module (6M) - White Black": 202.5,
+            "A 1186: 8 Module Horizontal (8M Hz) - White Black": 225,
+            "A 1187: 8 Module Square (8M Sq) - White Black": 225,
+            "A 1188: 12 Module (12M) - White Black": 307.5,
+            "A 1189: 16 Module (16M) - White Black": 337.5,
+            "A 1190: 18 Module (18M) - White Black": 341.25
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (White Black)": "product-images/aroma-creon-plate-white-black.webp",
+            "3M / 4M Creon Plate (White Black)": "product-images/aroma-creon-plate-white-black.webp",
+            "6M / 8M Creon Plate (White Black)": "product-images/aroma-creon-plate-white-black.webp",
+            "12M / 18M Creon Plate (White Black)": "product-images/aroma-creon-plate-white-black.webp"
+        }
+    },
+    {
+        "id": "aroma-creon-white-silver-plate",
+        "name": "Aroma Plus Creon Series - White Silver Modular Cover Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 52.5,
+        "originalPrice": 70,
+        "rating": 4.9,
+        "reviews": 22,
+        "badge": "CREON Series",
+        "isBestSeller": false,
+        "description": "Aroma Plus ELEVE11+ CREON White Silver plate with elegant metallic silver inner bezel.",
+        "features": [
+            "CREON Dual-Tone Silver Bezel",
+            "High Gloss White Polycarbonate",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CREON",
+            "Color": "White Silver",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-creon-plate-white-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1181: 1 Module (1M) - White Silver": 52.5,
+            "A 1182: 2 Module (2M) - White Silver": 52.5,
+            "A 1183: 3 Module (3M) - White Silver": 60,
+            "A 1184: 4 Module (4M) - White Silver": 78.75,
+            "A 1185: 6 Module (6M) - White Silver": 120,
+            "A 1186: 8 Module Horizontal (8M Hz) - White Silver": 142.5,
+            "A 1187: 8 Module Square (8M Sq) - White Silver": 142.5,
+            "A 1188: 12 Module (12M) - White Silver": 180,
+            "A 1189: 16 Module (16M) - White Silver": 217.5,
+            "A 1190: 18 Module (18M) - White Silver": 225
+        },
+        "variantImages": {
+            "1M / 2M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "3M / 4M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "6M / 8M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp",
+            "12M / 18M Creon Plate (White Silver)": "product-images/aroma-creon-plate-white-silver.webp"
+        },
+        "code": "A1183-WS",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-a1184-4m-creon-plate",
+        "name": "Aroma Plus Creon [A1184] 4 Module Plate with Base (4M)",
+        "code": "A1184",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 71.25,
+        "originalPrice": 95,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "4 Module (4M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹95.00",
+        "images": [
+            "product-images/aroma-creon-a1184.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 71.25,
+            "White Silver": 78.75,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 112.5,
+            "Texture (Carbon Black / White Black)": 127.5
+        }
+    },
+    {
+        "id": "aroma-a1185-6m-creon-plate",
+        "name": "Aroma Plus Creon [A1185] 6 Module Plate with Base (6M)",
+        "code": "A1185",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "6 Module (6M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-creon-a1185.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 90,
+            "White Silver": 120,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 150,
+            "Texture (Carbon Black / White Black)": 202.5
+        }
+    },
+    {
+        "id": "aroma-a1186-8m-hz-creon-plate",
+        "name": "Aroma Plus Creon [A1186] 8 Module Horizontal Plate with Base (8M Hz)",
+        "code": "A1186",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 105,
+        "originalPrice": 140,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Horizontal (8M Hz) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-creon-a1186.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 105,
+            "White Silver": 142.5,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 206.25,
+            "Texture (Carbon Black / White Black)": 225
+        }
+    },
+    {
+        "id": "aroma-a1187-8m-sq-creon-plate",
+        "name": "Aroma Plus Creon [A1187] 8 Module Square Plate with Base (8M Sq)",
+        "code": "A1187",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 105,
+        "originalPrice": 140,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Square (8M Sq) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-creon-a1187.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 105,
+            "White Silver": 142.5,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 206.25,
+            "Texture (Carbon Black / White Black)": 225
+        }
+    },
+    {
+        "id": "aroma-a1188-12m-creon-plate",
+        "name": "Aroma Plus Creon [A1188] 12 Module Plate with Base (12M)",
+        "code": "A1188",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 131.25,
+        "originalPrice": 175,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "12 Module (12M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-creon-a1188.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 131.25,
+            "White Silver": 180,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 292.5,
+            "Texture (Carbon Black / White Black)": 307.5
+        }
+    },
+    {
+        "id": "aroma-a1189-16m-creon-plate",
+        "name": "Aroma Plus Creon [A1189] 16 Module Plate with Base (16M)",
+        "code": "A1189",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 161.25,
+        "originalPrice": 215,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "16 Module (16M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-creon-a1189.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 161.25,
+            "White Silver": 217.5,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 300,
+            "Texture (Carbon Black / White Black)": 337.5
+        }
+    },
+    {
+        "id": "aroma-a1190-18m-creon-plate",
+        "name": "Aroma Plus Creon [A1190] 18 Module Plate with Base (18M)",
+        "code": "A1190",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 165,
+        "originalPrice": 220,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "18 Module (18M) Creon modern squared cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹220.00",
+        "images": [
+            "product-images/aroma-creon-a1190.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 165,
+            "White Silver": 225,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 303.75,
+            "Texture (Carbon Black / White Black)": 341.25
+        }
+    },
+    {
+        "id": "aroma-a1191-1m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1191] 1 Module Glass Plate with Base (1M)",
+        "code": "A1191",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "1 Module (1M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹360.00",
+        "images": [
+            "product-images/aroma-crystal-a1191.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 270,
+            "Pure Red Silver Glass": 270,
+            "Peacock Blue Silver Glass": 270,
+            "Copper Silver Glass": 270,
+            "Metallic Grey Silver Glass": 270,
+            "Matt Black Silver Glass": 270
+        }
+    },
+    {
+        "id": "aroma-crystal-modular-plates",
+        "name": "Aroma Plus Crystal Series - Luxury Glass Modular Cover Plates (with Base)",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 5,
+        "reviews": 46,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Ultra-Luxury Toughened Glass Modular Cover Plates with heavy base frame. Precision chamfered diamond-cut bevel borders with brushed silver inner bezel.",
+        "features": [
+            "Ultra-Clear Toughened Diamond-Cut Glass",
+            "CRYSTAL Polished Chamfered Bevel Outer Border",
+            "Sleek Brushed Silver Inner Bezel Ring",
+            "Shatterproof & Scratch Resistant Surface",
+            "Compatible with Standard Modular Gang Boxes (1M to 18M)"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Material": "Toughened Crystal Glass & Metallic Inlay",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-crystal-hero-white.webp",
+            "product-images/aroma-crystal-hero-blue.webp",
+            "product-images/aroma-crystal-a1193.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) Glass Plate": 270,
+            "A 1192: 2 Module (2M) Glass Plate": 270,
+            "A 1193: 3 Module (3M) Glass Plate": 315,
+            "A 1194: 4 Module (4M) Glass Plate": 352.5,
+            "A 1195: 6 Module (6M) Glass Plate": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) Glass Plate": 540,
+            "A 1197: 8 Module Square (8M Sq) Glass Plate": 540,
+            "A 1198: 12 Module (12M) Glass Plate": 690,
+            "A 1199: 16 Module (16M) Glass Plate": 772.5,
+            "A 1200: 18 Module (18M) Glass Plate": 900
+        },
+        "variantImages": {
+            "A 1191: 1 Module Crystal Glass Plate": "product-images/aroma-crystal-a1191.webp",
+            "A 1192: 2 Module Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-a1192.webp",
+            "A 1193: 3 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1193.webp",
+            "A 1194: 4 Module Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-a1194.webp",
+            "A 1195: 6 Module Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1195.webp",
+            "A 1196: 8 Module Horizontal Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-a1196.webp",
+            "A 1197: 8 Module Square Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1197.webp",
+            "A 1198: 12 Module Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-a1198.webp",
+            "A 1199: 16 Module Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-a1199.webp",
+            "A 1200: 18 Module Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-a1200.webp"
+        },
+        "code": "A1191-A1200",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-color-plates",
+        "name": "Aroma Plus Crystal Series - Designer Color Glass Cover Plates",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 5,
+        "reviews": 49,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Series Designer Glass Plates. Available in White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, and Matt Black Silver.",
+        "features": [
+            "Deep Jewel Glass Reflection & Contrast Silver Bezel",
+            "CRYSTAL High-Gloss Chamfered Finish",
+            "Impervious to Water, Dust, & Scratches",
+            "Includes Heavy Galvanized Base Grid",
+            "Supreme Aesthetic for Master Bedrooms & Living Rooms"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL Designer Colors",
+            "Color Options": "White Silver, Pure Red Silver, Peacock Blue Silver, Copper Silver, Metallic Grey Silver, Matt Black Silver",
+            "Packaging": "05 - 10 Units / Box"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-white-silver.webp",
+            "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "product-images/aroma-crystal-plate-copper-silver.webp"
+        ],
+        "subVariantPrices": {
+            "Crystal Glass: White Silver": 270,
+            "Crystal Glass: Pure Red Silver": 270,
+            "Crystal Glass: Peacock Blue Silver": 270,
+            "Crystal Glass: Copper Silver": 270,
+            "Crystal Glass: Metallic Grey Silver": 270,
+            "Crystal Glass: Matt Black Silver": 270
+        },
+        "variantImages": {
+            "Crystal Glass Plate: White Silver Glass": "product-images/aroma-crystal-plate-white-silver.webp",
+            "Crystal Glass Plate: Pure Red Silver Glass": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "Crystal Glass Plate: Peacock Blue Silver Glass": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "Crystal Glass Plate: Copper Silver Glass": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "Crystal Glass Plate: Metallic Grey Silver Glass": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "Crystal Glass Plate: Matt Black Silver Glass": "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        },
+        "code": "A1191-COLORS",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-a1192-2m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1192] 2 Module Glass Plate with Base (2M)",
+        "code": "A1192",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "2 Module (2M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹360.00",
+        "images": [
+            "product-images/aroma-crystal-a1192.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 270,
+            "Pure Red Silver Glass": 270,
+            "Peacock Blue Silver Glass": 270,
+            "Copper Silver Glass": 270,
+            "Metallic Grey Silver Glass": 270,
+            "Matt Black Silver Glass": 270
+        }
+    },
+    {
+        "id": "aroma-a1193-3m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1193] 3 Module Glass Plate with Base (3M)",
+        "code": "A1193",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 315,
+        "originalPrice": 420,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "3 Module (3M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹420.00",
+        "images": [
+            "product-images/aroma-crystal-a1193.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 315,
+            "Pure Red Silver Glass": 315,
+            "Peacock Blue Silver Glass": 315,
+            "Copper Silver Glass": 315,
+            "Metallic Grey Silver Glass": 315,
+            "Matt Black Silver Glass": 315
+        }
+    },
+    {
+        "id": "aroma-crystal-copper-silver-plate",
+        "name": "Aroma Plus Crystal Series - Copper Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 4.9,
+        "reviews": 29,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Copper / Bronze Glass plate with silver inner bezel.",
+        "features": [
+            "Warm Metallic Copper Amber Glass",
+            "CRYSTAL Chamfered Edges",
+            "Heavy Duty Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Copper Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-copper-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - Copper Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Copper Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Copper Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Copper Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Copper Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Copper Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Copper Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Copper Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Copper Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Copper Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "3M / 4M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "6M / 8M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp",
+            "12M / 18M Crystal Glass Plate (Copper Silver)": "product-images/aroma-crystal-plate-copper-silver.webp"
+        },
+        "code": "A1193-CS",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-matt-black-plate",
+        "name": "Aroma Plus Crystal Series - Matt Black Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 5,
+        "reviews": 44,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Deep Black Glass plate with silver accent border.",
+        "features": [
+            "Midnight Black Toughened Glass",
+            "Silver Inner Bezel Contrast",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Matt Black Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - Matt Black Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Matt Black Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Matt Black Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Matt Black Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Matt Black Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Matt Black Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Matt Black Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Matt Black Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Matt Black Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Matt Black Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "3M / 4M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "6M / 8M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp",
+            "12M / 18M Crystal Glass Plate (Matt Black Silver)": "product-images/aroma-crystal-plate-matt-black-silver.webp"
+        },
+        "code": "A1193-MB",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-metallic-grey-plate",
+        "name": "Aroma Plus Crystal Series - Metallic Grey Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 4.9,
+        "reviews": 37,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Metallic Grey (Gunmetal) Glass plate with silver inner bezel.",
+        "features": [
+            "Gunmetal Grey Glass Lustre",
+            "Sleek Silver Inner Frame Inlay",
+            "Toughened Glass Core"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Metallic Grey Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - Metallic Grey Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Metallic Grey Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Metallic Grey Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Metallic Grey Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Metallic Grey Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Metallic Grey Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Metallic Grey Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Metallic Grey Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Metallic Grey Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Metallic Grey Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "3M / 4M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "6M / 8M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp",
+            "12M / 18M Crystal Glass Plate (Metallic Grey Silver)": "product-images/aroma-crystal-plate-metallic-grey-silver.webp"
+        },
+        "code": "A1193-MG",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-peacock-blue-plate",
+        "name": "Aroma Plus Crystal Series - Peacock Blue Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 5,
+        "reviews": 35,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Peacock Blue Glass plate with ocean luster and silver frame.",
+        "features": [
+            "Luminous Peacock Blue Glass",
+            "Diamond-Polished Beveled Glass",
+            "Supplied with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Peacock Blue Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - Peacock Blue Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Peacock Blue Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Peacock Blue Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Peacock Blue Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Peacock Blue Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Peacock Blue Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Peacock Blue Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Peacock Blue Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Peacock Blue Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Peacock Blue Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "3M / 4M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "6M / 8M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp",
+            "12M / 18M Crystal Glass Plate (Peacock Blue Silver)": "product-images/aroma-crystal-plate-peacock-blue-silver.webp"
+        },
+        "code": "A1193-PB",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-pure-red-plate",
+        "name": "Aroma Plus Crystal Series - Pure Red Silver Glass Modular Plate",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "rating": 4.9,
+        "reviews": 31,
+        "badge": "CRYSTAL Glass Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL Pure Red Toughened Glass plate with silver inner bezel.",
+        "features": [
+            "Vibrant Pure Red Toughened Glass",
+            "Silver Inner Accent Border",
+            "Complete with Base Frame"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL",
+            "Color": "Pure Red Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-pure-red-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - Pure Red Silver Glass": 270,
+            "A 1192: 2 Module (2M) - Pure Red Silver Glass": 270,
+            "A 1193: 3 Module (3M) - Pure Red Silver Glass": 315,
+            "A 1194: 4 Module (4M) - Pure Red Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - Pure Red Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - Pure Red Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - Pure Red Silver Glass": 540,
+            "A 1198: 12 Module (12M) - Pure Red Silver Glass": 690,
+            "A 1199: 16 Module (16M) - Pure Red Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - Pure Red Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "3M / 4M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "6M / 8M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp",
+            "12M / 18M Crystal Glass Plate (Pure Red Silver)": "product-images/aroma-crystal-plate-pure-red-silver.webp"
+        },
+        "code": "A1193-PR",
+        "discountPercent": 25
+    },
+    {
+        "id": "aroma-crystal-white-silver-plate",
+        "name": "Aroma Plus Crystal Series - White Silver Glass Modular Cover Plate",
+        "code": "A1193-WS",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 270,
+        "originalPrice": 360,
+        "discountPercent": 25,
+        "rating": 4.9,
+        "reviews": 36,
+        "badge": "CRYSTAL Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ CRYSTAL White Silver premium toughened beveled glass cover plate with sleek silver inner bezel and heavy duty base grid.",
+        "features": [
+            "Premium Ultra-Clear Toughened Glass Surface",
+            "Precision Beveled Edges with Silver Inner Accent",
+            "Scratch Resistant & Anti-Static Easy Clean Surface",
+            "Supplied with Heavy Duty Polycarbonate Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "CRYSTAL Glass",
+            "Color": "White Silver Glass",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-crystal-plate-white-silver.webp"
+        ],
+        "subVariantPrices": {
+            "A 1191: 1 Module (1M) - White Silver Glass": 270,
+            "A 1192: 2 Module (2M) - White Silver Glass": 270,
+            "A 1193: 3 Module (3M) - White Silver Glass": 315,
+            "A 1194: 4 Module (4M) - White Silver Glass": 352.5,
+            "A 1195: 6 Module (6M) - White Silver Glass": 427.5,
+            "A 1196: 8 Module Horizontal (8M Hz) - White Silver Glass": 540,
+            "A 1197: 8 Module Square (8M Sq) - White Silver Glass": 540,
+            "A 1198: 12 Module (12M) - White Silver Glass": 690,
+            "A 1199: 16 Module (16M) - White Silver Glass": 772.5,
+            "A 1200: 18 Module (18M) - White Silver Glass": 900
+        },
+        "variantImages": {
+            "1M / 2M Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-plate-white-silver.webp",
+            "3M / 4M Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-plate-white-silver.webp",
+            "6M / 8M Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-plate-white-silver.webp",
+            "12M / 18M Crystal Glass Plate (White Silver)": "product-images/aroma-crystal-plate-white-silver.webp"
+        }
+    },
+    {
+        "id": "aroma-a1194-4m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1194] 4 Module Glass Plate with Base (4M)",
+        "code": "A1194",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 352.5,
+        "originalPrice": 470,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "4 Module (4M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹470.00",
+        "images": [
+            "product-images/aroma-crystal-a1194.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 352.5,
+            "Pure Red Silver Glass": 352.5,
+            "Peacock Blue Silver Glass": 352.5,
+            "Copper Silver Glass": 352.5,
+            "Metallic Grey Silver Glass": 352.5,
+            "Matt Black Silver Glass": 352.5
+        }
+    },
+    {
+        "id": "aroma-a1195-6m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1195] 6 Module Glass Plate with Base (6M)",
+        "code": "A1195",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 427.5,
+        "originalPrice": 570,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "6 Module (6M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹570.00",
+        "images": [
+            "product-images/aroma-crystal-a1195.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 427.5,
+            "Pure Red Silver Glass": 427.5,
+            "Peacock Blue Silver Glass": 427.5,
+            "Copper Silver Glass": 427.5,
+            "Metallic Grey Silver Glass": 427.5,
+            "Matt Black Silver Glass": 427.5
+        }
+    },
+    {
+        "id": "aroma-a1196-8m-hz-crystal-plate",
+        "name": "Aroma Plus Crystal [A1196] 8 Module Horizontal Glass Plate with Base (8M Hz)",
+        "code": "A1196",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 540,
+        "originalPrice": 720,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "8 Module Horizontal (8M Hz) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹720.00",
+        "images": [
+            "product-images/aroma-crystal-a1196.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 540,
+            "Pure Red Silver Glass": 540,
+            "Peacock Blue Silver Glass": 540,
+            "Copper Silver Glass": 540,
+            "Metallic Grey Silver Glass": 540,
+            "Matt Black Silver Glass": 540
+        }
+    },
+    {
+        "id": "aroma-a1197-8m-sq-crystal-plate",
+        "name": "Aroma Plus Crystal [A1197] 8 Module Square Glass Plate with Base (8M Sq)",
+        "code": "A1197",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 540,
+        "originalPrice": 720,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "8 Module Square (8M Sq) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 10 pcs • MRP: ₹720.00",
+        "images": [
+            "product-images/aroma-crystal-a1197.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 540,
+            "Pure Red Silver Glass": 540,
+            "Peacock Blue Silver Glass": 540,
+            "Copper Silver Glass": 540,
+            "Metallic Grey Silver Glass": 540,
+            "Matt Black Silver Glass": 540
+        }
+    },
+    {
+        "id": "aroma-a1198-12m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1198] 12 Module Glass Plate with Base (12M)",
+        "code": "A1198",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 690,
+        "originalPrice": 920,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "12 Module (12M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 05 pcs • MRP: ₹920.00",
+        "images": [
+            "product-images/aroma-crystal-a1198.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 690,
+            "Pure Red Silver Glass": 690,
+            "Peacock Blue Silver Glass": 690,
+            "Copper Silver Glass": 690,
+            "Metallic Grey Silver Glass": 690,
+            "Matt Black Silver Glass": 690
+        }
+    },
+    {
+        "id": "aroma-a1199-16m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1199] 16 Module Glass Plate with Base (16M)",
+        "code": "A1199",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 772.5,
+        "originalPrice": 1030,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "16 Module (16M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 05 pcs • MRP: ₹1030.00",
+        "images": [
+            "product-images/aroma-crystal-a1199.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 772.5,
+            "Pure Red Silver Glass": 772.5,
+            "Peacock Blue Silver Glass": 772.5,
+            "Copper Silver Glass": 772.5,
+            "Metallic Grey Silver Glass": 772.5,
+            "Matt Black Silver Glass": 772.5
+        }
+    },
+    {
+        "id": "aroma-a1200-18m-crystal-plate",
+        "name": "Aroma Plus Crystal [A1200] 18 Module Glass Plate with Base (18M)",
+        "code": "A1200",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 900,
+        "originalPrice": 1200,
+        "discountPercent": 25,
+        "emoji": "💎",
+        "spec": "18 Module (18M) Crystal luxury toughened glass cover plate with inner base & chrome silver bezel • Packaging: 05 pcs • MRP: ₹1200.00",
+        "images": [
+            "product-images/aroma-crystal-a1200.webp"
+        ],
+        "subVariantPrices": {
+            "White Silver Glass": 900,
+            "Pure Red Silver Glass": 900,
+            "Peacock Blue Silver Glass": 900,
+            "Copper Silver Glass": 900,
+            "Metallic Grey Silver Glass": 900,
+            "Matt Black Silver Glass": 900
         }
     }
 ];
