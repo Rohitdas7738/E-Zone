@@ -4048,7 +4048,9 @@ const originalProducts = [
             "A 1178: 12 Module Smarto Plate (White)": "product-images/aroma-smarto-a1178.webp",
             "A 1179: 16 Module Smarto Plate (White)": "product-images/aroma-smarto-a1179.webp",
             "A 1180: 18 Module Smarto Plate (White)": "product-images/aroma-smarto-a1180.webp"
-        }
+        },
+        "code": "A1171-A1180",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-color-plates",
@@ -4076,6 +4078,7 @@ const originalProducts = [
             "Packaging": "05 - 10 Units / Box"
         },
         "images": [
+            "product-images/aroma-smarto-plate-white-black.webp",
             "product-images/aroma-smarto-plate-white-silver.webp",
             "product-images/aroma-smarto-plate-pure-red.webp",
             "product-images/aroma-smarto-plate-peacock-blue.webp"
@@ -4095,7 +4098,9 @@ const originalProducts = [
             "Smarto Plate: Peacock Blue Metallic": "product-images/aroma-smarto-plate-peacock-blue.webp",
             "Smarto Plate: Metallic Grey (Gunmetal)": "product-images/aroma-smarto-plate-metallic-grey.webp",
             "Smarto Plate: Carbon Black Gloss": "product-images/aroma-smarto-plate-carbon-black.webp"
-        }
+        },
+        "code": "A1171-COLORS",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-white-silver-plate",
@@ -4140,7 +4145,9 @@ const originalProducts = [
             "3M / 4M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
             "6M / 8M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp",
             "12M / 18M Smarto Plate (White Silver)": "product-images/aroma-smarto-plate-white-silver.webp"
-        }
+        },
+        "code": "A1173-WS",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-pure-red-plate",
@@ -4185,7 +4192,9 @@ const originalProducts = [
             "3M / 4M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
             "6M / 8M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp",
             "12M / 18M Smarto Plate (Pure Red)": "product-images/aroma-smarto-plate-pure-red.webp"
-        }
+        },
+        "code": "A1173-PR",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-peacock-blue-plate",
@@ -4230,7 +4239,9 @@ const originalProducts = [
             "3M / 4M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
             "6M / 8M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp",
             "12M / 18M Smarto Plate (Peacock Blue)": "product-images/aroma-smarto-plate-peacock-blue.webp"
-        }
+        },
+        "code": "A1173-PB",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-metallic-grey-plate",
@@ -4275,7 +4286,9 @@ const originalProducts = [
             "3M / 4M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
             "6M / 8M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp",
             "12M / 18M Smarto Plate (Metallic Grey)": "product-images/aroma-smarto-plate-metallic-grey.webp"
-        }
+        },
+        "code": "A1173-MG",
+        "discountPercent": 25
     },
     {
         "id": "aroma-smarto-carbon-black-plate",
@@ -4320,7 +4333,9 @@ const originalProducts = [
             "3M / 4M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
             "6M / 8M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp",
             "12M / 18M Smarto Plate (Carbon Black)": "product-images/aroma-smarto-plate-carbon-black.webp"
-        }
+        },
+        "code": "A1173-CB",
+        "discountPercent": 25
     },
     {
         "id": "aroma-black-master-switches-1m",
@@ -5315,43 +5330,6 @@ const originalProducts = [
             "A1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-a1005.webp",
             "A1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-a1006.webp",
             "A1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-a1007.webp"
-        }
-    },
-    {
-        "id": "aroma-trak-switches-1m",
-        "name": "Aroma Plus Trak Switches (1M)",
-        "category": "switch and sockets",
-        "brand": "Aroma plus",
-        "price": 55,
-        "emoji": "🎛️",
-        "spec": "1M Artica Trak aerodynamic modular switches with ISI certification (T1001 - T1007)",
-        "images": [
-            "product-images/aroma-trak-switches-1m.webp",
-            "product-images/aroma-t1001.webp",
-            "product-images/aroma-t1002.webp",
-            "product-images/aroma-t1003.webp",
-            "product-images/aroma-t1004.webp",
-            "product-images/aroma-t1005.webp",
-            "product-images/aroma-t1006.webp",
-            "product-images/aroma-t1007.webp"
-        ],
-        "subVariantPrices": {
-            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": 55,
-            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": 91,
-            "T1003: 10 Amp. Bell Push (Pkg 20)": 91,
-            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": 100,
-            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": 116,
-            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": 145,
-            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": 140
-        },
-        "variantImages": {
-            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1001.webp",
-            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1002.webp",
-            "T1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-t1003.webp",
-            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": "product-images/aroma-t1004.webp",
-            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1005.webp",
-            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1006.webp",
-            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-t1007.webp"
         }
     },
     {
@@ -11031,6 +11009,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1101-master-1way",
+        "name": "Aroma Plus Grey Series Rocker [A1101] 10A Master 1 Way Modular Switch (1M)",
+        "code": "A1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 1 Way Master modular rocker switch (1M) in matte grey finish • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-grey-a1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1101-master-1way",
+        "name": "Aroma Plus Black Series Master [A1101] 10A 1 Way Modular Switch (1M)",
+        "code": "A1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 35.75,
+        "originalPrice": 55,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Master modular switch (1M) in premium matt black finish • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-black-a1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1101-solo-1way",
         "name": "Aroma Plus Rocker [A1101-S] 10A Solo 1 Way Modular Switch (1M)",
         "code": "A1101-S",
@@ -11047,6 +11075,56 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1101-solo-1way",
+        "name": "Aroma Plus Grey Series Rocker [A1101-S] 10A Solo 1 Way Modular Switch (1M)",
+        "code": "A1101-S",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 1 Way Solo modular rocker switch (1M) in matte grey finish • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-grey-a1101-solo.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1101-solo-1way",
+        "name": "Aroma Plus Black Series Solo [A1101] 10A 1 Way Modular Switch (1M)",
+        "code": "A1101-Solo",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 35.75,
+        "originalPrice": 55,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Solo switch (1M) in sleek matt black finish • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-black-a1101-solo.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -11078,6 +11156,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1102-10a-2way",
+        "name": "Aroma Plus Grey Series Rocker [A1102] 10A 2 Way Modular Switch (1M)",
+        "code": "A1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 2 Way modular rocker switch (1M) with dual dot indicator • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-a1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1102-master-2way",
+        "name": "Aroma Plus Black Series Master [A1102] 10A 2 Way Modular Switch (1M)",
+        "code": "A1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 2 Way Master switch (1M) with dual white indicator dots in matt black • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-a1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1103-10a-bell",
         "name": "Aroma Plus Rocker [A1103] 10A Bell Push Modular Switch (1M)",
         "code": "A1103",
@@ -11094,6 +11220,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1103-10a-bell",
+        "name": "Aroma Plus Grey Series Rocker [A1103] 10A Bell Push Modular Switch (1M)",
+        "code": "A1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push modular rocker switch (1M) with bell icon • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-a1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1103-master-bell",
+        "name": "Aroma Plus Black Series Master [A1103] 10A Bell Push Switch (1M)",
+        "code": "A1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push switch (1M) with bell symbol in matt black • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-a1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -11124,6 +11298,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1104-10a-1way-ind",
+        "name": "Aroma Plus Grey Series Rocker [A1104] 10A 1 Way Modular Switch with Indicator (1M)",
+        "code": "A1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 48.75,
+        "originalPrice": 65,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 10 Amp. 1 Way modular rocker switch with glowing red indicator (1M) • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-grey-a1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1104-master-1way-ind",
+        "name": "Aroma Plus Black Series Master [A1104] 10A 1 Way Switch with Indicator (1M)",
+        "code": "A1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 42.25,
+        "originalPrice": 65,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Master switch (1M) with luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-black-a1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1105-10a-bell-ind",
         "name": "Aroma Plus Rocker [A1105] 10A Bell Push Modular Switch with Indicator (1M)",
         "code": "A1105",
@@ -11140,6 +11363,55 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Rocker Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1105-10a-bell-ind",
+        "name": "Aroma Plus Grey Series Rocker [A1105] 10A Bell Push Modular Switch with Indicator (1M)",
+        "code": "A1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 57.75,
+        "originalPrice": 77,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push modular rocker switch with indicator (1M) • Packaging: 20 pcs • MRP: ₹77.00",
+        "images": [
+            "product-images/aroma-grey-a1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1105-master-bell-ind",
+        "name": "Aroma Plus Black Series Master [A1105] 10A Bell Push Switch with Indicator (1M)",
+        "code": "A1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 50.05,
+        "originalPrice": 77,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push switch (1M) with bell icon and luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹77.00",
+        "images": [
+            "product-images/aroma-black-a1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -11171,6 +11443,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1106-20a-1way",
+        "name": "Aroma Plus Grey Series Rocker [A1106] 20A 1 Way Modular Switch (1M)",
+        "code": "A1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 1 Way modular rocker power switch (1M) • Heavy duty silver contacts • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-a1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1106-master-20a-1way",
+        "name": "Aroma Plus Black Series Master [A1106] 20A 1 Way Modular Switch (1M)",
+        "code": "A1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Master heavy duty switch (1M) in matt black finish • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-a1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1107-20a-2way",
         "name": "Aroma Plus Rocker [A1107] 20A 2 Way Modular Switch (1M)",
         "code": "A1107",
@@ -11194,6 +11516,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1107-20a-2way",
+        "name": "Aroma Plus Grey Series Rocker [A1107] 20A 2 Way Modular Switch (1M)",
+        "code": "A1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 60,
+        "originalPrice": 80,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 2 Way modular rocker power switch (1M) with dual dot indicator • Packaging: 20 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-grey-a1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1107-master-20a-2way",
+        "name": "Aroma Plus Black Series Master [A1107] 20A 2 Way Modular Switch (1M)",
+        "code": "A1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52,
+        "originalPrice": 80,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 2 Way Master heavy duty switch (1M) with dual dots in matt black • Packaging: 20 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-black-a1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1108-20a-1way-ind",
         "name": "Aroma Plus Rocker [A1108] 20A 1 Way Modular Switch with Indicator (1M)",
         "code": "A1108",
@@ -11210,6 +11580,55 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Rocker Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1108-20a-1way-ind",
+        "name": "Aroma Plus Grey Series Rocker [A1108] 20A 1 Way Modular Switch with Indicator (1M)",
+        "code": "A1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 20 Amp. 1 Way modular rocker power switch with indicator (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-grey-a1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1108-master-20a-1way-ind",
+        "name": "Aroma Plus Black Series Master [A1108] 20A 1 Way Switch with Indicator (1M)",
+        "code": "A1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 53.3,
+        "originalPrice": 82,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Master power switch (1M) with luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-black-a1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "20 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -11313,6 +11732,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1118-sparkle-bell-ind-2m",
+        "name": "Aroma Plus Grey Series Sparkle [A1118] 10A Bell Push Switch with Indicator (2M)",
+        "code": "A1118",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push modular switch with indicator (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-grey-a1118.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1118-sparkle-bell-ind-2m",
+        "name": "Aroma Plus Black Series Sparkle [A1118] 10A Bell Push Switch with Indicator (2M)",
+        "code": "A1118",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 78,
+        "originalPrice": 120,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push modular switch with indicator (2M) in matt black finish • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-black-a1118.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1119-20a-1way-2m",
         "name": "Aroma Plus Sparkle [A1119] 20A 1 Way Modular Switch (2M)",
         "code": "A1119",
@@ -11329,6 +11798,56 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Sparkle Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1119-sparkle-20a-1way-2m",
+        "name": "Aroma Plus Grey Series Sparkle [A1119] 20A 1 Way Modular Switch (2M)",
+        "code": "A1119",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 1 Way modular switch (2M) in matte grey finish • IS:3854 ISI Certified • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-grey-a1119.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1119-sparkle-20a-1way-2m",
+        "name": "Aroma Plus Black Series Sparkle [A1119] 20A 1 Way Modular Switch (2M)",
+        "code": "A1119",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 78,
+        "originalPrice": 120,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way modular switch (2M) in matt black finish • IS:3854 ISI Certified • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-black-a1119.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "20 Amp",
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
@@ -11361,6 +11880,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1120-sparkle-20a-2way-2m",
+        "name": "Aroma Plus Grey Series Sparkle [A1120] 20A 2 Way Modular Switch (2M)",
+        "code": "A1120",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 105,
+        "originalPrice": 140,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 2 Way modular switch (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-grey-a1120.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1120-sparkle-20a-2way-2m",
+        "name": "Aroma Plus Black Series Sparkle [A1120] 20A 2 Way Modular Switch (2M)",
+        "code": "A1120",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 91,
+        "originalPrice": 140,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 2 Way modular switch (2M) in matt black finish • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-black-a1120.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1121-20a-1way-indicator-2m",
         "name": "Aroma Plus Sparkle [A1121] 20A 1 Way Modular Switch with Indicator (2M)",
         "code": "A1121",
@@ -11381,6 +11948,56 @@ const originalProducts = [
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
             "Indicator": "Yes (Luminous)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1121-sparkle-20a-1way-ind-2m",
+        "name": "Aroma Plus Grey Series Sparkle [A1121] 20A 1 Way Modular Switch with Indicator (2M)",
+        "code": "A1121",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 97.5,
+        "originalPrice": 130,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 20 Amp. 1 Way modular switch with glowing indicator (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹130.00",
+        "images": [
+            "product-images/aroma-grey-a1121.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1121-sparkle-20a-1way-ind-2m",
+        "name": "Aroma Plus Black Series Sparkle [A1121] 20A 1 Way Modular Switch with Indicator (2M)",
+        "code": "A1121",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 84.5,
+        "originalPrice": 130,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way power switch with red neon indicator (2M) in matt black • Packaging: 10 pcs • MRP: ₹130.00",
+        "images": [
+            "product-images/aroma-black-a1121.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
             "Packaging": "10 pcs"
         }
     },
@@ -11410,6 +12027,57 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1122-sparkle-32a-dp-ind-2m",
+        "name": "Aroma Plus Grey Series Sparkle [A1122] 32A D.P. Modular Switch with Indicator (2M)",
+        "code": "A1122",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 161.25,
+        "originalPrice": 215,
+        "discountPercent": 25,
+        "emoji": "⚡",
+        "spec": "Grey Series 32 Amp. Heavy Duty Double Pole (D.P.) switch with indicator (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-grey-a1122.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "32 Amp",
+            "Voltage": "240V AC",
+            "Pole": "Double Pole (D.P.)",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1122-sparkle-32a-dp-ind-2m",
+        "name": "Aroma Plus Black Series Sparkle [A1122] 32A D.P. Switch with Indicator (2M)",
+        "code": "A1122",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 139.75,
+        "originalPrice": 215,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 32 Amp. Double Pole main power switch with indicator (2M) in matt black • Packaging: 10 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-black-a1122.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "32 Amp",
+            "Pole": "Double Pole (2P)",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1123-fr-2pin-socket-1m",
         "name": "Aroma Plus [A1123] 6A F/R 2 Pin Modular Socket (1M)",
         "code": "A1123",
@@ -11433,6 +12101,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1123-2pin-socket-fr-1m",
+        "name": "Aroma Plus Grey Series [A1123] 6A F/R 2 Pin Modular Socket (1M)",
+        "code": "A1123",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6 Amp. 2 Pin F/R modular socket (1M) in matte grey finish • Heavy phosphor bronze contacts • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-grey-a1123.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1123-2pin-socket-fr",
+        "name": "Aroma Plus Black Series [A1123] 6A 2 Pin Socket F/R (1M)",
+        "code": "A1123",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 40.3,
+        "originalPrice": 62,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 Amp. 2 Pin Socket Flat/Round (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-black-a1123.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Type": "2 Pin Socket (F/R)",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1123a-2pin-socket-1m",
         "name": "Aroma Plus [A1123A] 6A 2 Pin Modular Socket (1M)",
         "code": "A1123A",
@@ -11451,6 +12167,54 @@ const originalProducts = [
             "Type": "2 Pin Socket",
             "Current Rating": "6 Amp",
             "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1123a-2pin-socket-1m",
+        "name": "Aroma Plus Grey Series [A1123A] 6A 2 Pin Modular Socket (1M)",
+        "code": "A1123A",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 46.5,
+        "originalPrice": 62,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6 Amp. 2 Pin standard modular socket (1M) in matte grey finish • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-grey-a1123a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1123a-2pin-socket",
+        "name": "Aroma Plus Black Series [A1123A] 6A 2 Pin Socket (1M)",
+        "code": "A1123A",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 40.3,
+        "originalPrice": 62,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 Amp. 2 Pin Socket (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹62.00",
+        "images": [
+            "product-images/aroma-black-a1123a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Type": "2 Pin Socket",
             "Module": "1 Module (1M)",
             "Packaging": "20 pcs"
         }
@@ -11480,6 +12244,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1124a-3pin-socket-2m",
+        "name": "Aroma Plus Grey Series [A1124A] 6A 3 Pin Modular Socket (2M)",
+        "code": "A1124A",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 47.25,
+        "originalPrice": 63,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6 Amp. 3 Pin standard modular round pin socket (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹63.00",
+        "images": [
+            "product-images/aroma-grey-a1124a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1124a-3pin-socket",
+        "name": "Aroma Plus Black Series [A1124A] 6A 3 Pin Socket (2M)",
+        "code": "A1124A",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 40.95,
+        "originalPrice": 63,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 Amp. 3 Pin Socket (2M) in matt black finish • Packaging: 10 pcs • MRP: ₹63.00",
+        "images": [
+            "product-images/aroma-black-a1124a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Type": "3 Pin Socket",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1125-multi-socket-safety-shutter-2m",
         "name": "Aroma Plus [A1125] 6A Multi Socket with Safety Shutter (2M)",
         "code": "A1125",
@@ -11500,6 +12312,55 @@ const originalProducts = [
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
             "Safety Shutter": "Yes (Child Safe)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1125-multi-socket-shutter-2m",
+        "name": "Aroma Plus Grey Series [A1125] 6A Multi Socket with Safety Shutter (2M)",
+        "code": "A1125",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 78.75,
+        "originalPrice": 105,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6 Amp. Multi Socket with integrated safety shutter (2M) in matte grey finish • For mobile chargers and all standard pins • Packaging: 10 pcs • MRP: ₹105.00",
+        "images": [
+            "product-images/aroma-grey-a1125.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1125-multi-socket",
+        "name": "Aroma Plus Black Series [A1125] 6A Multi Socket with Safety Shutter (2M)",
+        "code": "A1125",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 68.25,
+        "originalPrice": 105,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 Amp. Multi Socket with integrated child safety shutter (2M) in matt black • Packaging: 10 pcs • MRP: ₹105.00",
+        "images": [
+            "product-images/aroma-black-a1125.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
             "Packaging": "10 pcs"
         }
     },
@@ -11529,6 +12390,57 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1126-universal-socket-shutter-2m",
+        "name": "Aroma Plus Grey Series [A1126] 6 & 16A Universal Socket with Safety Shutter (2M)",
+        "code": "A1126",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 102,
+        "originalPrice": 136,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6A & 16A Universal socket with child safety shutter (2M) in matte grey finish • IS:1293 ISI Certified • Packaging: 10 pcs • MRP: ₹136.00",
+        "images": [
+            "product-images/aroma-grey-a1126.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6A & 16A Universal",
+            "Voltage": "240V AC",
+            "Safety Shutter": "Yes",
+            "Standard": "IS:1293 ISI Certified",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1126-universal-socket",
+        "name": "Aroma Plus Black Series [A1126] 6&16A Universal Socket with Safety Shutter (2M)",
+        "code": "A1126",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 88.4,
+        "originalPrice": 136,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 & 16 Amp. Combined Universal power socket with safety shutter (2M) in matt black • IS:1293 ISI Certified • Packaging: 10 pcs • MRP: ₹136.00",
+        "images": [
+            "product-images/aroma-black-a1126.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6A & 16A Universal",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1127-10-25a-heavy-duty-socket-shutter-2m",
         "name": "Aroma Plus [A1127] 10 & 25A Universal Heavy-Duty Socket with Safety Shutter (2M)",
         "code": "A1127",
@@ -11553,6 +12465,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1127-universal-socket-heavyduty-2m",
+        "name": "Aroma Plus Grey Series [A1127] 10 & 25A Universal Heavy-Duty Socket with Safety Shutter (2M)",
+        "code": "A1127",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 120,
+        "originalPrice": 160,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 10A & 25A Heavy-Duty Universal socket with safety shutter (2M) in matte grey finish • For AC, geysers, microwaves • Packaging: 10 pcs • MRP: ₹160.00",
+        "images": [
+            "product-images/aroma-grey-a1127.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10A & 25A Heavy Duty",
+            "Voltage": "240V AC",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1127-universal-socket-hd",
+        "name": "Aroma Plus Black Series [A1127] 10&25A Universal Socket with Safety Shutter Heavy Duty (2M)",
+        "code": "A1127",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 104,
+        "originalPrice": 160,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 10 & 25 Amp. Heavy Duty Universal power socket with safety shutter (2M) in matt black • Packaging: 10 pcs • MRP: ₹160.00",
+        "images": [
+            "product-images/aroma-black-a1127.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10A & 25A Heavy Duty",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1127a-6-16a-universal-socket-2m",
         "name": "Aroma Plus [A1127A] 6 & 16A Universal Socket (2M)",
         "code": "A1127A",
@@ -11571,6 +12532,55 @@ const originalProducts = [
             "Type": "6A / 16A Universal Socket",
             "Current Rating": "6A & 16A",
             "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1127a-universal-socket-2m",
+        "name": "Aroma Plus Grey Series [A1127A] 6 & 16A Universal Socket (2M)",
+        "code": "A1127A",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 112.5,
+        "originalPrice": 150,
+        "discountPercent": 25,
+        "emoji": "🔌",
+        "spec": "Grey Series 6A & 16A Universal power socket (2M) in matte grey finish • IS:1293 ISI Certified • Packaging: 10 pcs • MRP: ₹150.00",
+        "images": [
+            "product-images/aroma-grey-a1127a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6A & 16A Universal",
+            "Voltage": "240V AC",
+            "Standard": "IS:1293 ISI Certified",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1127a-universal-socket",
+        "name": "Aroma Plus Black Series [A1127A] 6&16A Universal Socket (2M)",
+        "code": "A1127A",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 97.5,
+        "originalPrice": 150,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 6 & 16 Amp. Universal power socket (2M) in matt black finish • IS:1293 ISI Certified • Packaging: 10 pcs • MRP: ₹150.00",
+        "images": [
+            "product-images/aroma-black-a1127a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6A & 16A Universal",
             "Module": "2 Module (2M)",
             "Standard": "IS:1293 ISI Certified",
             "Packaging": "10 pcs"
@@ -11600,6 +12610,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1128-international-socket-2m",
+        "name": "Aroma Plus Grey Series [A1128] 13A International Intel Socket with Safety Shutter (2M)",
+        "code": "A1128",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 142.5,
+        "originalPrice": 190,
+        "discountPercent": 25,
+        "emoji": "🌐",
+        "spec": "Grey Series 13 Amp. International multi-country Intel socket with safety shutter (2M) in matte grey finish • Fits UK, US, EU, AU plugs • Packaging: 10 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-grey-a1128.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "13 Amp",
+            "Voltage": "240V AC",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1128-international-socket",
+        "name": "Aroma Plus Black Series [A1128] 13A International Socket with Safety Shutter (2M)",
+        "code": "A1128",
+        "brand": "Aroma plus",
+        "category": "sockets",
+        "price": 123.5,
+        "originalPrice": 190,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "Black Series 13 Amp. All-Pin International socket with safety shutter (2M) in matt black • Packaging: 10 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-black-a1128.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "13 Amp International",
+            "Safety Shutter": "Yes",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1129-mini-dimmer-450w-1m",
         "name": "Aroma Plus [A1129] Mini Dimmer 450 Watts (1M)",
         "code": "A1129",
@@ -11618,6 +12677,53 @@ const originalProducts = [
             "Type": "Mini Light Dimmer",
             "Power Rating": "450 Watts",
             "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1129-mini-dimmer-1m",
+        "name": "Aroma Plus Grey Series [A1129] Mini Dimmer 450 Watts (1M)",
+        "code": "A1129",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 131.25,
+        "originalPrice": 175,
+        "discountPercent": 25,
+        "emoji": "🎛️",
+        "spec": "Grey Series Mini Dimmer 450W smooth rotary knob light/fan controller (1M) in matte grey finish • Packaging: 10 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-grey-a1129.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Capacity": "450 Watts",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1129-mini-dimmer",
+        "name": "Aroma Plus Black Series [A1129] Mini Dimmer 450 Watts (1M)",
+        "code": "A1129",
+        "brand": "Aroma plus",
+        "category": "dimmers and regulators",
+        "price": 113.75,
+        "originalPrice": 175,
+        "discountPercent": 35,
+        "emoji": "🎛️",
+        "spec": "Black Series 450W Mini rotary light dimmer (1M) in matt black finish • Packaging: 10 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-black-a1129.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Power Rating": "450 Watts",
             "Module": "1 Module (1M)",
             "Packaging": "10 pcs"
         }
@@ -11670,6 +12776,53 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1130-4step-fan-regulator-1m",
+        "name": "Aroma Plus Grey Series [A1130] 4 Step Fan Regulator (1M)",
+        "code": "A1130",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 191.25,
+        "originalPrice": 255,
+        "discountPercent": 25,
+        "emoji": "🌀",
+        "spec": "Grey Series 4 Step full rotary 360° fan speed regulator (1M) in matte grey finish • Hum-free capacitive technology • Packaging: 10 pcs • MRP: ₹255.00",
+        "images": [
+            "product-images/aroma-grey-a1130.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Steps": "4 Step 360° Rotary",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1130-fan-regulator-4step",
+        "name": "Aroma Plus Black Series [A1130] 4 Step Fan Regulator (1M)",
+        "code": "A1130",
+        "brand": "Aroma plus",
+        "category": "dimmers and regulators",
+        "price": 165.75,
+        "originalPrice": 255,
+        "discountPercent": 35,
+        "emoji": "🌀",
+        "spec": "Black Series 4 Step step-type rotary fan speed controller (1M) in matt black • Packaging: 10 pcs • MRP: ₹255.00",
+        "images": [
+            "product-images/aroma-black-a1130.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Steps": "4 Step Rotary",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1130a-gold-4step-fan-regulator-1m",
         "name": "Aroma Plus Gold [A1130A] 4 Step Fan Regulator (1M)",
         "code": "A1130A",
@@ -11712,6 +12865,53 @@ const originalProducts = [
             "Type": "Medium Light Dimmer",
             "Power Rating": "650 Watts",
             "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1131-medium-dimmer-2m",
+        "name": "Aroma Plus Grey Series [A1131] Medium Dimmer 450 Watts (2M)",
+        "code": "A1131",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 153.75,
+        "originalPrice": 205,
+        "discountPercent": 25,
+        "emoji": "🎛️",
+        "spec": "Grey Series Medium Dimmer 450W rotary controller (2M) in matte grey finish • Smooth stepped control • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-grey-a1131.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Capacity": "450 Watts",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1131-medium-dimmer",
+        "name": "Aroma Plus Black Series [A1131] Medium Dimmer 450 Watts (2M)",
+        "code": "A1131",
+        "brand": "Aroma plus",
+        "category": "dimmers and regulators",
+        "price": 133.25,
+        "originalPrice": 205,
+        "discountPercent": 35,
+        "emoji": "🎛️",
+        "spec": "Black Series 450W Medium rotary light dimmer (2M) in matt black finish • Packaging: 10 pcs • MRP: ₹205.00",
+        "images": [
+            "product-images/aroma-black-a1131.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Power Rating": "450 Watts",
             "Module": "2 Module (2M)",
             "Packaging": "10 pcs"
         }
@@ -11764,6 +12964,53 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1132-5step-fan-regulator-2m",
+        "name": "Aroma Plus Grey Series [A1132] 5 Step Fan Regulator (2M)",
+        "code": "A1132",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 206.25,
+        "originalPrice": 275,
+        "discountPercent": 25,
+        "emoji": "🌀",
+        "spec": "Grey Series 5 Step full 360° rotary fan regulator with fan icon (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹275.00",
+        "images": [
+            "product-images/aroma-grey-a1132.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Steps": "5 Step 360° Rotary",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1132-fan-regulator-5step",
+        "name": "Aroma Plus Black Series [A1132] 5 Step Fan Regulator (2M)",
+        "code": "A1132",
+        "brand": "Aroma plus",
+        "category": "dimmers and regulators",
+        "price": 178.75,
+        "originalPrice": 275,
+        "discountPercent": 35,
+        "emoji": "🌀",
+        "spec": "Black Series 5 Step step-type rotary fan speed controller (2M) in matt black • Packaging: 10 pcs • MRP: ₹275.00",
+        "images": [
+            "product-images/aroma-black-a1132.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Steps": "5 Step Rotary",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1132a-gold-5step-fan-regulator-2m",
         "name": "Aroma Plus Gold [A1132A] 5 Step Fan Regulator (2M)",
         "code": "A1132A",
@@ -11810,6 +13057,52 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1133-blank-plate-1m",
+        "name": "Aroma Plus Grey Series [A1133] Blank Plate Module (1M)",
+        "code": "A1133",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 15,
+        "originalPrice": 20,
+        "discountPercent": 25,
+        "emoji": "⬜",
+        "spec": "Grey Series 1 Module (1M) Blank dummy plate for modular grid plates in matte grey finish • Packaging: 50 pcs • MRP: ₹20.00",
+        "images": [
+            "product-images/aroma-grey-a1133.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Blank Plate Module",
+            "Module": "1 Module (1M)",
+            "Packaging": "50 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1133-blank-plate",
+        "name": "Aroma Plus Black Series [A1133] Blank Plate Module (1M)",
+        "code": "A1133",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 13,
+        "originalPrice": 20,
+        "discountPercent": 35,
+        "emoji": "⬛",
+        "spec": "Black Series 1M Blanking dummy plate module in matt black finish • Packaging: 50 pcs • MRP: ₹20.00",
+        "images": [
+            "product-images/aroma-black-a1133.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Type": "Blank Dummy Module",
+            "Module": "1 Module (1M)",
+            "Packaging": "50 pcs"
+        }
+    },
+    {
         "id": "aroma-a1134-neon-indicator-rectangular-1m",
         "name": "Aroma Plus [A1134] 6A Neon Indicator Rectangular (1M)",
         "code": "A1134",
@@ -11830,6 +13123,55 @@ const originalProducts = [
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
             "Color": "Red",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1134-neon-indicator-rectangular-1m",
+        "name": "Aroma Plus Grey Series [A1134] 6A Neon Indicator Rectangular (1M)",
+        "code": "A1134",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 48,
+        "originalPrice": 64,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 6 Amp. Rectangular Red Neon Power Indicator module (1M) in matte grey finish • Packaging: 20 pcs • MRP: ₹64.00",
+        "images": [
+            "product-images/aroma-grey-a1134.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Color": "Red",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1134-neon-indicator",
+        "name": "Aroma Plus Black Series [A1134] 6 Amp Neon Indicator (1M)",
+        "code": "A1134",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 41.6,
+        "originalPrice": 64,
+        "discountPercent": 35,
+        "emoji": "🔴",
+        "spec": "Black Series 6 Amp. Red neon lamp indicator module (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹64.00",
+        "images": [
+            "product-images/aroma-black-a1134.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Indicator Type": "Neon Glow (Rectangular)",
+            "Module": "1 Module (1M)",
             "Packaging": "20 pcs"
         }
     },
@@ -11858,6 +13200,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1134a-neon-indicator-circular-1m",
+        "name": "Aroma Plus Grey Series [A1134A] 6A Neon Indicator Circular Bullseye (1M)",
+        "code": "A1134A",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 51,
+        "originalPrice": 68,
+        "discountPercent": 25,
+        "emoji": "⭕",
+        "spec": "Grey Series 6 Amp. Circular Bullseye Red Neon Power Indicator module (1M) in matte grey finish • Packaging: 20 pcs • MRP: ₹68.00",
+        "images": [
+            "product-images/aroma-grey-a1134a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "6 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Color": "Red",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1134a-neon-indicator-round",
+        "name": "Aroma Plus Black Series [A1134A] 6 Amp Neon Indicator Round Ring (1M)",
+        "code": "A1134A",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 44.2,
+        "originalPrice": 68,
+        "discountPercent": 35,
+        "emoji": "🔴",
+        "spec": "Black Series 6 Amp. Round ring design red neon indicator (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹68.00",
+        "images": [
+            "product-images/aroma-black-a1134a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6 Amp",
+            "Indicator Type": "Round Ring Neon Glow",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1135-tv-antenna-socket-1m",
         "name": "Aroma Plus [A1135] T.V. Antenna Coaxial Socket (1M)",
         "code": "A1135",
@@ -11880,6 +13271,52 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1135-tv-antenna-socket-1m",
+        "name": "Aroma Plus Grey Series [A1135] T.V. Antenna Coaxial Socket (1M)",
+        "code": "A1135",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "📺",
+        "spec": "Grey Series T. V. Coaxial antenna socket module (1M) in matte grey finish • High frequency female connector • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-a1135.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "TV Antenna Socket",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1135-tv-antenna",
+        "name": "Aroma Plus Black Series [A1135] T.V. Antenna Socket (1M)",
+        "code": "A1135",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "📺",
+        "spec": "Black Series Coaxial TV / DTH antenna socket module (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-a1135.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Type": "Coaxial TV Antenna Socket",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-a1136-2line-tel-jack-shutter-1m",
         "name": "Aroma Plus [A1136] 2 Line Tel. Jack with Shutter (1M)",
         "code": "A1136",
@@ -11898,6 +13335,53 @@ const originalProducts = [
             "Type": "RJ11 Telephone Jack",
             "Lines": "2 Line",
             "Shutter": "Dust Protective Shutter",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1136-2line-tel-jack-1m",
+        "name": "Aroma Plus Grey Series [A1136] 2 Line Tel. Jack with Shutter (1M)",
+        "code": "A1136",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "📞",
+        "spec": "Grey Series 2 Line RJ11 telephone jack module with protective dust shutter (1M) in matte grey finish • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-grey-a1136.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "RJ11 Telephone Jack",
+            "Lines": "2 Line",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1136-tel-jack",
+        "name": "Aroma Plus Black Series [A1136] 2 Line Telephone Jack with Shutter (1M)",
+        "code": "A1136",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 53.3,
+        "originalPrice": 82,
+        "discountPercent": 35,
+        "emoji": "📞",
+        "spec": "Black Series 2 Line RJ11 telephone jack module with protective dust shutter (1M) in matt black • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-black-a1136.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Type": "RJ11 2-Line Telephone Jack with Shutter",
             "Module": "1 Module (1M)",
             "Packaging": "20 pcs"
         }
@@ -11927,6 +13411,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1138a-usb-charger-socket-1m",
+        "name": "Aroma Plus Grey Series [A1138A] High Speed USB Charger Socket (1M)",
+        "code": "A1138A",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 526.5,
+        "originalPrice": 702,
+        "discountPercent": 25,
+        "emoji": "🔋",
+        "spec": "Grey Series Fast charging USB power socket module with LED power indicator (1M) in matte grey finish • 5V DC output • Packaging: 10 pcs • MRP: ₹702.00",
+        "images": [
+            "product-images/aroma-grey-a1138a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Modular USB Charger Socket",
+            "Input": "240V AC",
+            "Output": "5V DC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1138a-usb-charger",
+        "name": "Aroma Plus Black Series [A1138A] USB Fast Charger Socket (1M)",
+        "code": "A1138A",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 456.3,
+        "originalPrice": 702,
+        "discountPercent": 35,
+        "emoji": "🔋",
+        "spec": "Black Series High-efficiency USB charging port module with power LED indicator (1M) in matt black • Packaging: 10 pcs • MRP: ₹702.00",
+        "images": [
+            "product-images/aroma-black-a1138a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Type": "USB Charging Port Module",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1139-10-16a-kit-kat-fuse-1m",
         "name": "Aroma Plus [A1139] 10A / 16A Kit Kat Fuse Module (1M)",
         "code": "A1139",
@@ -11945,6 +13477,55 @@ const originalProducts = [
             "Type": "Modular Kit Kat Fuse",
             "Current Rating": "10A / 16A",
             "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1139-kit-kat-fuse-1m",
+        "name": "Aroma Plus Grey Series [A1139] 10A / 16A Kit Kat Fuse Module (1M)",
+        "code": "A1139",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 93,
+        "originalPrice": 124,
+        "discountPercent": 25,
+        "emoji": "⚡",
+        "spec": "Grey Series 10A / 16A Rewirable modular kit kat fuse unit (1M) in matte grey finish • Heavy brass terminals • Packaging: 10 pcs • MRP: ₹124.00",
+        "images": [
+            "product-images/aroma-grey-a1139.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Modular Kit Kat Fuse",
+            "Current Rating": "10A / 16A",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1139-kit-kat-fuse",
+        "name": "Aroma Plus Black Series [A1139] 10A / 16A Kit Kat Fuse (1M)",
+        "code": "A1139",
+        "brand": "Aroma plus",
+        "category": "accessories",
+        "price": 80.6,
+        "originalPrice": 124,
+        "discountPercent": 35,
+        "emoji": "🛡️",
+        "spec": "Black Series 10A / 16A Kit Kat porcelain/polycarbonate fuse module (1M) in matt black • Packaging: 10 pcs • MRP: ₹124.00",
+        "images": [
+            "product-images/aroma-black-a1139.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10A / 16A",
+            "Type": "Kit Kat Fuse Module",
             "Module": "1 Module (1M)",
             "Packaging": "10 pcs"
         }
@@ -12091,6 +13672,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1147-motor-starter-switch-25-32a-2m",
+        "name": "Aroma Plus Grey Series [A1147] Motor Starter Switch 25A / 32A (2M)",
+        "code": "A1147",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 277.5,
+        "originalPrice": 370,
+        "discountPercent": 25,
+        "emoji": "⚙️",
+        "spec": "Grey Series 25A / 32A Single Phase Motor Starter switch with push button control (2M) in matte grey finish • Packaging: 10 pcs • MRP: ₹370.00",
+        "images": [
+            "product-images/aroma-grey-a1147.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Single Phase Motor Starter",
+            "Rating": "25A / 32A",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1147-motor-starter",
+        "name": "Aroma Plus Black Series [A1147] Motor Starter (25A/32A) (2M)",
+        "code": "A1147",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 240.5,
+        "originalPrice": 370,
+        "discountPercent": 35,
+        "emoji": "⚙️",
+        "spec": "Black Series Single Phase Motor Starter 25A/32A with start/stop push buttons (2M) in matt black • Packaging: 10 pcs • MRP: ₹370.00",
+        "images": [
+            "product-images/aroma-black-a1147.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Rating": "25A / 32A Single Phase",
+            "Type": "Modular Motor Starter with Push Buttons",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1148-single-pole-tiny-trip-mcb-1m",
         "name": "Aroma Plus [A1148] Single Pole Tiny Trip MCB (6A - 32A) (1M)",
         "code": "A1148",
@@ -12115,6 +13745,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-a1148-single-pole-tiny-trip-mcb-1m",
+        "name": "Aroma Plus Grey Series [A1148] Single Pole Tiny Trip MCB (6A - 32A) (1M)",
+        "code": "A1148",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 142.5,
+        "originalPrice": 190,
+        "discountPercent": 25,
+        "emoji": "🛡️",
+        "spec": "Grey Series Single Pole (SP) Tiny Trip Mini MCB modular switch (1M) in matte grey finish • Available in 6A - 32A • Packaging: 10 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-grey-a1148.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Single Pole Tiny Trip MCB",
+            "Ratings": "6A / 10A / 16A / 20A / 25A / 32A",
+            "Pole": "Single Pole (1P)",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1148-sp-tiny-trip",
+        "name": "Aroma Plus Black Series [A1148] 6 to 32A S.P. Tiny Trip MCB Switch (1M)",
+        "code": "A1148",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 123.5,
+        "originalPrice": 190,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 6A to 32A Single Pole Tiny Trip modular MCB breaker switch (1M) in matt black • Packaging: 10 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-black-a1148.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6A to 32A",
+            "Pole": "Single Pole (1P)",
+            "Module": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-a1149-double-pole-tiny-trip-mcb-2m",
         "name": "Aroma Plus [A1149] Double Pole Tiny Trip MCB (6A - 32A) (2M)",
         "code": "A1149",
@@ -12134,6 +13813,55 @@ const originalProducts = [
             "Ratings": "6A / 10A / 16A / 20A / 25A / 32A",
             "Pole": "Double Pole (2P)",
             "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-a1149-double-pole-tiny-trip-mcb-2m",
+        "name": "Aroma Plus Grey Series [A1149] Double Pole Tiny Trip MCB (6A - 32A) (2M)",
+        "code": "A1149",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 318.75,
+        "originalPrice": 425,
+        "discountPercent": 25,
+        "emoji": "🛡️",
+        "spec": "Grey Series Double Pole (DP) Tiny Trip Mini MCB modular switch (2M) in matte grey finish • Available in 6A - 32A • Packaging: 10 pcs • MRP: ₹425.00",
+        "images": [
+            "product-images/aroma-grey-a1149.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Type": "Double Pole Tiny Trip MCB",
+            "Ratings": "6A / 10A / 16A / 20A / 25A / 32A",
+            "Pole": "Double Pole (2P)",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-a1149-dp-tiny-trip",
+        "name": "Aroma Plus Black Series [A1149] 6 to 32A D.P. Tiny Trip MCB Switch (2M)",
+        "code": "A1149",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 276.25,
+        "originalPrice": 425,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 6A to 32A Double Pole Tiny Trip modular MCB breaker switch (2M) in matt black • Packaging: 10 pcs • MRP: ₹425.00",
+        "images": [
+            "product-images/aroma-black-a1149.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "6A to 32A",
+            "Pole": "Double Pole (2P)",
             "Module": "2 Module (2M)",
             "Packaging": "10 pcs"
         }
@@ -12318,6 +14046,264 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-a1171-1m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1171] 1 Module Plate with Base (1M)",
+        "code": "A1171",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "1 Module (1M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-smarto-a1171.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 41.25,
+            "White Silver": 45,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 82.5,
+            "Texture (Carbon Black / White Black)": 90
+        }
+    },
+    {
+        "id": "aroma-a1172-2m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1172] 2 Module Plate with Base (2M)",
+        "code": "A1172",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "2 Module (2M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-smarto-a1172.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 41.25,
+            "White Silver": 45,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 82.5,
+            "Texture (Carbon Black / White Black)": 90
+        }
+    },
+    {
+        "id": "aroma-a1173-3m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1173] 3 Module Plate with Base (3M)",
+        "code": "A1173",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 48.75,
+        "originalPrice": 65,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "3 Module (3M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-smarto-a1173.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 48.75,
+            "White Silver": 56.25,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 90,
+            "Texture (Carbon Black / White Black)": 108.75
+        }
+    },
+    {
+        "id": "aroma-smarto-white-black-plate",
+        "name": "Aroma Plus Smarto Series - White Black Modular Plate",
+        "code": "A1173-WB",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "rating": 4.9,
+        "reviews": 31,
+        "badge": "SMARTO Series",
+        "isBestSeller": true,
+        "description": "Aroma Plus ELEVE11+ SMARTO White Black accent plate featuring a glossy white beveled frame with inner black contour border for striking architectural contrast.",
+        "features": [
+            "High Gloss White Frame with Inner Black Contour",
+            "SMARTO Modern Beveled Styling",
+            "UV-Stabilized High Grade Polymer",
+            "Supplied with Heavy Duty Base Grid"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "SMARTO",
+            "Color": "White Black Accent",
+            "Sizes": "1M to 18M"
+        },
+        "images": [
+            "product-images/aroma-smarto-plate-white-black.webp"
+        ],
+        "subVariantPrices": {
+            "A 1171: 1 Module (1M) - White Black": 90,
+            "A 1172: 2 Module (2M) - White Black": 90,
+            "A 1173: 3 Module (3M) - White Black": 108.75,
+            "A 1174: 4 Module (4M) - White Black": 135,
+            "A 1175: 6 Module (6M) - White Black": 202.5,
+            "A 1176: 8 Module Horizontal (8M Hz) - White Black": 232.5,
+            "A 1177: 8 Module Square (8M Sq) - White Black": 232.5,
+            "A 1178: 12 Module (12M) - White Black": 315,
+            "A 1179: 16 Module (16M) - White Black": 341.25,
+            "A 1180: 18 Module (18M) - White Black": 345
+        },
+        "variantImages": {
+            "1M / 2M Smarto Plate (White Black)": "product-images/aroma-smarto-plate-white-black.webp",
+            "3M / 4M Smarto Plate (White Black)": "product-images/aroma-smarto-plate-white-black.webp",
+            "6M / 8M Smarto Plate (White Black)": "product-images/aroma-smarto-plate-white-black.webp",
+            "12M / 18M Smarto Plate (White Black)": "product-images/aroma-smarto-plate-white-black.webp"
+        }
+    },
+    {
+        "id": "aroma-a1174-4m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1174] 4 Module Plate with Base (4M)",
+        "code": "A1174",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 60,
+        "originalPrice": 80,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "4 Module (4M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-smarto-a1174.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 60,
+            "White Silver": 71.25,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 106.5,
+            "Texture (Carbon Black / White Black)": 135
+        }
+    },
+    {
+        "id": "aroma-a1175-6m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1175] 6 Module Plate with Base (6M)",
+        "code": "A1175",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 86.25,
+        "originalPrice": 115,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "6 Module (6M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹115.00",
+        "images": [
+            "product-images/aroma-smarto-a1175.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 86.25,
+            "White Silver": 105,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 146.25,
+            "Texture (Carbon Black / White Black)": 202.5
+        }
+    },
+    {
+        "id": "aroma-a1176-8m-hz-smarto-plate",
+        "name": "Aroma Plus Smarto [A1176] 8 Module Horizontal Plate with Base (8M Hz)",
+        "code": "A1176",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 101.25,
+        "originalPrice": 135,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Horizontal (8M Hz) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹135.00",
+        "images": [
+            "product-images/aroma-smarto-a1176.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 101.25,
+            "White Silver": 129,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 195,
+            "Texture (Carbon Black / White Black)": 232.5
+        }
+    },
+    {
+        "id": "aroma-a1177-8m-sq-smarto-plate",
+        "name": "Aroma Plus Smarto [A1177] 8 Module Square Plate with Base (8M Sq)",
+        "code": "A1177",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 101.25,
+        "originalPrice": 135,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "8 Module Square (8M Sq) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 10 pcs • MRP: ₹135.00",
+        "images": [
+            "product-images/aroma-smarto-a1177.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 101.25,
+            "White Silver": 129,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 195,
+            "Texture (Carbon Black / White Black)": 232.5
+        }
+    },
+    {
+        "id": "aroma-a1178-12m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1178] 12 Module Plate with Base (12M)",
+        "code": "A1178",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 131.25,
+        "originalPrice": 175,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "12 Module (12M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-smarto-a1178.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 131.25,
+            "White Silver": 161.25,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 285,
+            "Texture (Carbon Black / White Black)": 315
+        }
+    },
+    {
+        "id": "aroma-a1179-16m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1179] 16 Module Plate with Base (16M)",
+        "code": "A1179",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 157.5,
+        "originalPrice": 210,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "16 Module (16M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹210.00",
+        "images": [
+            "product-images/aroma-smarto-a1179.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 157.5,
+            "White Silver": 195,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 292.5,
+            "Texture (Carbon Black / White Black)": 341.25
+        }
+    },
+    {
+        "id": "aroma-a1180-18m-smarto-plate",
+        "name": "Aroma Plus Smarto [A1180] 18 Module Plate with Base (18M)",
+        "code": "A1180",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 161.25,
+        "originalPrice": 215,
+        "discountPercent": 25,
+        "emoji": "🔲",
+        "spec": "18 Module (18M) Smarto modern beveled cover plate with inner base & chrome inner border • Packaging: 05 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-smarto-a1180.webp"
+        ],
+        "subVariantPrices": {
+            "White (Standard)": 161.25,
+            "White Silver": 198.75,
+            "Metallic (Pure Red / Peacock Blue / Metallic Grey)": 300,
+            "Texture (Carbon Black / White Black)": 345
+        }
+    },
+    {
         "id": "aroma-b1001-flat-1way",
         "name": "Aroma Plus Artica Flat 10A 1 Way Switch [B1001]",
         "code": "B1001",
@@ -12433,6 +14419,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1101-decent-1way",
+        "name": "Aroma Plus Grey Series Decent [B1101] 10A Decent 1 Way Modular Switch (1M)",
+        "code": "B1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 1 Way Decent modular flat switch (1M) in matte grey finish • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-grey-b1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1101-decent-1way",
+        "name": "Aroma Plus Black Series Decent [B1101] 10A 1 Way Modular Switch (1M)",
+        "code": "B1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 35.75,
+        "originalPrice": 55,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Decent modular switch (1M) with textured rocker base in matt black • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-black-b1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-b1101-rock-1way",
         "name": "Aroma Plus Decent [B1101-R] 10A Rock 1 Way Modular Switch (1M)",
         "code": "B1101-R",
@@ -12449,6 +14485,56 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1101-rock-1way",
+        "name": "Aroma Plus Grey Series Decent [B1101-R] 10A Rock 1 Way Modular Switch (1M)",
+        "code": "B1101-R",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 41.25,
+        "originalPrice": 55,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 1 Way Rock modular flat switch (1M) in matte grey finish • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-grey-b1101-rock.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1101-rock-1way",
+        "name": "Aroma Plus Black Series Rock [B1101] 10A 1 Way Modular Switch (1M)",
+        "code": "B1101-Rock",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 35.75,
+        "originalPrice": 55,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Rock modular switch (1M) in matt black finish • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-black-b1101-rock.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -12480,6 +14566,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1102-10a-2way",
+        "name": "Aroma Plus Grey Series Decent [B1102] 10A 2 Way Modular Switch (1M)",
+        "code": "B1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 2 Way Decent modular flat switch (1M) with dual horizontal bar indicator • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-b1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1102-decent-2way",
+        "name": "Aroma Plus Black Series Decent [B1102] 10A 2 Way Modular Switch (1M)",
+        "code": "B1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 2 Way Decent switch (1M) with dual bar markings in matt black • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-b1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-b1103-10a-bell",
         "name": "Aroma Plus Decent [B1103] 10A Bell Push Modular Switch (1M)",
         "code": "B1103",
@@ -12496,6 +14630,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1103-10a-bell",
+        "name": "Aroma Plus Grey Series Decent [B1103] 10A Bell Push Modular Switch (1M)",
+        "code": "B1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push Decent modular flat switch (1M) with bell icon • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-b1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1103-decent-bell",
+        "name": "Aroma Plus Black Series Decent [B1103] 10A Bell Push Switch (1M)",
+        "code": "B1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push switch (1M) with bell icon in matt black • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-b1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -12526,6 +14708,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1104-10a-1way-ind",
+        "name": "Aroma Plus Grey Series Decent [B1104] 10A 1 Way Modular Switch with Indicator (1M)",
+        "code": "B1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 48.75,
+        "originalPrice": 65,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 10 Amp. 1 Way Decent modular switch with red indicator (1M) • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-grey-b1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1104-decent-1way-ind",
+        "name": "Aroma Plus Black Series Decent [B1104] 10A 1 Way Switch with Indicator (1M)",
+        "code": "B1104",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 42.25,
+        "originalPrice": 65,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Decent switch (1M) with luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-black-b1104.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-b1105-10a-bell-ind",
         "name": "Aroma Plus Decent [B1105] 10A Bell Push Modular Switch with Indicator (1M)",
         "code": "B1105",
@@ -12542,6 +14773,55 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1105-10a-bell-ind",
+        "name": "Aroma Plus Grey Series Decent [B1105] 10A Bell Push Modular Switch with Indicator (1M)",
+        "code": "B1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 57.75,
+        "originalPrice": 77,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push Decent modular switch with indicator (1M) • Packaging: 20 pcs • MRP: ₹77.00",
+        "images": [
+            "product-images/aroma-grey-b1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1105-decent-bell-ind",
+        "name": "Aroma Plus Black Series Decent [B1105] 10A Bell Push Switch with Indicator (1M)",
+        "code": "B1105",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 50.05,
+        "originalPrice": 77,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push switch (1M) with bell icon and luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹77.00",
+        "images": [
+            "product-images/aroma-black-b1105.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -12573,6 +14853,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1106-20a-1way",
+        "name": "Aroma Plus Grey Series Decent [B1106] 20A 1 Way Modular Switch (1M)",
+        "code": "B1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 54,
+        "originalPrice": 72,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 1 Way Decent modular power switch (1M) • Heavy duty silver contacts • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-grey-b1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1106-decent-20a-1way",
+        "name": "Aroma Plus Black Series Decent [B1106] 20A 1 Way Modular Switch (1M)",
+        "code": "B1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 46.8,
+        "originalPrice": 72,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Decent heavy duty switch (1M) in matt black finish • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹72.00",
+        "images": [
+            "product-images/aroma-black-b1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-b1107-20a-2way",
         "name": "Aroma Plus Decent [B1107] 20A 2 Way Modular Switch (1M)",
         "code": "B1107",
@@ -12589,6 +14919,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1107-20a-2way",
+        "name": "Aroma Plus Grey Series Decent [B1107] 20A 2 Way Modular Switch (1M)",
+        "code": "B1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 60,
+        "originalPrice": 80,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 2 Way Decent modular power switch (1M) with dual horizontal bar indicator • Packaging: 20 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-grey-b1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1107-decent-20a-2way",
+        "name": "Aroma Plus Black Series Decent [B1107] 20A 2 Way Modular Switch (1M)",
+        "code": "B1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52,
+        "originalPrice": 80,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 2 Way Decent heavy duty switch (1M) with dual bars in matt black • Packaging: 20 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-black-b1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "20 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -12619,6 +14997,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1108-20a-1way-ind",
+        "name": "Aroma Plus Grey Series Decent [B1108] 20A 1 Way Modular Switch with Indicator (1M)",
+        "code": "B1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 20 Amp. 1 Way Decent modular power switch with indicator (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-grey-b1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1108-decent-20a-1way-ind",
+        "name": "Aroma Plus Black Series Decent [B1108] 20A 1 Way Switch with Indicator (1M)",
+        "code": "B1108",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 53.3,
+        "originalPrice": 82,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Decent power switch (1M) with luminous indicator in matt black • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-black-b1108.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-b1114-decent-2m-1way",
         "name": "Aroma Plus Decent [B1114] 10A 1 Way Modular Switch (2M)",
         "code": "B1114",
@@ -12635,6 +15062,56 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent 2M Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1114-decent-2m-1way",
+        "name": "Aroma Plus Grey Series Decent [B1114] 10A 1 Way Modular Switch (2M)",
+        "code": "B1114",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 81,
+        "originalPrice": 108,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 10 Amp. 1 Way Decent large modular rocker switch (2M) in matte grey finish • Packaging: 10 pcs • IS:3854 ISI Certified • MRP: ₹108.00",
+        "images": [
+            "product-images/aroma-grey-b1114.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1114-decent-10a-1way-2m",
+        "name": "Aroma Plus Black Series Decent [B1114] 10A 1 Way Modular Switch (2M)",
+        "code": "B1114",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 70.2,
+        "originalPrice": 108,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 10 Amp. 1 Way Decent wide modular switch (2M) in matt black finish • IS:3854 ISI Certified • Packaging: 10 pcs • MRP: ₹108.00",
+        "images": [
+            "product-images/aroma-black-b1114.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
@@ -12735,6 +15212,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1118-decent-2m-bell-ind",
+        "name": "Aroma Plus Grey Series Decent [B1118] 10A Bell Push Modular Switch with Indicator (2M)",
+        "code": "B1118",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push Decent large modular switch with indicator (2M) • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-grey-b1118.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1118-decent-10a-bell-ind-2m",
+        "name": "Aroma Plus Black Series Decent [B1118] 10A Bell Push Switch with Indicator (2M)",
+        "code": "B1118",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 78,
+        "originalPrice": 120,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push switch (2M) with indicator and bell symbol in matt black • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-black-b1118.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-b1119-decent-2m-20a-1way",
         "name": "Aroma Plus Decent [B1119] 20A 1 Way Modular Switch (2M)",
         "code": "B1119",
@@ -12758,6 +15284,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1119-decent-2m-20a-1way",
+        "name": "Aroma Plus Grey Series Decent [B1119] 20A 1 Way Modular Switch (2M)",
+        "code": "B1119",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 90,
+        "originalPrice": 120,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 1 Way Decent large modular power switch (2M) • Packaging: 10 pcs • IS:3854 ISI Certified • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-grey-b1119.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1119-decent-20a-1way-2m",
+        "name": "Aroma Plus Black Series Decent [B1119] 20A 1 Way Modular Switch (2M)",
+        "code": "B1119",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 78,
+        "originalPrice": 120,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Decent wide modular switch (2M) in matt black finish • IS:3854 ISI Certified • Packaging: 10 pcs • MRP: ₹120.00",
+        "images": [
+            "product-images/aroma-black-b1119.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-b1120-decent-2m-20a-2way",
         "name": "Aroma Plus Decent [B1120] 20A 2 Way Modular Switch (2M)",
         "code": "B1120",
@@ -12774,6 +15350,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Decent 2M Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1120-decent-2m-20a-2way",
+        "name": "Aroma Plus Grey Series Decent [B1120] 20A 2 Way Modular Switch (2M)",
+        "code": "B1120",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 105,
+        "originalPrice": 140,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Grey Series 20 Amp. 2 Way Decent large modular power switch (2M) with dual bar markings • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-grey-b1120.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1120-decent-20a-2way-2m",
+        "name": "Aroma Plus Black Series Decent [B1120] 20A 2 Way Modular Switch (2M)",
+        "code": "B1120",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 91,
+        "originalPrice": 140,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 2 Way Decent wide switch (2M) with dual bar markings in matt black • Packaging: 10 pcs • MRP: ₹140.00",
+        "images": [
+            "product-images/aroma-black-b1120.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
             "Current Rating": "20 Amp",
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
@@ -12804,6 +15428,55 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-b1121-decent-2m-20a-1way-ind",
+        "name": "Aroma Plus Grey Series Decent [B1121] 20A 1 Way Modular Switch with Indicator (2M)",
+        "code": "B1121",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 97.5,
+        "originalPrice": 130,
+        "discountPercent": 25,
+        "emoji": "🔴",
+        "spec": "Grey Series 20 Amp. 1 Way Decent large modular power switch with indicator (2M) • Packaging: 10 pcs • MRP: ₹130.00",
+        "images": [
+            "product-images/aroma-grey-b1121.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1121-decent-20a-1way-ind-2m",
+        "name": "Aroma Plus Black Series Decent [B1121] 20A 1 Way Switch with Indicator (2M)",
+        "code": "B1121",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 84.5,
+        "originalPrice": 130,
+        "discountPercent": 35,
+        "emoji": "🔘",
+        "spec": "Black Series 20 Amp. 1 Way Decent wide switch (2M) with luminous indicator in matt black • Packaging: 10 pcs • MRP: ₹130.00",
+        "images": [
+            "product-images/aroma-black-b1121.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
         "id": "aroma-b1122-decent-2m-32a-dp-ind",
         "name": "Aroma Plus Decent [B1122] 32A D.P. Modular Switch with Indicator (2M)",
         "code": "B1122",
@@ -12821,6 +15494,57 @@ const originalProducts = [
             "Brand": "Aroma Plus",
             "Series": "Decent 2M Series",
             "Current Rating": "32 Amp DP",
+            "Voltage": "240V AC",
+            "Module": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-b1122-decent-2m-32a-dp-ind",
+        "name": "Aroma Plus Grey Series Decent [B1122] 32A D.P. Modular Switch with Indicator (2M)",
+        "code": "B1122",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 161.25,
+        "originalPrice": 215,
+        "discountPercent": 25,
+        "emoji": "⚡",
+        "spec": "Grey Series 32 Amp. Heavy Duty Double Pole (D.P.) modular switch with indicator (2M) • For AC, Geysers & heavy loads • Packaging: 10 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-grey-b1122.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series (ELEVE11+)",
+            "Finish": "Matte Grey",
+            "Current Rating": "32 Amp",
+            "Voltage": "240V AC",
+            "Pole": "Double Pole (D.P.)",
+            "Module": "2 Module (2M)",
+            "Indicator": "Red Neon Glow",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-b1122-decent-32a-dp-ind-2m",
+        "name": "Aroma Plus Black Series Decent [B1122] 32A D.P. Switch with Indicator (2M)",
+        "code": "B1122",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 139.75,
+        "originalPrice": 215,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 32 Amp. Double Pole heavy duty switch (2M) with indicator in matt black • Packaging: 10 pcs • MRP: ₹215.00",
+        "images": [
+            "product-images/aroma-black-b1122.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black",
+            "Current Rating": "32 Amp",
+            "Pole": "Double Pole (2P)",
             "Voltage": "240V AC",
             "Module": "2 Module (2M)",
             "Packaging": "10 pcs"
@@ -12916,6 +15640,56 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-c1101-chrome-1way",
+        "name": "Aroma Plus Grey Series Chrome [C1101] 10A 1 Way Modular Switch (1M)",
+        "code": "C1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 52.5,
+        "originalPrice": 70,
+        "discountPercent": 25,
+        "emoji": "✨",
+        "spec": "Grey Series 10 Amp. 1 Way modular switch with premium vertical chrome insert (1M) in matte grey finish • Packaging: 20 pcs • IS:3854 ISI Certified • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-grey-c1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series Chrome (ELEVE11+)",
+            "Finish": "Matte Grey with Chrome Strip",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-c1101-chrome-10a-1way",
+        "name": "Aroma Plus Black Series Chrome [C1101] 10A 1 Way Modular Switch (1M)",
+        "code": "C1101",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 45.5,
+        "originalPrice": 70,
+        "discountPercent": 35,
+        "emoji": "✨",
+        "spec": "Black Series 10 Amp. 1 Way Chrome accent switch (1M) in matt black with sleek metallic mirror strip • IS:3854 ISI Certified • Packaging: 20 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-black-c1101.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black with Chrome Insert",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-c1102-chrome-2way",
         "name": "Aroma Plus Chrome [C1102] 10A 2 Way Modular Switch (1M)",
         "code": "C1102",
@@ -12932,6 +15706,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Chrome Series",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-c1102-chrome-2way",
+        "name": "Aroma Plus Grey Series Chrome [C1102] 10A 2 Way Modular Switch (1M)",
+        "code": "C1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "✨",
+        "spec": "Grey Series 10 Amp. 2 Way modular switch with premium chrome insert and directional markings (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-grey-c1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series Chrome (ELEVE11+)",
+            "Finish": "Matte Grey with Chrome Strip",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-c1102-chrome-10a-2way",
+        "name": "Aroma Plus Black Series Chrome [C1102] 10A 2 Way Modular Switch (1M)",
+        "code": "C1102",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 53.3,
+        "originalPrice": 82,
+        "discountPercent": 35,
+        "emoji": "✨",
+        "spec": "Black Series 10 Amp. 2 Way Chrome accent switch (1M) with directional arrows in matt black • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-black-c1102.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black with Chrome Insert",
             "Current Rating": "10 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -12962,6 +15784,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-c1103-chrome-bell",
+        "name": "Aroma Plus Grey Series Chrome [C1103] 10A Bell Push Modular Switch (1M)",
+        "code": "C1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 61.5,
+        "originalPrice": 82,
+        "discountPercent": 25,
+        "emoji": "🔔",
+        "spec": "Grey Series 10 Amp. Bell Push modular switch with chrome insert and bell icon (1M) • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-grey-c1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series Chrome (ELEVE11+)",
+            "Finish": "Matte Grey with Chrome Strip",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-c1103-chrome-10a-bell",
+        "name": "Aroma Plus Black Series Chrome [C1103] 10A Bell Push Modular Switch (1M)",
+        "code": "C1103",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 53.3,
+        "originalPrice": 82,
+        "discountPercent": 35,
+        "emoji": "🔔",
+        "spec": "Black Series 10 Amp. Bell Push Chrome switch (1M) with bell symbol in matt black • Packaging: 20 pcs • MRP: ₹82.00",
+        "images": [
+            "product-images/aroma-black-c1103.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black with Chrome Insert",
+            "Current Rating": "10 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-c1106-chrome-20a-1way",
         "name": "Aroma Plus Chrome [C1106] 20A 1 Way Modular Switch (1M)",
         "code": "C1106",
@@ -12985,6 +15855,54 @@ const originalProducts = [
         }
     },
     {
+        "id": "aroma-grey-c1106-chrome-20a-1way",
+        "name": "Aroma Plus Grey Series Chrome [C1106] 20A 1 Way Modular Switch (1M)",
+        "code": "C1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 69,
+        "originalPrice": 92,
+        "discountPercent": 25,
+        "emoji": "✨",
+        "spec": "Grey Series 20 Amp. 1 Way modular switch with premium chrome insert and '20A.' marking (1M) • Packaging: 20 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-grey-c1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series Chrome (ELEVE11+)",
+            "Finish": "Matte Grey with Chrome Strip",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-c1106-chrome-20a-1way",
+        "name": "Aroma Plus Black Series Chrome [C1106] 20A 1 Way Modular Switch (1M)",
+        "code": "C1106",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 59.8,
+        "originalPrice": 92,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 20 Amp. 1 Way Chrome heavy-duty power switch (1M) in matt black finish • Packaging: 20 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-black-c1106.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black with Chrome Insert",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
         "id": "aroma-c1107-chrome-20a-2way",
         "name": "Aroma Plus Chrome [C1107] 20A 2 Way Modular Switch (1M)",
         "code": "C1107",
@@ -13001,6 +15919,54 @@ const originalProducts = [
         "specifications": {
             "Brand": "Aroma Plus",
             "Series": "Chrome Series",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-grey-c1107-chrome-20a-2way",
+        "name": "Aroma Plus Grey Series Chrome [C1107] 20A 2 Way Modular Switch (1M)",
+        "code": "C1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 76.5,
+        "originalPrice": 102,
+        "discountPercent": 25,
+        "emoji": "✨",
+        "spec": "Grey Series 20 Amp. 2 Way modular switch with chrome insert and '20A.' marking (1M) • Packaging: 20 pcs • MRP: ₹102.00",
+        "images": [
+            "product-images/aroma-grey-c1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Grey Series Chrome (ELEVE11+)",
+            "Finish": "Matte Grey with Chrome Strip",
+            "Current Rating": "20 Amp",
+            "Voltage": "240V AC",
+            "Module": "1 Module (1M)",
+            "Packaging": "20 pcs"
+        }
+    },
+    {
+        "id": "aroma-black-c1107-chrome-20a-2way",
+        "name": "Aroma Plus Black Series Chrome [C1107] 20A 2 Way Modular Switch (1M)",
+        "code": "C1107",
+        "brand": "Aroma plus",
+        "category": "switches",
+        "price": 66.3,
+        "originalPrice": 102,
+        "discountPercent": 35,
+        "emoji": "⚡",
+        "spec": "Black Series 20 Amp. 2 Way Chrome heavy-duty switch (1M) with directional markings in matt black • Packaging: 20 pcs • MRP: ₹102.00",
+        "images": [
+            "product-images/aroma-black-c1107.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "Black Series (ELEVE11+)",
+            "Finish": "Matt Black with Chrome Insert",
             "Current Rating": "20 Amp",
             "Voltage": "240V AC",
             "Module": "1 Module (1M)",
@@ -13282,5 +16248,42 @@ const originalProducts = [
         "images": [
             "product-images/aroma-t1007.webp"
         ]
+    },
+    {
+        "id": "aroma-trak-switches-1m",
+        "name": "Aroma Plus Trak Switches (1M)",
+        "category": "switch and sockets",
+        "brand": "Aroma plus",
+        "price": 55,
+        "emoji": "🎛️",
+        "spec": "1M Artica Trak aerodynamic modular switches with ISI certification (T1001 - T1007)",
+        "images": [
+            "product-images/aroma-trak-switches-1m.webp",
+            "product-images/aroma-t1001.webp",
+            "product-images/aroma-t1002.webp",
+            "product-images/aroma-t1003.webp",
+            "product-images/aroma-t1004.webp",
+            "product-images/aroma-t1005.webp",
+            "product-images/aroma-t1006.webp",
+            "product-images/aroma-t1007.webp"
+        ],
+        "subVariantPrices": {
+            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": 55,
+            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": 91,
+            "T1003: 10 Amp. Bell Push (Pkg 20)": 91,
+            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": 100,
+            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": 116,
+            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": 145,
+            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": 140
+        },
+        "variantImages": {
+            "T1001: 10 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1001.webp",
+            "T1002: 10 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1002.webp",
+            "T1003: 10 Amp. Bell Push (Pkg 20)": "product-images/aroma-t1003.webp",
+            "T1004: 10 Amp. Bell Push With Indicator (Pkg 20)": "product-images/aroma-t1004.webp",
+            "T1005: 20 Amp. 1 Way Switch (Pkg 20)": "product-images/aroma-t1005.webp",
+            "T1006: 20 Amp. 2 Way Switch (Pkg 20)": "product-images/aroma-t1006.webp",
+            "T1007: 20 Amp. 1 Way Switch With Indicator (Pkg 20)": "product-images/aroma-t1007.webp"
+        }
     }
 ];
