@@ -35,8 +35,8 @@
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
             renderProducts();
             if (typeof roxLang !== 'undefined') roxLang = currentLang;
-            if (window.roxStartupWelcome) {
-                setTimeout(function(){ window.roxStartupWelcome(currentLang); }, 250);
+            if (window.setRoxxLanguageSilently) {
+                window.setRoxxLanguageSilently(currentLang);
             }
         }
 

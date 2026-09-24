@@ -3461,8 +3461,8 @@ footer p{line-height:1.7}
             });
             renderProducts();
             if (typeof roxLang !== 'undefined') roxLang = langCode;
-            if (window.roxStartupWelcome) {
-                setTimeout(function(){ window.roxStartupWelcome(langCode); }, 250);
+            if (window.setRoxxLanguageSilently) {
+                window.setRoxxLanguageSilently(langCode);
             }
         }
 
@@ -4790,19 +4790,14 @@ footer p{line-height:1.7}
       return true;
     }
 
-    function retryStartupSpeechOnUserGesture(){
-      if(!startupSpeechPending || startupSpeechPlayed) return;
-      startupSpeechPending = false;
-      window.roxStartupWelcome('bn');
-      ['pointerdown','touchstart','keydown'].forEach(ev => document.removeEventListener(ev, retryStartupSpeechOnUserGesture, true));
-    }
-    ['pointerdown','touchstart','keydown'].forEach(ev => document.addEventListener(ev, retryStartupSpeechOnUserGesture, true));
-
     window.roxStartupWelcome = function(forceLanguage){
       const lang = forceLanguage || normalizeLang();
       if(status) status.textContent = lang === 'bn' ? 'ROX AI ACTIVE • স্বাগতম' : (lang === 'hi' ? 'ROX AI ACTIVE • स्वागत है' : 'ROX AI ACTIVE • WELCOME');
-      const text = welcome[lang];
-      speakRox(text, lang);
+      const widget = document.getElementById('roxx-ai-widget');
+      if (widget && widget.classList.contains('roxx-expanded-mode')) {
+        const text = welcome[lang] || welcome.en;
+        speakRox(text, lang);
+      }
     };
 
     function finishSplash(){
@@ -4813,7 +4808,6 @@ footer p{line-height:1.7}
       splash.classList.add('rox-splash-hide');
       document.body.classList.add('home-loaded');
       setTimeout(function(){ if(splash && splash.parentNode) splash.remove(); }, 750);
-      setTimeout(function(){ window.roxStartupWelcome('bn'); }, 280);
     }
 
     // Give the splash a real app-launch feel, then activate ROX.
@@ -5318,9 +5312,23 @@ footer p{line-height:1.7}
         if (container) {
           setTimeout(() => { container.scrollTop = container.scrollHeight; }, 100);
         }
+
+        // Voice welcome script plays when chatbox is opened
+        const l = normalizeLang();
+        const text = welcome[l] || welcome.bn;
+        speakRox(text, l);
       } else {
         widget.classList.remove('roxx-expanded-mode');
         widget.classList.add('roxx-pill-mode');
+
+        // Stop ongoing speech when chatbox is closed or minimized
+        if (currentSplashAudio) {
+          try { currentSplashAudio.pause(); } catch(e){}
+          currentSplashAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch(e){}
+        }
       }
     };
 
