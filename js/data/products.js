@@ -1,7 +1,8 @@
 const originalProducts = [
     {
         "id": "aroma-surface-ac-box-mcb-socket",
-        "name": "Aroma Plus Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug",
+        "code": "2802",
+        "name": "Aroma Plus [2802] Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug",
         "brand": "Aroma plus",
         "category": "accesories",
         "price": 432,
@@ -36,6 +37,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-heavy-mcb-distribution-box",
+        "code": "2804-2807",
         "name": "Aroma Plus Heavy MCB Distribution Box with Tinted Door",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -77,6 +79,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-modular-mcb-enclosure-box",
+        "code": "2808-2809A",
         "name": "Aroma Plus Modular MCB Enclosure Distribution Box",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -119,6 +122,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-ac-metal-box-mcb-metal-boxes",
+        "code": "2810-2814",
         "name": "Aroma Plus AC Metal Box & Sheet Metal MCB Boxes",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -162,6 +166,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-spn-mcb-distribution-board-single-door",
+        "code": "2815-2820",
         "name": "Aroma Plus SPN MCB Distribution Board (Single Door)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -207,6 +212,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-spn-mcb-distribution-board-double-door",
+        "code": "2821-2826",
         "name": "Aroma Plus SPN MCB Distribution Board (Double Door)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -13767,6 +13773,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-double-pole-dp-changeover-switch",
+        "code": "2755-2756",
         "name": "Aroma Plus Double Pole (DP) Changeover Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -13805,6 +13812,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-four-pole-fp-changeover-switch",
+        "code": "2757-2758",
         "name": "Aroma Plus Four Pole (FP) Changeover Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -13843,6 +13851,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-double-pole-dp-rccb",
+        "code": "2759-2767",
         "name": "Aroma Plus Double Pole (DP) Residual Current Circuit Breaker (RCCB)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -13896,6 +13905,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-four-pole-fp-rccb",
+        "code": "2768-2776",
         "name": "Aroma Plus Four Pole (FP) Residual Current Circuit Breaker (RCCB)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -23512,12 +23522,1171 @@ const originalProducts = [
                     "Code": "2754"
             }
     }
+,
+    {
+            "id": "aroma-changeover-2755-dp-40a",
+            "name": "Aroma Plus [2755] Double Pole (DP) 40 Amp Changeover Switch 240/415V",
+            "code": "2755",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 341.6,
+            "originalPrice": 560,
+            "discountPercent": 39,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) Manual Changeover Switch with Center-Off Position • Rating: 40 Amp • 240/415V AC 50Hz • Mains / Generator Transfer • Packaging: 6 pcs • MRP: ₹560.00",
+            "images": [
+                    "product-images/aroma-changeover-2755.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / Changeover Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2755"
+            }
+    },
+    {
+            "id": "aroma-changeover-2756-dp-63a",
+            "name": "Aroma Plus [2756] Double Pole (DP) 63 Amp Changeover Switch 240/415V",
+            "code": "2756",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 610,
+            "originalPrice": 1000,
+            "discountPercent": 39,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) Manual Changeover Switch with Center-Off Position • Rating: 63 Amp Heavy-Duty • 240/415V AC 50Hz • Mains / Generator Transfer • Packaging: 6 pcs • MRP: ₹1,000.00",
+            "images": [
+                    "product-images/aroma-changeover-2755.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / Changeover Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2756"
+            }
+    },
+    {
+            "id": "aroma-changeover-2757-fp-40a",
+            "name": "Aroma Plus [2757] Four Pole (FP) 40 Amp Changeover Switch 240/415V",
+            "code": "2757",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 793,
+            "originalPrice": 1300,
+            "discountPercent": 39,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) Manual Changeover Switch with Center-Off Position • Rating: 40 Amp • 240/415V AC 50Hz • 3-Phase + Neutral Dual Power Transfer • Packaging: 3 pcs • MRP: ₹1,300.00",
+            "images": [
+                    "product-images/aroma-changeover-2757.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / Changeover Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2757"
+            }
+    },
+    {
+            "id": "aroma-changeover-2758-fp-63a",
+            "name": "Aroma Plus [2758] Four Pole (FP) 63 Amp Changeover Switch 240/415V",
+            "code": "2758",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1189.5,
+            "originalPrice": 1950,
+            "discountPercent": 39,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) Manual Changeover Switch with Center-Off Position • Rating: 63 Amp Heavy-Duty • 240/415V AC 50Hz • 3-Phase + Neutral Dual Power Transfer • Packaging: 3 pcs • MRP: ₹1,950.00",
+            "images": [
+                    "product-images/aroma-changeover-2757.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / Changeover Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Standard": "IS/IEC-60898-PART-1 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2758"
+            }
+    },
+    {
+            "id": "aroma-rccb-2759-dp-25a-30ma",
+            "name": "Aroma Plus [2759] Double Pole (DP) 25 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2759",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 30mA (Human Shock Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2759"
+            }
+    },
+    {
+            "id": "aroma-rccb-2760-dp-40a-30ma",
+            "name": "Aroma Plus [2760] Double Pole (DP) 40 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2760",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 30mA (Human Shock Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2760"
+            }
+    },
+    {
+            "id": "aroma-rccb-2761-dp-63a-30ma",
+            "name": "Aroma Plus [2761] Double Pole (DP) 63 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2761",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1079.7,
+            "originalPrice": 1770,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 30mA (Human Shock Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,770.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2761"
+            }
+    },
+    {
+            "id": "aroma-rccb-2762-dp-25a-100ma",
+            "name": "Aroma Plus [2762] Double Pole (DP) 25 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2762",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 100mA (Leakage Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2762"
+            }
+    },
+    {
+            "id": "aroma-rccb-2763-dp-40a-100ma",
+            "name": "Aroma Plus [2763] Double Pole (DP) 40 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2763",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 100mA (Leakage Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2763"
+            }
+    },
+    {
+            "id": "aroma-rccb-2764-dp-63a-100ma",
+            "name": "Aroma Plus [2764] Double Pole (DP) 63 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2764",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1079.7,
+            "originalPrice": 1770,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 100mA (Leakage Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,770.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2764"
+            }
+    },
+    {
+            "id": "aroma-rccb-2765-dp-25a-300ma",
+            "name": "Aroma Plus [2765] Double Pole (DP) 25 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2765",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 300mA (Fire Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2765"
+            }
+    },
+    {
+            "id": "aroma-rccb-2766-dp-40a-300ma",
+            "name": "Aroma Plus [2766] Double Pole (DP) 40 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2766",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1027.85,
+            "originalPrice": 1685,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 300mA (Fire Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,685.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2766"
+            }
+    },
+    {
+            "id": "aroma-rccb-2767-dp-63a-300ma",
+            "name": "Aroma Plus [2767] Double Pole (DP) 63 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2767",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1079.7,
+            "originalPrice": 1770,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Double Pole (DP / 2P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 300mA (Fire Protection) • 240V AC 50Hz • Integrated Test Button • Packaging: 6 pcs • MRP: ₹1,770.00",
+            "images": [
+                    "product-images/aroma-rccb-2759.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Double Pole (DP / 2P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "240V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2767"
+            }
+    },
+    {
+            "id": "aroma-rccb-2768-fp-25a-30ma",
+            "name": "Aroma Plus [2768] Four Pole (FP) 25 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2768",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 30mA (Human Shock Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2768"
+            }
+    },
+    {
+            "id": "aroma-rccb-2769-fp-40a-30ma",
+            "name": "Aroma Plus [2769] Four Pole (FP) 40 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2769",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 30mA (Human Shock Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2769"
+            }
+    },
+    {
+            "id": "aroma-rccb-2770-fp-63a-30ma",
+            "name": "Aroma Plus [2770] Four Pole (FP) 63 Amp 30mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2770",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1555.5,
+            "originalPrice": 2550,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 30mA (Human Shock Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,550.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "30 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2770"
+            }
+    },
+    {
+            "id": "aroma-rccb-2771-fp-25a-100ma",
+            "name": "Aroma Plus [2771] Four Pole (FP) 25 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2771",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 100mA (Leakage Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2771"
+            }
+    },
+    {
+            "id": "aroma-rccb-2772-fp-40a-100ma",
+            "name": "Aroma Plus [2772] Four Pole (FP) 40 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2772",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 100mA (Leakage Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2772"
+            }
+    },
+    {
+            "id": "aroma-rccb-2773-fp-63a-100ma",
+            "name": "Aroma Plus [2773] Four Pole (FP) 63 Amp 100mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2773",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1555.5,
+            "originalPrice": 2550,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 100mA (Leakage Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,550.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "100 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2773"
+            }
+    },
+    {
+            "id": "aroma-rccb-2774-fp-25a-300ma",
+            "name": "Aroma Plus [2774] Four Pole (FP) 25 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2774",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 25 Amp • Sensitivity: 300mA (Fire Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "25 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2774"
+            }
+    },
+    {
+            "id": "aroma-rccb-2775-fp-40a-300ma",
+            "name": "Aroma Plus [2775] Four Pole (FP) 40 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2775",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1509.75,
+            "originalPrice": 2475,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 40 Amp • Sensitivity: 300mA (Fire Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,475.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "40 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2775"
+            }
+    },
+    {
+            "id": "aroma-rccb-2776-fp-63a-300ma",
+            "name": "Aroma Plus [2776] Four Pole (FP) 63 Amp 300mA RCCB Earth Leakage Circuit Breaker",
+            "code": "2776",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 1555.5,
+            "originalPrice": 2550,
+            "discountPercent": 39,
+            "emoji": "🛡️",
+            "spec": "Four Pole (FP / 4P) RCCB Residual Current Circuit Breaker • Rating: 63 Amp • Sensitivity: 300mA (Fire Protection) • 415V AC 50Hz • 3-Phase + Neutral Protection • Packaging: 3 pcs • MRP: ₹2,550.00",
+            "images": [
+                    "product-images/aroma-rccb-2768.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AEON MAX / RCCB Series",
+                    "Poles": "Four Pole (FP / 4P)",
+                    "Current Rating": "63 Amp",
+                    "Sensitivity": "300 mA",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Standard": "IS/IEC-12640-PART-1-2016 (ISI Marked)",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2776"
+            }
+    },
+    {
+        "id": "aroma-mcb-socket-2802",
+        "name": "Aroma Plus [2802] Surface AC Box with S.P. MCB Universal Socket & 16A 3 Pin Top",
+        "code": "2802",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 432,
+        "originalPrice": 720,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "AERO+ Series Surface AC Box with Single Pole (S.P.) MCB, Universal Socket & Heavy-Duty 16A 3-Pin Top Plug • Transparent Blue Protective Door • Packaging: 6 pcs • MRP: ₹720.00",
+        "images": [
+                "product-images/aroma-acbox-2802.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AERO+ Series",
+                "Item": "Surface AC Box with S.P. MCB Universal Socket & 16 A. 3 Pin Top",
+                "Voltage Rating": "240V AC, 50 Hz",
+                "Packaging": "6 Units / Box",
+                "Code": "2802"
+        }
+},
+    {
+        "id": "aroma-db-heavy-2804",
+        "name": "Aroma Plus [2804] 2 X 4 Way Heavy MCB Distribution Box",
+        "code": "2804",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 318,
+        "originalPrice": 530,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Heavy-Duty Modular MCB Distribution Box with Cyan-Tinted Inspection Door • Configuration: 2 X 4 Way • DIN Rail Mounting • Packaging: 1 pc • MRP: ₹530.00",
+        "images": [
+                "product-images/aroma-db-heavy-2804.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "MCB Distribution Box (Heavy)",
+                "Configuration": "2 X 4 Way",
+                "Door": "Cyan-Tinted Protective Window Door",
+                "Packaging": "1 Unit / Box",
+                "Code": "2804"
+        }
+},
+    {
+        "id": "aroma-db-heavy-2805",
+        "name": "Aroma Plus [2805] 6 X 8 Way Heavy MCB Distribution Box",
+        "code": "2805",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 432,
+        "originalPrice": 720,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Heavy-Duty Modular MCB Distribution Box with Cyan-Tinted Inspection Door • Configuration: 6 X 8 Way • DIN Rail Mounting • Packaging: 1 pc • MRP: ₹720.00",
+        "images": [
+                "product-images/aroma-db-heavy-2805.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "MCB Distribution Box (Heavy)",
+                "Configuration": "6 X 8 Way",
+                "Door": "Cyan-Tinted Protective Window Door",
+                "Packaging": "1 Unit / Box",
+                "Code": "2805"
+        }
+},
+    {
+        "id": "aroma-db-heavy-2806",
+        "name": "Aroma Plus [2806] 10 X 12 Way Heavy MCB Distribution Box",
+        "code": "2806",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 558,
+        "originalPrice": 930,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Heavy-Duty Modular MCB Distribution Box with Cyan-Tinted Inspection Door • Configuration: 10 X 12 Way • DIN Rail Mounting • Packaging: 1 pc • MRP: ₹930.00",
+        "images": [
+                "product-images/aroma-db-heavy-2806.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "MCB Distribution Box (Heavy)",
+                "Configuration": "10 X 12 Way",
+                "Door": "Cyan-Tinted Protective Window Door",
+                "Packaging": "1 Unit / Box",
+                "Code": "2806"
+        }
+},
+    {
+        "id": "aroma-db-heavy-2807",
+        "name": "Aroma Plus [2807] 16 X 18 Way Heavy MCB Distribution Box",
+        "code": "2807",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 732,
+        "originalPrice": 1220,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Heavy-Duty Modular MCB Distribution Box with Cyan-Tinted Inspection Door • Configuration: 16 X 18 Way • DIN Rail Mounting • Packaging: 1 pc • MRP: ₹1,220.00",
+        "images": [
+                "product-images/aroma-db-heavy-2807.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "MCB Distribution Box (Heavy)",
+                "Configuration": "16 X 18 Way",
+                "Door": "Cyan-Tinted Protective Window Door",
+                "Packaging": "1 Unit / Box",
+                "Code": "2807"
+        }
+},
+    {
+        "id": "aroma-db-enclosure-2808",
+        "name": "Aroma Plus [2808] 1/2 Pole MCB with Metal Patti Distribution Box",
+        "code": "2808",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 36,
+        "originalPrice": 60,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Modular Enclosure Distribution Box for 1/2 Pole MCB with Heavy Metal Patti Mounting • Transparent Window • Packaging: 10 pcs • MRP: ₹60.00",
+        "images": [
+                "product-images/aroma-db-enclosure-2808.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Distribution Box",
+                "Capacity": "1/2 Pole MCB",
+                "Type": "With Heavy Metal Patti",
+                "Packaging": "10 Units / Box",
+                "Code": "2808"
+        }
+},
+    {
+        "id": "aroma-db-enclosure-2809",
+        "name": "Aroma Plus [2809] 3/4 Pole MCB with Metal Patti Distribution Box",
+        "code": "2809",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 54,
+        "originalPrice": 90,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Modular Enclosure Distribution Box for 3/4 Pole MCB with Heavy Metal Patti Mounting • Transparent Window • Packaging: 10 pcs • MRP: ₹90.00",
+        "images": [
+                "product-images/aroma-db-enclosure-2809.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Distribution Box",
+                "Capacity": "3/4 Pole MCB",
+                "Type": "With Heavy Metal Patti",
+                "Packaging": "10 Units / Box",
+                "Code": "2809"
+        }
+},
+    {
+        "id": "aroma-db-silverfoil-2808a",
+        "name": "Aroma Plus [2808A] 1/2 Pole MCB Silver Foil with Metal Box Distribution Box",
+        "code": "2808A",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 36,
+        "originalPrice": 60,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Modular MCB Enclosure with Silver Foil Border & Powder Coated Metal Back Box • Capacity: 1/2 Pole MCB • Packaging: 1 pc • MRP: ₹60.00",
+        "images": [
+                "product-images/aroma-db-silverfoil-2808a.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Distribution Box",
+                "Capacity": "1/2 Pole MCB",
+                "Type": "Silver Foil with Metal Box",
+                "Packaging": "1 Unit / Box",
+                "Code": "2808A"
+        }
+},
+    {
+        "id": "aroma-db-silverfoil-2809a",
+        "name": "Aroma Plus [2809A] 3/4 Pole MCB Silver Foil with Metal Box Distribution Box",
+        "code": "2809A",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 54,
+        "originalPrice": 90,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Modular MCB Enclosure with Silver Foil Border & Powder Coated Metal Back Box • Capacity: 3/4 Pole MCB • Packaging: 1 pc • MRP: ₹90.00",
+        "images": [
+                "product-images/aroma-db-silverfoil-2809a.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "Distribution Box",
+                "Capacity": "3/4 Pole MCB",
+                "Type": "Silver Foil with Metal Box",
+                "Packaging": "1 Unit / Box",
+                "Code": "2809A"
+        }
+},
+    {
+        "id": "aroma-acmetal-2810",
+        "name": "Aroma Plus [2810] AC Metal Box with 3 Pin Top & Socket",
+        "code": "2810",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 390,
+        "originalPrice": 650,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Industrial Heavy-Gauge Sheet Metal AC Box equipped with 3 Pin Socket & Top Plug with protective dust cap • Packaging: 1 pc • MRP: ₹650.00",
+        "images": [
+                "product-images/aroma-acmetal-2810.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AC Metal Box / MCB Box (Metal)",
+                "Item": "AC Metal Box with 3 Pin Top & Socket",
+                "Material": "Heavy Gauge CRCA Sheet Metal",
+                "Packaging": "1 Unit / Box",
+                "Code": "2810"
+        }
+},
+    {
+        "id": "aroma-mcbmetal-2811",
+        "name": "Aroma Plus [2811] 1 Way MCB Box (Metal)",
+        "code": "2811",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 96,
+        "originalPrice": 160,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Powder Coated Sheet Metal 1 Way MCB Enclosure Box with standard DIN rail mounting • Packaging: 1 pc • MRP: ₹160.00",
+        "images": [
+                "product-images/aroma-mcbmetal-2811.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AC Metal Box / MCB Box (Metal)",
+                "Item": "1 Way MCB Metal Box",
+                "Material": "Heavy Gauge CRCA Sheet Metal",
+                "Packaging": "1 Unit / Box",
+                "Code": "2811"
+        }
+},
+    {
+        "id": "aroma-mcbmetal-2812",
+        "name": "Aroma Plus [2812] 2 Way MCB Box (Metal)",
+        "code": "2812",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 96,
+        "originalPrice": 160,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Powder Coated Sheet Metal 2 Way MCB Enclosure Box with standard DIN rail mounting • Packaging: 1 pc • MRP: ₹160.00",
+        "images": [
+                "product-images/aroma-mcbmetal-2812.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AC Metal Box / MCB Box (Metal)",
+                "Item": "2 Way MCB Metal Box",
+                "Material": "Heavy Gauge CRCA Sheet Metal",
+                "Packaging": "1 Unit / Box",
+                "Code": "2812"
+        }
+},
+    {
+        "id": "aroma-mcbmetal-2813",
+        "name": "Aroma Plus [2813] 3 Way MCB Box (Metal)",
+        "code": "2813",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 141,
+        "originalPrice": 235,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Powder Coated Sheet Metal 3 Way MCB Enclosure Box with standard DIN rail mounting • Packaging: 1 pc • MRP: ₹235.00",
+        "images": [
+                "product-images/aroma-mcbmetal-2813.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AC Metal Box / MCB Box (Metal)",
+                "Item": "3 Way MCB Metal Box",
+                "Material": "Heavy Gauge CRCA Sheet Metal",
+                "Packaging": "1 Unit / Box",
+                "Code": "2813"
+        }
+},
+    {
+        "id": "aroma-mcbmetal-2814",
+        "name": "Aroma Plus [2814] 4 Way MCB Box (Metal)",
+        "code": "2814",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 141,
+        "originalPrice": 235,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Powder Coated Sheet Metal 4 Way MCB Enclosure Box with standard DIN rail mounting • Packaging: 1 pc • MRP: ₹235.00",
+        "images": [
+                "product-images/aroma-mcbmetal-2814.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "AC Metal Box / MCB Box (Metal)",
+                "Item": "4 Way MCB Metal Box",
+                "Material": "Heavy Gauge CRCA Sheet Metal",
+                "Packaging": "1 Unit / Box",
+                "Code": "2814"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2815",
+        "name": "Aroma Plus [2815] 4 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2815",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 207,
+        "originalPrice": 345,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 4 Way • Packaging: 1 pc • MRP: ₹345.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2815.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "4 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2815"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2816",
+        "name": "Aroma Plus [2816] 6 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2816",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 240,
+        "originalPrice": 400,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 6 Way • Packaging: 1 pc • MRP: ₹400.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2816.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "6 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2816"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2817",
+        "name": "Aroma Plus [2817] 8 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2817",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 285,
+        "originalPrice": 475,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 8 Way • Packaging: 1 pc • MRP: ₹475.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2817.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "8 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2817"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2818",
+        "name": "Aroma Plus [2818] 10 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2818",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 324,
+        "originalPrice": 540,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 10 Way • Packaging: 1 pc • MRP: ₹540.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2818.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "10 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2818"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2819",
+        "name": "Aroma Plus [2819] 12 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2819",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 366,
+        "originalPrice": 610,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 12 Way • Packaging: 1 pc • MRP: ₹610.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2819.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "12 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2819"
+        }
+},
+    {
+        "id": "aroma-spn-singledoor-2820",
+        "name": "Aroma Plus [2820] 16 Way SPN MCB Distribution Board (Single Door)",
+        "code": "2820",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 432,
+        "originalPrice": 720,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Single Door SPN MCB Distribution Board manufactured from deep drawn CRCA sheet steel with epoxy powder coating • Capacity: 16 Way • Packaging: 1 pc • MRP: ₹720.00",
+        "images": [
+                "product-images/aroma-spn-singledoor-2820.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Single Door)",
+                "Way": "16 Way",
+                "Material": "CRCA Sheet Steel / Epoxy Coated",
+                "Packaging": "1 Unit / Box",
+                "Code": "2820"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2821",
+        "name": "Aroma Plus [2821] 4 Way SPN Double Door MCB Distribution Board",
+        "code": "2821",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 600,
+        "originalPrice": 1000,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 4 Way • Packaging: 1 pc • MRP: ₹1,000.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2821.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "4 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2821"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2822",
+        "name": "Aroma Plus [2822] 6 Way SPN Double Door MCB Distribution Board",
+        "code": "2822",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 702,
+        "originalPrice": 1170,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 6 Way • Packaging: 1 pc • MRP: ₹1,170.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2822.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "6 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2822"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2823",
+        "name": "Aroma Plus [2823] 8 Way SPN Double Door MCB Distribution Board",
+        "code": "2823",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 750,
+        "originalPrice": 1250,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 8 Way • Packaging: 1 pc • MRP: ₹1,250.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2823.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "8 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2823"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2824",
+        "name": "Aroma Plus [2824] 10 Way SPN Double Door MCB Distribution Board",
+        "code": "2824",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 840,
+        "originalPrice": 1400,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 10 Way • Packaging: 1 pc • MRP: ₹1,400.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2824.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "10 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2824"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2825",
+        "name": "Aroma Plus [2825] 12 Way SPN Double Door MCB Distribution Board",
+        "code": "2825",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 936,
+        "originalPrice": 1560,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 12 Way • Packaging: 1 pc • MRP: ₹1,560.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2825.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "12 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2825"
+        }
+},
+    {
+        "id": "aroma-spn-doubledoor-2826",
+        "name": "Aroma Plus [2826] 16 Way SPN Double Door MCB Distribution Board",
+        "code": "2826",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 1080,
+        "originalPrice": 1800,
+        "discountPercent": 40,
+        "emoji": "📦",
+        "spec": "Premium Double Door SPN MCB Distribution Board featuring IP42/IP43 dust protection, stylish charcoal side trims, and heavy CRCA steel body • Capacity: 16 Way • Packaging: 1 pc • MRP: ₹1,800.00",
+        "images": [
+                "product-images/aroma-spn-doubledoor-2826.webp"
+        ],
+        "specifications": {
+                "Brand": "Aroma Plus",
+                "Series": "SPN MCB Distribution Board (Double Door)",
+                "Way": "16 Way SPN Double Door",
+                "Material": "Heavy CRCA Sheet Steel & Aesthetic Trim",
+                "Packaging": "1 Unit / Box",
+                "Code": "2826"
+        }
+}
 ];
-
-
-
-
-
-
-
-

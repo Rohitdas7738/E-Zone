@@ -284,6 +284,10 @@ const combos = [
   { id: 'aroma-four-pole-fp-c-series-mcb', expectedCode: '2741-2748' },
   { id: 'aroma-double-pole-dp-isolator', expectedCode: '2749-2751' },
   { id: 'aroma-four-pole-fp-isolator', expectedCode: '2752-2754' },
+  { id: 'aroma-double-pole-dp-changeover-switch', expectedCode: '2755-2756' },
+  { id: 'aroma-four-pole-fp-changeover-switch', expectedCode: '2757-2758' },
+  { id: 'aroma-double-pole-dp-rccb', expectedCode: '2759-2767' },
+  { id: 'aroma-four-pole-fp-rccb', expectedCode: '2768-2776' },
 ];
 
 combos.forEach(c => {
@@ -688,8 +692,128 @@ p38_expected.forEach(exp => {
 console.log(`Page 38 MCB & Isolator verification finished.`);
 
 // ============================================================
-// 5. PRINT LAST 30 CODES TO CONFIRM ASCENDING ORDER AT THE END
+// 4I. VERIFY PAGE 39 CHANGEOVER & RCCB PRODUCTS (39% discount)
 // ============================================================
+const p39_expected = [
+  // DOUBLE POLE CHANGEOVER
+  { code: '2755', mrp: 560, price: 341.60 },
+  { code: '2756', mrp: 1000, price: 610.00 },
+  // FOUR POLE CHANGEOVER
+  { code: '2757', mrp: 1300, price: 793.00 },
+  { code: '2758', mrp: 1950, price: 1189.50 },
+  // RESIDUAL CURRENT CIRCUIT BREAKER (RCCB) DOUBLE POLE (DP)
+  { code: '2759', mrp: 1685, price: 1027.85 },
+  { code: '2760', mrp: 1685, price: 1027.85 },
+  { code: '2761', mrp: 1770, price: 1079.70 },
+  { code: '2762', mrp: 1685, price: 1027.85 },
+  { code: '2763', mrp: 1685, price: 1027.85 },
+  { code: '2764', mrp: 1770, price: 1079.70 },
+  { code: '2765', mrp: 1685, price: 1027.85 },
+  { code: '2766', mrp: 1685, price: 1027.85 },
+  { code: '2767', mrp: 1770, price: 1079.70 },
+  // FOUR POLE (RCCB)
+  { code: '2768', mrp: 2475, price: 1509.75 },
+  { code: '2769', mrp: 2475, price: 1509.75 },
+  { code: '2770', mrp: 2550, price: 1555.50 },
+  { code: '2771', mrp: 2475, price: 1509.75 },
+  { code: '2772', mrp: 2475, price: 1509.75 },
+  { code: '2773', mrp: 2550, price: 1555.50 },
+  { code: '2774', mrp: 2475, price: 1509.75 },
+  { code: '2775', mrp: 2475, price: 1509.75 },
+  { code: '2776', mrp: 2550, price: 1555.50 },
+];
+
+console.log(`\nVerifying ${p39_expected.length} Page 39 Changeover & RCCB products (39% discount)...`);
+p39_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 39 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 39 Changeover & RCCB verification finished.`);
+
+// ============================================================
+// 4J. VERIFY PAGE 40 PRODUCTS (40% discount)
+// ============================================================
+const p40_expected = [
+  // MCB Protected Socket
+  { code: '2802', mrp: 720, price: 432.00 },
+  // MCB Distribution Box (Heavy)
+  { code: '2804', mrp: 530, price: 318.00 },
+  { code: '2805', mrp: 720, price: 432.00 },
+  { code: '2806', mrp: 930, price: 558.00 },
+  { code: '2807', mrp: 1220, price: 732.00 },
+  // Distribution Box
+  { code: '2808', mrp: 60, price: 36.00 },
+  { code: '2809', mrp: 90, price: 54.00 },
+  { code: '2808A', mrp: 60, price: 36.00 },
+  { code: '2809A', mrp: 90, price: 54.00 },
+  // AC Metal Box / MCB Box (Metal)
+  { code: '2810', mrp: 650, price: 390.00 },
+  { code: '2811', mrp: 160, price: 96.00 },
+  { code: '2812', mrp: 160, price: 96.00 },
+  { code: '2813', mrp: 235, price: 141.00 },
+  { code: '2814', mrp: 235, price: 141.00 },
+  // SPN MCB Distribution Board (Single Door)
+  { code: '2815', mrp: 345, price: 207.00 },
+  { code: '2816', mrp: 400, price: 240.00 },
+  { code: '2817', mrp: 475, price: 285.00 },
+  { code: '2818', mrp: 540, price: 324.00 },
+  { code: '2819', mrp: 610, price: 366.00 },
+  { code: '2820', mrp: 720, price: 432.00 },
+  // SPN MCB Distribution Board (Double Door)
+  { code: '2821', mrp: 1000, price: 600.00 },
+  { code: '2822', mrp: 1170, price: 702.00 },
+  { code: '2823', mrp: 1250, price: 750.00 },
+  { code: '2824', mrp: 1400, price: 840.00 },
+  { code: '2825', mrp: 1560, price: 936.00 },
+  { code: '2826', mrp: 1800, price: 1080.00 },
+];
+
+console.log(`\nVerifying ${p40_expected.length} Page 40 MCB Distribution Boxes & Boards (40% discount)...`);
+p40_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code && !prod.subVariantPrices);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 40 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 40 MCB Distribution Boxes & Boards verification finished.`);
 console.log('\n--- VERIFYING END OF DATABASE (LAST 40 ITEMS) ---');
 const last40 = products.slice(-40);
 last40.forEach((p, idx) => {
