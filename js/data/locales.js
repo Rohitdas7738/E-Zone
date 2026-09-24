@@ -338,7 +338,45 @@
             "Aroma Plus Designer Fan Regulators & Dimmers (Red Accent)": "অ্যারোমা প্লাস ডিজাইনার ফ্যান রেগুলেটর (রেড স্ট্রাইপ)",
             "Aroma Plus Motor Starter & Tiny Tripper MCB (Modular)": "অ্যারোমা প্লাস মোটর স্টার্টার ও টাইনি ট্রিপার এমসিবি",
             "Aroma Plus Enzo Modular Cover Plates with Base (1M - 18M)": "অ্যারোমা প্লাস এনজো মডিউলার কভার প্লেটস (১এম - ১৮এম)",
-            "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)": "অ্যারোমা প্লাস ফ্ল্যাট মডিউলার কভার প্লেটস (১এম - ১৮এম)"
+            "Aroma Plus Flat Modular Cover Plates with Base (1M - 18M)": "অ্যারোমা প্লাস ফ্ল্যাট মডিউলার কভার প্লেটস (১এম - ১৮এম)",
+        
+            // Aroma Plus Aero+ Page 28 Switches & Sockets
+            "Aroma Plus AERO+ Series [2515] 16 Amp. 1 Way Switch": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2515] ১৬ অ্যাম্পিয়ার ১ ওয়ে সুইচ",
+            "Aroma Plus AERO+ Series [2516] 16 Amp. 2 Way Switch": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2516] ১৬ অ্যাম্পিয়ার ২ ওয়ে সুইচ",
+            "Aroma Plus AERO+ Series [2517] 6 & 16 Amp. Universal Socket": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2517] ৬ ও ১৬ অ্যাম্পিয়ার ইউনিভার্সাল সকেট",
+            "Aroma Plus AERO+ Series [2518] 10 Amp. Kit Kat Fuse (PC)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2518] ১০ অ্যাম্পিয়ার কিট ক্যাট ফিউজ (পিসি)",
+            "Aroma Plus AERO+ Series [2519] Double 6 & 16A. 3 In 1 with J. Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2519] ডাবল ৬ ও ১৬এ ৩ ইন ১ উইথ জাংশন বক্স",
+            "Aroma Plus AERO+ Series [2520] 6 & 16 Amp. 3 In 1 Combined": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2520] ৬ ও ১৬ অ্যাম্পিয়ার ৩ ইন ১ কম্বাইন্ড",
+            "Aroma Plus AERO+ Series [2521] 6 & 16 Amp. 3 In 1 with MCB": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2521] ৬ ও ১৬ অ্যাম্পিয়ার ৩ ইন ১ উইথ এমসিবি",
+            "Aroma Plus AERO+ Series [2522] 6 & 16 Amp. 5 In 1 Combined": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2522] ৬ ও ১৬ অ্যাম্পিয়ার ৫ ইন ১ কম্বাইন্ড",
+            "Aroma Plus AERO+ Series [2523] 6 & 16 Amp. 3 In 1 with J. Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2523] ৬ ও ১৬ অ্যাম্পিয়ার ৩ ইন ১ উইথ জাংশন বক্স",
+            "Aroma Plus AERO+ Series [2524] 6 & 16A. 3 In 1 with MCB with J. Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2524] ৬ ও ১৬এ ৩ ইন ১ উইথ এমসিবি ও জাংশন বক্স",
+            "Aroma Plus AERO+ Series [2525] 6 & 16 Amp. 5 In 1 with J. Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2525] ৬ ও ১৬ অ্যাম্পিয়ার ৫ ইন ১ উইথ জাংশন বক্স",
+            "Aroma Plus AERO+ Series [2527] 32 A. Surface D. P. Switch (PC)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2527] ৩২ অ্যাম্পিয়ার সারফেস ডি.পি. সুইচ",
+            "Aroma Plus AERO+ Series [2528] 32 A. Concealed D. P. Switch (PC)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2528] ৩২ অ্যাম্পিয়ার কনসিল্ড ডি.পি. সুইচ",
+            "Aroma Plus AERO+ Series [2529] S. P. Tiny Trip (6A - 32A)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2529] এস.পি. টাইনি ট্রিপ এমসিবি (৬এ - ৩২এ)",
+            "Aroma Plus AERO+ Series [2530] D. P. Tiny Trip (16A - 32A)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2530] ডি.পি. টাইনি ট্রিপ এমসিবি (১৬এ - ৩২এ)",
+        
+            // Aroma Plus Aero+ Page 29 Gang Boxes, Blocks, Cutting Boards & ABS Plates
+            "Aroma Plus AERO+ Series [2531] 1 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2531] ১ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2532] 2 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2532] ২ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2533] 3 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2533] ৩ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2534] 4 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2534] ৪ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2535] 5 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2535] ৫ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2536] 6 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2536] ৬ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2537] 7 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2537] ৭ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2538] 8 Way Surface Gang Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2538] ৮ ওয়ে সারফেস গ্যাং বক্স",
+            "Aroma Plus AERO+ Series [2539] 4\"x 4\" Square Block with Brass Part": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2539] ৪\"x ৪\" স্কোয়ার ব্লক উইথ ব্রাস পার্ট",
+            "Aroma Plus AERO+ Series [2540] 4\"x 4\" Square Block": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2540] ৪\"x ৪\" স্কোয়ার ব্লক",
+            "Aroma Plus AERO+ Series [2541] 4\"x 4\" Camera Box": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2541] ৪\"x ৪\" ক্যামেরা বক্স",
+            "Aroma Plus AERO+ Series [2542] 4.5\"x 4.5\" Cutting Switch Board (White)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2542] ৪.৫\"x ৪.৫\" কাটিং সুইচ বোর্ড (সাদা)",
+            "Aroma Plus AERO+ Series [2543] 4.5\"x 7.5\" Cutting Switch Board (White)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2543] ৪.৫\"x ৭.৫\" কাটিং সুইচ বোর্ড (সাদা)",
+            "Aroma Plus AERO+ Series [2544] 6.5\"x 8.5\" Cutting Switch Board (White)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2544] ৬.৫\"x ৮.৫\" কাটিং সুইচ বোর্ড (সাদা)",
+            "Aroma Plus AERO+ Series [2545] 8.5\"x 10.5\" Cutting Switch Board (White)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2545] ৮.৫\"x ১০.৫\" কাটিং সুইচ বোর্ড (সাদা)",
+            "Aroma Plus AERO+ Series [2546] 10.5\"x 12.5\" Cutting Switch Board (White)": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2546] ১০.৫\"x ১২.৫\" কাটিং সুইচ বোর্ড (সাদা)",
+            "Aroma Plus AERO+ Series [2551] 4.5\"x 4.5\" ABS Plate Suitable for Wooden Boxes": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2551] ৪.৫\"x ৪.৫\" এবিএস প্লেট উডেন বক্সের জন্য উপযুক্ত",
+            "Aroma Plus AERO+ Series [2552] 4.5\"x 6.5\" ABS Plate Suitable for Wooden Boxes": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2552] ৪.৫\"x ৬.৫\" এবিএস প্লেট উডেন বক্সের জন্য উপযুক্ত",
+            "Aroma Plus AERO+ Series [2553] 4.5\"x 7.5\" ABS Plate Suitable for Wooden Boxes": "অ্যারোমা প্লাস অ্যারো+ সিরিজ [2553] ৪.৫\"x ৭.৫\" এবিএস প্লেট উডেন বক্সের জন্য উপযুক্ত",
         };
 
         const translationsHi = {
@@ -618,7 +656,45 @@
             "Computer Multi-Plug Extension Board": "कंप्यूटर मल्टी-प्लग एक्सटेंशन बोर्ड",
             "Pritam Glow LED Par Light": "प्रितम ग्लो एलईडी पार लाइट",
             "Pritam Beam LED Street Light": "प्रितम बीम एलईडी स्ट्रीट लाइट",
-            "Generic Pure Copper Earthing Wire": "शुद्ध तांबा अर्थिंग वायर"
+            "Generic Pure Copper Earthing Wire": "शुद्ध तांबा अर्थिंग वायर",
+        
+            // Aroma Plus Aero+ Page 28 Switches & Sockets
+            "Aroma Plus AERO+ Series [2515] 16 Amp. 1 Way Switch": "अरोमा प्लस एरो+ सीरीज़ [2515] 16 एम्पियर 1 वे स्विच",
+            "Aroma Plus AERO+ Series [2516] 16 Amp. 2 Way Switch": "अरोमा प्लस एरो+ सीरीज़ [2516] 16 एम्पियर 2 वे स्विच",
+            "Aroma Plus AERO+ Series [2517] 6 & 16 Amp. Universal Socket": "अरोमा प्लस एरो+ सीरीज़ [2517] 6 और 16 एम्पियर यूनिवर्सल सॉकेट",
+            "Aroma Plus AERO+ Series [2518] 10 Amp. Kit Kat Fuse (PC)": "अरोमा प्लस एरो+ सीरीज़ [2518] 10 एम्पियर किट कैट फ्यूज (पीसी)",
+            "Aroma Plus AERO+ Series [2519] Double 6 & 16A. 3 In 1 with J. Box": "अरोमा प्लस एरो+ सीरीज़ [2519] डबल 6 और 16A 3 इन 1 जंक्शन बॉक्स सहित",
+            "Aroma Plus AERO+ Series [2520] 6 & 16 Amp. 3 In 1 Combined": "अरोमा प्लस एरो+ सीरीज़ [2520] 6 और 16 एम्पियर 3 इन 1 कंबाइंड",
+            "Aroma Plus AERO+ Series [2521] 6 & 16 Amp. 3 In 1 with MCB": "अरोमा प्लस एरो+ सीरीज़ [2521] 6 और 16 एम्पियर 3 इन 1 MCB सहित",
+            "Aroma Plus AERO+ Series [2522] 6 & 16 Amp. 5 In 1 Combined": "अरोमा प्लस एरो+ सीरीज़ [2522] 6 और 16 एम्पियर 5 इन 1 कंबाइंड",
+            "Aroma Plus AERO+ Series [2523] 6 & 16 Amp. 3 In 1 with J. Box": "अरोमा प्लस एरो+ सीरीज़ [2523] 6 और 16 एम्पियर 3 इन 1 जंक्शन बॉक्स सहित",
+            "Aroma Plus AERO+ Series [2524] 6 & 16A. 3 In 1 with MCB with J. Box": "अरोमा प्लस एरो+ सीरीज़ [2524] 6 और 16A 3 इन 1 MCB और जंक्शन बॉक्स सहित",
+            "Aroma Plus AERO+ Series [2525] 6 & 16 Amp. 5 In 1 with J. Box": "अरोमा प्लस एरो+ सीरीज़ [2525] 6 और 16 एम्पियर 5 इन 1 जंक्शन बॉक्स सहित",
+            "Aroma Plus AERO+ Series [2527] 32 A. Surface D. P. Switch (PC)": "अरोमा प्लस एरो+ सीरीज़ [2527] 32 एम्पियर सरफेस डी.पी. स्विच",
+            "Aroma Plus AERO+ Series [2528] 32 A. Concealed D. P. Switch (PC)": "अरोमा प्लस एरो+ सीरीज़ [2528] 32 एम्पियर कंसील्ड डी.पी. स्विच",
+            "Aroma Plus AERO+ Series [2529] S. P. Tiny Trip (6A - 32A)": "अरोमा प्लस एरो+ सीरीज़ [2529] एस.पी. टाइनी ट्रिप MCB (6A - 32A)",
+            "Aroma Plus AERO+ Series [2530] D. P. Tiny Trip (16A - 32A)": "अरोमा प्लस एरो+ सीरीज़ [2530] डी.पी. टाइनी ट्रिप MCB (16A - 32A)",
+        
+            // Aroma Plus Aero+ Page 29 Gang Boxes, Blocks, Cutting Boards & ABS Plates
+            "Aroma Plus AERO+ Series [2531] 1 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2531] 1 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2532] 2 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2532] 2 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2533] 3 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2533] 3 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2534] 4 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2534] 4 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2535] 5 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2535] 5 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2536] 6 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2536] 6 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2537] 7 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2537] 7 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2538] 8 Way Surface Gang Box": "अरोमा प्लस एरो+ सीरीज़ [2538] 8 वे सरफेस गैंग बॉक्स",
+            "Aroma Plus AERO+ Series [2539] 4\"x 4\" Square Block with Brass Part": "अरोमा प्लस एरो+ सीरीज़ [2539] 4\"x 4\" स्क्वायर ब्लॉक ब्रास पार्ट सहित",
+            "Aroma Plus AERO+ Series [2540] 4\"x 4\" Square Block": "अरोमा प्लस एरो+ सीरीज़ [2540] 4\"x 4\" स्क्वायर ब्लॉक",
+            "Aroma Plus AERO+ Series [2541] 4\"x 4\" Camera Box": "अरोमा प्लस एरो+ सीरीज़ [2541] 4\"x 4\" कैमरा बॉक्स",
+            "Aroma Plus AERO+ Series [2542] 4.5\"x 4.5\" Cutting Switch Board (White)": "अरोमा प्लस एरो+ सीरीज़ [2542] 4.5\"x 4.5\" कटिंग स्विच बोर्ड (सफेद)",
+            "Aroma Plus AERO+ Series [2543] 4.5\"x 7.5\" Cutting Switch Board (White)": "अरोमा प्लस एरो+ सीरीज़ [2543] 4.5\"x 7.5\" कटिंग स्विच बोर्ड (सफेद)",
+            "Aroma Plus AERO+ Series [2544] 6.5\"x 8.5\" Cutting Switch Board (White)": "अरोमा प्लस एरो+ सीरीज़ [2544] 6.5\"x 8.5\" कटिंग स्विच बोर्ड (सफेद)",
+            "Aroma Plus AERO+ Series [2545] 8.5\"x 10.5\" Cutting Switch Board (White)": "अरोमा प्लस एरो+ सीरीज़ [2545] 8.5\"x 10.5\" कटिंग स्विच बोर्ड (सफेद)",
+            "Aroma Plus AERO+ Series [2546] 10.5\"x 12.5\" Cutting Switch Board (White)": "अरोमा प्लस एरो+ सीरीज़ [2546] 10.5\"x 12.5\" कटिंग स्विच बोर्ड (सफेद)",
+            "Aroma Plus AERO+ Series [2551] 4.5\"x 4.5\" ABS Plate Suitable for Wooden Boxes": "अरोमा प्लस एरो+ सीरीज़ [2551] 4.5\"x 4.5\" ABS प्लेट लकड़ी के बॉक्स हेतु",
+            "Aroma Plus AERO+ Series [2552] 4.5\"x 6.5\" ABS Plate Suitable for Wooden Boxes": "अरोमा प्लस एरो+ सीरीज़ [2552] 4.5\"x 6.5\" ABS प्लेट लकड़ी के बॉक्स हेतु",
+            "Aroma Plus AERO+ Series [2553] 4.5\"x 7.5\" ABS Plate Suitable for Wooden Boxes": "अरोमा प्लस एरो+ सीरीज़ [2553] 4.5\"x 7.5\" ABS प्लेट लकड़ी के बॉक्स हेतु",
         };
 
 

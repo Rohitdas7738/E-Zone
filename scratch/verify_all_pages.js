@@ -143,7 +143,90 @@ p26_expected.forEach(exp => {
 console.log(`Page 26 verified (${p26_expected.length} products).`);
 
 // ============================================================
-// 4. VERIFY COMBO PRODUCTS CODES
+// 4. VERIFY PAGE 27 PRODUCTS (32% discount)
+// ============================================================
+const p27_expected = [
+  { code: '2501', mrp: 24, price: 16.32 },
+  { code: '2502', mrp: 34, price: 23.12 },
+  { code: '2503', mrp: 34, price: 23.12 },
+  { code: '2504', mrp: 34, price: 23.12 },
+  { code: '2505', mrp: 24, price: 16.32 },
+  { code: '2506', mrp: 34, price: 23.12 },
+  { code: '2507', mrp: 34, price: 23.12 },
+  { code: '2508', mrp: 34, price: 23.12 },
+  { code: '2509A', mrp: 40, price: 27.20 },
+  { code: '2510', mrp: 34, price: 23.12 },
+  { code: '2511', mrp: 140, price: 95.20 },
+  { code: '2512', mrp: 150, price: 102.00 },
+  { code: '2513', mrp: 190, price: 129.20 },
+  { code: '2514', mrp: 200, price: 136.00 },
+  { code: '2511A', mrp: 150, price: 102.00 },
+  { code: '2512A', mrp: 160, price: 108.80 },
+  { code: '2513A', mrp: 200, price: 136.00 },
+  { code: '2514A', mrp: 210, price: 142.80 },
+];
+
+console.log('\n--- VERIFYING PAGE 27 (32% Discount) ---');
+p27_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing product for code ${exp.code}`);
+    errors++;
+    return;
+  }
+  if (Math.abs(p.price - exp.price) > 0.01) {
+    console.error(`[ERROR] Price mismatch for ${exp.code}: expected ${exp.price}, got ${p.price}`);
+    errors++;
+  }
+  if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+    console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+    errors++;
+  }
+});
+console.log(`Page 27 verified (${p27_expected.length} products).`);
+
+// ============================================================
+// 5. VERIFY PAGE 28 PRODUCTS (28% discount)
+// ============================================================
+const p28_expected = [
+  { code: '2515', mrp: 95, price: 68.40 },
+  { code: '2516', mrp: 100, price: 72.00 },
+  { code: '2517', mrp: 100, price: 72.00 },
+  { code: '2518', mrp: 65, price: 46.80 },
+  { code: '2519', mrp: 450, price: 324.00 },
+  { code: '2520', mrp: 160, price: 115.20 },
+  { code: '2521', mrp: 300, price: 216.00 },
+  { code: '2522', mrp: 235, price: 169.20 },
+  { code: '2523', mrp: 190, price: 136.80 },
+  { code: '2524', mrp: 320, price: 230.40 },
+  { code: '2525', mrp: 285, price: 205.20 },
+  { code: '2527', mrp: 190, price: 136.80 },
+  { code: '2528', mrp: 190, price: 136.80 },
+  { code: '2529', mrp: 175, price: 126.00 },
+  { code: '2530', mrp: 405, price: 291.60 },
+];
+
+console.log('\n--- VERIFYING PAGE 28 (28% Discount) ---');
+p28_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing product for code ${exp.code}`);
+    errors++;
+    return;
+  }
+  if (Math.abs(p.price - exp.price) > 0.01) {
+    console.error(`[ERROR] Price mismatch for ${exp.code}: expected ${exp.price}, got ${p.price}`);
+    errors++;
+  }
+  if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+    console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+    errors++;
+  }
+});
+console.log(`Page 28 verified (${p28_expected.length} products).`);
+
+// ============================================================
+// 6. VERIFY COMBO PRODUCTS CODES
 // ============================================================
 console.log('\n--- VERIFYING COMBO PRODUCTS CODES ---');
 const combos = [
@@ -159,7 +242,20 @@ const combos = [
   { id: 'aroma-double-ss-combined-junction-box', expectedCode: '2433-2434' },
   { id: 'aroma-combined-5-in-one-6-16a', expectedCode: '2435-2436' },
   { id: 'aroma-dp-switch-32a', expectedCode: '2437-2438' },
-  { id: 'aroma-tiny-tripper-mcb', expectedCode: '2439-2440' }
+  { id: 'aroma-tiny-tripper-mcb', expectedCode: '2439-2440' },
+  { id: 'aroma-aero-smile-6a-switches', expectedCode: '2501-2504' },
+  { id: 'aroma-aero-fine-6a-switches', expectedCode: '2505-2508' },
+  { id: 'aroma-aero-sockets', expectedCode: '2509A-2510' },
+  { id: 'aroma-aero-dimmers-step-regulators', expectedCode: '2511-2514' },
+  { id: 'aroma-aero-knob-dimmers-regulators', expectedCode: '2511A-2514A' },
+  { id: 'aroma-aero-16a-switches-socket-fuse', expectedCode: '2515-2518' },
+  { id: 'aroma-aero-combined-units', expectedCode: '2519-2525' },
+  { id: 'aroma-aero-dp-switches', expectedCode: '2527-2528' },
+  { id: 'aroma-aero-tiny-tripper', expectedCode: '2529-2530' },
+  { id: 'aroma-aero-mini-surface-gang-box', expectedCode: '2531-2538' },
+  { id: 'aroma-aero-square-block-camera-box', expectedCode: '2539-2541' },
+  { id: 'aroma-aero-cutting-switch-board', expectedCode: '2542-2546' },
+  { id: 'aroma-aero-abs-plates-wooden-boxes', expectedCode: '2551-2553' },
 ];
 
 combos.forEach(c => {
@@ -173,6 +269,54 @@ combos.forEach(c => {
   }
 });
 console.log(`All ${combos.length} combo products verified.`);
+
+// ============================================================
+// 4B. VERIFY PAGE 29 PRODUCTS (35% discount)
+// ============================================================
+const p29_expected = [
+  { code: '2531', mrp: 28, price: 18.20 },
+  { code: '2532', mrp: 34, price: 22.10 },
+  { code: '2533', mrp: 40, price: 26.00 },
+  { code: '2534', mrp: 45, price: 29.25 },
+  { code: '2535', mrp: 55, price: 35.75 },
+  { code: '2536', mrp: 70, price: 45.50 },
+  { code: '2537', mrp: 80, price: 52.00 },
+  { code: '2538', mrp: 90, price: 58.50 },
+  { code: '2539', mrp: 11, price: 7.15 },
+  { code: '2540', mrp: 9, price: 5.85 },
+  { code: '2541', mrp: 35, price: 22.75 },
+  { code: '2542', mrp: 63, price: 40.95 },
+  { code: '2543', mrp: 92, price: 59.80 },
+  { code: '2544', mrp: 130, price: 84.50 },
+  { code: '2545', mrp: 170, price: 110.50 },
+  { code: '2546', mrp: 250, price: 162.50 },
+  { code: '2551', mrp: 48, price: 31.20 },
+  { code: '2552', mrp: 60, price: 39.00 },
+  { code: '2553', mrp: 65, price: 42.25 },
+];
+
+console.log(`\nVerifying ${p29_expected.length} Page 29 products...`);
+p29_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 29 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (p.price !== exp.price) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 29 verification finished.`);
 
 // ============================================================
 // 5. PRINT LAST 30 CODES TO CONFIRM ASCENDING ORDER AT THE END

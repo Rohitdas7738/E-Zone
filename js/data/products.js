@@ -1105,6 +1105,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-mini-surface-gang-box",
+        "code": "2531-2538",
         "name": "Aroma Plus Aero+ Series - Mini Surface Gang Box (1 Way to 8 Way)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -1157,6 +1158,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-square-block-camera-box",
+        "code": "2539-2541",
         "name": "Aroma Plus Aero+ Series - 4x4 Inch Square Block & Camera Junction Box",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -1196,6 +1198,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-cutting-switch-board",
+        "code": "2542-2546",
         "name": "Aroma Plus Aero+ Series - Cutting Switch Board (Pure White)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -1239,6 +1242,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-abs-plates-wooden-boxes",
+        "code": "2551-2553",
         "name": "Aroma Plus Aero+ Series - ABS Plates Suitable for Wooden Boxes",
         "brand": "Aroma plus",
         "category": "Modular Plates",
@@ -1271,12 +1275,13 @@ const originalProducts = [
         },
         "variantImages": {
             "2551: 4.5 x 4.5 Inch ABS Plate": "product-images/aroma-absplate-2551.webp",
-            "2552: 4.5 x 6.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp",
+            "2552: 4.5 x 6.5 Inch ABS Plate": "product-images/aroma-absplate-2552.webp",
             "2553: 4.5 x 7.5 Inch ABS Plate": "product-images/aroma-absplate-2553.webp"
         }
     },
     {
         "id": "aroma-aero-16a-switches-socket-fuse",
+        "code": "2515-2518",
         "name": "Aroma Plus Aero+ Series - 16A Switches, Universal Socket & Fuse",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -1321,6 +1326,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-combined-units",
+        "code": "2519-2525",
         "name": "Aroma Plus Aero+ Series - Combined Switch Socket & 5-in-One Units",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -1371,6 +1377,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-dp-switches",
+        "code": "2527-2528",
         "name": "Aroma Plus Aero+ Series - 32A Double Pole (D.P.) Main Switch",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -1409,6 +1416,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-tiny-tripper",
+        "code": "2529-2530",
         "name": "Aroma Plus Aero+ Series - Tiny Tripper Mini MCB (SP & DP)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -19354,5 +19362,821 @@ const originalProducts = [
             "Voltage": "240V AC",
             "Packaging": "10 pcs"
         }
+    },
+    {
+        "id": "aroma-aero-2515-16a-1way",
+        "name": "Aroma Plus AERO+ Series [2515] 16 Amp. 1 Way Switch",
+        "code": "2515",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 68.4,
+        "originalPrice": 95,
+        "discountPercent": 28,
+        "emoji": "🔘",
+        "spec": "16 Amp. 1 Way heavy power switch in AERO+ Series • Heavy silver contacts • ISI Certified (IS:3854) • Packaging: 10 pcs • MRP: ₹95.00",
+        "images": [
+            "product-images/aroma-aero-2515.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "16 Amp. 1 Way Switch",
+            "Current Rating": "16 Amp",
+            "Voltage": "240V AC",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2516-16a-2way",
+        "name": "Aroma Plus AERO+ Series [2516] 16 Amp. 2 Way Switch",
+        "code": "2516",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 72,
+        "originalPrice": 100,
+        "discountPercent": 28,
+        "emoji": "🔘",
+        "spec": "16 Amp. 2 Way heavy power switch in AERO+ Series • Dual-control switching • ISI Certified (IS:3854) • Packaging: 10 pcs • MRP: ₹100.00",
+        "images": [
+            "product-images/aroma-aero-2516.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "16 Amp. 2 Way Switch",
+            "Current Rating": "16 Amp",
+            "Voltage": "240V AC",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2517-universal-socket",
+        "name": "Aroma Plus AERO+ Series [2517] 6 & 16 Amp. Universal Socket",
+        "code": "2517",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 72,
+        "originalPrice": 100,
+        "discountPercent": 28,
+        "emoji": "🔌",
+        "spec": "6 & 16 Amp. Universal multi-pin socket in AERO+ Series • Heavy spring bronze grip • ISI Certified (IS:1293) • Packaging: 10 pcs • MRP: ₹100.00",
+        "images": [
+            "product-images/aroma-aero-2517.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "6 & 16 Amp. Universal Socket",
+            "Current Rating": "6A & 16 Amp",
+            "Voltage": "240V AC",
+            "Standard": "IS:1293 ISI Certified",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2518-kit-kat-fuse",
+        "name": "Aroma Plus AERO+ Series [2518] 10 Amp. Kit Kat Fuse (PC)",
+        "code": "2518",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 46.8,
+        "originalPrice": 65,
+        "discountPercent": 28,
+        "emoji": "⚡",
+        "spec": "10 Amp. Kit Kat safety fuse module in polycarbonate construction • Reliable circuit protection • Packaging: 10 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-aero-2518.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "10 Amp. Kit Kat Fuse",
+            "Current Rating": "10 Amp",
+            "Material": "Polycarbonate (PC)",
+            "Voltage": "240V AC",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2519-double-combined-box",
+        "name": "Aroma Plus AERO+ Series [2519] Double 6 & 16A. 3 In 1 with J. Box",
+        "code": "2519",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 324,
+        "originalPrice": 450,
+        "discountPercent": 28,
+        "emoji": "🎛️",
+        "spec": "Double 6 & 16 Amp. 3 In 1 combined power unit with surface junction box • Dual switches, sockets & indicators • Packaging: 05 pcs • MRP: ₹450.00",
+        "images": [
+            "product-images/aroma-aero-2519.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined",
+            "Type": "Double 6 & 16A 3 In 1 with Junction Box",
+            "Rating": "6A & 16A Dual",
+            "Includes": "Surface Junction Box, Dual Switches, Sockets & Indicators",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2520-3in1-combined",
+        "name": "Aroma Plus AERO+ Series [2520] 6 & 16 Amp. 3 In 1 Combined",
+        "code": "2520",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 115.2,
+        "originalPrice": 160,
+        "discountPercent": 28,
+        "emoji": "🎛️",
+        "spec": "6 & 16 Amp. 3 In 1 combined switch & socket unit in flush mounting format • Heavy duty polycarbonate • Packaging: 05 pcs • MRP: ₹160.00",
+        "images": [
+            "product-images/aroma-aero-2520.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined",
+            "Type": "6 & 16 Amp. 3 In 1 (Flush)",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2521-3in1-mcb",
+        "name": "Aroma Plus AERO+ Series [2521] 6 & 16 Amp. 3 In 1 with MCB",
+        "code": "2521",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 216,
+        "originalPrice": 300,
+        "discountPercent": 28,
+        "emoji": "🛡️",
+        "spec": "6 & 16 Amp. 3 In 1 combined unit with integrated mini MCB breaker protection • Overload & short circuit safety • Packaging: 05 pcs • MRP: ₹300.00",
+        "images": [
+            "product-images/aroma-aero-2521.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined",
+            "Type": "6 & 16 Amp. 3 In 1 with MCB",
+            "Protection": "Integrated Mini MCB Breaker",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2522-5in1-combined",
+        "name": "Aroma Plus AERO+ Series [2522] 6 & 16 Amp. 5 In 1 Combined",
+        "code": "2522",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 169.2,
+        "originalPrice": 235,
+        "discountPercent": 28,
+        "emoji": "🎛️",
+        "spec": "6 & 16 Amp. 5 In 1 all-in-one power unit (switch, universal socket, fuse, indicator) • Flush mounting • Packaging: 05 pcs • MRP: ₹235.00",
+        "images": [
+            "product-images/aroma-aero-2522.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined",
+            "Type": "6 & 16 Amp. 5 In 1 Unit",
+            "Components": "Switch, Universal Socket, Fuse, Neon Indicator",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2523-3in1-box",
+        "name": "Aroma Plus AERO+ Series [2523] 6 & 16 Amp. 3 In 1 with J. Box",
+        "code": "2523",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 136.8,
+        "originalPrice": 190,
+        "discountPercent": 28,
+        "emoji": "🎛️",
+        "spec": "6 & 16 Amp. 3 In 1 combined switch & socket complete with heavy surface junction box • Packaging: 05 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-aero-2523.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined with J. Box",
+            "Type": "6 & 16 Amp. 3 In 1 with Junction Box",
+            "Enclosure": "Heavy Surface Junction Box",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2524-3in1-mcb-box",
+        "name": "Aroma Plus AERO+ Series [2524] 6 & 16A. 3 In 1 with MCB with J. Box",
+        "code": "2524",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 230.4,
+        "originalPrice": 320,
+        "discountPercent": 28,
+        "emoji": "🛡️",
+        "spec": "6 & 16 Amp. 3 In 1 unit with integrated mini MCB breaker and heavy surface junction box • Complete safety unit • Packaging: 05 pcs • MRP: ₹320.00",
+        "images": [
+            "product-images/aroma-aero-2524.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined with J. Box",
+            "Type": "6 & 16A 3 In 1 with MCB & Junction Box",
+            "Protection": "Integrated Mini MCB Breaker",
+            "Enclosure": "Heavy Surface Junction Box",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2525-5in1-box",
+        "name": "Aroma Plus AERO+ Series [2525] 6 & 16 Amp. 5 In 1 with J. Box",
+        "code": "2525",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 205.2,
+        "originalPrice": 285,
+        "discountPercent": 28,
+        "emoji": "🎛️",
+        "spec": "6 & 16 Amp. 5 In 1 combined power unit with heavy surface junction box (switch, socket, fuse, indicator) • Packaging: 05 pcs • MRP: ₹285.00",
+        "images": [
+            "product-images/aroma-aero-2525.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Combined with J. Box",
+            "Type": "6 & 16 Amp. 5 In 1 with Junction Box",
+            "Components": "Switch, Universal Socket, Fuse, Neon Indicator, J. Box",
+            "Rating": "6A & 16A, 240V AC",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2527-32a-surface-dp",
+        "name": "Aroma Plus AERO+ Series [2527] 32 A. Surface D. P. Switch (PC)",
+        "code": "2527",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 136.8,
+        "originalPrice": 190,
+        "discountPercent": 28,
+        "emoji": "🔴",
+        "spec": "32A Double Pole (D.P.) Surface mounting main switch with neon indicator in polycarbonate enclosure • Packaging: 05 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-aero-2527.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ DP Switch",
+            "Type": "32A Surface D.P. Switch",
+            "Mounting": "Surface PC Box",
+            "Current Rating": "32 Amp Double Pole",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2528-32a-concealed-dp",
+        "name": "Aroma Plus AERO+ Series [2528] 32 A. Concealed D. P. Switch (PC)",
+        "code": "2528",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 136.8,
+        "originalPrice": 190,
+        "discountPercent": 28,
+        "emoji": "🔴",
+        "spec": "32A Double Pole (D.P.) Concealed flush plate mounting main switch with neon indicator • Packaging: 05 pcs • MRP: ₹190.00",
+        "images": [
+            "product-images/aroma-aero-2528.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ DP Switch",
+            "Type": "32A Concealed D.P. Switch",
+            "Mounting": "Concealed Flush Plate",
+            "Current Rating": "32 Amp Double Pole",
+            "Standard": "IS:3854 ISI Certified",
+            "Packaging": "05 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2529-sp-tiny-trip",
+        "name": "Aroma Plus AERO+ Series [2529] S. P. Tiny Trip (6A - 32A)",
+        "code": "2529",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 126,
+        "originalPrice": 175,
+        "discountPercent": 28,
+        "emoji": "⚡",
+        "spec": "Single Pole (S.P.) Tiny Tripper mini MCB (6A, 10A, 16A, 20A, 25A, 32A) • 1 Module modular mounting • Overload & short circuit line trip protection • Packaging: 10 pcs • MRP: ₹175.00",
+        "images": [
+            "product-images/aroma-aero-2529.webp"
+        ],
+        "subVariantPrices": {
+            "6A": 126,
+            "10A": 126,
+            "16A": 126,
+            "20A": 126,
+            "25A": 126,
+            "32A": 126
+        },
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Tiny Tripper",
+            "Type": "Single Pole (S.P.) Tiny Trip MCB",
+            "Current Ratings": "6A, 10A, 16A, 20A, 25A, 32A",
+            "Voltage": "240V AC, 50Hz",
+            "Module Size": "1 Module (1M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2530-dp-tiny-trip",
+        "name": "Aroma Plus AERO+ Series [2530] D. P. Tiny Trip (16A - 32A)",
+        "code": "2530",
+        "brand": "Aroma plus",
+        "category": "switch and sockets",
+        "price": 291.6,
+        "originalPrice": 405,
+        "discountPercent": 28,
+        "emoji": "⚡",
+        "spec": "Double Pole (D.P.) Tiny Tripper mini MCB (16A, 20A, 25A, 32A) • 2 Module modular mounting • Overload & short circuit phase/neutral trip protection • Packaging: 10 pcs • MRP: ₹405.00",
+        "images": [
+            "product-images/aroma-aero-2530.webp"
+        ],
+        "subVariantPrices": {
+            "16A": 291.6,
+            "20A": 291.6,
+            "25A": 291.6,
+            "32A": 291.6
+        },
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Tiny Tripper",
+            "Type": "Double Pole (D.P.) Tiny Trip MCB",
+            "Current Ratings": "16A, 20A, 25A, 32A",
+            "Voltage": "240V / 415V AC, 50Hz",
+            "Module Size": "2 Module (2M)",
+            "Packaging": "10 pcs"
+        }
+    },
+    {
+        "id": "aroma-aero-2531-1way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2531] 1 Way Surface Gang Box",
+        "code": "2531",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 18.2,
+        "originalPrice": 28,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "1 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹28.00",
+        "images": [
+            "product-images/aroma-gangbox-2531.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "1 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2531"
+        }
+    },
+    {
+        "id": "aroma-aero-2532-2way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2532] 2 Way Surface Gang Box",
+        "code": "2532",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 22.1,
+        "originalPrice": 34,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "2 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹34.00",
+        "images": [
+            "product-images/aroma-gangbox-2532.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "2 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2532"
+        }
+    },
+    {
+        "id": "aroma-aero-2533-3way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2533] 3 Way Surface Gang Box",
+        "code": "2533",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 26,
+        "originalPrice": 40,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "3 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹40.00",
+        "images": [
+            "product-images/aroma-gangbox-2533.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "3 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2533"
+        }
+    },
+    {
+        "id": "aroma-aero-2534-4way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2534] 4 Way Surface Gang Box",
+        "code": "2534",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 29.25,
+        "originalPrice": 45,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "4 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-gangbox-2534.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2534"
+        }
+    },
+    {
+        "id": "aroma-aero-2535-5way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2535] 5 Way Surface Gang Box",
+        "code": "2535",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 35.75,
+        "originalPrice": 55,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "5 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹55.00",
+        "images": [
+            "product-images/aroma-gangbox-2535.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "5 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2535"
+        }
+    },
+    {
+        "id": "aroma-aero-2536-6way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2536] 6 Way Surface Gang Box",
+        "code": "2536",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 45.5,
+        "originalPrice": 70,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "6 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-gangbox-2536.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "6 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2536"
+        }
+    },
+    {
+        "id": "aroma-aero-2537-7way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2537] 7 Way Surface Gang Box",
+        "code": "2537",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 52,
+        "originalPrice": 80,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "7 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-gangbox-2537.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "7 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2537"
+        }
+    },
+    {
+        "id": "aroma-aero-2538-8way-gangbox",
+        "name": "Aroma Plus AERO+ Series [2538] 8 Way Surface Gang Box",
+        "code": "2538",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 58.5,
+        "originalPrice": 90,
+        "discountPercent": 35,
+        "emoji": "📦",
+        "spec": "8 Way Mini Surface Gang Box enclosure in AERO+ Series • Virgin engineering polymer body with brass screw inserts • Packaging: 10 pcs • MRP: ₹90.00",
+        "images": [
+            "product-images/aroma-gangbox-2538.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "8 Way Surface Gang Box",
+            "Material": "High Grade Thermoplastic with Brass Parts",
+            "Color": "Gloss White",
+            "Packaging": "10 pcs",
+            "Code": "2538"
+        }
+    },
+    {
+        "id": "aroma-aero-2539-square-block-brass",
+        "name": "Aroma Plus AERO+ Series [2539] 4\"x 4\" Square Block with Brass Part",
+        "code": "2539",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 7.15,
+        "originalPrice": 11,
+        "discountPercent": 35,
+        "emoji": "🔲",
+        "spec": "4\"x 4\" Square Block equipped with solid brass parts and threaded bush inserts in AERO+ Series • Packaging: 50 pcs • MRP: ₹11.00",
+        "images": [
+            "product-images/aroma-block-2539.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4\"x 4\" Square Block with Brass Part",
+            "Material": "High Grade Polymer with Brass Part",
+            "Packaging": "50 pcs",
+            "Code": "2539"
+        }
+    },
+    {
+        "id": "aroma-aero-2540-square-block",
+        "name": "Aroma Plus AERO+ Series [2540] 4\"x 4\" Square Block",
+        "code": "2540",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 5.85,
+        "originalPrice": 9,
+        "discountPercent": 35,
+        "emoji": "🔲",
+        "spec": "4\"x 4\" Square Block in AERO+ Series • Unbreakable polymer construction for ceiling roses & batten holders • Packaging: 50 pcs • MRP: ₹9.00",
+        "images": [
+            "product-images/aroma-block-2540.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4\"x 4\" Square Block",
+            "Material": "High Grade Polymer",
+            "Packaging": "50 pcs",
+            "Code": "2540"
+        }
+    },
+    {
+        "id": "aroma-aero-2541-camera-box",
+        "name": "Aroma Plus AERO+ Series [2541] 4\"x 4\" Camera Box",
+        "code": "2541",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 22.75,
+        "originalPrice": 35,
+        "discountPercent": 35,
+        "emoji": "📹",
+        "spec": "4\"x 4\" Camera Junction Box in AERO+ Series • Weatherproof CCTV junction enclosure with cable knockouts • Packaging: 10 pcs • MRP: ₹35.00",
+        "images": [
+            "product-images/aroma-block-2541.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4\"x 4\" Camera Box",
+            "Material": "UV Stabilized Engineering Polymer",
+            "Packaging": "10 pcs",
+            "Code": "2541"
+        }
+    },
+    {
+        "id": "aroma-aero-2542-cutting-board-45x45",
+        "name": "Aroma Plus AERO+ Series [2542] 4.5\"x 4.5\" Cutting Switch Board (White)",
+        "code": "2542",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 40.95,
+        "originalPrice": 63,
+        "discountPercent": 35,
+        "emoji": "📋",
+        "spec": "4.5\"x 4.5\" Cutting Switch Board in AERO+ Series • High impact sheet with reinforced base box • Packaging: 10 pcs • MRP: ₹63.00",
+        "images": [
+            "product-images/aroma-board-2542.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 4.5\" Cutting Switch Board",
+            "Color": "Pure White",
+            "Packaging": "10 pcs",
+            "Code": "2542"
+        }
+    },
+    {
+        "id": "aroma-aero-2543-cutting-board-45x75",
+        "name": "Aroma Plus AERO+ Series [2543] 4.5\"x 7.5\" Cutting Switch Board (White)",
+        "code": "2543",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 59.8,
+        "originalPrice": 92,
+        "discountPercent": 35,
+        "emoji": "📋",
+        "spec": "4.5\"x 7.5\" Cutting Switch Board in AERO+ Series • High impact sheet with reinforced base box • Packaging: 10 pcs • MRP: ₹92.00",
+        "images": [
+            "product-images/aroma-board-2543.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 7.5\" Cutting Switch Board",
+            "Color": "Pure White",
+            "Packaging": "10 pcs",
+            "Code": "2543"
+        }
+    },
+    {
+        "id": "aroma-aero-2544-cutting-board-65x85",
+        "name": "Aroma Plus AERO+ Series [2544] 6.5\"x 8.5\" Cutting Switch Board (White)",
+        "code": "2544",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 84.5,
+        "originalPrice": 130,
+        "discountPercent": 35,
+        "emoji": "📋",
+        "spec": "6.5\"x 8.5\" Cutting Switch Board in AERO+ Series • High impact sheet with reinforced base box • Packaging: 05 pcs • MRP: ₹130.00",
+        "images": [
+            "product-images/aroma-board-2544.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "6.5\"x 8.5\" Cutting Switch Board",
+            "Color": "Pure White",
+            "Packaging": "05 pcs",
+            "Code": "2544"
+        }
+    },
+    {
+        "id": "aroma-aero-2545-cutting-board-85x105",
+        "name": "Aroma Plus AERO+ Series [2545] 8.5\"x 10.5\" Cutting Switch Board (White)",
+        "code": "2545",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 110.5,
+        "originalPrice": 170,
+        "discountPercent": 35,
+        "emoji": "📋",
+        "spec": "8.5\"x 10.5\" Cutting Switch Board in AERO+ Series • High impact sheet with reinforced base box • Packaging: 05 pcs • MRP: ₹170.00",
+        "images": [
+            "product-images/aroma-board-2545.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "8.5\"x 10.5\" Cutting Switch Board",
+            "Color": "Pure White",
+            "Packaging": "05 pcs",
+            "Code": "2545"
+        }
+    },
+    {
+        "id": "aroma-aero-2546-cutting-board-105x125",
+        "name": "Aroma Plus AERO+ Series [2546] 10.5\"x 12.5\" Cutting Switch Board (White)",
+        "code": "2546",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 162.5,
+        "originalPrice": 250,
+        "discountPercent": 35,
+        "emoji": "📋",
+        "spec": "10.5\"x 12.5\" Cutting Switch Board in AERO+ Series • High impact sheet with reinforced base box • Packaging: 05 pcs • MRP: ₹250.00",
+        "images": [
+            "product-images/aroma-board-2546.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "10.5\"x 12.5\" Cutting Switch Board",
+            "Color": "Pure White",
+            "Packaging": "05 pcs",
+            "Code": "2546"
+        }
+    },
+    {
+        "id": "aroma-aero-2551-abs-plate-45x45",
+        "name": "Aroma Plus AERO+ Series [2551] 4.5\"x 4.5\" ABS Plate Suitable for Wooden Boxes",
+        "code": "2551",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 31.2,
+        "originalPrice": 48,
+        "discountPercent": 35,
+        "emoji": "🛡️",
+        "spec": "4.5\"x 4.5\" ABS Plate Suitable for Wooden Boxes in AERO+ Series • Chamfered contour edge with glossy white finish • Packaging: 20 pcs • MRP: ₹48.00",
+        "images": [
+            "product-images/aroma-absplate-2551.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 4.5\" ABS Plate for Wooden Boxes",
+            "Material": "High-Impact ABS Plastic",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2551"
+        }
+    },
+    {
+        "id": "aroma-aero-2552-abs-plate-45x65",
+        "name": "Aroma Plus AERO+ Series [2552] 4.5\"x 6.5\" ABS Plate Suitable for Wooden Boxes",
+        "code": "2552",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 39,
+        "originalPrice": 60,
+        "discountPercent": 35,
+        "emoji": "🛡️",
+        "spec": "4.5\"x 6.5\" ABS Plate Suitable for Wooden Boxes in AERO+ Series • Chamfered contour edge with glossy white finish • Packaging: 20 pcs • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-absplate-2552.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 6.5\" ABS Plate for Wooden Boxes",
+            "Material": "High-Impact ABS Plastic",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2552"
+        }
+    },
+    {
+        "id": "aroma-aero-2553-abs-plate-45x75",
+        "name": "Aroma Plus AERO+ Series [2553] 4.5\"x 7.5\" ABS Plate Suitable for Wooden Boxes",
+        "code": "2553",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 42.25,
+        "originalPrice": 65,
+        "discountPercent": 35,
+        "emoji": "🛡️",
+        "spec": "4.5\"x 7.5\" ABS Plate Suitable for Wooden Boxes in AERO+ Series • Chamfered contour edge with glossy white finish • Packaging: 20 pcs • MRP: ₹65.00",
+        "images": [
+            "product-images/aroma-absplate-2553.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 7.5\" ABS Plate for Wooden Boxes",
+            "Material": "High-Impact ABS Plastic",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2553"
+        }
     }
 ];
+
+
