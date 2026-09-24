@@ -256,6 +256,34 @@ const combos = [
   { id: 'aroma-aero-square-block-camera-box', expectedCode: '2539-2541' },
   { id: 'aroma-aero-cutting-switch-board', expectedCode: '2542-2546' },
   { id: 'aroma-aero-abs-plates-wooden-boxes', expectedCode: '2551-2553' },
+  { id: 'aroma-aero-2pin-tops-male-female', expectedCode: '2561-2566A' },
+  { id: 'aroma-aero-pendent-lamp-holders', expectedCode: '2567-2569' },
+  { id: 'aroma-aero-angle-batten-lamp-holders', expectedCode: '2570-2573' },
+  { id: 'aroma-aero-designer-plate-lamp-holders', expectedCode: '2576-2579' },
+  { id: 'aroma-aero-modular-lamp-holders-ceiling-rose', expectedCode: '2580-2582' },
+  { id: 'aroma-ceiling-rose-pilot-jumbo', expectedCode: '2583-2584' },
+  { id: 'aroma-3pin-tops-urea-orange', expectedCode: '2585-2588' },
+  { id: 'aroma-multi-conversion-plugs', expectedCode: '2591-2596' },
+  { id: 'aroma-universal-travel-multi-plugs', expectedCode: '2597-2598' },
+  { id: 'aroma-aero-international-conversion-plugs', expectedCode: '2599-2604' },
+  { id: 'aroma-aero-adaptors-parallel-holders', expectedCode: '2605-2611' },
+  { id: 'aroma-aero-electrical-line-testers', expectedCode: '2612-2615' },
+  { id: 'aroma-aero-bed-switches', expectedCode: '2616-2617' },
+  { id: 'aroma-aero-metal-clad-protected-plug-socket', expectedCode: '2618-2619' },
+  { id: 'aroma-ceiling-round-plates-insulation-tape', expectedCode: '2620-2623' },
+  { id: 'aroma-ding-dong-door-bells-alarm', expectedCode: '2624-2628' },
+  { id: 'aroma-musical-parrot-door-bells', expectedCode: '2628A-2631' },
+  { id: 'aroma-quba-axon-flex-boxes', expectedCode: '2632-2637' },
+  { id: 'aroma-quanta-orio-flex-boxes', expectedCode: '2638-2643' },
+  { id: 'aroma-power-strips-kolite', expectedCode: '2647-2652' },
+  { id: 'aroma-single-pole-c-series-mcb', expectedCode: '2701-2708' },
+  { id: 'aroma-single-pole-neutral-spn-mcb', expectedCode: '2709-2716' },
+  { id: 'aroma-double-pole-dp-c-series-mcb', expectedCode: '2717-2724' },
+  { id: 'aroma-three-pole-tp-c-series-mcb', expectedCode: '2725-2732' },
+  { id: 'aroma-three-pole-neutral-tpn-mcb', expectedCode: '2733-2740' },
+  { id: 'aroma-four-pole-fp-c-series-mcb', expectedCode: '2741-2748' },
+  { id: 'aroma-double-pole-dp-isolator', expectedCode: '2749-2751' },
+  { id: 'aroma-four-pole-fp-isolator', expectedCode: '2752-2754' },
 ];
 
 combos.forEach(c => {
@@ -317,6 +345,347 @@ p29_expected.forEach(exp => {
   }
 });
 console.log(`Page 29 verification finished.`);
+
+// ============================================================
+// 4C. VERIFY PAGE 31 PRODUCTS (32% discount)
+// ============================================================
+const p31_expected = [
+  { code: '2561', mrp: 20, price: 13.60 },
+  { code: '2562', mrp: 40, price: 27.20 },
+  { code: '2563', mrp: 21, price: 14.28 },
+  { code: '2564', mrp: 42, price: 28.56 },
+  { code: '2565', mrp: 19, price: 12.92 },
+  { code: '2566', mrp: 38, price: 25.84 },
+  { code: '2565A', mrp: 30, price: 20.40 },
+  { code: '2566A', mrp: 60, price: 40.80 },
+  { code: '2567', mrp: 25, price: 17.00 },
+  { code: '2568', mrp: 25, price: 17.00 },
+  { code: '2569', mrp: 30, price: 20.40 },
+  { code: '2570', mrp: 35, price: 23.80 },
+  { code: '2571', mrp: 35, price: 23.80 },
+  { code: '2572', mrp: 35, price: 23.80 },
+  { code: '2573', mrp: 35, price: 23.80 },
+  { code: '2576', mrp: 45, price: 30.60 },
+  { code: '2577', mrp: 45, price: 30.60 },
+  { code: '2578', mrp: 80, price: 54.40 },
+  { code: '2579', mrp: 80, price: 54.40 },
+  { code: '2580', mrp: 80, price: 54.40 },
+  { code: '2581', mrp: 80, price: 54.40 },
+  { code: '2582', mrp: 70, price: 47.60 },
+];
+
+console.log(`\nVerifying ${p31_expected.length} Page 31 products...`);
+p31_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 31 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 31 verification finished.`);
+
+// ============================================================
+// 4D. VERIFY PAGE 32 PRODUCTS (28% discount)
+// ============================================================
+const p32_expected = [
+  { code: '2583', mrp: 30, price: 21.60 },
+  { code: '2584', mrp: 40, price: 28.80 },
+  { code: '2585', mrp: 60, price: 43.20 },
+  { code: '2586', mrp: 100, price: 72.00 },
+  { code: '2587', mrp: 60, price: 43.20 },
+  { code: '2588', mrp: 100, price: 72.00 },
+  { code: '2591', mrp: 52, price: 37.44 },
+  { code: '2592', mrp: 78, price: 56.16 },
+  { code: '2593', mrp: 67, price: 48.24 },
+  { code: '2594', mrp: 70, price: 50.40 },
+  { code: '2595', mrp: 45, price: 32.40 },
+  { code: '2596', mrp: 70, price: 50.40 },
+  { code: '2597', mrp: 80, price: 57.60 },
+  { code: '2598', mrp: 89, price: 64.08 },
+];
+
+console.log(`\nVerifying ${p32_expected.length} Page 32 products...`);
+p32_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 32 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 32 verification finished.`);
+
+// ============================================================
+// 4E. VERIFY PAGE 33 PRODUCTS (28% discount)
+// ============================================================
+const p33_expected = [
+  { code: '2599', mrp: 113, price: 81.36 },
+  { code: '2600', mrp: 80, price: 57.60 },
+  { code: '2601', mrp: 70, price: 50.40 },
+  { code: '2602', mrp: 77, price: 55.44 },
+  { code: '2603', mrp: 115, price: 82.80 },
+  { code: '2604', mrp: 150, price: 108.00 },
+  { code: '2605', mrp: 20, price: 14.40 },
+  { code: '2609', mrp: 35, price: 25.20 },
+  { code: '2610', mrp: 38, price: 27.36 },
+  { code: '2611', mrp: 35, price: 25.20 },
+  { code: '2612', mrp: 30, price: 21.60 },
+  { code: '2613', mrp: 34, price: 24.48 },
+  { code: '2614', mrp: 40, price: 28.80 },
+  { code: '2615', mrp: 42, price: 30.24 },
+  { code: '2616', mrp: 35, price: 25.20 },
+  { code: '2617', mrp: 38, price: 27.36 },
+  { code: '2618', mrp: 150, price: 108.00 },
+  { code: '2619', mrp: 160, price: 115.20 },
+];
+
+console.log(`\nVerifying ${p33_expected.length} Page 33 products...`);
+p33_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 33 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 33 verification finished.`);
+
+// ============================================================
+// 4F. VERIFY PAGE 34 PRODUCTS (40% discount)
+// ============================================================
+const p34_expected = [
+  { code: '2620', mrp: 9, price: 5.40 },
+  { code: '2621', mrp: 10, price: 6.00 },
+  { code: '2622', mrp: 35, price: 21.00 },
+  { code: '2623', mrp: 18, price: 10.80 },
+  { code: '2624', mrp: 240, price: 144.00 },
+  { code: '2625', mrp: 275, price: 165.00 },
+  { code: '2626', mrp: 263, price: 157.80 },
+  { code: '2627', mrp: 200, price: 120.00 },
+  { code: '2628', mrp: 450, price: 270.00 },
+  { code: '2628A', mrp: 430, price: 258.00 },
+  { code: '2629', mrp: 265, price: 159.00 },
+  { code: '2630', mrp: 195, price: 117.00 },
+  { code: '2631', mrp: 195, price: 117.00 },
+  { code: '2632', mrp: 330, price: 198.00 },
+  { code: '2633', mrp: 380, price: 228.00 },
+  { code: '2634', mrp: 380, price: 228.00 },
+  { code: '2635', mrp: 450, price: 270.00 },
+  { code: '2636', mrp: 520, price: 312.00 },
+  { code: '2637', mrp: 520, price: 312.00 },
+  { code: '2638', mrp: 365, price: 219.00 },
+  { code: '2639', mrp: 450, price: 270.00 },
+  { code: '2640', mrp: 450, price: 270.00 },
+  { code: '2641', mrp: 365, price: 219.00 },
+  { code: '2642', mrp: 450, price: 270.00 },
+  { code: '2643', mrp: 450, price: 270.00 },
+  { code: '2647', mrp: 570, price: 342.00 },
+  { code: '2648', mrp: 630, price: 378.00 },
+  { code: '2649', mrp: 695, price: 417.00 },
+  { code: '2650', mrp: 360, price: 216.00 },
+  { code: '2651', mrp: 420, price: 252.00 },
+  { code: '2652', mrp: 490, price: 294.00 },
+];
+
+console.log(`\nVerifying ${p34_expected.length} Page 34 products (40% discount)...`);
+p34_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 34 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 34 verification finished.`);
+
+// ============================================================
+// 4G. VERIFY PAGE 37 MCB PRODUCTS (33% discount)
+// ============================================================
+const p37_expected = [
+  { code: '2701', mrp: 165, price: 110.55 },
+  { code: '2702', mrp: 165, price: 110.55 },
+  { code: '2703', mrp: 165, price: 110.55 },
+  { code: '2704', mrp: 165, price: 110.55 },
+  { code: '2705', mrp: 165, price: 110.55 },
+  { code: '2706', mrp: 165, price: 110.55 },
+  { code: '2707', mrp: 200, price: 134.00 },
+  { code: '2708', mrp: 210, price: 140.70 },
+  { code: '2709', mrp: 360, price: 241.20 },
+  { code: '2710', mrp: 360, price: 241.20 },
+  { code: '2711', mrp: 360, price: 241.20 },
+  { code: '2712', mrp: 360, price: 241.20 },
+  { code: '2713', mrp: 360, price: 241.20 },
+  { code: '2714', mrp: 360, price: 241.20 },
+  { code: '2715', mrp: 425, price: 284.75 },
+  { code: '2716', mrp: 690, price: 462.30 },
+  { code: '2717', mrp: 385, price: 257.95 },
+  { code: '2718', mrp: 385, price: 257.95 },
+  { code: '2719', mrp: 385, price: 257.95 },
+  { code: '2720', mrp: 385, price: 257.95 },
+  { code: '2721', mrp: 385, price: 257.95 },
+  { code: '2722', mrp: 385, price: 257.95 },
+  { code: '2723', mrp: 505, price: 338.35 },
+  { code: '2724', mrp: 600, price: 402.00 },
+  { code: '2725', mrp: 620, price: 415.40 },
+  { code: '2726', mrp: 620, price: 415.40 },
+  { code: '2727', mrp: 620, price: 415.40 },
+  { code: '2728', mrp: 620, price: 415.40 },
+  { code: '2729', mrp: 620, price: 415.40 },
+  { code: '2730', mrp: 620, price: 415.40 },
+  { code: '2731', mrp: 806, price: 540.02 },
+  { code: '2732', mrp: 1065, price: 713.55 },
+];
+
+console.log(`\nVerifying ${p37_expected.length} Page 37 MCB products (33% discount)...`);
+p37_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 37 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 37 MCB verification finished.`);
+
+// ============================================================
+// 4H. VERIFY PAGE 38 MCB & ISOLATOR PRODUCTS (35% discount)
+// ============================================================
+const p38_expected = [
+  // Three Pole with Neutral (TPN) MCB
+  { code: '2733', mrp: 850, price: 552.50 },
+  { code: '2734', mrp: 850, price: 552.50 },
+  { code: '2735', mrp: 850, price: 552.50 },
+  { code: '2736', mrp: 850, price: 552.50 },
+  { code: '2737', mrp: 850, price: 552.50 },
+  { code: '2738', mrp: 850, price: 552.50 },
+  { code: '2739', mrp: 1065, price: 692.25 },
+  { code: '2740', mrp: 1380, price: 897.00 },
+  // Four Pole (FP) MCB
+  { code: '2741', mrp: 875, price: 568.75 },
+  { code: '2742', mrp: 875, price: 568.75 },
+  { code: '2743', mrp: 875, price: 568.75 },
+  { code: '2744', mrp: 875, price: 568.75 },
+  { code: '2745', mrp: 875, price: 568.75 },
+  { code: '2746', mrp: 875, price: 568.75 },
+  { code: '2747', mrp: 1090, price: 708.50 },
+  { code: '2748', mrp: 1430, price: 929.50 },
+  // Double Pole (DP) Isolator
+  { code: '2749', mrp: 300, price: 195.00 },
+  { code: '2750', mrp: 315, price: 204.75 },
+  { code: '2751', mrp: 465, price: 302.25 },
+  // Four Pole (FP) Isolator
+  { code: '2752', mrp: 625, price: 406.25 },
+  { code: '2753', mrp: 660, price: 429.00 },
+  { code: '2754', mrp: 850, price: 552.50 },
+];
+
+console.log(`\nVerifying ${p38_expected.length} Page 38 MCB & Isolator products (35% discount)...`);
+p38_expected.forEach(exp => {
+  const p = products.find(prod => prod.code === exp.code);
+  if (!p) {
+    console.error(`[ERROR] Missing Page 38 product code ${exp.code}`);
+    errors++;
+  } else {
+    if (p.originalPrice !== exp.mrp) {
+      console.error(`[ERROR] Product ${exp.code} MRP is ${p.originalPrice}, expected ${exp.mrp}`);
+      errors++;
+    }
+    if (Math.abs(p.price - exp.price) > 0.01) {
+      console.error(`[ERROR] Product ${exp.code} price is ${p.price}, expected ${exp.price}`);
+      errors++;
+    }
+    if (!p.name.includes(`[${exp.code}]`)) {
+      console.error(`[ERROR] Product ${exp.code} name "${p.name}" missing code in brackets`);
+      errors++;
+    }
+    if (!p.images || p.images.length === 0 || !fs.existsSync(p.images[0])) {
+      console.error(`[ERROR] Missing image for ${exp.code}: ${p.images ? p.images[0] : 'none'}`);
+      errors++;
+    }
+  }
+});
+console.log(`Page 38 MCB & Isolator verification finished.`);
 
 // ============================================================
 // 5. PRINT LAST 30 CODES TO CONFIRM ASCENDING ORDER AT THE END

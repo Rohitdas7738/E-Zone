@@ -252,6 +252,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-ceiling-round-plates-insulation-tape",
+        "code": "2620-2623",
         "name": "Aroma Plus Round Ceiling Plates & PVC Insulation Tape",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -294,6 +295,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-ding-dong-door-bells-alarm",
+        "code": "2624-2628",
         "name": "Aroma Plus Ding Dong Door Bells & Water Tank Overflow Alarm",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -340,6 +342,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-musical-parrot-door-bells",
+        "code": "2628A-2631",
         "name": "Aroma Plus Multi-Tune Musical & Parrot Door Bells",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -383,6 +386,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-quba-axon-flex-boxes",
+        "code": "2632-2637",
         "name": "Aroma Plus Quba & Axon Extension Flex Boxes (4M & 8M)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -429,6 +433,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-quanta-orio-flex-boxes",
+        "code": "2638-2643",
         "name": "Aroma Plus Quanta & Orio Handle Extension Flex Boxes (4M & 8M)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -474,6 +479,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-power-strips-kolite",
+        "code": "2647-2652",
         "name": "Aroma Plus Multi-Plug Power Strips (Standard & Kolite Series)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -519,6 +525,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-international-conversion-plugs",
+        "code": "2599-2604",
         "name": "Aroma Plus Aero+ Series - Conversion & International Multi Plugs",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -556,7 +563,7 @@ const originalProducts = [
             "2604: 16 Amp Universal Multi Plug": 108
         },
         "variantImages": {
-            "2599: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2600.webp",
+            "2599: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2599.webp",
             "2600: 3 Pin Conversion Multi Plug": "product-images/aroma-multi-2600.webp",
             "2601: 6 Amp 3 Pin Conv. Multi Plug": "product-images/aroma-multi-2601.webp",
             "2602: International Multi Plug (Round)": "product-images/aroma-multi-2602.webp",
@@ -566,6 +573,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-adaptors-parallel-holders",
+        "code": "2605-2611",
         "name": "Aroma Plus Aero+ Series - Multi Adaptors & Parallel Lamp Holders",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -608,6 +616,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-electrical-line-testers",
+        "code": "2612-2615",
         "name": "Aroma Plus Line Testers (Greeno, Saathi & Pritam)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -651,6 +660,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-bed-switches",
+        "code": "2616-2617",
         "name": "Aroma Plus Aero+ Series - Bed Switches (1 Way & Bell Push)",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -687,6 +697,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-metal-clad-protected-plug-socket",
+        "code": "2618-2619",
         "name": "Aroma Plus Industrial Metal Clad Protected Plug & Socket",
         "brand": "Aroma plus",
         "category": "switch and sockets",
@@ -724,6 +735,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-ceiling-rose-pilot-jumbo",
+        "code": "2583-2584",
         "name": "Aroma Plus Pilot & Jumbo Ceiling Rose",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -761,6 +773,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-3pin-tops-urea-orange",
+        "code": "2585-2588",
         "name": "Aroma Plus 3 Pin Power Tops (Urea & Designer Orange)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -805,6 +818,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-multi-conversion-plugs",
+        "code": "2591-2596",
         "name": "Aroma Plus Multi Conversion Plugs & Adapters (6A to 16A)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -854,6 +868,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-universal-travel-multi-plugs",
+        "code": "2597-2598",
         "name": "Aroma Plus 3 Pin Universal Travel Multi Plugs (with Indicator)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -891,6 +906,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-2pin-tops-male-female",
+        "code": "2561-2566A",
         "name": "Aroma Plus Aero+ Series - 2 Pin Tops & Male Female Connectors",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -942,6 +958,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-pendent-lamp-holders",
+        "code": "2567-2569",
         "name": "Aroma Plus Aero+ Series - Pendent Lamp Holders (PC & Skirt)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -981,6 +998,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-angle-batten-lamp-holders",
+        "code": "2570-2573",
         "name": "Aroma Plus Aero+ Series - Angle & Batten Lamp Holders (Ring & Aexo)",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -1023,6 +1041,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-designer-plate-lamp-holders",
+        "code": "2576-2579",
         "name": "Aroma Plus Aero+ Series - Designer Orange & Square Plate Lamp Holders",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -1065,6 +1084,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-aero-modular-lamp-holders-ceiling-rose",
+        "code": "2580-2582",
         "name": "Aroma Plus Aero+ Series - Modular Lamp Holders & Ceiling Rose",
         "brand": "Aroma plus",
         "category": "Modular Plates",
@@ -13929,6 +13949,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-three-pole-neutral-tpn-mcb",
+        "code": "2733-2740",
         "name": "Aroma Plus Three Pole with Neutral (TPN) 'C' Series MCB",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -13979,6 +14000,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-four-pole-fp-c-series-mcb",
+        "code": "2741-2748",
         "name": "Aroma Plus Four Pole (FP) 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14029,6 +14051,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-double-pole-dp-isolator",
+        "code": "2749-2751",
         "name": "Aroma Plus Double Pole (DP) Isolator Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14068,6 +14091,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-four-pole-fp-isolator",
+        "code": "2752-2754",
         "name": "Aroma Plus Four Pole (FP) Isolator Switch 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14107,6 +14131,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-single-pole-c-series-mcb",
+        "code": "2701-2708",
         "name": "Aroma Plus Single Pole 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14156,6 +14181,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-single-pole-neutral-spn-mcb",
+        "code": "2709-2716",
         "name": "Aroma Plus Single Pole with Neutral (SPN) 'C' Series MCB",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14205,6 +14231,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-double-pole-dp-c-series-mcb",
+        "code": "2717-2724",
         "name": "Aroma Plus Double Pole (DP) 'C' Series MCB 240/415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -14254,6 +14281,7 @@ const originalProducts = [
     },
     {
         "id": "aroma-three-pole-tp-c-series-mcb",
+        "code": "2725-2732",
         "name": "Aroma Plus Three Pole (TP) 'C' Series MCB 415V",
         "brand": "Aroma plus",
         "category": "accesories",
@@ -20176,7 +20204,3320 @@ const originalProducts = [
             "Packaging": "20 pcs",
             "Code": "2553"
         }
+    },
+    {
+        "id": "aroma-aero-2561-2pin-top-pc",
+        "name": "Aroma Plus AERO+ Series [2561] 2 Pin Top (PC)",
+        "code": "2561",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 13.6,
+        "originalPrice": 20,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "2 Pin Top in AERO+ Series • Polycarbonate (PC) body with solid brass pins & strain relief clamp • Packaging: 30 pcs • MRP: ₹20.00",
+        "images": [
+            "product-images/aroma-plug-2561.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "2 Pin Top (PC)",
+            "Rating": "6A, 240V AC",
+            "Material": "Polycarbonate (PC) with Solid Brass Pins",
+            "Packaging": "30 pcs",
+            "Code": "2561"
+        }
+    },
+    {
+        "id": "aroma-aero-2562-male-female-pc",
+        "name": "Aroma Plus AERO+ Series [2562] Male Female (PC)",
+        "code": "2562",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 27.2,
+        "originalPrice": 40,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Male Female Plug & Socket Connector set in AERO+ Series • Polycarbonate body with heavy brass pins & sockets • Packaging: 30 pcs • MRP: ₹40.00",
+        "images": [
+            "product-images/aroma-plug-2562.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Male Female Connector Set (PC)",
+            "Rating": "6A, 240V AC",
+            "Material": "Polycarbonate (PC) with Solid Brass Contacts",
+            "Packaging": "30 pcs",
+            "Code": "2562"
+        }
+    },
+    {
+        "id": "aroma-aero-2563-fancy-2pin-top",
+        "name": "Aroma Plus AERO+ Series [2563] Fancy 2 Pin Top",
+        "code": "2563",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 14.28,
+        "originalPrice": 21,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Fancy Amber 2 Pin Top in AERO+ Series • Translucent amber design with heavy solid brass pins • Packaging: 30 pcs • MRP: ₹21.00",
+        "images": [
+            "product-images/aroma-plug-2563.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Fancy 2 Pin Top",
+            "Rating": "6A, 240V AC",
+            "Color": "Translucent Amber",
+            "Material": "Engineering Polymer with Solid Brass Pins",
+            "Packaging": "30 pcs",
+            "Code": "2563"
+        }
+    },
+    {
+        "id": "aroma-aero-2564-fancy-male-female",
+        "name": "Aroma Plus AERO+ Series [2564] Fancy Male Female",
+        "code": "2564",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 28.56,
+        "originalPrice": 42,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Fancy Cylindrical Male Female Connector set in AERO+ Series • Gloss white enclosure with solid brass terminals • Packaging: 30 pcs • MRP: ₹42.00",
+        "images": [
+            "product-images/aroma-plug-2564.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Fancy Male Female Connector Set",
+            "Rating": "6A, 240V AC",
+            "Color": "Gloss White",
+            "Packaging": "30 pcs",
+            "Code": "2564"
+        }
+    },
+    {
+        "id": "aroma-aero-2565-2pin-top",
+        "name": "Aroma Plus AERO+ Series [2565] 2 Pin Top",
+        "code": "2565",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 12.92,
+        "originalPrice": 19,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Classic White 2 Pin Top in AERO+ Series • High grade virgin polymer with solid brass contact pins • Packaging: 30 pcs • MRP: ₹19.00",
+        "images": [
+            "product-images/aroma-plug-2565.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "2 Pin Top",
+            "Rating": "6A, 240V AC",
+            "Color": "Classic White",
+            "Packaging": "30 pcs",
+            "Code": "2565"
+        }
+    },
+    {
+        "id": "aroma-aero-2566-male-female",
+        "name": "Aroma Plus AERO+ Series [2566] Male Female",
+        "code": "2566",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 25.84,
+        "originalPrice": 38,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Classic White Male Female Connector set in AERO+ Series • Streamlined body with high conductivity brass terminals • Packaging: 30 pcs • MRP: ₹38.00",
+        "images": [
+            "product-images/aroma-plug-2566.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Male Female Connector Set",
+            "Rating": "6A, 240V AC",
+            "Color": "Classic White",
+            "Packaging": "30 pcs",
+            "Code": "2566"
+        }
+    },
+    {
+        "id": "aroma-aero-2565a-2pin-top-heavy",
+        "name": "Aroma Plus AERO+ Series [2565A] 2 Pin Top (Heavy)",
+        "code": "2565A",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 20.4,
+        "originalPrice": 30,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Heavy Duty Orange 2 Pin Top in AERO+ Series • High heat-resistant polymer with reinforced brass pins • Packaging: 30 pcs • MRP: ₹30.00",
+        "images": [
+            "product-images/aroma-plug-2565a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "2 Pin Top (Heavy)",
+            "Rating": "6A, 240V AC",
+            "Color": "Industrial Orange",
+            "Packaging": "30 pcs",
+            "Code": "2565A"
+        }
+    },
+    {
+        "id": "aroma-aero-2566a-male-female-heavy",
+        "name": "Aroma Plus AERO+ Series [2566A] Male Female (Heavy)",
+        "code": "2566A",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 40.8,
+        "originalPrice": 60,
+        "discountPercent": 32,
+        "emoji": "🔌",
+        "spec": "Heavy Duty Orange Male Female Connector set in AERO+ Series • Extra heavy brass contacts with cord grip • Packaging: 30 pcs • MRP: ₹60.00",
+        "images": [
+            "product-images/aroma-plug-2566a.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Male Female Connector Set (Heavy)",
+            "Rating": "6A, 240V AC",
+            "Color": "Industrial Orange",
+            "Packaging": "30 pcs",
+            "Code": "2566A"
+        }
+    },
+    {
+        "id": "aroma-aero-2567-pc-white-pendent-holder",
+        "name": "Aroma Plus AERO+ Series [2567] PC White Pendent Holder (Ring)",
+        "code": "2567",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 17,
+        "originalPrice": 25,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "PC White Pendent Lamp Holder with Ring in AERO+ Series • B22 cap with heavy brass spring plungers • Packaging: 30 pcs • MRP: ₹25.00",
+        "images": [
+            "product-images/aroma-holder-2567.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "PC White Pendent Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate (PC) with Brass Terminals",
+            "Color": "White with Red Accent Ring",
+            "Packaging": "30 pcs",
+            "Code": "2567"
+        }
+    },
+    {
+        "id": "aroma-aero-2568-pc-black-pendent-holder",
+        "name": "Aroma Plus AERO+ Series [2568] PC Black Pendent Holder (Ring)",
+        "code": "2568",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 17,
+        "originalPrice": 25,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "PC Black Pendent Lamp Holder with Ring in AERO+ Series • B22 cap with heavy brass spring plungers • Packaging: 30 pcs • MRP: ₹25.00",
+        "images": [
+            "product-images/aroma-holder-2568.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "PC Black Pendent Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate (PC) with Brass Terminals",
+            "Color": "Black with Orange Accent Ring",
+            "Packaging": "30 pcs",
+            "Code": "2568"
+        }
+    },
+    {
+        "id": "aroma-aero-2569-skirt-pendent-holder",
+        "name": "Aroma Plus AERO+ Series [2569] Skirt Pendent Holder (White)",
+        "code": "2569",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 20.4,
+        "originalPrice": 30,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Skirt Pendent Lamp Holder in AERO+ Series • Available in decorative white & amber skirt designs with heavy brass contacts • Packaging: 20 pcs • MRP: ₹30.00",
+        "images": [
+            "product-images/aroma-holder-2569.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Skirt Pendent Holder",
+            "Cap Type": "B22",
+            "Material": "High Grade Polymer with Brass Terminals",
+            "Color": "White & Amber Skirt",
+            "Packaging": "20 pcs",
+            "Code": "2569"
+        }
+    },
+    {
+        "id": "aroma-aero-2570-angle-holder-ring",
+        "name": "Aroma Plus AERO+ Series [2570] Angle Holder (Ring)",
+        "code": "2570",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 23.8,
+        "originalPrice": 35,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Angle Lamp Holder with Ring in AERO+ Series • Heavy brass threaded ring liner and phosphor bronze plungers • Packaging: 20 pcs • MRP: ₹35.00",
+        "images": [
+            "product-images/aroma-holder-2570.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Angle Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate with Brass Threaded Ring",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2570"
+        }
+    },
+    {
+        "id": "aroma-aero-2571-batten-holder-ring",
+        "name": "Aroma Plus AERO+ Series [2571] Batten Holder (Ring)",
+        "code": "2571",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 23.8,
+        "originalPrice": 35,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Straight Batten Lamp Holder with Ring in AERO+ Series • Precision heavy brass threaded core and durable base housing • Packaging: 20 pcs • MRP: ₹35.00",
+        "images": [
+            "product-images/aroma-holder-2571.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Batten Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate with Brass Threaded Ring",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2571"
+        }
+    },
+    {
+        "id": "aroma-aero-2572-aexo-angle-holder",
+        "name": "Aroma Plus AERO+ Series [2572] Aexo Angle Holder (Ring)",
+        "code": "2572",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 23.8,
+        "originalPrice": 35,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Aexo Contemporary Angle Lamp Holder in AERO+ Series • Sleek aerodynamic profile with heavy brass threaded ring • Packaging: 20 pcs • MRP: ₹35.00",
+        "images": [
+            "product-images/aroma-holder-2572.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Aexo Angle Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate with Brass Threaded Ring",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2572"
+        }
+    },
+    {
+        "id": "aroma-aero-2573-aexo-batten-holder",
+        "name": "Aroma Plus AERO+ Series [2573] Aexo Batten Holder (Ring)",
+        "code": "2573",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 23.8,
+        "originalPrice": 35,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Aexo Contemporary Straight Batten Lamp Holder in AERO+ Series • Wide base profile with heavy brass threaded ring • Packaging: 20 pcs • MRP: ₹35.00",
+        "images": [
+            "product-images/aroma-holder-2573.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Aexo Batten Holder (Ring)",
+            "Cap Type": "B22",
+            "Material": "Polycarbonate with Brass Threaded Ring",
+            "Color": "Gloss White",
+            "Packaging": "20 pcs",
+            "Code": "2573"
+        }
+    },
+    {
+        "id": "aroma-aero-2576-orange-angle-holder",
+        "name": "Aroma Plus AERO+ Series [2576] Orange Angle Holder",
+        "code": "2576",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 30.6,
+        "originalPrice": 45,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Designer Orange Angle Lamp Holder in AERO+ Series • Eye-catching vibrant orange internal collar with brass contacts • Packaging: 20 pcs • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-holder-2576.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Orange Angle Holder",
+            "Cap Type": "B22",
+            "Color": "White with Designer Orange Collar",
+            "Packaging": "20 pcs",
+            "Code": "2576"
+        }
+    },
+    {
+        "id": "aroma-aero-2577-orange-batten-holder",
+        "name": "Aroma Plus AERO+ Series [2577] Orange Batten Holder",
+        "code": "2577",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 30.6,
+        "originalPrice": 45,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Designer Orange Straight Batten Lamp Holder in AERO+ Series • Vibrant orange collar with heavy brass spring contacts • Packaging: 20 pcs • MRP: ₹45.00",
+        "images": [
+            "product-images/aroma-holder-2577.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Orange Batten Holder",
+            "Cap Type": "B22",
+            "Color": "White with Designer Orange Collar",
+            "Packaging": "20 pcs",
+            "Code": "2577"
+        }
+    },
+    {
+        "id": "aroma-aero-2578-45x45-angle-holder",
+        "name": "Aroma Plus AERO+ Series [2578] 4.5\"x 4.5\" Angle Holder",
+        "code": "2578",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 54.4,
+        "originalPrice": 80,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "4.5\"x 4.5\" Square Plate Angle Lamp Holder in AERO+ Series • Integrated flush mounting plate for concealed round/square boxes • Packaging: 12 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-holder-2578.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 4.5\" Angle Holder Plate",
+            "Cap Type": "B22",
+            "Size": "4.5 x 4.5 Inch",
+            "Packaging": "12 pcs",
+            "Code": "2578"
+        }
+    },
+    {
+        "id": "aroma-aero-2579-45x45-batten-holder",
+        "name": "Aroma Plus AERO+ Series [2579] 4.5\"x 4.5\" Batten Holder",
+        "code": "2579",
+        "brand": "Aroma plus",
+        "category": "accesories",
+        "price": 54.4,
+        "originalPrice": 80,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "4.5\"x 4.5\" Square Plate Straight Batten Lamp Holder in AERO+ Series • Integrated flush mounting plate for round/square wall boxes • Packaging: 12 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-holder-2579.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "4.5\"x 4.5\" Batten Holder Plate",
+            "Cap Type": "B22",
+            "Size": "4.5 x 4.5 Inch",
+            "Packaging": "12 pcs",
+            "Code": "2579"
+        }
+    },
+    {
+        "id": "aroma-aero-2580-modular-angle-holder",
+        "name": "Aroma Plus AERO+ Series [2580] Modular Angle Holder",
+        "code": "2580",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 54.4,
+        "originalPrice": 80,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Modular Grid Angle Lamp Holder in AERO+ Series • Designed for seamless fit on 2M modular plate grids with heavy brass terminals • Packaging: 12 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-holder-2580.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Modular Angle Holder",
+            "Cap Type": "B22",
+            "Packaging": "12 pcs",
+            "Code": "2580"
+        }
+    },
+    {
+        "id": "aroma-aero-2581-modular-batten-holder",
+        "name": "Aroma Plus AERO+ Series [2581] Modular Batten Holder",
+        "code": "2581",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 54.4,
+        "originalPrice": 80,
+        "discountPercent": 32,
+        "emoji": "💡",
+        "spec": "Modular Grid Straight Batten Lamp Holder in AERO+ Series • Fits standard modular switchboard plate cutouts with brass terminals • Packaging: 12 pcs • MRP: ₹80.00",
+        "images": [
+            "product-images/aroma-holder-2581.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Modular Batten Holder",
+            "Cap Type": "B22",
+            "Packaging": "12 pcs",
+            "Code": "2581"
+        }
+    },
+    {
+        "id": "aroma-aero-2582-modular-ceiling-rose",
+        "name": "Aroma Plus AERO+ Series [2582] Modular Ceiling Rose",
+        "code": "2582",
+        "brand": "Aroma plus",
+        "category": "Modular Plates",
+        "price": 47.6,
+        "originalPrice": 70,
+        "discountPercent": 32,
+        "emoji": "🌸",
+        "spec": "Modular Ceiling Rose in AERO+ Series • Sleek aerodynamic modular canopy with heavy brass terminals for pendant and fan wiring • Packaging: 12 pcs • MRP: ₹70.00",
+        "images": [
+            "product-images/aroma-holder-2582.webp"
+        ],
+        "specifications": {
+            "Brand": "Aroma Plus",
+            "Series": "AERO+ Series",
+            "Type": "Modular Ceiling Rose",
+            "Packaging": "12 pcs",
+            "Code": "2582"
+        }
+    },
+    {
+            "id": "aroma-aero-2583-pilot-ceiling-rose",
+            "name": "Aroma Plus AERO+ Series [2583] Pilot Ceiling Rose",
+            "code": "2583",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 21.6,
+            "originalPrice": 30,
+            "discountPercent": 28,
+            "emoji": "🌸",
+            "spec": "Compact Pilot domed Ceiling Rose fixture • Heavy solid brass terminals with durable flame-retardant housing • Packaging: 20 pcs • MRP: ₹30.00",
+            "images": [
+                    "product-images/aroma-rose-2583.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Pilot Ceiling Rose",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2583"
+            }
+    },
+    {
+            "id": "aroma-aero-2584-jumbo-ceiling-rose",
+            "name": "Aroma Plus AERO+ Series [2584] Jumbo Ceiling Rose",
+            "code": "2584",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 28.8,
+            "originalPrice": 40,
+            "discountPercent": 28,
+            "emoji": "🌸",
+            "spec": "High-Capacity Jumbo domed Ceiling Rose fixture • Heavy solid brass terminals with durable flame-retardant housing • Packaging: 20 pcs • MRP: ₹40.00",
+            "images": [
+                    "product-images/aroma-rose-2584.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Jumbo Ceiling Rose",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2584"
+            }
+    },
+    {
+            "id": "aroma-aero-2585-urea-6a-3pin-top",
+            "name": "Aroma Plus AERO+ Series [2585] Urea 6 Amp. 3 Pin Top",
+            "code": "2585",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 43.2,
+            "originalPrice": 60,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Urea 6A 3 Pin Power Top • High-grade heat-proof urea body with solid nickel-plated brass pins and firm cord grip • IS:1293 ISI Certified • Packaging: 20 pcs • MRP: ₹60.00",
+            "images": [
+                    "product-images/aroma-plug-2585.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Urea 3 Pin Top",
+                    "Rating": "6A, 240V AC",
+                    "Standard": "IS:1293 ISI Certified",
+                    "Packaging": "20 pcs",
+                    "Code": "2585"
+            }
+    },
+    {
+            "id": "aroma-aero-2586-urea-16a-3pin-top",
+            "name": "Aroma Plus AERO+ Series [2586] Urea 16 Amp. 3 Pin Top",
+            "code": "2586",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 72,
+            "originalPrice": 100,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Heavy Power Urea 16A 3 Pin Top • Heavy-duty heat-resistant urea housing with solid brass pins for heavy domestic and industrial appliances • IS:1293 ISI Certified • Packaging: 20 pcs • MRP: ₹100.00",
+            "images": [
+                    "product-images/aroma-plug-2586.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Urea 3 Pin Top",
+                    "Rating": "16A, 240V AC",
+                    "Standard": "IS:1293 ISI Certified",
+                    "Packaging": "20 pcs",
+                    "Code": "2586"
+            }
+    },
+    {
+            "id": "aroma-aero-2587-orange-6a-3pin-top",
+            "name": "Aroma Plus AERO+ Series [2587] Orange 6 Amp. 3 Pin Top",
+            "code": "2587",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 43.2,
+            "originalPrice": 60,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Designer Orange Dual-Tone 6A 3 Pin Top • Premium polycarbonate shell with brass pins and internal cord grip • IS:1293 ISI Certified • Packaging: 20 pcs • MRP: ₹60.00",
+            "images": [
+                    "product-images/aroma-plug-2587.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Designer Orange 3 Pin Top",
+                    "Rating": "6A, 240V AC",
+                    "Standard": "IS:1293 ISI Certified",
+                    "Packaging": "20 pcs",
+                    "Code": "2587"
+            }
+    },
+    {
+            "id": "aroma-aero-2588-orange-16a-3pin-top",
+            "name": "Aroma Plus AERO+ Series [2588] Orange 16 Amp. 3 Pin Top",
+            "code": "2588",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 72,
+            "originalPrice": 100,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Heavy Power Designer Orange Dual-Tone 16A 3 Pin Top • Heavy-duty polycarbonate shell with solid brass pins for high wattage loads • IS:1293 ISI Certified • Packaging: 20 pcs • MRP: ₹100.00",
+            "images": [
+                    "product-images/aroma-plug-2588.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Designer Orange 3 Pin Top",
+                    "Rating": "16A, 240V AC",
+                    "Standard": "IS:1293 ISI Certified",
+                    "Packaging": "20 pcs",
+                    "Code": "2588"
+            }
+    },
+    {
+            "id": "aroma-aero-2591-6a-mini-conversion-plug",
+            "name": "Aroma Plus AERO+ Series [2591] 6 Amp. Mini Conversion Plug",
+            "code": "2591",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 37.44,
+            "originalPrice": 52,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "6A Mini Multi-Pin Conversion Plug • Compact triangular form factor with phosphor bronze contacts and dual-tone housing • Packaging: 20 pcs • MRP: ₹52.00",
+            "images": [
+                    "product-images/aroma-multi-2591.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Mini Conversion Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2591"
+            }
+    },
+    {
+            "id": "aroma-aero-2592-6to16a-3pin-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2592] 6 to 16 Amp. 3 Pin Multi Plug",
+            "code": "2592",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 56.16,
+            "originalPrice": 78,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Step-Up 6A to 16A Heavy 3 Pin Multi Plug Adapter • Converts 6A outlet to accept heavy 16A and international multi-plugs safely • Packaging: 20 pcs • MRP: ₹78.00",
+            "images": [
+                    "product-images/aroma-multi-2592.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "6A to 16A Multi Plug",
+                    "Rating": "6A to 16A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2592"
+            }
+    },
+    {
+            "id": "aroma-aero-2593-6a-3pin-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2593] 6 Amp. 3 Pin Multi Plug",
+            "code": "2593",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 48.24,
+            "originalPrice": 67,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Square Face 6A 3 Pin Multi Plug Adapter • Heavy phosphor bronze socket matrix for simultaneous multi-point connections • Packaging: 20 pcs • MRP: ₹67.00",
+            "images": [
+                    "product-images/aroma-multi-2593.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "3 Pin Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2593"
+            }
+    },
+    {
+            "id": "aroma-aero-2594-6a-3pin-conv-multi-plug-5way",
+            "name": "Aroma Plus AERO+ Series [2594] 6 Amp. 3 Pin Conv. Multi Plug with 5 Way",
+            "code": "2594",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 50.4,
+            "originalPrice": 70,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "6A 3 Pin Conversion Multi Plug with 5-Way Socket Matrix • Expands one outlet into 5 multi-point plug entries with heavy brass contacts • Packaging: 20 pcs • MRP: ₹70.00",
+            "images": [
+                    "product-images/aroma-multi-2594.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "5-Way Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2594"
+            }
+    },
+    {
+            "id": "aroma-aero-2595-2pin-conversion-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2595] 2 Pin Conversion Multi Plug",
+            "code": "2595",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 32.4,
+            "originalPrice": 45,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Cylindrical Dual-Tone 2 Pin Conversion Multi Plug • Translucent amber casing with multi-entry 2-pin sockets and solid brass pins • Packaging: 20 pcs • MRP: ₹45.00",
+            "images": [
+                    "product-images/aroma-multi-2595.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "2 Pin Conversion Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2595"
+            }
+    },
+    {
+            "id": "aroma-aero-2596-6a-3pin-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2596] 6 Amp. 3 Pin Multi Plug",
+            "code": "2596",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 50.4,
+            "originalPrice": 70,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Heavy-Duty 6A 3 Pin Multi Plug with Lateral Socket Access • Compact cube design with side and front multi-pin receptacles • Packaging: 20 pcs • MRP: ₹70.00",
+            "images": [
+                    "product-images/aroma-multi-2596.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "3 Pin Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2596"
+            }
+    },
+    {
+            "id": "aroma-aero-2597-3pin-travel-uni-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2597] 3 Pin Travel Uni. Multi Plug",
+            "code": "2597",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 57.6,
+            "originalPrice": 80,
+            "discountPercent": 28,
+            "emoji": "✈️",
+            "spec": "Universal Travel 3 Pin Multi Plug Adapter • Dual-tone amber & white casing accepting US, UK, EU, and international pin configurations • Packaging: 20 pcs • MRP: ₹80.00",
+            "images": [
+                    "product-images/aroma-multi-2597.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Travel Universal Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2597"
+            }
+    },
+    {
+            "id": "aroma-aero-2598-3pin-travel-uni-multi-plug-indicator",
+            "name": "Aroma Plus AERO+ Series [2598] 3 Pin Travel Uni. Multi Plug with Indicator",
+            "code": "2598",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 64.08,
+            "originalPrice": 89,
+            "discountPercent": 28,
+            "emoji": "✈️",
+            "spec": "Universal Travel 3 Pin Multi Plug Adapter with Neon Power Indicator • Red power indicator lamp with universal multi-country socket matrix • Packaging: 20 pcs • MRP: ₹89.00",
+            "images": [
+                    "product-images/aroma-multi-2598.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Travel Universal Multi Plug with Indicator",
+                    "Rating": "6A, 240V AC",
+                    "Feature": "Neon Power Indicator",
+                    "Packaging": "20 pcs",
+                    "Code": "2598"
+            }
+    },
+    {
+            "id": "aroma-aero-2599-3pin-conversion-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2599] 3 Pin Conversion Multi Plug",
+            "code": "2599",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 81.36,
+            "originalPrice": 113,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Heavy-Duty 3 Pin Conversion Multi Plug with Indicator • Multi-pin international socket matrix with solid brass contacts • Packaging: 10 pcs • MRP: ₹113.00",
+            "images": [
+                    "product-images/aroma-multi-2599.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "3 Pin Conversion Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2599"
+            }
+    },
+    {
+            "id": "aroma-aero-2600-3pin-conversion-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2600] 3 Pin Conversion Multi Plug",
+            "code": "2600",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 57.6,
+            "originalPrice": 80,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "3 Pin Conversion Multi Plug • High-grade flame-retardant housing with universal socket interface and brass pins • Packaging: 20 pcs • MRP: ₹80.00",
+            "images": [
+                    "product-images/aroma-multi-2600.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "3 Pin Conversion Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2600"
+            }
+    },
+    {
+            "id": "aroma-aero-2601-6a-3pin-conv-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2601] 6 Amp. 3 Pin Conv. Multi Plug",
+            "code": "2601",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 50.4,
+            "originalPrice": 70,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "6A 3 Pin Conversion Multi Plug • Compact ergonomic body with red base accents and phosphor bronze spring contacts • Packaging: 20 pcs • MRP: ₹70.00",
+            "images": [
+                    "product-images/aroma-multi-2601.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "6A 3 Pin Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2601"
+            }
+    },
+    {
+            "id": "aroma-aero-2602-international-multi-plug-round",
+            "name": "Aroma Plus AERO+ Series [2602] International Multi Plug (Round)",
+            "code": "2602",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 55.44,
+            "originalPrice": 77,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "International Multi Plug in Round Profile • Sleek circular design with universal socket face accepting international pin standards • Packaging: 20 pcs • MRP: ₹77.00",
+            "images": [
+                    "product-images/aroma-multi-2602.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Round International Multi Plug",
+                    "Rating": "6A, 240V AC",
+                    "Shape": "Round",
+                    "Packaging": "20 pcs",
+                    "Code": "2602"
+            }
+    },
+    {
+            "id": "aroma-aero-2603-6to16a-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2603] 6 to 16 Amp. Multi Plug",
+            "code": "2603",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 82.8,
+            "originalPrice": 115,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "6 to 16 Amp Heavy Duty Power Adapter Multi Plug • Dual-tone translucent amber casing with heavy copper alloy socket contacts • Packaging: 10 pcs • MRP: ₹115.00",
+            "images": [
+                    "product-images/aroma-multi-2603.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "6A to 16A Multi Plug",
+                    "Rating": "6A to 16A, 240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2603"
+            }
+    },
+    {
+            "id": "aroma-aero-2604-16a-universal-multi-plug",
+            "name": "Aroma Plus AERO+ Series [2604] 16 Amp. Universal Multi Plug",
+            "code": "2604",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 108,
+            "originalPrice": 150,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "High-Power 16A Universal Multi Plug • Heavy-duty high current rated adapter for air conditioners, geysers, and power tools • Packaging: 10 pcs • MRP: ₹150.00",
+            "images": [
+                    "product-images/aroma-multi-2604.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "16A Universal Multi Plug",
+                    "Rating": "16A, 240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2604"
+            }
+    },
+    {
+            "id": "aroma-aero-2605-adaptor",
+            "name": "Aroma Plus AERO+ Series [2605] Adaptor",
+            "code": "2605",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 14.4,
+            "originalPrice": 20,
+            "discountPercent": 28,
+            "emoji": "💡",
+            "spec": "B22 Bayonet Lamp Base Conversion Adaptor • Heavy brass bayonet pins with ribbed ergonomic grip shell • Packaging: 30 pcs • MRP: ₹20.00",
+            "images": [
+                    "product-images/aroma-adaptor-2605.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "B22 Adaptor",
+                    "Base": "B22",
+                    "Packaging": "30 pcs",
+                    "Code": "2605"
+            }
+    },
+    {
+            "id": "aroma-aero-2609-bc-parallel-adapter-holder",
+            "name": "Aroma Plus AERO+ Series [2609] BC Parallel Adapter Holder",
+            "code": "2609",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 25.2,
+            "originalPrice": 35,
+            "discountPercent": 28,
+            "emoji": "💡",
+            "spec": "BC Parallel Dual Outlet Adapter Holder • Enables simultaneous lamp holding and 2-pin power tapping from one B22 lamp point • Packaging: 30 pcs • MRP: ₹35.00",
+            "images": [
+                    "product-images/aroma-adaptor-2609.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "BC Parallel Adapter Holder",
+                    "Base": "B22",
+                    "Packaging": "30 pcs",
+                    "Code": "2609"
+            }
+    },
+    {
+            "id": "aroma-aero-2610-2pin-parallel-adapter-holder",
+            "name": "Aroma Plus AERO+ Series [2610] 2 Pin Parallel Adapter Holder",
+            "code": "2610",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 27.36,
+            "originalPrice": 38,
+            "discountPercent": 28,
+            "emoji": "💡",
+            "spec": "2 Pin Parallel Adapter Lamp Holder • 2-pin male plug input branching into B22 bayonet socket and dual side outlets • Packaging: 30 pcs • MRP: ₹38.00",
+            "images": [
+                    "product-images/aroma-adaptor-2610.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "2 Pin Parallel Adapter Holder",
+                    "Base": "B22",
+                    "Packaging": "30 pcs",
+                    "Code": "2610"
+            }
+    },
+    {
+            "id": "aroma-aero-2611-multi-pendent-holder",
+            "name": "Aroma Plus AERO+ Series [2611] Multi Pendent Holder",
+            "code": "2611",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 25.2,
+            "originalPrice": 35,
+            "discountPercent": 28,
+            "emoji": "💡",
+            "spec": "Multi Pendent Holder with Integral Power Tapping • Heavy threaded skirt with heavy brass terminals for pendant lights • Packaging: 30 pcs • MRP: ₹35.00",
+            "images": [
+                    "product-images/aroma-adaptor-2611.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Multi Pendent Holder",
+                    "Base": "B22",
+                    "Packaging": "30 pcs",
+                    "Code": "2611"
+            }
+    },
+    {
+            "id": "aroma-aero-2612-greeno-line-tester",
+            "name": "Aroma Plus AERO+ Series [2612] Greeno Line Tester",
+            "code": "2612",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 21.6,
+            "originalPrice": 30,
+            "discountPercent": 28,
+            "emoji": "⚡",
+            "spec": "Greeno High-Visibility Electrical Line Tester • High-sensitivity neon indicator with transparent emerald grip and pocket clip • Voltage: 100V-500V AC • Packaging: 10 pcs • MRP: ₹30.00",
+            "images": [
+                    "product-images/aroma-tester-2612.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Line Tester",
+                    "Model": "Greeno",
+                    "Voltage": "100V - 500V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2612"
+            }
+    },
+    {
+            "id": "aroma-aero-2613-saathi-line-tester",
+            "name": "Aroma Plus AERO+ Series [2613] Saathi Line Tester",
+            "code": "2613",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 24.48,
+            "originalPrice": 34,
+            "discountPercent": 28,
+            "emoji": "⚡",
+            "spec": "Saathi Professional Electrical Line Tester • Amber transparent ergonomic handle with heavy nickel-plated steel screwdriver blade • Voltage: 100V-500V AC • Packaging: 10 pcs • MRP: ₹34.00",
+            "images": [
+                    "product-images/aroma-tester-2613.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Line Tester",
+                    "Model": "Saathi",
+                    "Voltage": "100V - 500V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2613"
+            }
+    },
+    {
+            "id": "aroma-aero-2614-saathi-double-light-line-tester",
+            "name": "Aroma Plus AERO+ Series [2614] Saathi Double Light Line Tester",
+            "code": "2614",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 28.8,
+            "originalPrice": 40,
+            "discountPercent": 28,
+            "emoji": "⚡",
+            "spec": "Saathi Double Light Line Tester with Dual Neon Bulb Indication • Instant phase & neutral detection with dual luminous glow indicators • Voltage: 100V-500V AC • Packaging: 10 pcs • MRP: ₹40.00",
+            "images": [
+                    "product-images/aroma-tester-2614.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Double Light Line Tester",
+                    "Model": "Saathi Double Light",
+                    "Voltage": "100V - 500V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2614"
+            }
+    },
+    {
+            "id": "aroma-aero-2615-pritam-line-tester",
+            "name": "Aroma Plus AERO+ Series [2615] Pritam Line Tester",
+            "code": "2615",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 30.24,
+            "originalPrice": 42,
+            "discountPercent": 28,
+            "emoji": "⚡",
+            "spec": "Pritam Heavy-Duty Professional Voltage Tester • High impact clear resin body with durable alloy tip for electrician daily service • Voltage: 100V-500V AC • Packaging: 10 pcs • MRP: ₹42.00",
+            "images": [
+                    "product-images/aroma-tester-2615.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Line Tester",
+                    "Model": "Pritam",
+                    "Voltage": "100V - 500V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2615"
+            }
+    },
+    {
+            "id": "aroma-aero-2616-1way-bed-switch",
+            "name": "Aroma Plus AERO+ Series [2616] 1 Way Bed Switch",
+            "code": "2616",
+            "brand": "Aroma plus",
+            "category": "switch and sockets",
+            "price": 25.2,
+            "originalPrice": 35,
+            "discountPercent": 28,
+            "emoji": "🔘",
+            "spec": "1 Way Handheld In-Line Bed Switch • Smooth contoured oval housing with ergonomic rocker switch and cord clamp • Rating: 6A, 240V AC • Packaging: 20 pcs • MRP: ₹35.00",
+            "images": [
+                    "product-images/aroma-bedswitch-2616.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "1 Way Bed Switch",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2616"
+            }
+    },
+    {
+            "id": "aroma-aero-2617-bell-push-bed-switch",
+            "name": "Aroma Plus AERO+ Series [2617] Bell Push Bed Switch",
+            "code": "2617",
+            "brand": "Aroma plus",
+            "category": "switch and sockets",
+            "price": 27.36,
+            "originalPrice": 38,
+            "discountPercent": 28,
+            "emoji": "🔔",
+            "spec": "Bell Push Handheld In-Line Bed Switch with Bell Emblem • Momentary tactile contact action with internal cord security grip • Rating: 6A, 240V AC • Packaging: 20 pcs • MRP: ₹38.00",
+            "images": [
+                    "product-images/aroma-bedswitch-2617.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Bell Push Bed Switch",
+                    "Rating": "6A, 240V AC",
+                    "Packaging": "20 pcs",
+                    "Code": "2617"
+            }
+    },
+    {
+            "id": "aroma-aero-2618-metal-clad-protected-plug",
+            "name": "Aroma Plus AERO+ Series [2618] Metal Clad Protected Plug",
+            "code": "2618",
+            "brand": "Aroma plus",
+            "category": "switch and sockets",
+            "price": 108,
+            "originalPrice": 150,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Heavy Industrial Metal Clad Protected Plug • Die-cast metal alloy casing with solid brass power pins and cable relief sleeve • Rating: 20A / 32A Industrial • Packaging: 20 pcs • MRP: ₹150.00",
+            "images": [
+                    "product-images/aroma-metalclad-2618.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Metal Clad Plug",
+                    "Rating": "20A / 32A Industrial",
+                    "Material": "Die-Cast Metal Alloy",
+                    "Packaging": "20 pcs",
+                    "Code": "2618"
+            }
+    },
+    {
+            "id": "aroma-aero-2619-metal-clad-protected-socket",
+            "name": "Aroma Plus AERO+ Series [2619] Metal Clad Protected Socket",
+            "code": "2619",
+            "brand": "Aroma plus",
+            "category": "switch and sockets",
+            "price": 115.2,
+            "originalPrice": 160,
+            "discountPercent": 28,
+            "emoji": "🔌",
+            "spec": "Industrial Metal Clad Protected Socket with Spring Weather Cap • Heavy-duty wall/equipment mountable socket with spring-loaded protective flap • Rating: 20A / 32A Industrial • Packaging: 20 pcs • MRP: ₹160.00",
+            "images": [
+                    "product-images/aroma-metalclad-2619.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Metal Clad Socket",
+                    "Rating": "20A / 32A Industrial",
+                    "Feature": "Spring Weatherproof Cap",
+                    "Packaging": "20 pcs",
+                    "Code": "2619"
+            }
+    },
+    {
+            "id": "aroma-aero-2620-35in-round-ceiling-plate",
+            "name": "Aroma Plus AERO+ Series [2620] 3.5\" Round Ceiling Plate",
+            "code": "2620",
+            "brand": "Aroma plus",
+            "category": "Ceiling Plates",
+            "price": 5.4,
+            "originalPrice": 9,
+            "discountPercent": 40,
+            "emoji": "⚪",
+            "spec": "3.5 Inch Round Ceiling Fan / Light Cover Plate • UV-stabilized glossy white polymer with pre-drilled fixing slots • Packaging: 50 pcs • MRP: ₹9.00",
+            "images": [
+                    "product-images/aroma-plate-2620.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Size": "3.5 Inch",
+                    "Shape": "Round",
+                    "Packaging": "50 pcs",
+                    "Code": "2620"
+            }
+    },
+    {
+            "id": "aroma-aero-2621-4in-round-ceiling-plate",
+            "name": "Aroma Plus AERO+ Series [2621] 4\" Round Ceiling Plate",
+            "code": "2621",
+            "brand": "Aroma plus",
+            "category": "Ceiling Plates",
+            "price": 6,
+            "originalPrice": 10,
+            "discountPercent": 40,
+            "emoji": "⚪",
+            "spec": "4.0 Inch Standard Round Ceiling Canopy Plate • High-impact durable polymer with multi-hole pattern for fan hooks and ceiling roses • Packaging: 50 pcs • MRP: ₹10.00",
+            "images": [
+                    "product-images/aroma-plate-2621.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Size": "4 Inch",
+                    "Shape": "Round",
+                    "Packaging": "50 pcs",
+                    "Code": "2621"
+            }
+    },
+    {
+            "id": "aroma-aero-2622-6x6in-round-ceiling-plate",
+            "name": "Aroma Plus AERO+ Series [2622] 6\"x 6\" Round Ceiling Plate",
+            "code": "2622",
+            "brand": "Aroma plus",
+            "category": "Ceiling Plates",
+            "price": 21,
+            "originalPrice": 35,
+            "discountPercent": 40,
+            "emoji": "⚪",
+            "spec": "6x6 Inch Large Round Ceiling Decorative Cover Plate • Wide diameter canopy concealing large junction box cutouts seamlessly • Packaging: 50 pcs • MRP: ₹35.00",
+            "images": [
+                    "product-images/aroma-plate-2622.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Size": "6x6 Inch",
+                    "Shape": "Round",
+                    "Packaging": "50 pcs",
+                    "Code": "2622"
+            }
+    },
+    {
+            "id": "aroma-aero-2623-pvc-insulation-tape",
+            "name": "Aroma Plus AERO+ Series [2623] PVC Insulation Tape",
+            "code": "2623",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 10.8,
+            "originalPrice": 18,
+            "discountPercent": 40,
+            "emoji": "🎗️",
+            "spec": "Heavy-Duty PVC Electrical Insulation Tape • High dielectric strength with flame-retardant adhesive • IS:7809-Part-3 Sec-1 ISI Certified • Packaging: 30 pcs • MRP: ₹18.00",
+            "images": [
+                    "product-images/aroma-tape-2623.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "PVC Insulation Tape",
+                    "Standard": "IS:7809 Certified",
+                    "Packaging": "30 pcs",
+                    "Code": "2623"
+            }
+    },
+    {
+            "id": "aroma-aero-2624-smart-ding-dong-door-bell",
+            "name": "Aroma Plus AERO+ Series [2624] Smart Ding Dong Door Bell",
+            "code": "2624",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 144,
+            "originalPrice": 240,
+            "discountPercent": 40,
+            "emoji": "🔔",
+            "spec": "Smart Electronic Ding Dong Door Bell • Dual-tone red and white housing with crisp acoustic chime • 240V AC, 50Hz • Packaging: 10 pcs • MRP: ₹240.00",
+            "images": [
+                    "product-images/aroma-bell-2624.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Smart Ding Dong",
+                    "Voltage": "240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2624"
+            }
+    },
+    {
+            "id": "aroma-aero-2625-cozy-silver-ding-dong-door-bell",
+            "name": "Aroma Plus AERO+ Series [2625] Cozy Silver Ding Dong Door Bell",
+            "code": "2625",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 165,
+            "originalPrice": 275,
+            "discountPercent": 40,
+            "emoji": "🔔",
+            "spec": "Cozy Silver Metallic Accent Ding Dong Door Bell • Premium front grille with silver metallic inserts and melodious chime • 240V AC • Packaging: 10 pcs • MRP: ₹275.00",
+            "images": [
+                    "product-images/aroma-bell-2625.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Cozy Silver",
+                    "Voltage": "240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2625"
+            }
+    },
+    {
+            "id": "aroma-aero-2626-cozy-red-ding-dong-door-bell",
+            "name": "Aroma Plus AERO+ Series [2626] Cozy Red Ding Dong Door Bell",
+            "code": "2626",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 157.8,
+            "originalPrice": 263,
+            "discountPercent": 40,
+            "emoji": "🔔",
+            "spec": "Cozy Red Dual-Tone Ding Dong Door Bell • Contemporary ribbed styling with bright red accents and rich acoustic resonance • 240V AC • Packaging: 10 pcs • MRP: ₹263.00",
+            "images": [
+                    "product-images/aroma-bell-2626.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Cozy Red",
+                    "Voltage": "240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2626"
+            }
+    },
+    {
+            "id": "aroma-aero-2627-eco-ding-dong-door-bell",
+            "name": "Aroma Plus AERO+ Series [2627] Eco Ding Dong Door Bell",
+            "code": "2627",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 120,
+            "originalPrice": 200,
+            "discountPercent": 40,
+            "emoji": "🔔",
+            "spec": "Eco Value Ding Dong Door Bell • Reliable electromagnetic chime with sleek white and red trimmed chassis • 240V AC • Packaging: 10 pcs • MRP: ₹200.00",
+            "images": [
+                    "product-images/aroma-bell-2627.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Eco Ding Dong",
+                    "Voltage": "240V AC",
+                    "Packaging": "10 pcs",
+                    "Code": "2627"
+            }
+    },
+    {
+            "id": "aroma-aero-2628-water-tank-over-flow-alarm",
+            "name": "Aroma Plus AERO+ Series [2628] Water Tank Over Flow Alarm",
+            "code": "2628",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "🚨",
+            "spec": "Automatic Water Tank Overflow Alarm with Voice/Siren Alert • High sensitivity stainless sensing lead prevents water wastage • 240V AC • Packaging: 10 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-bell-2628.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Type": "Water Tank Alarm",
+                    "Feature": "Water Overflow Alert",
+                    "Packaging": "10 pcs",
+                    "Code": "2628"
+            }
+    },
+    {
+            "id": "aroma-aero-2628a-multi-tune-musical-door-bell",
+            "name": "Aroma Plus AERO+ Series [2628A] Multi Tune Musical Door Bell",
+            "code": "2628A",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 258,
+            "originalPrice": 430,
+            "discountPercent": 40,
+            "emoji": "🎶",
+            "spec": "Multi-Tune Musical Door Bell with 18 Selectable Melodies • Polyphonic synthesizer speaker with melody select button • 240V AC • Packaging: 10 pcs • MRP: ₹430.00",
+            "images": [
+                    "product-images/aroma-bell-2628a.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Multi-Tune (18 Melodies)",
+                    "Feature": "18 Selectable Tunes",
+                    "Packaging": "10 pcs",
+                    "Code": "2628A"
+            }
+    },
+    {
+            "id": "aroma-aero-2629-parrot-bell",
+            "name": "Aroma Plus AERO+ Series [2629] Parrot Bell",
+            "code": "2629",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 159,
+            "originalPrice": 265,
+            "discountPercent": 40,
+            "emoji": "🦜",
+            "spec": "Traditional Handcrafted Colorful Birds Parrot Door Bell • Realistic melodious whistling tone with dual birds nature motif • Packaging: 10 pcs • MRP: ₹265.00",
+            "images": [
+                    "product-images/aroma-bell-2629.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Traditional Parrot Bell",
+                    "Sound": "Parrot Whistle",
+                    "Packaging": "10 pcs",
+                    "Code": "2629"
+            }
+    },
+    {
+            "id": "aroma-aero-2630-neo-parrot-bell",
+            "name": "Aroma Plus AERO+ Series [2630] Neo Parrot Bell",
+            "code": "2630",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 117,
+            "originalPrice": 195,
+            "discountPercent": 40,
+            "emoji": "🦜",
+            "spec": "Neo Modern Parrot Door Bell • Streamlined minimalist curved housing with crisp bird acoustic tone • 240V AC • Packaging: 10 pcs • MRP: ₹195.00",
+            "images": [
+                    "product-images/aroma-bell-2630.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Neo Parrot Bell",
+                    "Packaging": "10 pcs",
+                    "Code": "2630"
+            }
+    },
+    {
+            "id": "aroma-aero-2631-wave-parrot-bell",
+            "name": "Aroma Plus AERO+ Series [2631] Wave Parrot Bell",
+            "code": "2631",
+            "brand": "Aroma plus",
+            "category": "Door Bells",
+            "price": 117,
+            "originalPrice": 195,
+            "discountPercent": 40,
+            "emoji": "🦜",
+            "spec": "Wave Profile Parrot Door Bell • Dual-tone red and white hourglass contour with clear whistling sound • 240V AC • Packaging: 10 pcs • MRP: ₹195.00",
+            "images": [
+                    "product-images/aroma-bell-2631.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AERO+ Series",
+                    "Model": "Wave Parrot Bell",
+                    "Packaging": "10 pcs",
+                    "Code": "2631"
+            }
+    },
+    {
+            "id": "aroma-aero-2632-quba-2pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2632] QUBA 2 Pin X 4 Mtrs. Flex Box",
+            "code": "2632",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 198,
+            "originalPrice": 330,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUBA Round Retractable Extension Flex Box (2 Pin x 4 Metres) • Smooth winding knob with indicator and pure copper flexible cord • Packaging: 5 pcs • MRP: ₹330.00",
+            "images": [
+                    "product-images/aroma-flex-2632.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUBA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2632"
+            }
+    },
+    {
+            "id": "aroma-aero-2633-quba-2pin-8m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2633] QUBA 2 Pin X 8 Mtrs. Flex Box",
+            "code": "2633",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 228,
+            "originalPrice": 380,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUBA Round Retractable Extension Flex Box (2 Pin x 8 Metres) • Extended 8-meter reach with smooth retraction reel • Packaging: 5 pcs • MRP: ₹380.00",
+            "images": [
+                    "product-images/aroma-flex-2632.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUBA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "8 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2633"
+            }
+    },
+    {
+            "id": "aroma-aero-2634-quba-3pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2634] QUBA 3 Pin X 4 Mtrs. Flex Box",
+            "code": "2634",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 228,
+            "originalPrice": 380,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUBA Round Extension Flex Box with Earth Protection (3 Pin x 4 Metres) • 3-pin universal socket with earthed copper lead • Packaging: 5 pcs • MRP: ₹380.00",
+            "images": [
+                    "product-images/aroma-flex-2632.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUBA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "3 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2634"
+            }
+    },
+    {
+            "id": "aroma-aero-2635-axon-2pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2635] AXON 2 Pin X 4 Mtrs. Flex Box",
+            "code": "2635",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "AXON Square Handle Extension Flex Box (2 Pin x 4 Metres - Red) • Integrated carry handle with heavy multi-plug matrix and indicator • Packaging: 5 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-flex-2635.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AXON Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "2 Pin",
+                    "Color": "Red",
+                    "Packaging": "5 pcs",
+                    "Code": "2635"
+            }
+    },
+    {
+            "id": "aroma-aero-2636-axon-2pin-8m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2636] AXON 2 Pin X 8 Mtrs. Flex Box",
+            "code": "2636",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 312,
+            "originalPrice": 520,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "AXON Square Handle Extension Flex Box (2 Pin x 8 Metres - Green) • High-capacity 8m extension with smooth rotary winder • Packaging: 5 pcs • MRP: ₹520.00",
+            "images": [
+                    "product-images/aroma-flex-2636.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AXON Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "8 Metres",
+                    "Pin": "2 Pin",
+                    "Color": "Green",
+                    "Packaging": "5 pcs",
+                    "Code": "2636"
+            }
+    },
+    {
+            "id": "aroma-aero-2637-axon-3pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2637] AXON 3 Pin X 4 Mtrs. Flex Box",
+            "code": "2637",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 312,
+            "originalPrice": 520,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "AXON Square Handle Extension Flex Box with Earth Protection (3 Pin x 4 Metres) • Heavy copper 3-core cable with universal sockets • Packaging: 5 pcs • MRP: ₹520.00",
+            "images": [
+                    "product-images/aroma-flex-2636.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "AXON Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "3 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2637"
+            }
+    },
+    {
+            "id": "aroma-aero-2638-quanta-2pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2638] QUANTA 2 Pin X 4 Mtrs. Flex Box",
+            "code": "2638",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 219,
+            "originalPrice": 365,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUANTA Upright Stand Extension Flex Box (2 Pin x 4 Metres) • Modern upright stand with integrated top grip handle and indicator • Packaging: 5 pcs • MRP: ₹365.00",
+            "images": [
+                    "product-images/aroma-flex-2638.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUANTA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2638"
+            }
+    },
+    {
+            "id": "aroma-aero-2639-quanta-2pin-8m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2639] QUANTA 2 Pin X 8 Mtrs. Flex Box",
+            "code": "2639",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUANTA Upright Stand Extension Flex Box (2 Pin x 8 Metres) • Extra long 8-meter heavy copper cord with smooth retraction reel • Packaging: 5 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-flex-2638.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUANTA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "8 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2639"
+            }
+    },
+    {
+            "id": "aroma-aero-2640-quanta-3pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2640] QUANTA 3 Pin X 4 Mtrs. Flex Box",
+            "code": "2640",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "QUANTA Upright Stand Extension Flex Box with Earth Protection (3 Pin x 4 Metres) • 3-pin universal sockets with grounded cord • Packaging: 5 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-flex-2638.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "QUANTA Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "3 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2640"
+            }
+    },
+    {
+            "id": "aroma-aero-2641-orio-2pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2641] ORIO 2 Pin X 4 Mtrs. Flex Box",
+            "code": "2641",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 219,
+            "originalPrice": 365,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "ORIO Ergonomic Wide-Handle Extension Flex Box (2 Pin x 4 Metres) • Contoured wide carry handle with smooth rotary winder and indicator • Packaging: 5 pcs • MRP: ₹365.00",
+            "images": [
+                    "product-images/aroma-flex-2641.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "ORIO Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2641"
+            }
+    },
+    {
+            "id": "aroma-aero-2642-orio-2pin-8m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2642] ORIO 2 Pin X 8 Mtrs. Flex Box",
+            "code": "2642",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "ORIO Ergonomic Wide-Handle Extension Flex Box (2 Pin x 8 Metres) • Extended 8m reach for home, workshop, and office power needs • Packaging: 5 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-flex-2641.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "ORIO Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "8 Metres",
+                    "Pin": "2 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2642"
+            }
+    },
+    {
+            "id": "aroma-aero-2643-orio-3pin-4m-flex-box",
+            "name": "Aroma Plus AERO+ Series [2643] ORIO 3 Pin X 4 Mtrs. Flex Box",
+            "code": "2643",
+            "brand": "Aroma plus",
+            "category": "Flex Boxes",
+            "price": 270,
+            "originalPrice": 450,
+            "discountPercent": 40,
+            "emoji": "📦",
+            "spec": "ORIO Wide-Handle Extension Flex Box with Earth Protection (3 Pin x 4 Metres) • Earthed 3-pin universal socket matrix with heavy cord • Packaging: 5 pcs • MRP: ₹450.00",
+            "images": [
+                    "product-images/aroma-flex-2641.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "ORIO Flex Box",
+                    "Rating": "6A, 240V AC",
+                    "Cord Length": "4 Metres",
+                    "Pin": "3 Pin",
+                    "Packaging": "5 pcs",
+                    "Code": "2643"
+            }
+    },
+    {
+            "id": "aroma-aero-2647-1switch-4socket-15m-power-strip",
+            "name": "Aroma Plus AERO+ Series [2647] 1 Switch 4 Socket 1.5 Mtrs.",
+            "code": "2647",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 342,
+            "originalPrice": 570,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "Surge Protected Power Strip (1 Switch 4 Socket - 1.5 Metres) • Heavy duty dual-tone red/white casing with master illuminated safety switch • Packaging: 5 pcs • MRP: ₹570.00",
+            "images": [
+                    "product-images/aroma-strip-2647.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Power Strips",
+                    "Cord Length": "1.5 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2647"
+            }
+    },
+    {
+            "id": "aroma-aero-2648-1switch-4socket-3m-power-strip",
+            "name": "Aroma Plus AERO+ Series [2648] 1 Switch 4 Socket 3 Mtrs.",
+            "code": "2648",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 378,
+            "originalPrice": 630,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "Surge Protected Power Strip (1 Switch 4 Socket - 3 Metres) • 3-meter heavy pure copper wire for home entertainment and workstations • Packaging: 5 pcs • MRP: ₹630.00",
+            "images": [
+                    "product-images/aroma-strip-2647.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Power Strips",
+                    "Cord Length": "3 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2648"
+            }
+    },
+    {
+            "id": "aroma-aero-2649-1switch-4socket-5m-power-strip",
+            "name": "Aroma Plus AERO+ Series [2649] 1 Switch 4 Socket 5 Mtrs.",
+            "code": "2649",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 417,
+            "originalPrice": 695,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "Surge Protected Power Strip (1 Switch 4 Socket - 5 Metres) • Extra-long 5-meter power extension with built-in spike protection • Packaging: 5 pcs • MRP: ₹695.00",
+            "images": [
+                    "product-images/aroma-strip-2647.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Power Strips",
+                    "Cord Length": "5 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2649"
+            }
+    },
+    {
+            "id": "aroma-aero-2650-kolite-1switch-4socket-15m",
+            "name": "Aroma Plus AERO+ Series [2650] KOLITE 1 Switch 4 Socket 1.5 Mtrs.",
+            "code": "2650",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 216,
+            "originalPrice": 360,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "KOLITE Slim Profile Power Strip (1 Switch 4 Socket - 1.5 Metres) • Clean white minimalist design with universal sockets and power indicator • Packaging: 5 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-strip-2650.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "KOLITE Series",
+                    "Cord Length": "1.5 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2650"
+            }
+    },
+    {
+            "id": "aroma-aero-2651-kolite-1switch-4socket-3m",
+            "name": "Aroma Plus AERO+ Series [2651] KOLITE 1 Switch 4 Socket 3 Mtrs.",
+            "code": "2651",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 252,
+            "originalPrice": 420,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "KOLITE Slim Profile Power Strip (1 Switch 4 Socket - 3 Metres) • 3m reach with durable phosphor bronze internal contact strips • Packaging: 5 pcs • MRP: ₹420.00",
+            "images": [
+                    "product-images/aroma-strip-2650.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "KOLITE Series",
+                    "Cord Length": "3 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2651"
+            }
+    },
+    {
+            "id": "aroma-aero-2652-kolite-1switch-4socket-5m",
+            "name": "Aroma Plus AERO+ Series [2652] KOLITE 1 Switch 4 Socket 5 Mtrs.",
+            "code": "2652",
+            "brand": "Aroma plus",
+            "category": "Power Strips",
+            "price": 294,
+            "originalPrice": 490,
+            "discountPercent": 40,
+            "emoji": "🔌",
+            "spec": "KOLITE Slim Profile Power Strip (1 Switch 4 Socket - 5 Metres) • Extended 5-meter power extension for computer setups and home appliances • Packaging: 5 pcs • MRP: ₹490.00",
+            "images": [
+                    "product-images/aroma-strip-2650.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "KOLITE Series",
+                    "Cord Length": "5 Metres",
+                    "Outlets": "4 Sockets",
+                    "Switch": "1 Master Switch",
+                    "Packaging": "5 pcs",
+                    "Code": "2652"
+            }
+    },
+    {
+            "id": "aroma-mcb-2701-single-pole-6a",
+            "name": "Aroma Plus C Series [2701] Single Pole 6 Amp MCB 240/415V",
+            "code": "2701",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 6 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2701"
+            }
+    },
+    {
+            "id": "aroma-mcb-2702-single-pole-10a",
+            "name": "Aroma Plus C Series [2702] Single Pole 10 Amp MCB 240/415V",
+            "code": "2702",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 10 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2702"
+            }
+    },
+    {
+            "id": "aroma-mcb-2703-single-pole-16a",
+            "name": "Aroma Plus C Series [2703] Single Pole 16 Amp MCB 240/415V",
+            "code": "2703",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 16 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2703"
+            }
+    },
+    {
+            "id": "aroma-mcb-2704-single-pole-20a",
+            "name": "Aroma Plus C Series [2704] Single Pole 20 Amp MCB 240/415V",
+            "code": "2704",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 20 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2704"
+            }
+    },
+    {
+            "id": "aroma-mcb-2705-single-pole-25a",
+            "name": "Aroma Plus C Series [2705] Single Pole 25 Amp MCB 240/415V",
+            "code": "2705",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 25 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2705"
+            }
+    },
+    {
+            "id": "aroma-mcb-2706-single-pole-32a",
+            "name": "Aroma Plus C Series [2706] Single Pole 32 Amp MCB 240/415V",
+            "code": "2706",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 110.55,
+            "originalPrice": 165,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 32 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹165.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2706"
+            }
+    },
+    {
+            "id": "aroma-mcb-2707-single-pole-40a",
+            "name": "Aroma Plus C Series [2707] Single Pole 40 Amp MCB 240/415V",
+            "code": "2707",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 134,
+            "originalPrice": 200,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 40 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹200.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2707"
+            }
+    },
+    {
+            "id": "aroma-mcb-2708-single-pole-63a",
+            "name": "Aroma Plus C Series [2708] Single Pole 63 Amp MCB 240/415V",
+            "code": "2708",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 140.7,
+            "originalPrice": 210,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole (1P) C-Curve Miniature Circuit Breaker • Rating: 63 Amp • 240/415V AC 50Hz • 10kA High Breaking Capacity • Packaging: 12 pcs • MRP: ₹210.00",
+            "images": [
+                    "product-images/aroma-mcb-2703.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole (1P)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "12 Units / Box",
+                    "Code": "2708"
+            }
+    },
+    {
+            "id": "aroma-mcb-2709-spn-6a",
+            "name": "Aroma Plus C Series [2709] Single Pole with Neutral (SPN) 6 Amp MCB",
+            "code": "2709",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 6 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2709"
+            }
+    },
+    {
+            "id": "aroma-mcb-2710-spn-10a",
+            "name": "Aroma Plus C Series [2710] Single Pole with Neutral (SPN) 10 Amp MCB",
+            "code": "2710",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 10 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2710"
+            }
+    },
+    {
+            "id": "aroma-mcb-2711-spn-16a",
+            "name": "Aroma Plus C Series [2711] Single Pole with Neutral (SPN) 16 Amp MCB",
+            "code": "2711",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 16 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2711"
+            }
+    },
+    {
+            "id": "aroma-mcb-2712-spn-20a",
+            "name": "Aroma Plus C Series [2712] Single Pole with Neutral (SPN) 20 Amp MCB",
+            "code": "2712",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 20 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2712"
+            }
+    },
+    {
+            "id": "aroma-mcb-2713-spn-25a",
+            "name": "Aroma Plus C Series [2713] Single Pole with Neutral (SPN) 25 Amp MCB",
+            "code": "2713",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 25 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2713"
+            }
+    },
+    {
+            "id": "aroma-mcb-2714-spn-32a",
+            "name": "Aroma Plus C Series [2714] Single Pole with Neutral (SPN) 32 Amp MCB",
+            "code": "2714",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 241.2,
+            "originalPrice": 360,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 32 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹360.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2714"
+            }
+    },
+    {
+            "id": "aroma-mcb-2715-spn-40a",
+            "name": "Aroma Plus C Series [2715] Single Pole with Neutral (SPN) 40 Amp MCB",
+            "code": "2715",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 284.75,
+            "originalPrice": 425,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 40 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹425.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2715"
+            }
+    },
+    {
+            "id": "aroma-mcb-2716-spn-63a",
+            "name": "Aroma Plus C Series [2716] Single Pole with Neutral (SPN) 63 Amp MCB",
+            "code": "2716",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 462.3,
+            "originalPrice": 690,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Single Pole + Neutral (SPN / 1P+N) 2-Module C-Curve MCB • Rating: 63 Amp • 240/415V AC 50Hz • Simultaneous phase & neutral disconnect • Packaging: 6 pcs • MRP: ₹690.00",
+            "images": [
+                    "product-images/aroma-mcb-2709.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Single Pole + Neutral (SPN)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2716"
+            }
+    },
+    {
+            "id": "aroma-mcb-2717-double-pole-6a",
+            "name": "Aroma Plus C Series [2717] Double Pole (DP) 6 Amp MCB 240/415V",
+            "code": "2717",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 6 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2717"
+            }
+    },
+    {
+            "id": "aroma-mcb-2718-double-pole-10a",
+            "name": "Aroma Plus C Series [2718] Double Pole (DP) 10 Amp MCB 240/415V",
+            "code": "2718",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 10 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2718"
+            }
+    },
+    {
+            "id": "aroma-mcb-2719-double-pole-16a",
+            "name": "Aroma Plus C Series [2719] Double Pole (DP) 16 Amp MCB 240/415V",
+            "code": "2719",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 16 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2719"
+            }
+    },
+    {
+            "id": "aroma-mcb-2720-double-pole-20a",
+            "name": "Aroma Plus C Series [2720] Double Pole (DP) 20 Amp MCB 240/415V",
+            "code": "2720",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 20 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2720"
+            }
+    },
+    {
+            "id": "aroma-mcb-2721-double-pole-25a",
+            "name": "Aroma Plus C Series [2721] Double Pole (DP) 25 Amp MCB 240/415V",
+            "code": "2721",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 25 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2721"
+            }
+    },
+    {
+            "id": "aroma-mcb-2722-double-pole-32a",
+            "name": "Aroma Plus C Series [2722] Double Pole (DP) 32 Amp MCB 240/415V",
+            "code": "2722",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 257.95,
+            "originalPrice": 385,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 32 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹385.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2722"
+            }
+    },
+    {
+            "id": "aroma-mcb-2723-double-pole-40a",
+            "name": "Aroma Plus C Series [2723] Double Pole (DP) 40 Amp MCB 240/415V",
+            "code": "2723",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 338.35,
+            "originalPrice": 505,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 40 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹505.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2723"
+            }
+    },
+    {
+            "id": "aroma-mcb-2724-double-pole-63a",
+            "name": "Aroma Plus C Series [2724] Double Pole (DP) 63 Amp MCB 240/415V",
+            "code": "2724",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 402,
+            "originalPrice": 600,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Double Pole (DP / 2P) C-Curve Miniature Circuit Breaker • Rating: 63 Amp • 240/415V AC 50Hz • Dual synchronized trip poles • Packaging: 6 pcs • MRP: ₹600.00",
+            "images": [
+                    "product-images/aroma-mcb-2717.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2724"
+            }
+    },
+    {
+            "id": "aroma-mcb-2725-three-pole-6a",
+            "name": "Aroma Plus C Series [2725] Three Pole (TP) 6 Amp MCB 415V",
+            "code": "2725",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 6 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2725"
+            }
+    },
+    {
+            "id": "aroma-mcb-2726-three-pole-10a",
+            "name": "Aroma Plus C Series [2726] Three Pole (TP) 10 Amp MCB 415V",
+            "code": "2726",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 10 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2726"
+            }
+    },
+    {
+            "id": "aroma-mcb-2727-three-pole-16a",
+            "name": "Aroma Plus C Series [2727] Three Pole (TP) 16 Amp MCB 415V",
+            "code": "2727",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 16 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2727"
+            }
+    },
+    {
+            "id": "aroma-mcb-2728-three-pole-20a",
+            "name": "Aroma Plus C Series [2728] Three Pole (TP) 20 Amp MCB 415V",
+            "code": "2728",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 20 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2728"
+            }
+    },
+    {
+            "id": "aroma-mcb-2729-three-pole-25a",
+            "name": "Aroma Plus C Series [2729] Three Pole (TP) 25 Amp MCB 415V",
+            "code": "2729",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 25 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2729"
+            }
+    },
+    {
+            "id": "aroma-mcb-2730-three-pole-32a",
+            "name": "Aroma Plus C Series [2730] Three Pole (TP) 32 Amp MCB 415V",
+            "code": "2730",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 415.4,
+            "originalPrice": 620,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 32 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹620.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2730"
+            }
+    },
+    {
+            "id": "aroma-mcb-2731-three-pole-40a",
+            "name": "Aroma Plus C Series [2731] Three Pole (TP) 40 Amp MCB 415V",
+            "code": "2731",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 540.02,
+            "originalPrice": 806,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 40 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹806.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2731"
+            }
+    },
+    {
+            "id": "aroma-mcb-2732-three-pole-63a",
+            "name": "Aroma Plus C Series [2732] Three Pole (TP) 63 Amp MCB 415V",
+            "code": "2732",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 713.55,
+            "originalPrice": 1065,
+            "discountPercent": 33,
+            "emoji": "⚡",
+            "spec": "Three Pole (TP / 3P) C-Curve Miniature Circuit Breaker • Rating: 63 Amp • 415V AC 50Hz • 3-Phase commercial & industrial motor protection • Packaging: 4 pcs • MRP: ₹1065.00",
+            "images": [
+                    "product-images/aroma-mcb-2725.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole (TP)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "415V AC, 50 Hz",
+                    "Packaging": "4 Units / Box",
+                    "Code": "2732"
+            }
+    },
+    {
+            "id": "aroma-mcb-2733-tpn-6a",
+            "name": "Aroma Plus C Series [2733] Three Pole with Neutral (TPN) 6 Amp MCB",
+            "code": "2733",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 6 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2733"
+            }
+    },
+    {
+            "id": "aroma-mcb-2734-tpn-10a",
+            "name": "Aroma Plus C Series [2734] Three Pole with Neutral (TPN) 10 Amp MCB",
+            "code": "2734",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 10 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2734"
+            }
+    },
+    {
+            "id": "aroma-mcb-2735-tpn-16a",
+            "name": "Aroma Plus C Series [2735] Three Pole with Neutral (TPN) 16 Amp MCB",
+            "code": "2735",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 16 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2735"
+            }
+    },
+    {
+            "id": "aroma-mcb-2736-tpn-20a",
+            "name": "Aroma Plus C Series [2736] Three Pole with Neutral (TPN) 20 Amp MCB",
+            "code": "2736",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 20 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2736"
+            }
+    },
+    {
+            "id": "aroma-mcb-2737-tpn-25a",
+            "name": "Aroma Plus C Series [2737] Three Pole with Neutral (TPN) 25 Amp MCB",
+            "code": "2737",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 25 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2737"
+            }
+    },
+    {
+            "id": "aroma-mcb-2738-tpn-32a",
+            "name": "Aroma Plus C Series [2738] Three Pole with Neutral (TPN) 32 Amp MCB",
+            "code": "2738",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 32 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2738"
+            }
+    },
+    {
+            "id": "aroma-mcb-2739-tpn-40a",
+            "name": "Aroma Plus C Series [2739] Three Pole with Neutral (TPN) 40 Amp MCB",
+            "code": "2739",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 692.25,
+            "originalPrice": 1065,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 40 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹1065.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2739"
+            }
+    },
+    {
+            "id": "aroma-mcb-2740-tpn-63a",
+            "name": "Aroma Plus C Series [2740] Three Pole with Neutral (TPN) 63 Amp MCB",
+            "code": "2740",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 897,
+            "originalPrice": 1380,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Three Pole with Neutral (TPN / 3P+N) 4-Module C-Curve MCB • Rating: 63 Amp • 240/415V AC 50Hz • Simultaneous 3-Phase & Neutral Disconnect • Packaging: 3 pcs • MRP: ₹1380.00",
+            "images": [
+                    "product-images/aroma-mcb-2733.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Three Pole + Neutral (TPN)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2740"
+            }
+    },
+    {
+            "id": "aroma-mcb-2741-four-pole-6a",
+            "name": "Aroma Plus C Series [2741] Four Pole (FP) 6 Amp MCB 240/415V",
+            "code": "2741",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 6 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "6 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2741"
+            }
+    },
+    {
+            "id": "aroma-mcb-2742-four-pole-10a",
+            "name": "Aroma Plus C Series [2742] Four Pole (FP) 10 Amp MCB 240/415V",
+            "code": "2742",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 10 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "10 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2742"
+            }
+    },
+    {
+            "id": "aroma-mcb-2743-four-pole-16a",
+            "name": "Aroma Plus C Series [2743] Four Pole (FP) 16 Amp MCB 240/415V",
+            "code": "2743",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 16 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "16 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2743"
+            }
+    },
+    {
+            "id": "aroma-mcb-2744-four-pole-20a",
+            "name": "Aroma Plus C Series [2744] Four Pole (FP) 20 Amp MCB 240/415V",
+            "code": "2744",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 20 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "20 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2744"
+            }
+    },
+    {
+            "id": "aroma-mcb-2745-four-pole-25a",
+            "name": "Aroma Plus C Series [2745] Four Pole (FP) 25 Amp MCB 240/415V",
+            "code": "2745",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 25 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "25 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2745"
+            }
+    },
+    {
+            "id": "aroma-mcb-2746-four-pole-32a",
+            "name": "Aroma Plus C Series [2746] Four Pole (FP) 32 Amp MCB 240/415V",
+            "code": "2746",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 568.75,
+            "originalPrice": 875,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 32 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹875.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "32 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2746"
+            }
+    },
+    {
+            "id": "aroma-mcb-2747-four-pole-40a",
+            "name": "Aroma Plus C Series [2747] Four Pole (FP) 40 Amp MCB 240/415V",
+            "code": "2747",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 708.5,
+            "originalPrice": 1090,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 40 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹1090.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2747"
+            }
+    },
+    {
+            "id": "aroma-mcb-2748-four-pole-63a",
+            "name": "Aroma Plus C Series [2748] Four Pole (FP) 63 Amp MCB 240/415V",
+            "code": "2748",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 929.5,
+            "originalPrice": 1430,
+            "discountPercent": 35,
+            "emoji": "⚡",
+            "spec": "Four Pole (FP / 4P) C-Curve Miniature Circuit Breaker • Rating: 63 Amp • 240/415V AC 50Hz • Full 4-Pole Protected Circuit Interruption • Packaging: 3 pcs • MRP: ₹1430.00",
+            "images": [
+                    "product-images/aroma-mcb-2741.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "C Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2748"
+            }
+    },
+    {
+            "id": "aroma-isolator-2749-dp-40a",
+            "name": "Aroma Plus [2749] Double Pole (DP) 40 Amp Isolator Switch 240/415V",
+            "code": "2749",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 195,
+            "originalPrice": 300,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Double Pole (DP / 2P) Main Switch Isolator with Red Toggle Handles • Rating: 40 Amp • 240/415V AC 50Hz • Positive Contact Indication • Packaging: 6 pcs • MRP: ₹300.00",
+            "images": [
+                    "product-images/aroma-isolator-2749.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2749"
+            }
+    },
+    {
+            "id": "aroma-isolator-2750-dp-63a",
+            "name": "Aroma Plus [2750] Double Pole (DP) 63 Amp Isolator Switch 240/415V",
+            "code": "2750",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 204.75,
+            "originalPrice": 315,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Double Pole (DP / 2P) Main Switch Isolator with Red Toggle Handles • Rating: 63 Amp • 240/415V AC 50Hz • Positive Contact Indication • Packaging: 6 pcs • MRP: ₹315.00",
+            "images": [
+                    "product-images/aroma-isolator-2749.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2750"
+            }
+    },
+    {
+            "id": "aroma-isolator-2751-dp-100a",
+            "name": "Aroma Plus [2751] Double Pole (DP) 100 Amp Isolator Switch 240/415V",
+            "code": "2751",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 302.25,
+            "originalPrice": 465,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Double Pole (DP / 2P) Main Switch Isolator with Red Toggle Handles • Rating: 100 Amp Heavy-Duty • 240/415V AC 50Hz • Positive Contact Indication • Packaging: 6 pcs • MRP: ₹465.00",
+            "images": [
+                    "product-images/aroma-isolator-2749.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Double Pole (DP)",
+                    "Current Rating": "100 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "6 Units / Box",
+                    "Code": "2751"
+            }
+    },
+    {
+            "id": "aroma-isolator-2752-fp-40a",
+            "name": "Aroma Plus [2752] Four Pole (FP) 40 Amp Isolator Switch 240/415V",
+            "code": "2752",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 406.25,
+            "originalPrice": 625,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Four Pole (FP / 4P) Main Switch Isolator with Red Synchronized Toggles • Rating: 40 Amp • 240/415V AC 50Hz • Full 3-Phase + Neutral Disconnect • Packaging: 3 pcs • MRP: ₹625.00",
+            "images": [
+                    "product-images/aroma-isolator-2752.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "40 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2752"
+            }
+    },
+    {
+            "id": "aroma-isolator-2753-fp-63a",
+            "name": "Aroma Plus [2753] Four Pole (FP) 63 Amp Isolator Switch 240/415V",
+            "code": "2753",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 429,
+            "originalPrice": 660,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Four Pole (FP / 4P) Main Switch Isolator with Red Synchronized Toggles • Rating: 63 Amp • 240/415V AC 50Hz • Full 3-Phase + Neutral Disconnect • Packaging: 3 pcs • MRP: ₹660.00",
+            "images": [
+                    "product-images/aroma-isolator-2752.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "63 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2753"
+            }
+    },
+    {
+            "id": "aroma-isolator-2754-fp-100a",
+            "name": "Aroma Plus [2754] Four Pole (FP) 100 Amp Isolator Switch 240/415V",
+            "code": "2754",
+            "brand": "Aroma plus",
+            "category": "accesories",
+            "price": 552.5,
+            "originalPrice": 850,
+            "discountPercent": 35,
+            "emoji": "🔌",
+            "spec": "Four Pole (FP / 4P) Main Switch Isolator with Red Synchronized Toggles • Rating: 100 Amp Heavy-Duty • 240/415V AC 50Hz • Full 3-Phase + Neutral Disconnect • Packaging: 3 pcs • MRP: ₹850.00",
+            "images": [
+                    "product-images/aroma-isolator-2752.webp"
+            ],
+            "specifications": {
+                    "Brand": "Aroma Plus",
+                    "Series": "Isolator Series",
+                    "Poles": "Four Pole (FP)",
+                    "Current Rating": "100 Amp",
+                    "Voltage Rating": "240 / 415V AC, 50 Hz",
+                    "Packaging": "3 Units / Box",
+                    "Code": "2754"
+            }
     }
 ];
+
+
+
+
+
+
 
 
