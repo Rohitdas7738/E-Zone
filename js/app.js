@@ -3,10 +3,21 @@
 // ================================================================
 
         
-        function toggleLangMenu(e) {
+        function toggleLangMenu(e, menuId) {
             if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
-            const menu = document.getElementById('lang-menu');
-            if (menu) menu.classList.toggle('hidden');
+            const id = menuId || 'topbar-lang-menu';
+            const target = document.getElementById(id) || document.getElementById('lang-menu');
+            const isCurrentlyHidden = target ? target.classList.contains('hidden') : true;
+
+            // Close all dropdown menus first
+            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+                m.classList.add('hidden');
+            });
+
+            // Toggle target
+            if (target && isCurrentlyHidden) {
+                target.classList.remove('hidden');
+            }
         }
 
         function changeLanguage(langCode) {
@@ -14,15 +25,24 @@
             window.currentLang = currentLang;
             try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
             
-            const menu = document.getElementById('lang-menu');
-            if (menu) menu.classList.add('hidden');
+            // Hide all language menus
+            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+                m.classList.add('hidden');
+            });
             
             let labelText = "Language";
-            if(currentLang === 'bn') labelText = "ভাষা";
-            if(currentLang === 'hi') labelText = "भाषा";
-            if(currentLang === 'en') labelText = "Language";
-            const labelEl = document.getElementById('current-lang-label');
-            if (labelEl) labelEl.innerText = labelText;
+            let compactLabel = "EN";
+            if(currentLang === "bn") { labelText = "বাংলা"; compactLabel = "বাংলা"; }
+            else if(currentLang === "hi") { labelText = "हिन्दी"; compactLabel = "हिन्दी"; }
+            else { labelText = "English"; compactLabel = "EN"; }
+
+            document.querySelectorAll("#current-lang-label, .current-lang-label").forEach(el => {
+                if (el.classList.contains("text-[11px]") || el.id === "mobile-nav-lang-label") {
+                    el.innerText = compactLabel;
+                } else {
+                    el.innerText = labelText;
+                }
+            });
 
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
@@ -430,12 +450,10 @@
             }
 
             document.addEventListener('click', function(e) {
-                const langMenu = document.getElementById('lang-menu');
-                const langWrapper = document.getElementById('lang-dropdown-container');
-                if (langMenu && !langMenu.classList.contains('hidden')) {
-                    if (!langWrapper || !langWrapper.contains(e.target)) {
-                        langMenu.classList.add('hidden');
-                    }
+                if (!e.target.closest('.lang-dropdown-container, #lang-dropdown-container')) {
+                    document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+                        m.classList.add('hidden');
+                    });
                 }
             });
         }

@@ -339,7 +339,7 @@
             if(btnEl) {
                 const displayName = getLocalizedProductName(p.name);
                 const qty = p.qty || 1;
-                const info = getDiscountInfo(p);
+                const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(p) : ((typeof window !== 'undefined' && window.getDiscountInfo) ? window.getDiscountInfo(p) : { salePrice: Number(p.price) || 0, mrp: Number(p.price) || 0, discountPercent: 0 });
                 const totalCost = info.salePrice * qty;
                 let message = `Hi E-ZONE Electric, I want to check availability and place an order:\nID: ${p.id}\nItem: ${displayName}\nBrand: ${p.brand}\n`;
                 if(info.discountPercent > 0) {
@@ -392,7 +392,7 @@
             window.initFilters = initFilters;
             window.updateFilterButtonsHighlight = updateFilterButtonsHighlight;
             window.resetFilters = resetFilters;
-            window.getDiscountInfo = getDiscountInfo;
+            if (typeof getDiscountInfo !== 'undefined') window.getDiscountInfo = getDiscountInfo;
             window.updateWaLink = updateWaLink;
             window.updateAllWhatsAppLinks = updateAllWhatsAppLinks;
             window.saveDataToStorage = saveDataToStorage;

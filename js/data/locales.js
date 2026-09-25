@@ -552,7 +552,6 @@
             "Aroma Plus [2774] Four Pole (FP) 25 Amp 300mA RCCB Earth Leakage Circuit Breaker": "অ্যারোমা প্লাস [2774] ফোর পোল (এফপি) ২৫ অ্যাম্পিয়ার ৩০০mA আরসিসিবি আর্থ লিকেজ সার্কিট ব্রেকার",
             "Aroma Plus [2775] Four Pole (FP) 40 Amp 300mA RCCB Earth Leakage Circuit Breaker": "অ্যারোমা প্লাস [2775] ফোর পোল (এফপি) ৪০ অ্যাম্পিয়ার ৩০০mA আরসিসিবি আর্থ লিকেজ সার্কিট ব্রেকার",
             "Aroma Plus [2776] Four Pole (FP) 63 Amp 300mA RCCB Earth Leakage Circuit Breaker": "অ্যারোমা প্লাস [2776] ফোর পোল (এফপি) ৬৩ অ্যাম্পিয়ার ৩০০mA আরসিসিবি আর্থ লিকেজ সার্কিট ব্রেকার",
-        ,
             // Aroma Plus Page 40 MCB Distribution Boxes & Boards
             "Aroma Plus [2802] Surface AC Box with S.P. MCB Universal Socket & 16A 3 Pin Top": "অ্যারোমা প্লাস [2802] সারফেস এসি বক্স সঙ্গে এস.পি. এমসিবি, ইউনিভার্সাল সকেট ও ১৬এ ৩ পিন টপ",
             "Aroma Plus [2802] Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug": "অ্যারোমা প্লাস [2802] সারফেস এসি বক্স সঙ্গে এস.পি. এমসিবি, ইউনিভার্সাল সকেট ও ১৬এ ৩ পিন টপ",
@@ -1075,7 +1074,6 @@
             "Aroma Plus [2774] Four Pole (FP) 25 Amp 300mA RCCB Earth Leakage Circuit Breaker": "अरोमा प्लस [2774] फोर पोल (एफपी) 25 एंपियर 300mA आरसीसीबी अर्थ लीकेज सर्किट ब्रेकर",
             "Aroma Plus [2775] Four Pole (FP) 40 Amp 300mA RCCB Earth Leakage Circuit Breaker": "अरोमा प्लस [2775] फोर पोल (एफपी) 40 एंपियर 300mA आरसीसीबी अर्थ लीकेज सर्किट ब्रेकर",
             "Aroma Plus [2776] Four Pole (FP) 63 Amp 300mA RCCB Earth Leakage Circuit Breaker": "अरोमा प्लस [2776] फोर पोल (एफपी) 63 एंपियर 300mA आरसीसीबी अर्थ लीकेज सर्किट ब्रेकर",
-        ,
             // Aroma Plus Page 40 MCB Distribution Boxes & Boards
             "Aroma Plus [2802] Surface AC Box with S.P. MCB Universal Socket & 16A 3 Pin Top": "अरोमा प्लस [2802] सरफेस एसी बॉक्स साथ में एस.पी. एमसीबी, यूनिवर्सल सॉकेट और 16A 3 पिन टॉप",
             "Aroma Plus [2802] Surface AC Box with S.P. MCB, Universal Socket & 16A 3-Pin Plug": "अरोमा प्लस [2802] सरफेस एसी बॉक्स साथ में एस.पी. एमसीबी, यूनिवर्सल सॉकेट और 16A 3 पिन टॉप",
