@@ -5,8 +5,13 @@
         
         function toggleLangMenu(e, menuId) {
             if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
-            const id = menuId || 'topbar-lang-menu';
-            const target = document.getElementById(id) || document.getElementById('lang-menu');
+            let target = null;
+            if (menuId) {
+                target = document.getElementById(menuId);
+            }
+            if (!target) {
+                target = document.getElementById('topbar-lang-menu') || document.getElementById('mobile-lang-menu') || document.getElementById('desktop-lang-menu') || document.getElementById('lang-menu');
+            }
             const isCurrentlyHidden = target ? target.classList.contains('hidden') : true;
 
             // Close all dropdown menus first
@@ -32,15 +37,28 @@
             
             let labelText = "Language";
             let compactLabel = "EN";
-            if(currentLang === "bn") { labelText = "বাংলা"; compactLabel = "বাংলা"; }
-            else if(currentLang === "hi") { labelText = "हिन्दी"; compactLabel = "हिन्दी"; }
+            if (currentLang === "bn") { labelText = "বাংলা"; compactLabel = "বাংলা"; }
+            else if (currentLang === "hi") { labelText = "हिन्दी"; compactLabel = "हिन्दी"; }
             else { labelText = "English"; compactLabel = "EN"; }
 
-            document.querySelectorAll("#current-lang-label, .current-lang-label").forEach(el => {
-                if (el.classList.contains("text-[11px]") || el.id === "mobile-nav-lang-label") {
+            document.querySelectorAll("#current-lang-label, .current-lang-label, #mobile-nav-lang-label, #desktop-nav-lang-label").forEach(el => {
+                if (el.classList.contains("text-[11px]") || el.id === "mobile-nav-lang-label" || el.dataset.compact === "true") {
                     el.innerText = compactLabel;
                 } else {
                     el.innerText = labelText;
+                }
+            });
+
+            // Update active checkmarks inside all dropdowns
+            document.querySelectorAll('.lang-dropdown-menu button[data-lang]').forEach(btn => {
+                const isSelected = btn.dataset.lang === currentLang;
+                const checkIcon = (typeof btn.querySelector === 'function') ? btn.querySelector('.lang-check-icon') : null;
+                if (isSelected) {
+                    btn.classList.add('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.add('hidden');
                 }
             });
 
@@ -53,7 +71,7 @@
             });
             
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
-            renderProducts();
+            if (typeof renderProducts === 'function') renderProducts();
             if (typeof roxLang !== 'undefined') roxLang = currentLang;
             if (window.setRoxxLanguageSilently) {
                 window.setRoxxLanguageSilently(currentLang);
@@ -63,14 +81,15 @@
         function getLocalizedProductName(originalName) {
             if (!originalName) return '';
             const key = String(originalName).trim();
+            const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
             const bnDict = typeof translationsBn !== 'undefined' ? translationsBn : (window.translationsBn || {});
             const hiDict = typeof translationsHi !== 'undefined' ? translationsHi : (window.translationsHi || {});
 
-            if(currentLang === 'bn') {
+            if(lang === 'bn') {
                 if(bnDict[key]) return bnDict[key];
                 if(bnDict[originalName]) return bnDict[originalName];
             }
-            if(currentLang === 'hi') {
+            if(lang === 'hi') {
                 if(hiDict[key]) return hiDict[key];
                 if(hiDict[originalName]) return hiDict[originalName];
             }

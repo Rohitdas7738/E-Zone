@@ -19,6 +19,34 @@
     <!-- E-ZONE PAYMENT QR ENGINE: keeps the same UPI account and adds the exact cart amount -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="js/modules/state-preserver.js"></script>
+    <script>
+        // Early language helpers to ensure instant interactivity before full app loads
+        window.toggleLangMenu = function(e, menuId) {
+            if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+            let target = null;
+            if (menuId) {
+                target = document.getElementById(menuId);
+            }
+            if (!target) {
+                target = document.getElementById('topbar-lang-menu') || document.getElementById('mobile-lang-menu') || document.getElementById('desktop-lang-menu') || document.getElementById('lang-menu');
+            }
+            const isCurrentlyHidden = target ? target.classList.contains('hidden') : true;
+            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(function(m) {
+                m.classList.add('hidden');
+            });
+            if (target && isCurrentlyHidden) {
+                target.classList.remove('hidden');
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.lang-dropdown-container, #lang-dropdown-container')) {
+                document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(function(m) {
+                    m.classList.add('hidden');
+                });
+            }
+        });
+    </script>
 </head>
 <body class="bg-gray-50 font-sans text-gray-800">
 
@@ -85,9 +113,32 @@
                 </div>
             </div>
 
-            <!-- Mobile Top Quick Actions (Account / Login) -->
-            <div class="flex md:hidden items-center gap-2">
-                <button type="button" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer" title="Account / Login" aria-label="Account">
+            <!-- Mobile Top Quick Actions (Account / Login & Language) -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <!-- Mobile Language Button -->
+                <div class="relative inline-block text-left lang-dropdown-container shrink-0" id="mobile-lang-dropdown-container">
+                    <button type="button" onclick="toggleLangMenu(event, 'mobile-lang-menu')" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-2 py-1.5 rounded-lg flex items-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer min-h-[34px]" title="Change Language" aria-label="Select Language">
+                        <i class="fas fa-globe text-xs text-teal-400"></i>
+                        <span id="mobile-nav-lang-label" class="current-lang-label" data-compact="true">EN</span>
+                        <i class="fas fa-chevron-down text-[8px] text-teal-400"></i>
+                    </button>
+                    <div id="mobile-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[999999] overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                        </button>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>Bengali</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[11px] text-teal-700 font-semibold">বাঙালী</span>
+                        </button>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>Hindi</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[11px] text-teal-700 font-semibold">हिंदी</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer min-h-[34px]" title="Account / Login" aria-label="Account">
                     <i class="fas fa-user-circle text-sm text-teal-400"></i>
                     <span id="mobile-nav-login-text" data-key="nav-login">Login</span>
                 </button>
@@ -141,8 +192,31 @@
                 <span data-key="nav-cart">Cart</span>
             </button>
 
+            <!-- Desktop Header Language Dropdown -->
+            <div class="relative inline-block text-left lang-dropdown-container shrink-0" id="desktop-lang-dropdown-container">
+                <button type="button" onclick="toggleLangMenu(event, 'desktop-lang-menu')" class="hover:text-teal-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 text-gray-200 transition cursor-pointer relative group active:scale-95 shadow-sm shrink-0 leading-none text-xs font-bold min-h-[36px]" title="Select Language" aria-label="Select Language">
+                    <i class="fas fa-globe text-sm text-teal-400"></i>
+                    <span id="desktop-nav-lang-label" class="current-lang-label">Language</span>
+                    <i class="fas fa-chevron-down text-[8px] text-teal-400"></i>
+                </button>
+                <div id="desktop-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[999999] overflow-hidden text-xs normal-case font-normal">
+                    <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                        <span class="flex items-center gap-1.5"><span>English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                        <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                    </button>
+                    <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                        <span class="flex items-center gap-1.5"><span>Bengali</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                        <span class="text-[11px] text-teal-700 font-semibold">বাঙালী</span>
+                    </button>
+                    <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                        <span class="flex items-center gap-1.5"><span>Hindi</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                        <span class="text-[11px] text-teal-700 font-semibold">हिंदी</span>
+                    </button>
+                </div>
+            </div>
+
             <!-- Login / Account Button: ALWAYS VISIBLE ON TABLETS & DESKTOPS -->
-            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 text-gray-200 transition cursor-pointer relative group active:scale-95 shadow-sm shrink-0" title="Account / Login" aria-label="Login">
+            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 text-gray-200 transition cursor-pointer relative group active:scale-95 shadow-sm shrink-0 min-h-[36px]" title="Account / Login" aria-label="Login">
                 <i class="fas fa-user-circle text-base text-teal-400 transition-transform group-hover:scale-110" id="nav-login-icon"></i>
                 <span id="nav-login-text" class="whitespace-nowrap" data-key="nav-login">Login</span>
             </button>
@@ -182,8 +256,8 @@
     </div>
 
     <!-- Top Bar / Address & Language Bar -->
-    <div class="relative z-30 bg-[#03222b] text-white text-xs py-2 px-3 sm:px-6 md:px-8 lg:px-12 border-b border-teal-900/80 box-border w-full select-none">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-4">
+    <div class="relative z-40 bg-[#03222b] text-white text-xs py-2 px-3 sm:px-6 md:px-8 lg:px-12 border-b border-teal-900/80 box-border w-full select-none overflow-visible">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-4 overflow-visible">
             
             <!-- Left Side: Address -->
             <div class="flex items-center text-[11px] sm:text-xs text-slate-200 leading-tight shrink-0">
@@ -191,8 +265,8 @@
                 <span class="truncate">Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250</span>
             </div>
 
-            <!-- Right Side: Phone | Language | Socials (Single line on PC/Laptops) -->
-            <div class="flex items-center flex-nowrap gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-100 leading-tight md:overflow-visible overflow-x-auto no-scrollbar shrink-0">
+            <!-- Right Side: Phone | Language | Socials (Single line on PC/Laptops, never clips dropdown) -->
+            <div class="flex items-center flex-nowrap gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-100 leading-tight overflow-visible shrink-0">
                 <span class="inline-flex items-center shrink-0">
                     <i class="fas fa-phone-alt text-teal-400 mr-2 text-xs shrink-0"></i>
                     <a href="tel:8276969741" class="hover:text-teal-300 transition-colors">8276969741</a>
@@ -209,17 +283,17 @@
                         <span id="current-lang-label" class="current-lang-label">Language</span>
                         <i class="fas fa-chevron-down text-[8px] text-teal-300 ml-0.5"></i>
                     </button>
-                    <div id="topbar-lang-menu" class="lang-dropdown-menu hidden absolute left-0 md:right-0 md:left-auto mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[99999] overflow-hidden text-xs">
-                        <button type="button" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>English</span>
+                    <div id="topbar-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[999999] overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
                             <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
                         </button>
-                        <button type="button" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>Bengali</span>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>Bengali</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
                             <span class="text-[11px] text-teal-700 font-semibold">বাঙালী</span>
                         </button>
-                        <button type="button" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>Hindi</span>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span>Hindi</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
                             <span class="text-[11px] text-teal-700 font-semibold">हिंदी</span>
                         </button>
                     </div>
