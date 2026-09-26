@@ -10,18 +10,24 @@
                 target = document.getElementById(menuId);
             }
             if (!target) {
-                target = document.getElementById('topbar-lang-menu') || document.getElementById('mobile-lang-menu') || document.getElementById('desktop-lang-menu') || document.getElementById('lang-menu');
+                target = document.getElementById('topbar-lang-menu') || document.getElementById('lang-menu');
             }
             const isCurrentlyHidden = target ? target.classList.contains('hidden') : true;
 
             // Close all dropdown menus first
-            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #topbar-lang-menu').forEach(m => {
                 m.classList.add('hidden');
             });
+            const btn = document.getElementById('topbar-lang-btn') || document.querySelector('#lang-dropdown-container button');
+            const chevron = document.getElementById('topbar-lang-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.classList.remove('rotate-180');
 
             // Toggle target
             if (target && isCurrentlyHidden) {
                 target.classList.remove('hidden');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                if (chevron) chevron.classList.add('rotate-180');
             }
         }
 
@@ -31,22 +37,21 @@
             try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
             
             // Hide all language menus
-            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+            document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #topbar-lang-menu').forEach(m => {
                 m.classList.add('hidden');
             });
+            const btn = document.getElementById('topbar-lang-btn') || document.querySelector('#lang-dropdown-container button');
+            const chevron = document.getElementById('topbar-lang-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.classList.remove('rotate-180');
             
-            let labelText = "Language";
-            let compactLabel = "EN";
-            if (currentLang === "bn") { labelText = "বাংলা"; compactLabel = "বাংলা"; }
-            else if (currentLang === "hi") { labelText = "हिन्दी"; compactLabel = "हिन्दी"; }
-            else { labelText = "English"; compactLabel = "EN"; }
+            let labelText = "English";
+            if (currentLang === "bn") { labelText = "বাংলা"; }
+            else if (currentLang === "hi") { labelText = "हिंदी"; }
+            else { labelText = "English"; }
 
-            document.querySelectorAll("#current-lang-label, .current-lang-label, #mobile-nav-lang-label, #desktop-nav-lang-label").forEach(el => {
-                if (el.classList.contains("text-[11px]") || el.id === "mobile-nav-lang-label" || el.dataset.compact === "true") {
-                    el.innerText = compactLabel;
-                } else {
-                    el.innerText = labelText;
-                }
+            document.querySelectorAll("#current-lang-label, .current-lang-label").forEach(el => {
+                el.innerText = labelText;
             });
 
             // Update active checkmarks inside all dropdowns
@@ -470,9 +475,25 @@
 
             document.addEventListener('click', function(e) {
                 if (!e.target.closest('.lang-dropdown-container, #lang-dropdown-container')) {
-                    document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #mobile-lang-menu, #desktop-lang-menu, #topbar-lang-menu').forEach(m => {
+                    document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #topbar-lang-menu').forEach(m => {
                         m.classList.add('hidden');
                     });
+                    const btn = document.getElementById('topbar-lang-btn') || document.querySelector('#lang-dropdown-container button');
+                    const chevron = document.getElementById('topbar-lang-chevron');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    if (chevron) chevron.classList.remove('rotate-180');
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.lang-dropdown-menu, #lang-menu, #topbar-lang-menu').forEach(m => {
+                        m.classList.add('hidden');
+                    });
+                    const btn = document.getElementById('topbar-lang-btn') || document.querySelector('#lang-dropdown-container button');
+                    const chevron = document.getElementById('topbar-lang-chevron');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    if (chevron) chevron.classList.remove('rotate-180');
                 }
             });
         }
