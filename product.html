@@ -802,8 +802,8 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 const pImg = p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embedded;
                 const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${encodeURIComponent(p.emoji || '💡')}</text></svg>`;
                 const imgTag = pImg 
-                    ? `<img src="${pImg}" alt="${p.name}" class="w-full h-28 object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">` 
-                    : `<div class="w-full h-28 bg-teal-50 rounded-xl flex items-center justify-center text-3xl mb-2">${p.emoji || '💡'}</div>`;
+                    ? `<img src="${pImg}" alt="${p.name}" class="w-full aspect-square min-h-[140px] sm:min-h-[160px] object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">` 
+                    : `<div class="w-full aspect-square min-h-[140px] sm:min-h-[160px] bg-teal-50 rounded-xl flex items-center justify-center text-4xl mb-2">${p.emoji || '💡'}</div>`;
 
                 const isRelWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(p.id) : false;
                 const isUnknown = (p.price === '??' || isNaN(Number(p.price)));

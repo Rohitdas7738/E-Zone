@@ -31,6 +31,8 @@ const EZONE_CONFIG = {
 };
 
 const PRODUCT_IMAGES = {
+    "aroma-plus-extension-cord-5m": "aroma-flex-2632",
+    "aroma-plus-computer-extension-board": "aroma-strip-2647",
     "new-cob-light": "new-cob-light",
     "new-3d-creative-light": "new-3d-creative-light",
     "new-modern-glob-wall-lamp": "new-modern-glob-wall-lamp",

@@ -256,18 +256,14 @@
                 const imageBase = configuredImageName && !/^(data:|https?:|blob:|\.\.\/|\/)/i.test(configuredImageName)
                     ? configuredImageName.replace(/\.(jpe?g|png|webp|avif)$/i, '') : (p.id || '');
 
-                const secondaryAngle = (Array.isArray(p.images) && p.images.length > 1) ? p.images[1] : '';
-
                 if(productImage) {
                     const safeImage = String(productImage).replace(/'/g, "\\'");
-                    const safeSecondary = secondaryAngle ? String(secondaryAngle).replace(/'/g, "\\'") : '';
-                    imgHtml = `<div class="w-full h-44 bg-slate-50 flex items-center justify-center relative overflow-hidden"${safeSecondary ? ` onmouseenter="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeSecondary}';" onmouseleave="const img=this.querySelector('.main-prod-img'); if(img) img.src='${safeImage}';"` : ''}>
-                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-44 object-contain p-3 transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
-                        ${safeSecondary ? `<div class="absolute bottom-2 right-2 bg-black/75 backdrop-blur text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 pointer-events-none shadow"><i class="fas fa-camera text-[8px] text-amber-400"></i> 2 Angles</div>` : ''}
+                    imgHtml = `<div class="product-card-img-box w-full aspect-square min-h-[190px] sm:min-h-[220px] md:min-h-[250px] bg-slate-50/90 flex items-center justify-center relative overflow-hidden">
+                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-full object-contain p-2.5 sm:p-3.5 transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
                     </div>`;
                 } else {
-                    imgHtml = `<div class="w-full h-44 bg-teal-50/50 flex items-center justify-center text-4xl relative overflow-hidden transition-transform duration-300 group-hover:scale-105">
-                        ${p.emoji}
+                    imgHtml = `<div class="product-card-img-box w-full aspect-square min-h-[190px] sm:min-h-[220px] md:min-h-[250px] bg-teal-50/50 flex items-center justify-center text-5xl relative overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                        ${p.emoji || '💡'}
                     </div>`;
                 }
 

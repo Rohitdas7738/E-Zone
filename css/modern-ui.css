@@ -242,9 +242,21 @@ nav:not([aria-label="Breadcrumb"]).nav-scrolled {
 
 #products-grid-container img {
   width: 100%;
-  height: clamp(120px, 36vw, 176px);
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain !important;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 190px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  overflow: hidden;
 }
 
 #products-grid-container > div:hover img {
@@ -524,8 +536,13 @@ footer {
     padding: 0 !important;
   }
 
+  #products-grid-container .product-card-img-box {
+    min-height: 180px;
+    aspect-ratio: 1 / 1;
+  }
   #products-grid-container img {
-    height: clamp(110px, 35vw, 140px) !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   /* 2-Column Category Grid */
@@ -628,8 +645,13 @@ footer {
     gap: 10px !important;
   }
 
+  #products-grid-container .product-card-img-box {
+    min-height: 200px;
+    aspect-ratio: 1 / 1;
+  }
   #products-grid-container img {
-    height: 155px !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   .mx-4.md\:mx-12,
@@ -671,8 +693,13 @@ footer {
     gap: 13px !important;
   }
 
+  #products-grid-container .product-card-img-box {
+    min-height: 220px;
+    aspect-ratio: 1 / 1;
+  }
   #products-grid-container img {
-    height: 165px !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   #category-cards-grid {
@@ -712,8 +739,13 @@ footer {
     gap: 16px !important;
   }
 
+  #products-grid-container .product-card-img-box {
+    min-height: 240px;
+    aspect-ratio: 1 / 1;
+  }
   #products-grid-container img {
-    height: 175px !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   #category-cards-grid {
@@ -748,8 +780,13 @@ footer {
     gap: 18px !important;
   }
 
+  #products-grid-container .product-card-img-box {
+    min-height: 250px;
+    aspect-ratio: 1 / 1;
+  }
   #products-grid-container img {
-    height: 180px !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   #category-cards-grid {
