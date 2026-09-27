@@ -1059,3 +1059,223 @@ footer {
 #search-recommendations-list::-webkit-scrollbar-thumb:hover {
   background: #0f766e;
 }
+
+/* =========================================================
+   ADD TO CART & ADD TO WISHLIST ENHANCED MICRO-ANIMATIONS
+   ========================================================= */
+
+/* Heart Spring Bounce on Wishlist Click */
+.heart-spring-pop {
+  animation: heartSpringPop 0.52s cubic-bezier(0.175, 0.885, 0.32, 1.45) forwards !important;
+}
+
+@keyframes heartSpringPop {
+  0% { transform: scale(1); }
+  22% { transform: scale(0.62); }
+  48% { transform: scale(1.48) rotate(-14deg); }
+  72% { transform: scale(0.9) rotate(6deg); }
+  88% { transform: scale(1.12) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Micro Sparkle / Particle Radial Burst */
+.ezone-burst-particle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999999;
+  transform: translate(-50%, -50%);
+  animation: burstParticleAnim 0.52s cubic-bezier(0.12, 0.9, 0.24, 1) forwards;
+}
+
+@keyframes burstParticleAnim {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Flying Heart Particle to Wishlist Badge */
+.flying-heart-orb {
+  position: fixed !important;
+  z-index: 99999999 !important;
+  pointer-events: none !important;
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
+  border: 1.5px solid #f43f5e;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.45), 0 0 12px rgba(225, 29, 72, 0.3);
+  font-size: 15px;
+  color: #e11d48;
+  animation: flyHeartAnim 0.52s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes flyHeartAnim {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(calc(var(--tx) * 0.15), calc(var(--ty) * 0.1 - 30px)) scale(1.25);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(calc(var(--tx) * 0.75), calc(var(--ty) * 0.65 - 15px)) scale(0.9);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Flying Cart Thumbnail / Orb */
+.flying-cart-orb {
+  position: fixed !important;
+  z-index: 99999999 !important;
+  pointer-events: none !important;
+  will-change: transform, opacity, filter;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2px solid #0f766e;
+  box-shadow: 0 14px 32px rgba(15, 118, 110, 0.4), 0 0 16px rgba(245, 158, 11, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: flyCartAnim 0.58s cubic-bezier(0.18, 0.9, 0.3, 1) forwards;
+}
+
+.flying-cart-orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.flying-cart-orb .orb-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: #f59e0b;
+  color: #042f2e;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 4.5px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  line-height: 1.2;
+}
+
+@keyframes flyCartAnim {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(calc(var(--tx) * 0.2), calc(var(--ty) * 0.15 - 38px)) scale(1.18) rotate(-7deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translate(calc(var(--tx) * 0.72), calc(var(--ty) * 0.65 - 18px)) scale(0.72) rotate(4deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.18) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Badge Pulse / Bounce Animation */
+.badge-pop-pulse {
+  animation: badgePopPulseAnim 0.48s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards !important;
+}
+
+@keyframes badgePopPulseAnim {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.52); }
+  65% { transform: scale(0.85); }
+  85% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Ripple Glow on Badge upon Arrival */
+.badge-ripple-active {
+  position: relative;
+}
+.badge-ripple-active::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  opacity: 0.85;
+  animation: badgeRippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes badgeRippleAnim {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Cart Button Instant Tactile Success State */
+.btn-add-cart-success {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  border-color: #10b981 !important;
+  transform: scale(0.97) !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.45) !important;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Wishlist Login First Banner & Lock Shake Animations */
+@keyframes heartLockShake {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.18) rotate(-14deg); }
+  40% { transform: scale(1.18) rotate(14deg); }
+  60% { transform: scale(1.1) rotate(-8deg); }
+  80% { transform: scale(1.05) rotate(6deg); }
+}
+
+.heart-lock-shake {
+  animation: heartLockShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+@keyframes slideDownWishlistBanner {
+  0% {
+    transform: translateY(-50px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down-banner {
+  animation: slideDownWishlistBanner 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+

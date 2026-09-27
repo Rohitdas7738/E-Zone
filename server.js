@@ -84,6 +84,10 @@ const server = http.createServer((req, res) => {
     reqUrl = '/index.html';
   } else if (reqUrl === '/cart') {
     reqUrl = '/cart.html';
+  } else if (reqUrl === '/checkout') {
+    reqUrl = '/checkout.html';
+  } else if (reqUrl === '/login' || reqUrl === '/signin') {
+    reqUrl = '/login.html';
   }
 
   let filePath = path.join(BASE_DIR, reqUrl);

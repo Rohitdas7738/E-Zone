@@ -225,10 +225,10 @@
                     <!-- Action Buttons -->
                     <div class="space-y-2.5 pt-2">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <button type="button" onclick="addProductToBag()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer">
+                            <button type="button" onclick="addProductToBag(event)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer">
                                 <i class="fas fa-cart-plus text-base"></i> ADD TO CART
                             </button>
-                            <button type="button" onclick="buyProductNow()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer shadow-amber-500/25">
+                            <button type="button" onclick="buyProductNow(event)" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer shadow-amber-500/25">
                                 <i class="fas fa-bolt text-base"></i> BUY NOW
                             </button>
                         </div>
@@ -442,6 +442,15 @@
             // Render Related Products
             renderRelatedProducts();
 
+            // Track Recently Viewed Products
+            try {
+                let rv = JSON.parse(localStorage.getItem('ezone_recently_viewed') || '[]');
+                rv = rv.filter(x => x !== currentProduct.id);
+                rv.unshift(currentProduct.id);
+                if (rv.length > 12) rv = rv.slice(0, 12);
+                localStorage.setItem('ezone_recently_viewed', JSON.stringify(rv));
+            } catch(e) {}
+
             // Update Cart Count
             if (typeof updateCartCount === 'function') updateCartCount();
         }
@@ -625,39 +634,58 @@
             }
         }
 
-        function addProductToBag(silent = false) {
+        function addProductToBag(arg1, arg2 = false) {
+            let event = null;
+            let silent = false;
+            if (typeof arg1 === 'boolean') {
+                silent = arg1;
+            } else if (arg1 && typeof arg1 === 'object') {
+                event = arg1;
+                silent = !!arg2;
+            }
             if (!currentProduct) return;
             const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
             const mainImgEl = document.getElementById('product-main-image');
             const activeImage = (mainImgEl && mainImgEl.src && !mainImgEl.src.startsWith('data:image/svg')) ? mainImgEl.src : '';
             
+            const btnEl = event ? (event.currentTarget || event.target) : document.querySelector('button[onclick*="addProductToBag"]');
+
             if (selectedVariantName) {
                 if (typeof addToCartWithVariant === 'function') {
                     currentProduct.qty = currentQuantity;
-                    addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice, null, activeImage);
+                    addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice, event || btnEl, activeImage);
                 }
             } else {
                 if (typeof addToCart === 'function') {
                     currentProduct.qty = currentQuantity;
-                    addToCart(currentProduct.id, null, activeImage);
+                    addToCart(currentProduct.id, event || btnEl, activeImage);
                 }
             }
 
-            // Visual Notification
+            // Visual Notification (smooth toast instead of blocking native alert)
             if (!silent) {
-                alert(`✅ Added ${currentQuantity}x "${currentProduct.name}" to your cart!`);
+                if (typeof showToastMessage === 'function') {
+                    showToastMessage(`🛒 Added ${currentQuantity}x "${currentProduct.name}" to cart!`);
+                }
             }
         }
 
-        function buyProductNow() {
-            addProductToBag(true);
+        function buyProductNow(event) {
+            addProductToBag(event, true);
             setTimeout(() => {
-                if (typeof openCartWhatsApp === 'function') {
-                    openCartWhatsApp();
-                } else {
-                    window.location.href = 'cart.html';
+                try {
+                    const rawUser = localStorage.getItem('ezone_auth_user');
+                    const user = rawUser ? JSON.parse(rawUser) : null;
+                    if (!user || (!user.uid && !user.email && !user.name)) {
+                        window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                        return;
+                    }
+                } catch (e) {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                    return;
                 }
-            }, 150);
+                window.location.href = 'checkout.html';
+            }, 100);
         }
 
         function setupProductRoxWidget() {

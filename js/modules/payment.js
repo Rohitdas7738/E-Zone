@@ -234,17 +234,33 @@
 
             const nameEl = document.getElementById('order-customer-name');
             const phoneEl = document.getElementById('order-customer-phone');
+            const altPhoneEl = document.getElementById('order-customer-altphone');
             const addressEl = document.getElementById('order-customer-address');
+            const cityEl = document.getElementById('order-customer-city');
+            const pinEl = document.getElementById('order-customer-pincode');
+            const notesEl = document.getElementById('order-customer-notes');
+
+            // Check delivery type if available (pickup vs delivery)
+            const deliveryTypeEl = document.querySelector('input[name="order-delivery-type"]:checked') || document.getElementById('order-delivery-type');
+            const deliveryType = deliveryTypeEl ? deliveryTypeEl.value : 'delivery';
 
             const customerName = nameEl ? nameEl.value.trim() : '';
             const customerPhone = phoneEl ? phoneEl.value.trim() : '';
-            const customerAddress = addressEl ? addressEl.value.trim() : '';
+            const customerAltPhone = altPhoneEl ? altPhoneEl.value.trim() : '';
+            let customerAddress = addressEl ? addressEl.value.trim() : '';
+            const customerCity = cityEl ? cityEl.value.trim() : '';
+            const customerPin = pinEl ? pinEl.value.trim() : '';
+            const orderNotes = notesEl ? notesEl.value.trim() : '';
 
-            if (!customerName || !customerPhone || !customerAddress) {
-                alert("Please enter your Name, Phone Number and Proper Delivery Address before proceeding.");
-                if (!customerName && nameEl) nameEl.focus();
-                else if (!customerPhone && phoneEl) phoneEl.focus();
-                else if (!customerAddress && addressEl) addressEl.focus();
+            if (!customerName) {
+                alert("Please enter your Full Name before proceeding.");
+                if (nameEl) nameEl.focus();
+                return;
+            }
+
+            if (!customerPhone) {
+                alert("Please enter your WhatsApp / Phone number before proceeding.");
+                if (phoneEl) phoneEl.focus();
                 return;
             }
 
@@ -255,12 +271,37 @@
                 return;
             }
 
+            if (deliveryType === 'delivery' && !customerAddress) {
+                alert("Please enter your Delivery Address & Landmark.");
+                if (addressEl) addressEl.focus();
+                return;
+            }
+
+            if (deliveryType === 'pickup' && !customerAddress) {
+                customerAddress = "Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)";
+            }
+
             let msg = "Hi E-ZONE Electric, I want to place an order.\n\n";
-            msg += "👤 CUSTOMER DETAILS:\n";
+            msg += "👤 CUSTOMER & DELIVERY DETAILS:\n";
             msg += `• Name: ${customerName}\n`;
             msg += `• Phone: ${customerPhone}\n`;
-            msg += `• Delivery Address: ${customerAddress}\n\n`;
-            msg += "🛒 ORDER SUMMARY WITH DISCOUNT:\n";
+            if (customerAltPhone) msg += `• Alt Contact: ${customerAltPhone}\n`;
+            msg += `• Delivery Option: ${deliveryType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
+            msg += `• Address / Location: ${customerAddress}\n`;
+            if (customerCity) msg += `• City / Town: ${customerCity}\n`;
+            if (customerPin) msg += `• PIN Code: ${customerPin}\n`;
+            const activeGps = window.userGpsCoordinates || (function(){
+                try {
+                    const raw = localStorage.getItem('ezone_customer_details');
+                    if (raw) return JSON.parse(raw).gps;
+                } catch(e) {}
+                return null;
+            })();
+            if (activeGps && activeGps.lat && activeGps.lon) {
+                msg += `• 📍 Live GPS Map Pin: https://maps.google.com/?q=${activeGps.lat.toFixed(5)},${activeGps.lon.toFixed(5)}\n`;
+            }
+            if (orderNotes) msg += `• Special Notes: ${orderNotes}\n`;
+            msg += "\n🛒 ORDER SUMMARY WITH DISCOUNT:\n";
 
             let mrpGrandTotal = 0;
             let grandTotal = 0;

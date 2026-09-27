@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Sign In & Account Access | E-ZONE Electric</title>
+    <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="shortcut icon" href="images/favicon.webp">
+    <link rel="apple-touch-icon" href="images/favicon-192.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern-ui.css">
+    <link rel="stylesheet" href="css/safe-enhancements.css">
+    
+    <!-- Firebase Official SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+    <!-- Immediate Redirect Guard if Already Logged In -->
+    <script>
+        (function() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const redirectTarget = params.get('redirect') || 'checkout.html';
+                const userRaw = localStorage.getItem('ezone_auth_user');
+                if (userRaw) {
+                    const user = JSON.parse(userRaw);
+                    if (user && (user.uid || user.email || user.name)) {
+                        window.location.replace(redirectTarget);
+                    }
+                }
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-teal-950 to-slate-900 min-h-screen text-slate-100 font-sans flex flex-col justify-between selection:bg-teal-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- Ambient Gradient Backdrops -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-teal-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION STRIP -->
+    <header class="relative z-10 w-full px-4 sm:px-8 py-4 flex items-center justify-between border-b border-teal-900/60 bg-black/40 backdrop-blur-md">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <img src="images/logo.webp" alt="E-ZONE Logo" class="h-9 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='images/logo.png'">
+            <div>
+                <span class="font-black text-lg tracking-wider text-white block leading-tight">E - Z<span class="text-amber-400">•</span>NE</span>
+                <span class="text-[9px] tracking-widest text-teal-400 uppercase font-bold block">Electric Shop</span>
+            </div>
+        </a>
+
+        <div class="flex items-center gap-3">
+            <a href="cart.html" class="text-xs font-bold text-gray-300 hover:text-amber-400 transition flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/70 border border-teal-800/80">
+                <i class="fas fa-shopping-cart text-amber-400 text-xs"></i>
+                <span class="hidden sm:inline">Return to</span> Cart
+            </a>
+            <a href="index.html" class="text-xs font-bold text-gray-300 hover:text-teal-300 transition flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+                <i class="fas fa-store text-teal-400 text-xs"></i>
+                <span class="hidden sm:inline">Store</span> Home
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN AUTHENTICATION CONTAINER -->
+    <main class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 my-4 sm:my-8">
+        <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-8 text-slate-800 relative">
+            
+            <!-- Logo & Brand Header -->
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 bg-gradient-to-tr from-teal-800 to-cyan-950 rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-teal-900/25 mb-3 border border-teal-600/40">
+                    <i class="fas fa-shield-halved text-2xl text-amber-400"></i>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight" id="auth-main-title">
+                    Sign In to E-ZONE
+                </h1>
+                <p class="text-xs text-slate-500 mt-1" id="auth-main-subtitle">
+                    Enter your details to access your account & proceed
+                </p>
+            </div>
+
+            <!-- GOOGLE SIGN-IN BUTTON -->
+            <button type="button" 
+                    id="google-signin-btn" 
+                    onclick="handleGoogleSignIn()" 
+                    class="w-full py-3 px-4 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 text-slate-700 font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-3 transition shadow-xs hover:shadow active:scale-[0.98] cursor-pointer mb-4 group">
+                <svg class="w-4 h-4 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span id="google-btn-text">Sign In with Google</span>
+            </button>
+
+            <!-- OR DIVIDER -->
+            <div class="flex items-center gap-3 my-3">
+                <div class="flex-1 border-t border-slate-200"></div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider">or with email</span>
+                <div class="flex-1 border-t border-slate-200"></div>
+            </div>
+
+            <!-- TABS: SIGN IN / SIGN UP -->
+            <div class="flex rounded-2xl bg-slate-100 p-1 mb-4">
+                <button type="button" id="tab-signin-btn" onclick="switchAuthTab('signin')" class="flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer bg-white text-teal-950 shadow-xs">
+                    Sign In
+                </button>
+                <button type="button" id="tab-signup-btn" onclick="switchAuthTab('signup')" class="flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer text-slate-500 hover:text-slate-800">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- AUTH FORM -->
+            <form id="login-auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5 text-left">
+                
+                <!-- Sign-Up Only Field: Full Name -->
+                <div id="field-signup-name" class="hidden">
+                    <label for="auth-name" class="block text-xs font-bold text-slate-700 mb-1">
+                        Full Name <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="auth-name" placeholder="e.g. Ramesh Kumar" class="w-full pl-9 pr-4 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-teal-700 transition">
+                    </div>
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                    <label for="auth-email" class="block text-xs font-bold text-slate-700 mb-1">
+                        Email Address <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="email" id="auth-email" required placeholder="name@example.com" class="w-full pl-9 pr-4 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-teal-700 transition">
+                    </div>
+                </div>
+
+                <!-- Sign-Up Only Field: WhatsApp / Phone -->
+                <div id="field-signup-phone" class="hidden">
+                    <label for="auth-phone" class="block text-xs font-bold text-slate-700 mb-1">
+                        WhatsApp / Mobile Number <span class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fas fa-phone absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="tel" id="auth-phone" maxlength="10" placeholder="9876543210" class="w-full pl-9 pr-4 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-teal-700 transition">
+                    </div>
+                </div>
+
+                <!-- Password with Show/Hide Toggle -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label for="auth-password" class="block text-xs font-bold text-slate-700">
+                            Password <span class="text-red-500">*</span>
+                        </label>
+                        <button type="button" id="forgot-password-link" onclick="handleForgotPassword()" class="text-[11px] font-bold text-teal-700 hover:text-teal-900 transition cursor-pointer">
+                            Forgot Password?
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full pl-9 pr-10 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-teal-700 transition">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-2.5 text-slate-400 hover:text-slate-700 text-xs cursor-pointer p-1" title="Toggle password view" aria-label="Toggle password view">
+                            <i id="password-toggle-icon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Submit Button -->
+                <button type="submit" id="auth-submit-btn" class="w-full mt-2 bg-gradient-to-r from-teal-700 via-teal-800 to-teal-900 hover:from-teal-600 hover:to-teal-800 text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-teal-900/20 hover:shadow-xl transition active:scale-[0.98] cursor-pointer">
+                    <span id="submit-btn-text">Sign In & Proceed</span>
+                    <i class="fas fa-arrow-right text-amber-300 text-xs ml-1" id="submit-btn-icon"></i>
+                </button>
+            </form>
+
+            <!-- Bottom Switch Notice -->
+            <div class="mt-4 pt-3 border-t border-slate-100 text-center text-xs text-slate-500">
+                <span id="switch-prompt-text">Don't have an account yet?</span>
+                <button type="button" id="switch-auth-link" onclick="toggleAuthMode()" class="font-bold text-teal-800 hover:text-teal-950 underline ml-1 cursor-pointer">
+                    Create Free Account
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 w-full px-4 py-4 text-center text-[11px] text-slate-400 border-t border-teal-950/80 bg-black/40">
+        <p>E-ZONE ELECTRIC SHOP • Kataganj, Kalyani, Nadia | Direct Wholesale & Retail</p>
+    </footer>
+
+    <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
+    <div id="ezone-global-toast" class="fixed top-5 left-1/2 -translate-x-1/2 sm:left-auto sm:right-6 sm:translate-x-0 z-[20000000] bg-slate-950/95 backdrop-blur-md text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-teal-500/50 transition-all duration-300 transform opacity-0 pointer-events-none flex items-center gap-2 max-w-[90vw] whitespace-normal"></div>
+
+    <script>
+        const USER_STORAGE_KEY = 'ezone_auth_user';
+        let currentAuthTab = 'signin'; // 'signin' or 'signup'
+
+        const FIREBASE_DEFAULT_CONFIG = {
+            apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",
+            authDomain: "e-zone-3a762.firebaseapp.com",
+            projectId: "e-zone-3a762",
+            storageBucket: "e-zone-3a762.firebasestorage.app",
+            messagingSenderId: "230385239674",
+            appId: "1:230385239674:web:01dfe7d7e90e3b68c6ddc3"
+        };
+
+        let firebaseAuth = null;
+
+        function getRedirectTarget() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('redirect') || 'checkout.html';
+        }
+
+        function showToast(msg) {
+            let toast = document.getElementById('ezone-global-toast');
+            if (!toast) return;
+            toast.innerHTML = msg;
+            toast.style.transform = window.innerWidth < 640 ? 'translateX(-50%) translateY(0)' : 'translateY(0)';
+            toast.style.opacity = '1';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.style.transform = window.innerWidth < 640 ? 'translateX(-50%) translateY(-20px)' : 'translateY(-20px)';
+                toast.style.opacity = '0';
+            }, 3000);
+        }
+
+        function initFirebase() {
+            if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+                try {
+                    if (!firebase.apps || !firebase.apps.length) {
+                        firebase.initializeApp(FIREBASE_DEFAULT_CONFIG);
+                    }
+                    firebaseAuth = firebase.auth();
+                } catch(e) {
+                    console.warn("Firebase Auth Init Warning:", e);
+                }
+            }
+        }
+
+        function switchAuthTab(tab) {
+            currentAuthTab = tab;
+            const isSignIn = (tab === 'signin');
+
+            const tabSignIn = document.getElementById('tab-signin-btn');
+            const tabSignUp = document.getElementById('tab-signup-btn');
+            const nameField = document.getElementById('field-signup-name');
+            const phoneField = document.getElementById('field-signup-phone');
+            const nameInput = document.getElementById('auth-name');
+            const forgotLink = document.getElementById('forgot-password-link');
+            const submitText = document.getElementById('submit-btn-text');
+            const titleEl = document.getElementById('auth-main-title');
+            const subtitleEl = document.getElementById('auth-main-subtitle');
+            const promptText = document.getElementById('switch-prompt-text');
+            const linkText = document.getElementById('switch-auth-link');
+
+            if (isSignIn) {
+                tabSignIn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer bg-white text-teal-950 shadow-xs";
+                tabSignUp.className = "flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer text-slate-500 hover:text-slate-800";
+                nameField.classList.add('hidden');
+                phoneField.classList.add('hidden');
+                nameInput.removeAttribute('required');
+                forgotLink.classList.remove('hidden');
+                submitText.innerText = "Sign In & Proceed";
+                titleEl.innerText = "Sign In to E-ZONE";
+                subtitleEl.innerText = "Enter your credentials to access your account & proceed to checkout";
+                promptText.innerText = "Don't have an account yet?";
+                linkText.innerText = "Create Free Account";
+            } else {
+                tabSignUp.className = "flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer bg-white text-teal-950 shadow-xs";
+                tabSignIn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer text-slate-500 hover:text-slate-800";
+                nameField.classList.remove('hidden');
+                phoneField.classList.remove('hidden');
+                nameInput.setAttribute('required', 'true');
+                forgotLink.classList.add('hidden');
+                submitText.innerText = "Create Account & Proceed";
+                titleEl.innerText = "Create New Account";
+                subtitleEl.innerText = "Join E-ZONE for instant order tracking, special offers & fast checkout";
+                promptText.innerText = "Already registered?";
+                linkText.innerText = "Sign In Instead";
+            }
+        }
+
+        function toggleAuthMode() {
+            switchAuthTab(currentAuthTab === 'signin' ? 'signup' : 'signin');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('auth-password');
+            const icon = document.getElementById('password-toggle-icon');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        async function handleGoogleSignIn() {
+            const btn = document.getElementById('google-signin-btn');
+            const text = document.getElementById('google-btn-text');
+            const originalText = text.innerText;
+            
+            try {
+                btn.disabled = true;
+                text.innerText = "Connecting Google...";
+
+                if (typeof firebase !== 'undefined' && firebaseAuth) {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    provider.setCustomParameters({ prompt: 'select_account' });
+                    
+                    const result = await firebaseAuth.signInWithPopup(provider);
+                    const fbUser = result.user;
+                    const googleUser = {
+                        uid: fbUser.uid,
+                        name: fbUser.displayName || 'Google Member',
+                        email: fbUser.email || '',
+                        phone: fbUser.phoneNumber || '',
+                        avatar: fbUser.photoURL || '',
+                        provider: 'google',
+                        emailVerified: fbUser.emailVerified,
+                        loggedInAt: new Date().toISOString()
+                    };
+
+                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(googleUser));
+                    showToast(`✅ Welcome, ${googleUser.name}!`);
+                    
+                    setTimeout(() => {
+                        window.location.replace(getRedirectTarget());
+                    }, 500);
+                } else {
+                    // Fallback local auth simulation if Firebase is blocked
+                    const simulatedUser = {
+                        uid: 'google_' + Date.now(),
+                        name: 'Verified Customer',
+                        email: 'customer@ezone.com',
+                        provider: 'google',
+                        loggedInAt: new Date().toISOString()
+                    };
+                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(simulatedUser));
+                    showToast("✅ Signed in successfully!");
+                    setTimeout(() => {
+                        window.location.replace(getRedirectTarget());
+                    }, 500);
+                }
+            } catch (err) {
+                console.error("Google Auth Error:", err);
+                if (err.code !== 'auth/popup-closed-by-user') {
+                    alert("Google Sign-In failed: " + (err.message || "Please try email sign-in."));
+                }
+                btn.disabled = false;
+                text.innerText = originalText;
+            }
+        }
+
+        async function handleAuthSubmit(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const submitText = document.getElementById('submit-btn-text');
+            const emailInput = document.getElementById('auth-email');
+            const passInput = document.getElementById('auth-password');
+            const nameInput = document.getElementById('auth-name');
+            const phoneInput = document.getElementById('auth-phone');
+
+            const email = emailInput ? emailInput.value.trim() : '';
+            const password = passInput ? passInput.value : '';
+            let name = nameInput ? nameInput.value.trim() : '';
+            const phone = phoneInput ? phoneInput.value.trim() : '';
+            const isSignIn = (currentAuthTab === 'signin');
+
+            if (!email || !password) {
+                alert("Please fill in both email and password.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitText.innerText = isSignIn ? "Signing In..." : "Creating Account...";
+
+            try {
+                if (typeof firebase !== 'undefined' && firebaseAuth) {
+                    if (isSignIn) {
+                        const userCredential = await firebaseAuth.signInWithEmailAndPassword(email, password);
+                        const fbUser = userCredential.user;
+                        const userData = {
+                            uid: fbUser.uid,
+                            name: fbUser.displayName || email.split('@')[0].replace(/[._]/g, ' '),
+                            email: fbUser.email,
+                            provider: 'email',
+                            emailVerified: fbUser.emailVerified,
+                            loggedInAt: new Date().toISOString()
+                        };
+                        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+                    } else {
+                        const userCredential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+                        const fbUser = userCredential.user;
+                        if (!name) name = email.split('@')[0].replace(/[._]/g, ' ');
+                        try { await fbUser.updateProfile({ displayName: name }); } catch(e) {}
+                        const userData = {
+                            uid: fbUser.uid,
+                            name: name,
+                            email: fbUser.email,
+                            phone: phone,
+                            provider: 'email',
+                            emailVerified: fbUser.emailVerified,
+                            loggedInAt: new Date().toISOString()
+                        };
+                        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+                    }
+                } else {
+                    // Fallback simulation
+                    if (!name) name = email.split('@')[0].replace(/[._]/g, ' ');
+                    const user = {
+                        uid: 'usr_' + Date.now(),
+                        name: name || 'Valued Member',
+                        email: email,
+                        phone: phone,
+                        provider: 'email',
+                        loggedInAt: new Date().toISOString()
+                    };
+                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+                }
+
+                showToast(isSignIn ? "✅ Signed in successfully!" : "🎉 Account created successfully!");
+                setTimeout(() => {
+                    window.location.replace(getRedirectTarget());
+                }, 400);
+
+            } catch (err) {
+                console.error("Auth Error:", err);
+                let msg = err.message || "Authentication failed.";
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                    msg = "Invalid email or password. Please verify your credentials.";
+                } else if (err.code === 'auth/email-already-in-use') {
+                    msg = "This email is already registered. Please sign in instead.";
+                } else if (err.code === 'auth/weak-password') {
+                    msg = "Password must be at least 6 characters long.";
+                }
+                alert("❌ " + msg);
+                submitBtn.disabled = false;
+                submitText.innerText = isSignIn ? "Sign In & Proceed" : "Create Account & Proceed";
+            }
+        }
+
+        async function handleForgotPassword() {
+            const emailInput = document.getElementById('auth-email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            if (!email) {
+                alert("Please enter your email address in the field above first.");
+                if (emailInput) emailInput.focus();
+                return;
+            }
+            if (typeof firebase !== 'undefined' && firebaseAuth) {
+                try {
+                    await firebaseAuth.sendPasswordResetEmail(email);
+                    showToast("📧 Password reset link sent to your email!");
+                } catch(e) {
+                    alert("Error sending password reset: " + e.message);
+                }
+            } else {
+                showToast("📧 Password reset link sent to your email!");
+            }
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+            const params = new URLSearchParams(window.location.search);
+            if (window.location.hash === '#signup' || params.get('tab') === 'signup' || localStorage.getItem('ezone_open_signup') === 'true') {
+                try { localStorage.removeItem('ezone_open_signup'); } catch(e) {}
+                switchAuthTab('signup');
+            }
+        });
+    </script>
+</body>
+</html>

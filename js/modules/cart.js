@@ -91,8 +91,19 @@
                     closeSubItemModal();
                     if (isBuyNow) {
                         setTimeout(() => {
-                            openCartWhatsApp();
-                        }, 200);
+                            try {
+                                const rawU = localStorage.getItem('ezone_auth_user');
+                                const u = rawU ? JSON.parse(rawU) : null;
+                                if (!u || (!u.uid && !u.email && !u.name)) {
+                                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                                    return;
+                                }
+                            } catch(err) {
+                                window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                                return;
+                            }
+                            window.location.href = 'checkout.html';
+                        }, 150);
                     }
                 };
                 listEl.appendChild(btn);
@@ -109,8 +120,19 @@
         function buyNow(id, event) {
             addToCart(id, event);
             setTimeout(() => {
-                openCartWhatsApp();
-            }, 200);
+                try {
+                    const rawU = localStorage.getItem('ezone_auth_user');
+                    const u = rawU ? JSON.parse(rawU) : null;
+                    if (!u || (!u.uid && !u.email && !u.name)) {
+                        window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                        return;
+                    }
+                } catch(err) {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                    return;
+                }
+                window.location.href = 'checkout.html';
+            }, 150);
         }
 
         function saveCartToStorage() {
@@ -192,8 +214,9 @@
                 cart.push({ ...p, image: prodImg, qty: currentQty, selectedVariant: null });
             }
             saveCartToStorage();
-            updateCartCount();
-            animateToBagMacGenie(event ? event.currentTarget : null);
+            updateCartCount(true);
+            const triggerEl = event ? (event.currentTarget || event.target) : null;
+            animateToBagMacGenie(triggerEl, prodImg, currentQty);
         }
 
         function addToCartWithVariant(id, variantName, variantPrice, event, activeImage) {
@@ -220,8 +243,9 @@
                 });
             }
             saveCartToStorage();
-            updateCartCount();
-            animateToBagMacGenie(event ? event.currentTarget : null);
+            updateCartCount(true);
+            const triggerEl = event ? (event.currentTarget || event.target) : null;
+            animateToBagMacGenie(triggerEl, prodImg, currentQty);
         }
 
         function openAdminPricingModal(id) {
@@ -311,64 +335,164 @@
             alert("Variant prices saved successfully!");
         }
 
-        function updateCartCount() {
+        function updateCartCount(animate = false) {
             let totalItems = 0;
-            cart.forEach(item => totalItems += item.qty);
+            cart.forEach(item => totalItems += (Number(item.qty) || 1));
             document.querySelectorAll('#cart-count, #nav-cart-count, #mobile-bottom-cart-count, #mobile-nav-cart-count').forEach(el => {
                 el.innerText = totalItems;
+                if (animate && totalItems > 0) {
+                    el.classList.remove('badge-pop-pulse');
+                    void el.offsetWidth;
+                    el.classList.add('badge-pop-pulse');
+                    setTimeout(() => el.classList.remove('badge-pop-pulse'), 500);
+                }
             });
         }
 
-        function animateToBagMacGenie(btnEl) {
-            const bagIcon = document.getElementById('nav-cart-btn') || document.getElementById('cart-icon');
-            if(!bagIcon) return;
+        function getVisibleCartTarget() {
+            const candidates = [
+                document.getElementById('mobile-bottom-cart-count'),
+                document.querySelector('#mobile-bottom-nav button[aria-label="Cart"], #mobile-bottom-nav a[aria-label="Cart"]'),
+                document.getElementById('nav-cart-count'),
+                document.getElementById('nav-cart-btn'),
+                document.getElementById('cart-icon'),
+                document.querySelector('button[onclick*="openCartWhatsApp"]'),
+                document.querySelector('a[href*="cart.html"]')
+            ];
 
-            const bagRect = bagIcon.getBoundingClientRect();
-            let startX = window.innerWidth / 2;
-            let startY = window.innerHeight / 2;
-            let startWidth = 140;
-            let startHeight = 90;
-
-            if (btnEl) {
-                const cardEl = btnEl.closest('.product-card') || btnEl;
-                const cardRect = cardEl.getBoundingClientRect();
-                startX = cardRect.left;
-                startY = cardRect.top;
-                startWidth = cardRect.width;
-                startHeight = Math.min(cardRect.height, 160);
+            for (let el of candidates) {
+                if (!el) continue;
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0 && r.bottom >= 0 && r.top <= window.innerHeight) {
+                    if (window.innerWidth < 1280) {
+                        if (el.closest('#mobile-bottom-nav')) return el;
+                    } else {
+                        if (!el.closest('#mobile-bottom-nav')) return el;
+                    }
+                }
             }
 
-            const targetX = bagRect.left + (bagRect.width / 2) - (startWidth / 2);
-            const targetY = bagRect.top + (bagRect.height / 2) - (startHeight / 2);
+            for (let el of candidates) {
+                if (!el) continue;
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) return el;
+            }
+            return candidates.find(c => !!c) || null;
+        }
+
+        function triggerButtonSuccessState(btn) {
+            if (!btn || !(btn instanceof HTMLElement)) return;
+            const targetBtn = btn.tagName === 'BUTTON' ? btn : btn.closest('button');
+            if (!targetBtn || targetBtn.dataset.animatingSuccess) return;
+
+            targetBtn.dataset.animatingSuccess = 'true';
+            const originalHtml = targetBtn.innerHTML;
+            const originalClasses = targetBtn.className;
+
+            targetBtn.classList.add('btn-add-cart-success');
+            const isSmall = targetBtn.offsetWidth < 80;
+            if (isSmall) {
+                targetBtn.innerHTML = '<i class="fas fa-check text-xs"></i>';
+            } else {
+                targetBtn.innerHTML = '<i class="fas fa-check-circle text-xs mr-1"></i> <span>Added!</span>';
+            }
+
+            setTimeout(() => {
+                targetBtn.innerHTML = originalHtml;
+                targetBtn.className = originalClasses;
+                delete targetBtn.dataset.animatingSuccess;
+            }, 1000);
+        }
+
+        function animateToBagMacGenie(triggerEl, productImg, qty = 1) {
+            if (triggerEl) {
+                triggerButtonSuccessState(triggerEl);
+            }
+
+            const cartTarget = getVisibleCartTarget();
+            if (!cartTarget) return;
+
+            const cartRect = cartTarget.getBoundingClientRect();
+            let startX = window.innerWidth / 2;
+            let startY = window.innerHeight / 2;
+
+            if (triggerEl && triggerEl instanceof HTMLElement) {
+                const rect = triggerEl.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    startX = rect.left + rect.width / 2;
+                    startY = rect.top + rect.height / 2;
+                }
+            } else {
+                const mainImg = document.getElementById('product-main-image');
+                if (mainImg) {
+                    const rect = mainImg.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        startX = rect.left + rect.width / 2;
+                        startY = rect.top + rect.height / 2;
+                    }
+                }
+            }
+
+            const targetX = cartRect.left + cartRect.width / 2;
+            const targetY = cartRect.top + cartRect.height / 2;
 
             const tx = targetX - startX;
             const ty = targetY - startY;
 
-            const fly = document.createElement('div');
-            fly.className = 'macos-genie-fly bg-gradient-to-br from-teal-700 to-teal-900 border-2 border-teal-400 text-white flex flex-col items-center justify-center p-2';
-            fly.style.left = startX + 'px';
-            fly.style.top = startY + 'px';
-            fly.style.width = startWidth + 'px';
-            fly.style.height = startHeight + 'px';
-            fly.style.setProperty('--tx', `${tx}px`);
-            fly.style.setProperty('--ty', `${ty}px`);
+            let imgSrc = productImg || '';
+            if (!imgSrc && triggerEl && triggerEl instanceof HTMLElement) {
+                const card = triggerEl.closest('.product-card') || document.getElementById('main-image-container');
+                if (card) {
+                    const img = card.querySelector('img');
+                    if (img && img.src && !img.src.startsWith('data:image/svg')) {
+                        imgSrc = img.src;
+                    }
+                }
+            }
+            if (!imgSrc) {
+                const mainImg = document.getElementById('product-main-image');
+                if (mainImg && mainImg.src && !mainImg.src.startsWith('data:image/svg')) {
+                    imgSrc = mainImg.src;
+                }
+            }
 
-            fly.innerHTML = `
-                <i class="fas fa-box-open text-amber-300 text-2xl mb-1"></i>
-                <span class="text-[10px] font-bold tracking-wider uppercase text-teal-100">Adding to Cart...</span>
-            `;
+            const orb = document.createElement('div');
+            orb.className = 'flying-cart-orb';
+            orb.style.left = (startX - 29) + 'px';
+            orb.style.top = (startY - 29) + 'px';
+            orb.style.setProperty('--tx', `${tx}px`);
+            orb.style.setProperty('--ty', `${ty}px`);
 
-            document.body.appendChild(fly);
+            if (imgSrc) {
+                orb.innerHTML = `
+                    <img src="${imgSrc}" alt="Cart Item" onerror="this.src='images/logo.png'">
+                    <span class="orb-badge">+${qty}</span>
+                `;
+            } else {
+                orb.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-teal-800">
+                        <i class="fas fa-box-open text-xl text-teal-700"></i>
+                    </div>
+                    <span class="orb-badge">+${qty}</span>
+                `;
+            }
+
+            document.body.appendChild(orb);
 
             setTimeout(() => {
-                bagIcon.classList.remove('bag-bounce');
-                void bagIcon.offsetWidth;
-                bagIcon.classList.add('bag-bounce');
-            }, 350);
+                document.querySelectorAll('#nav-cart-btn, #nav-cart-count, #mobile-bottom-cart-count, #cart-icon').forEach(badge => {
+                    badge.classList.remove('bag-bounce', 'badge-pop-pulse');
+                    void badge.offsetWidth;
+                    badge.classList.add('bag-bounce', 'badge-pop-pulse');
+                    setTimeout(() => badge.classList.remove('bag-bounce', 'badge-pop-pulse'), 500);
+                });
+                cartTarget.classList.add('badge-ripple-active');
+                setTimeout(() => cartTarget.classList.remove('badge-ripple-active'), 650);
+            }, 420);
 
             setTimeout(() => {
-                fly.remove();
-            }, 450);
+                orb.remove();
+            }, 600);
         }
 
         function openCartWhatsApp() {

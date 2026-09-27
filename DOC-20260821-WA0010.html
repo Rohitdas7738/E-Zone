@@ -1794,8 +1794,19 @@ footer p{line-height:1.7}
                     closeSubItemModal();
                     if (isBuyNow) {
                         setTimeout(() => {
-                            openCartWhatsApp();
-                        }, 200);
+                            try {
+                                const rawU = localStorage.getItem('ezone_auth_user');
+                                const u = rawU ? JSON.parse(rawU) : null;
+                                if (!u || (!u.uid && !u.email && !u.name)) {
+                                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                                    return;
+                                }
+                            } catch(err) {
+                                window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                                return;
+                            }
+                            window.location.href = 'checkout.html';
+                        }, 150);
                     }
                 };
                 listEl.appendChild(btn);
@@ -1812,8 +1823,19 @@ footer p{line-height:1.7}
         function buyNow(id, event) {
             addToCart(id, event);
             setTimeout(() => {
-                openCartWhatsApp();
-            }, 200);
+                try {
+                    const rawU = localStorage.getItem('ezone_auth_user');
+                    const u = rawU ? JSON.parse(rawU) : null;
+                    if (!u || (!u.uid && !u.email && !u.name)) {
+                        window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                        return;
+                    }
+                } catch(err) {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
+                    return;
+                }
+                window.location.href = 'checkout.html';
+            }, 150);
         }
 
         function addToCart(id, event) {
@@ -5575,6 +5597,8 @@ Format responses nicely with bold points or bullet lists. Be concise, polite, an
 })();
 </script>
 <!-- ================= END ROXX AI PILL BUTTON & MORPHING CHATBOX ================= -->
+
+<script src="js/modules/wishlist.js"></script>
 
 
 
