@@ -575,9 +575,12 @@
                     const price = variantsMap[k];
                     const isUnknown = (price === '??' || isNaN(Number(price)));
                     const priceText = isUnknown ? '??' : `₹${price}`;
+                    const isSelected = (k === selectedVariantName);
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${k === selectedVariantName ? 'bg-teal-700 text-white border-teal-800 shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}`;
+                    btn.dataset.variantName = k;
+                    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${isSelected ? 'bg-teal-700 text-white border-teal-800 shadow-sm ring-2 ring-teal-500/30' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}`;
                     btn.innerHTML = `<span>${k}</span> <span class="font-black text-[11px] opacity-90">${priceText}</span>`;
                     btn.onclick = () => { selectVariant(k, price); };
                     grid.appendChild(btn);
@@ -593,7 +596,10 @@
             selectedVariantName = variantName;
             selectedVariantPrice = price;
             const priceText = (price === '??' || isNaN(Number(price))) ? '??' : `₹${price}`;
-            document.getElementById('selected-variant-label').innerText = `${variantName} (${priceText})`;
+            const labelEl = document.getElementById('selected-variant-label');
+            if (labelEl) {
+                labelEl.innerText = `${variantName} (${priceText})`;
+            }
             
             // Dynamically change photo to match the variant customer switched to
             const variantImgMap = currentProduct.variantImages || currentProduct.subVariantImages;
@@ -603,7 +609,7 @@
                 if (mainImg) {
                     mainImg.src = targetImg;
                 }
-                const container = document.getElementById('gallery-thumbnails-container');
+                const container = document.getElementById('product-gallery-thumbnails');
                 if (container) {
                     Array.from(container.children).forEach(btn => {
                         const img = btn.querySelector('img');
@@ -616,15 +622,19 @@
                 }
             }
 
-            // Re-render buttons active state
+            // Re-render buttons active state using STRICT EXACT MATCH (Prevents '5W' matching '15W', '6A' matching '16A', etc.)
             const grid = document.getElementById('variants-buttons-grid');
-            Array.from(grid.children).forEach(btn => {
-                if (btn.innerText.includes(variantName)) {
-                    btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-teal-700 text-white border-teal-800 shadow-sm';
-                } else {
-                    btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100';
-                }
-            });
+            if (grid) {
+                Array.from(grid.children).forEach(btn => {
+                    const isSelected = (btn.dataset.variantName === variantName);
+                    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                    if (isSelected) {
+                        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-teal-700 text-white border-teal-800 shadow-sm ring-2 ring-teal-500/30';
+                    } else {
+                        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100';
+                    }
+                });
+            }
 
             updateProductPriceDisplay();
         }
