@@ -157,7 +157,14 @@
                 logoutSuccess: "সফলভাবে লগআউট হয়েছে",
                 loginSuccess: "স্বাগতম! আপনি সফলভাবে সাইন ইন করেছেন",
                 googleSuccess: "Google অ্যাকাউন্টের মাধ্যমে সফলভাবে সাইন ইন হয়েছে",
-                passResetMsg: "পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে।"
+                passResetMsg: "পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে।",
+                deleteAccount: "অ্যাকাউন্ট ও ব্যক্তিগত তথ্য মুছুন",
+                deleteConfirm: "⚠️ স্থায়ী অ্যাকাউন্ট মুছে ফেলা:\n\nআপনি কি নিশ্চিত যে আপনি আপনার ই-জোন অ্যাকাউন্ট এবং সমস্ত ব্যক্তিগত তথ্য স্থায়ীভাবে মুছে ফেলতে চান?\n\n• আপনার সংরক্ষিত বিবরণ ও অর্ডার হিস্টোরি মুছে যাবে।\n• এই ক্রিয়াটি আর ফিরিয়ে আনা যাবে না।",
+                deleteSuccess: "আপনার অ্যাকাউন্ট ও ব্যক্তিগত তথ্য স্থায়ীভাবে মুছে ফেলা হয়েছে।",
+                consentNoticeTitle: "সংগৃহীত তথ্যাদি ও গোপনীয়তার সম্মতি",
+                consentNoticeDesc: "অ্যাকাউন্ট অ্যাক্সেস, অর্ডার ট্র্যাকিং ও ডেলিভারি যোগাযোগের জন্য ই-জোন আপনার নাম, ইমেইল ও মোবাইল নম্বর সংগ্রহ করে।",
+                consentCheckboxLabel: "আমি অ্যাকাউন্ট অ্যাক্সেস ও ডেলিভারি যোগাযোগের জন্য এই তথ্য ব্যবহারে সম্মতি জানাচ্ছি।",
+                consentRequired: "এগিয়ে যেতে অনুগ্রহ করে গোপনীয়তার শর্তাবলীতে সম্মতি জানান।"
             };
         } else if (lang === 'hi') {
             return {
@@ -189,7 +196,14 @@
                 logoutSuccess: "सफलतापूर्वक लॉग आउट किया गया",
                 loginSuccess: "स्वागत है! आप सफलतापूर्वक साइन इन हो चुके हैं",
                 googleSuccess: "Google खाते से सफलतापूर्वक साइन इन हुआ",
-                passResetMsg: "पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।"
+                passResetMsg: "पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।",
+                deleteAccount: "खाता और व्यक्तिगत डेटा हटाएं",
+                deleteConfirm: "⚠️ स्थायी खाता हटाना:\n\nक्या आप वाकई अपना ई-ज़ोन खाता और सभी व्यक्तिगत डेटा स्थायी रूप से हटाना चाहते हैं?\n\n• आपका सहेजा गया विवरण और ऑर्डर इतिहास हटा दिया जाएगा।\n• यह कार्रवाई पूर्ववत नहीं की जा सकती।",
+                deleteSuccess: "आपका खाता और व्यक्तिगत डेटा स्थायी रूप से हटा दिया गया है।",
+                consentNoticeTitle: "एकत्रित जानकारी और गोपनीयता सहमति",
+                consentNoticeDesc: "खाता लॉगिन, ऑर्डर ट्रैकिंग और डिलीवरी संचार के लिए ई-ज़ोन आपका नाम, ईमेल और मोबाइल नंबर एकत्र करता है।",
+                consentCheckboxLabel: "मैं खाता एक्सेस और डिलीवरी संचार के लिए इस जानकारी के उपयोग से सहमत हूँ।",
+                consentRequired: "आगे बढ़ने के लिए कृपया गोपनीयता सहमति पर टिक करें।"
             };
         }
         return {
@@ -221,7 +235,14 @@
             logoutSuccess: "Signed out successfully",
             loginSuccess: "Welcome! Successfully signed in",
             googleSuccess: "Successfully authenticated with Google",
-            passResetMsg: "Password reset instructions have been sent to your email."
+            passResetMsg: "Password reset instructions have been sent to your email.",
+            deleteAccount: "Delete Account & Personal Data",
+            deleteConfirm: "⚠️ PERMANENT ACCOUNT DELETION:\n\nAre you sure you want to permanently delete your E-ZONE account and all associated personal data?\n\n• Your saved profile, address details, and order session data will be permanently purged.\n• This action cannot be reversed.\n\nClick OK to confirm permanent deletion.",
+            deleteSuccess: "Your account and personal data have been permanently deleted.",
+            consentNoticeTitle: "Information We Collect & Privacy Consent",
+            consentNoticeDesc: "To provide secure access and order fulfillment, E-ZONE collects your Full Name, Email, and WhatsApp number for login authentication & dispatch updates.",
+            consentCheckboxLabel: "I agree to the collection and use of this information for account access, order processing & delivery communication.",
+            consentRequired: "Please review and agree to the privacy consent terms to proceed."
         };
     }
 
@@ -343,9 +364,13 @@
                     </div>
 
                     <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
-                        <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
+                        <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
                             <i class="fas fa-sign-out-alt"></i>
                             <span>${t.logout}</span>
+                        </button>
+                        <button type="button" id="modal-delete-account-btn" onclick="handleDeleteAccount()" class="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98" title="${t.deleteAccount}">
+                            <i class="fas fa-trash-alt text-red-500"></i>
+                            <span>${t.deleteAccount}</span>
                         </button>
                     </div>
                 </div>
@@ -448,7 +473,26 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="auth-submit-btn" class="w-full !mt-4 py-2.5 px-4 bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-800 hover:to-teal-950 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-teal-900/20 active:scale-[0.98] transition cursor-pointer">
+                        <!-- Consent and Data Collection Disclosure -->
+                        <div class="rounded-xl border border-teal-200/80 bg-teal-50/70 p-2.5 sm:p-3 text-left space-y-1.5 my-2">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-teal-950">
+                                <i class="fas fa-shield-halved text-teal-700 text-xs"></i>
+                                <span>${t.consentNoticeTitle}</span>
+                            </div>
+                            <p class="text-[10px] text-slate-600 leading-relaxed">
+                                ${t.consentNoticeDesc}
+                            </p>
+                            <div class="pt-1.5 border-t border-teal-200/60">
+                                <label class="flex items-start gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="modal-auth-consent-check" checked required class="mt-0.5 w-3.5 h-3.5 rounded text-teal-700 border-slate-300 focus:ring-teal-600 cursor-pointer">
+                                    <span class="text-[10px] text-slate-700 font-semibold leading-tight">
+                                        ${t.consentCheckboxLabel}
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="auth-submit-btn" class="w-full !mt-3 py-2.5 px-4 bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-800 hover:to-teal-950 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-teal-900/20 active:scale-[0.98] transition cursor-pointer">
                             <i class="fas ${isSignIn ? 'fa-sign-in-alt' : 'fa-user-plus'}"></i>
                             <span>${isSignIn ? t.submitSignIn : t.submitSignUp}</span>
                         </button>
@@ -538,6 +582,14 @@
     // Live Firebase Google Sign-In Handler
     window.handleGoogleSignIn = async function () {
         const t = getTranslations();
+
+        const consentCheck = document.getElementById('modal-auth-consent-check');
+        if (consentCheck && !consentCheck.checked) {
+            alert(t.consentRequired);
+            consentCheck.focus();
+            return;
+        }
+
         const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent) || window.innerWidth < 768;
 
         const googleBtn = document.querySelector('#ezone-auth-modal button[onclick="handleGoogleSignIn()"]');
@@ -649,6 +701,15 @@
     // Live Firebase Email/Password Sign-In & Sign-Up Handler
     window.handleAuthSubmit = async function (e) {
         if (e) e.preventDefault();
+        const t = getTranslations();
+
+        const consentCheck = document.getElementById('modal-auth-consent-check');
+        if (consentCheck && !consentCheck.checked) {
+            alert(t.consentRequired);
+            if (consentCheck) consentCheck.focus();
+            return;
+        }
+
         const isSignIn = currentAuthTab === 'signin';
         const nameInput = document.getElementById('auth-name-input');
         const emailInput = document.getElementById('auth-email-input');
@@ -668,9 +729,6 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Processing...</span>`;
         }
-
-        const t = getTranslations();
-
         try {
             if (typeof firebase !== 'undefined' && firebase.auth) {
                 const auth = firebase.auth();
@@ -779,6 +837,67 @@
             showToast(t.logoutSuccess);
         } else {
             alert(`ℹ️ ${t.logoutSuccess}`);
+        }
+    };
+
+    // Permanent Account & Personal Data Deletion
+    window.handleDeleteAccount = async function () {
+        const user = getStoredUser();
+        const t = getTranslations();
+        if (!user) return;
+
+        if (!confirm(t.deleteConfirm)) {
+            return;
+        }
+
+        const btn = document.getElementById('modal-delete-account-btn');
+        const origHTML = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin text-red-600"></i> <span>Deleting Account...</span>`;
+        }
+
+        try {
+            if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                try {
+                    await firebase.auth().currentUser.delete();
+                } catch (fbErr) {
+                    console.warn("Firebase delete user warning:", fbErr);
+                    if (fbErr.code === 'auth/requires-recent-login') {
+                        alert("For security purposes, account deletion requires a recent sign-in. Your session will be signed out. Please sign back in and retry.");
+                        await firebase.auth().signOut();
+                        saveUser(null);
+                        updateNavLoginUI();
+                        closeAuthModal();
+                        return;
+                    }
+                }
+            }
+
+            // Wipe local storage
+            saveUser(null);
+            try {
+                localStorage.removeItem('ezone_customer_details');
+                localStorage.removeItem('ezone_recently_viewed');
+            } catch(e) {}
+
+            updateNavLoginUI();
+            closeAuthModal();
+
+            if (typeof showToast === 'function') {
+                showToast(`🗑️ ${t.deleteSuccess}`);
+            } else {
+                notifyUser(`🗑️ ${t.deleteSuccess}`);
+            }
+            alert(`✅ ${t.deleteSuccess}`);
+        } catch (err) {
+            console.error("Account Deletion Error:", err);
+            alert("❌ " + (err.message || "Failed to delete account."));
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+            }
         }
     };
 

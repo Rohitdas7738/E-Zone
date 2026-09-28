@@ -220,7 +220,9 @@
         })();
 
         function triggerSearch() {
-            renderProducts();
+            if (typeof renderProducts === 'function') {
+                renderProducts();
+            }
             const prodSec = document.getElementById('products-section');
             if(prodSec) {
                 prodSec.scrollIntoView({ behavior: 'smooth' });
@@ -228,10 +230,143 @@
         }
 
         /* ================================================================
-         * SMART SEARCH ENGINE
-         * Keeps every existing product/filter option intact, but ranks
-         * direct results first and places weaker matches under Similar Products.
+         * PROFESSIONAL SEARCH ENGINE & LIVE RECOMMENDATIONS SYSTEM
+         * Fast, intelligent multi-token search with phonetic/vernacular support,
+         * code & model priority, synonym expansion, and interactive live dropdown.
          * ================================================================ */
+
+        const SEARCH_SYNONYMS = {
+            // Switches & Sockets
+            'switch': ['switches', 'modular', 'gang', 'one-way', 'two-way', 'bell push', 'switch and sockets'],
+            'switches': ['switch', 'modular', 'gang', 'switch and sockets'],
+            'socket': ['sockets', 'plug', 'pin', 'multi socket', 'switch and sockets'],
+            'sockets': ['socket', 'plug', 'switch and sockets'],
+            'regulator': ['dimmer', 'fan step', 'regulators', 'dimmers and regulators'],
+            'dimmer': ['regulator', 'dimmers and regulators'],
+            'plate': ['plates', 'modular plates', 'cover plate', 'flat plate', 'gang plate', 'board'],
+            'plates': ['plate', 'modular plates', 'board'],
+            'board': ['plate', 'modular plates', 'box', 'gang box', 'surface box', 'gi box'],
+            'box': ['boxes', 'gang box', 'gi boxes', 'surface box', 'modular box', 'pvc plastic items'],
+            'boxes': ['box', 'gi boxes', 'modular box'],
+
+            // Lighting
+            'light': ['lights', 'led', 'lamp', 'bulb', 'panel', 'cob', 'downlight', 'spot', 'flood', 'strip', 'decoratives light', 'lightings'],
+            'lights': ['light', 'led', 'lamp', 'bulb', 'panel', 'cob', 'lightings'],
+            'led': ['light', 'bulb', 'lamp', 'panel', 'cob', 'downlight'],
+            'bulb': ['light', 'lamp', 'led', 'watt', 'b22'],
+            'bulbs': ['bulb', 'light', 'led'],
+            'cob': ['cob light', 'focus light', 'spot light', 'downlight'],
+            'spot': ['spot light', 'cob', 'focus light'],
+            'panel': ['panel light', 'slim panel', 'concealed light', 'downlight'],
+            'flood': ['flood light', 'outdoor light', 'focus light'],
+
+            // Fans
+            'fan': ['fans', 'ceiling fan', 'exhaust fan', 'cabin fan', 'tpw', 'bldc', 'motor', 'atomberg'],
+            'fans': ['fan', 'ceiling fan', 'exhaust fan', 'atomberg', 'crompton', 'havells', 'orient'],
+            'exhaust': ['exhaust fan', 'ventilation', 'fan'],
+            'ceiling': ['ceiling fan', 'fans', 'ceiling plates'],
+
+            // Wires & Cables
+            'wire': ['wires', 'cable', 'cables', 'copper', 'fr', 'fhr', 'multicore', 'wires and cabiles', 'wiring items'],
+            'wires': ['wire', 'cable', 'cables', 'wires and cabiles'],
+            'cable': ['cables', 'wire', 'wires', 'wires and cabiles'],
+            'cables': ['cable', 'wire', 'wires'],
+
+            // Circuit Protection / MCB
+            'mcb': ['breaker', 'isolator', 'circuit breaker', 'rccb', 'miniature', 'distribution'],
+            'breaker': ['mcb', 'isolator', 'circuit breaker'],
+            'isolator': ['mcb', 'breaker', 'switch'],
+
+            // Conduit & PVC
+            'pipe': ['pvc', 'conduit', 'casing', 'capping', 'bends', 'pvc plastic items'],
+            'pvc': ['pipe', 'conduit', 'junction', 'casing', 'capping', 'pvc plastic items'],
+            'conduit': ['pipe', 'pvc', 'pvc plastic items'],
+
+            // Bells & Accessories
+            'bell': ['door bell', 'door bells', 'calling bell', 'ding dong', 'buzzer'],
+            'bells': ['door bell', 'door bells', 'bell'],
+            'buzzer': ['bell', 'door bell', 'indicator']
+        };
+
+        const PHONETIC_MAP = {
+            'pakha': 'fan',
+            'paakha': 'fan',
+            'taar': 'wire',
+            'tar': 'wire',
+            'swich': 'switch',
+            'chabi': 'switch',
+            'alo': 'light',
+            'batti': 'light',
+            'bijli': 'electric',
+            'bijlee': 'electric',
+            'panka': 'fan',
+            'pankha': 'fan'
+        };
+
+        const POPULAR_SEARCH_CHIPS = [
+            { label: '⚡ Modular Switches', query: 'modular switch' },
+            { label: '💡 LED Ceiling Lights', query: 'led light' },
+            { label: '🌀 Ceiling Fans', query: 'ceiling fan' },
+            { label: '🔌 Havells Wire', query: 'havells wire' },
+            { label: '🛡️ MCB Breakers', query: 'mcb' },
+            { label: '🔔 Calling Bells', query: 'door bell' },
+            { label: '📦 Modular Boxes', query: 'modular box' },
+            { label: '✨ COB Focus Lights', query: 'cob light' }
+        ];
+
+        const RECENT_SEARCHES_STORAGE_KEY = 'ezone_recent_searches';
+
+        function getRecentSearches() {
+            try {
+                const stored = localStorage.getItem(RECENT_SEARCHES_STORAGE_KEY);
+                return stored ? JSON.parse(stored) : [];
+            } catch(e) {
+                return [];
+            }
+        }
+
+        function saveRecentSearch(query) {
+            const clean = String(query || '').trim();
+            if (!clean || clean.length < 2) return;
+            try {
+                let recents = getRecentSearches();
+                recents = recents.filter(item => item.toLowerCase() !== clean.toLowerCase());
+                recents.unshift(clean);
+                if (recents.length > 6) recents = recents.slice(0, 6);
+                localStorage.setItem(RECENT_SEARCHES_STORAGE_KEY, JSON.stringify(recents));
+            } catch(e) {}
+        }
+
+        function removeRecentSearch(query, event) {
+            if (event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            try {
+                let recents = getRecentSearches();
+                recents = recents.filter(item => item.toLowerCase() !== String(query).toLowerCase());
+                localStorage.setItem(RECENT_SEARCHES_STORAGE_KEY, JSON.stringify(recents));
+                const input = document.getElementById('search-input');
+                if (input && !input.value.trim()) {
+                    renderRecommendationsDropdown('');
+                }
+            } catch(e) {}
+        }
+
+        function clearAllRecentSearches(event) {
+            if (event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            try {
+                localStorage.removeItem(RECENT_SEARCHES_STORAGE_KEY);
+                const input = document.getElementById('search-input');
+                if (input && !input.value.trim()) {
+                    renderRecommendationsDropdown('');
+                }
+            } catch(e) {}
+        }
+
         function normalizeSearchText(value) {
             return String(value ?? '')
                 .toLowerCase()
@@ -268,143 +403,164 @@
             return prev[a.length];
         }
 
-        function fuzzyTokenMatch(queryToken, fieldTokens) {
-            if (!queryToken || !fieldTokens.length) return 0;
-            let best = 0;
-            for (const token of fieldTokens) {
-                if (!token) continue;
-                if (token === queryToken) return 1;
-                if (token.startsWith(queryToken) || queryToken.startsWith(token)) {
-                    best = Math.max(best, 0.82);
-                    continue;
-                }
-                if (queryToken.length >= 4 && token.length >= 4) {
-                    const distance = levenshteinDistance(queryToken, token);
-                    const maxLen = Math.max(queryToken.length, token.length);
-                    const similarity = 1 - (distance / maxLen);
-                    if (similarity >= 0.72) best = Math.max(best, similarity * 0.78);
+        function getSearchMeta(product, query) {
+            let queryNormalized = normalizeSearchText(query);
+            if (!queryNormalized) {
+                return { direct: false, score: 0, nameTokenHits: 0 };
+            }
+
+            // Phonetic vernacular mapping
+            const rawTokens = queryNormalized.split(' ').map(w => PHONETIC_MAP[w] || w);
+            queryNormalized = rawTokens.join(' ');
+            const qTokens = queryNormalized.split(' ').filter(Boolean);
+            const qClean = queryNormalized.replace(/[^a-z0-9]/g, '');
+
+            const nameNorm = normalizeSearchText(product.name);
+            const locName = (typeof getLocalizedProductName === 'function') ? normalizeSearchText(getLocalizedProductName(product.name)) : '';
+            const codeNorm = normalizeSearchText(product.code || '');
+            const codeClean = codeNorm.replace(/[^a-z0-9]/g, '');
+            const brandNorm = normalizeSearchText(product.brand || '');
+            const catNorm = normalizeSearchText(product.category || '');
+            const specNorm = normalizeSearchText(product.spec || '');
+            const descNorm = normalizeSearchText(product.description || '');
+            const idNorm = normalizeSearchText(product.id || '');
+            const variantText = product.subVariantPrices ? normalizeSearchText(Object.keys(product.subVariantPrices).join(' ')) : '';
+
+            let score = 0;
+            let direct = false;
+
+            // 1. Exact & Prefix Code Match (Top Priority for Electricians / Shopkeepers)
+            if (codeClean && qClean) {
+                if (codeClean === qClean) {
+                    score += 85000;
+                    direct = true;
+                } else if (codeClean.startsWith(qClean)) {
+                    score += 58000;
+                    direct = true;
+                } else if (codeClean.includes(qClean)) {
+                    score += 38000;
+                    direct = true;
                 }
             }
-            return best;
-        }
 
-        function getSearchMeta(product, query) {
-            const name = normalizeSearchText(product.name);
-            const localizedName = normalizeSearchText(getLocalizedProductName(product.name));
-            const brand = normalizeSearchText(product.brand);
-            const spec = normalizeSearchText(product.spec);
-            const category = normalizeSearchText(product.category);
-            const id = normalizeSearchText(product.id);
-            const details = normalizeSearchText(product.details || '');
-            const queryText = normalizeSearchText(query);
-            const qTokens = searchTokens(queryText);
+            // 2. Full Name Matches
+            if (nameNorm === queryNormalized || (locName && locName === queryNormalized)) {
+                score += 48000;
+                direct = true;
+            } else if (nameNorm.startsWith(queryNormalized) || (locName && locName.startsWith(queryNormalized))) {
+                score += 34000;
+                direct = true;
+            } else if (nameNorm.includes(queryNormalized) || (locName && locName.includes(queryNormalized))) {
+                score += 24000;
+                direct = true;
+            }
 
-            const nameTokens = searchTokens(name);
-            const localizedTokens = searchTokens(localizedName);
-            const brandTokens = searchTokens(brand);
-            const specTokens = searchTokens(spec);
-            const categoryTokens = searchTokens(category);
-            const idTokens = searchTokens(id);
-            const detailsTokens = searchTokens(details);
-            
-            const variantText = product.subVariantPrices ? Object.keys(product.subVariantPrices).join(' ') : '';
-            const variantNormalized = normalizeSearchText(variantText);
-            const variantTokens = searchTokens(variantNormalized);
-
-            const nameExact = name === queryText || localizedName === queryText;
-            const namePhrase = name.includes(queryText) || localizedName.includes(queryText);
-            const brandExact = brand === queryText;
-            const brandPhrase = brand.includes(queryText);
-            const specPhrase = spec.includes(queryText);
-            const categoryPhrase = category.includes(queryText);
-            const idExact = id === queryText;
-            const variantHit = variantNormalized.includes(queryText);
-
-            let matchedTokens = 0;
-            let tokenQuality = 0;
-            qTokens.forEach(q => {
-                const best = Math.max(
-                    fuzzyTokenMatch(q, nameTokens),
-                    fuzzyTokenMatch(q, localizedTokens),
-                    fuzzyTokenMatch(q, brandTokens),
-                    fuzzyTokenMatch(q, specTokens),
-                    fuzzyTokenMatch(q, categoryTokens),
-                    fuzzyTokenMatch(q, idTokens),
-                    fuzzyTokenMatch(q, detailsTokens),
-                    fuzzyTokenMatch(q, variantTokens)
-                );
-                if (best >= 0.55) matchedTokens++;
-                tokenQuality += best;
-            });
-
-            const allTokensMatched = qTokens.length > 0 && matchedTokens === qTokens.length;
-            const nameTokenHits = qTokens.filter(q =>
-                fuzzyTokenMatch(q, nameTokens) >= 0.72 || fuzzyTokenMatch(q, localizedTokens) >= 0.72
-            ).length;
-            const brandTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, brandTokens) >= 0.72).length;
-            const specTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, specTokens) >= 0.72).length;
-            const categoryTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, categoryTokens) >= 0.72).length;
-            const variantTokenHits = qTokens.filter(q => fuzzyTokenMatch(q, variantTokens) >= 0.72).length;
-
-            // Direct = the customer clearly searched for this product/brand/category.
-            // Similar = only a weaker/related match was found.
-            let direct = false;
-            let score = 0;
-
-            // Dedicated Exact Code & Model Match Boost
-            const cleanQueryAlnum = queryText.replace(/[^a-z0-9]/gi, '').toUpperCase();
-            const cleanCodeAlnum = (product.code || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
-            const cleanNameAlnum = (product.name || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
-            const cleanIdAlnum = (product.id || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
-
-            if (cleanQueryAlnum.length >= 3) {
-                if (cleanCodeAlnum && cleanCodeAlnum === cleanQueryAlnum) {
+            // 3. Brand Matching
+            if (brandNorm && queryNormalized) {
+                if (brandNorm === queryNormalized) {
+                    score += 30000;
                     direct = true;
-                    score += 50000;
-                } else if (cleanNameAlnum.includes('[' + cleanQueryAlnum + ']') || cleanIdAlnum === cleanQueryAlnum || (cleanQueryAlnum.length >= 4 && cleanNameAlnum.includes(cleanQueryAlnum))) {
-                    if (product.code && cleanCodeAlnum === cleanQueryAlnum) {
-                        direct = true;
-                        score += 50000;
-                    } else if (!product.subVariantPrices) {
-                        direct = true;
-                        score += 45000;
-                    } else {
-                        direct = true;
-                        score += 30000;
+                } else if (brandNorm.startsWith(queryNormalized)) {
+                    score += 22000;
+                    direct = true;
+                } else if (brandNorm.includes(queryNormalized)) {
+                    score += 17000;
+                    direct = true;
+                }
+            }
+
+            // 4. Category Matching
+            if (catNorm && queryNormalized) {
+                if (catNorm === queryNormalized) {
+                    score += 25000;
+                    direct = true;
+                } else if (catNorm.includes(queryNormalized)) {
+                    score += 16000;
+                    direct = true;
+                }
+            }
+
+            // 5. Synonym & Intent Expansion
+            for (const qt of qTokens) {
+                const syns = SEARCH_SYNONYMS[qt];
+                if (syns) {
+                    for (const syn of syns) {
+                        if (catNorm.includes(syn) || nameNorm.includes(syn) || specNorm.includes(syn)) {
+                            score += 15000;
+                            direct = true;
+                            break;
+                        }
                     }
                 }
             }
 
-            if (idExact) { direct = true; score += 15000; }
-            if (nameExact) { direct = true; score += 14000; }
-            if (namePhrase) { direct = true; score += 10500; }
-            if (variantHit) { direct = true; score += 11500; }
-            if (brandExact) { direct = true; score += 9000; }
-            if (brandPhrase && queryText.length >= 3) { direct = true; score += 7800; }
-            if (categoryPhrase && queryText.length >= 3) { direct = true; score += 6200; }
-            if (specPhrase && queryText.length >= 3) { direct = true; score += 5600; }
-            if (allTokensMatched) { direct = true; score += 5200 + Math.round(tokenQuality * 500); }
-            if (nameTokenHits > 0) score += nameTokenHits * 1500;
-            if (brandTokenHits > 0) score += brandTokenHits * 1100;
-            if (specTokenHits > 0) score += specTokenHits * 650;
-            if (categoryTokenHits > 0) score += categoryTokenHits * 500;
-            if (matchedTokens > 0) score += matchedTokens * 180;
+            // 6. Multi-token Prefix Search (While user is actively typing)
+            const combined = `${nameNorm} ${locName} ${brandNorm} ${catNorm} ${codeNorm} ${specNorm} ${descNorm} ${variantText} ${idNorm}`;
+            const fieldWords = combined.split(' ').filter(Boolean);
 
-            // A single weak fuzzy hit should not outrank a true direct result.
-            const similarity = qTokens.length ? tokenQuality / qTokens.length : 0;
-            if (!direct && similarity >= 0.55) score += Math.round(similarity * 1800);
+            let matchedTokenCount = 0;
+            let nameTokenHits = 0;
+
+            for (let tIdx = 0; tIdx < qTokens.length; tIdx++) {
+                const t = qTokens[tIdx];
+                const isLast = (tIdx === qTokens.length - 1);
+                let hitFound = false;
+
+                // Priority boost if token matches specifically in product name or code
+                if (nameNorm.includes(t) || (locName && locName.includes(t))) {
+                    nameTokenHits++;
+                    score += 8500;
+                    if (new RegExp('\\b' + t, 'i').test(nameNorm)) {
+                        score += 5000;
+                    }
+                }
+                if (codeClean && codeClean.includes(t)) {
+                    score += 12000;
+                }
+
+                for (const fw of fieldWords) {
+                    if (fw === t) {
+                        hitFound = true;
+                        score += 5500;
+                        break;
+                    } else if (isLast && t.length >= 2 && fw.startsWith(t)) {
+                        // Incomplete word at the end of input
+                        hitFound = true;
+                        score += 4800;
+                        break;
+                    } else if (fw.startsWith(t)) {
+                        hitFound = true;
+                        score += 3200;
+                        break;
+                    } else if (t.length >= 4 && fw.length >= 4 && levenshteinDistance(t, fw) <= 1) {
+                        hitFound = true;
+                        score += 2500;
+                        break;
+                    }
+                }
+                if (hitFound) matchedTokenCount++;
+            }
+
+            if (qTokens.length > 1) {
+                if (matchedTokenCount === qTokens.length) {
+                    score += 32000;
+                    direct = true;
+                } else {
+                    score -= (qTokens.length - matchedTokenCount) * 8000;
+                }
+            } else if (matchedTokenCount === 1 && qTokens[0].length >= 3) {
+                score += 3500;
+            }
+
+            if (score > 1500) {
+                direct = true;
+            }
 
             return {
                 direct,
                 score,
-                matchedTokens,
                 nameTokenHits,
-                similarity,
-                nameExact,
-                namePhrase,
-                brandExact,
-                categoryPhrase,
-                specPhrase
+                matchedTokens: matchedTokenCount
             };
         }
 
@@ -429,29 +585,30 @@
         let currentRecItems = [];
 
         function escapeHtml(str) {
-            return String(str || '').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+            return String(str || '').replace(/[<>&"']/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
         function highlightMatch(text, query) {
-            if (!query || !text) return escapeHtml(text);
-            const rawText = String(text);
-            const q = query.trim();
-            if (!q) return escapeHtml(rawText);
+            if (!text) return '';
+            if (!query || !query.trim()) return escapeHtml(text);
+            const safeText = escapeHtml(text);
+            const cleanTokens = query.trim().split(/\s+/).map(t => t.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).filter(Boolean);
+            if (!cleanTokens.length) return safeText;
 
-            // Case-insensitive match on exact query
-            const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-            if (regex.test(rawText)) {
-                return rawText.replace(regex, '<mark class="bg-amber-200 text-slate-950 font-black px-0.5 rounded">$1</mark>');
+            const patterns = cleanTokens.map((tok, idx) => {
+                const isLast = (idx === cleanTokens.length - 1);
+                if (isLast && tok.length >= 2) {
+                    return `\\b${tok}[a-z0-9]*`;
+                }
+                return `\\b${tok}|${tok}`;
+            });
+
+            try {
+                const fullRegex = new RegExp(`(${patterns.join('|')})`, 'gi');
+                return safeText.replace(fullRegex, '<mark class="bg-amber-200 text-slate-950 font-black px-0.5 rounded shadow-2xs">$1</mark>');
+            } catch(e) {
+                return safeText;
             }
-
-            // Word token match
-            const tokens = q.split(/\s+/).filter(t => t.length > 1);
-            if (tokens.length) {
-                const tokenRegex = new RegExp(`(${tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
-                return rawText.replace(tokenRegex, '<mark class="bg-amber-200 text-slate-950 font-black px-0.5 rounded">$1</mark>');
-            }
-
-            return escapeHtml(rawText);
         }
 
         function clearSearchInput() {
@@ -483,92 +640,153 @@
             const items = listEl.querySelectorAll('.search-rec-item');
             items.forEach((el, idx) => {
                 if (idx === currentHighlightedRecIndex) {
-                    el.classList.add('bg-teal-50', 'border-teal-300', 'ring-1', 'ring-teal-400');
+                    el.classList.add('bg-teal-50', 'border-teal-400', 'ring-2', 'ring-teal-500/40', 'shadow-xs');
                     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
                 } else {
-                    el.classList.remove('bg-teal-50', 'border-teal-300', 'ring-1', 'ring-teal-400');
+                    el.classList.remove('bg-teal-50', 'border-teal-400', 'ring-2', 'ring-teal-500/40', 'shadow-xs');
                 }
             });
         }
 
+        function applySearchSuggestion(term) {
+            const input = document.getElementById('search-input');
+            if (!input) return;
+            input.value = term;
+            input.focus();
+            saveRecentSearch(term);
+            renderRecommendationsDropdown(term);
+            triggerSearch();
+        }
+
         function renderRecommendationsDropdown(query) {
             const box = document.getElementById('search-recommendations-box');
-            const listEl = document.getElementById('search-recommendations-list');
-            const countBadge = document.getElementById('search-rec-count-badge');
-            const viewAllLabel = document.getElementById('search-view-all-label');
             const clearBtn = document.getElementById('search-clear-btn');
-            if (!box || !listEl) return;
+            if (!box) return;
 
-            const q = normalizeSearchText(query);
-            const qClean = q.replace(/[^a-z0-9]/g, '');
-
+            const trimmedQuery = String(query || '').trim();
             if (clearBtn) {
-                if (query.trim()) clearBtn.classList.remove('hidden');
+                if (trimmedQuery) clearBtn.classList.remove('hidden');
                 else clearBtn.classList.add('hidden');
             }
 
-            if (!q) {
-                box.classList.add('hidden');
+            // ==========================================
+            // ZERO-STATE: User focused input without typing
+            // ==========================================
+            if (!trimmedQuery) {
+                const recents = getRecentSearches();
                 currentRecItems = [];
                 currentHighlightedRecIndex = -1;
+
+                box.innerHTML = `
+                    <div class="p-3.5 space-y-3.5 max-h-[460px] overflow-y-auto">
+                        ${recents.length > 0 ? `
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-slate-500 mb-2">
+                                    <span class="flex items-center gap-1.5 text-teal-900"><i class="fas fa-clock-rotate-left text-teal-600 text-xs"></i> Recent Searches</span>
+                                    <button type="button" onclick="clearAllRecentSearches(event)" class="text-[10px] text-rose-600 hover:text-rose-800 transition font-bold cursor-pointer">Clear All</button>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${recents.map(r => `
+                                        <div onclick="applySearchSuggestion('${escapeHtml(r)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-slate-700 hover:text-teal-950 text-xs font-bold transition cursor-pointer group">
+                                            <i class="fas fa-history text-slate-400 group-hover:text-teal-600 text-[10px]"></i>
+                                            <span>${escapeHtml(r)}</span>
+                                            <button type="button" onclick="removeRecentSearch('${escapeHtml(r)}', event)" class="text-slate-400 hover:text-rose-500 text-[10px] ml-0.5 p-0.5" title="Remove"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <div class="text-[11px] font-black uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5 text-amber-900">
+                                <i class="fas fa-fire-flame-curved text-amber-500 text-xs"></i> Popular Searches
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${POPULAR_SEARCH_CHIPS.map(chip => `
+                                    <button type="button" onclick="applySearchSuggestion('${escapeHtml(chip.query)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/80 hover:border-teal-400 text-teal-950 text-xs font-bold transition cursor-pointer active:scale-95">
+                                        <span>${chip.label}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-400">
+                            <span>Top Electrical Brands: <b>Havells • Philips • Atomberg • Pritam</b></span>
+                            <span class="text-teal-700 font-bold hidden sm:inline">Kataganj Wholesale Shop</span>
+                        </div>
+                    </div>
+                `;
+                box.classList.remove('hidden');
                 return;
             }
 
+            // ==========================================
+            // ACTIVE TYPING STATE: Rank & Display Results
+            // ==========================================
             const prodList = window.products || (typeof products !== 'undefined' ? products : []);
             if (!prodList || !prodList.length) return;
 
-            // Score and rank all products for the recommendations dropdown
             let scored = [];
+            const catMap = new Map();
+            const brandMap = new Map();
+
             prodList.forEach(p => {
-                const meta = (typeof getSearchMeta === 'function') ? getSearchMeta(p, q) : { direct: false, score: 0 };
-                let score = meta.score || 0;
-
-                const pNameNorm = normalizeSearchText(p.name);
-                const pCodeNorm = normalizeSearchText(p.code || '');
-                const pCodeClean = pCodeNorm.replace(/[^a-z0-9]/g, '');
-
-                // Code exact and prefix matches get top boost
-                if (pCodeClean && qClean && pCodeClean === qClean) {
-                    score += 55000;
-                } else if (pCodeClean && qClean && pCodeClean.startsWith(qClean)) {
-                    score += 42000;
-                } else if (pCodeClean && qClean && pCodeClean.includes(qClean)) {
-                    score += 30000;
-                }
-
-                // Name starts with query
-                if (pNameNorm.startsWith(q)) {
-                    score += 25000;
-                } else if (pNameNorm.includes(q)) {
-                    score += 15000;
-                }
-
-                // Word boundary match in name
-                if (new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(p.name)) {
-                    score += 12000;
-                }
-
-                if (score > 300 || meta.direct) {
-                    scored.push({ product: p, score });
+                const meta = getSearchMeta(p, trimmedQuery);
+                if (meta.score > 200 || meta.direct) {
+                    scored.push({ product: p, score: meta.score, meta });
+                    if (p.category) {
+                        catMap.set(p.category, (catMap.get(p.category) || 0) + 1);
+                    }
+                    if (p.brand) {
+                        brandMap.set(p.brand, (brandMap.get(p.brand) || 0) + 1);
+                    }
                 }
             });
 
             scored.sort((a, b) => b.score - a.score);
             currentRecItems = scored.slice(0, 8).map(s => s.product);
 
-            if (countBadge) {
-                countBadge.innerText = `${scored.length} found`;
-            }
-            if (viewAllLabel) {
-                viewAllLabel.innerText = `View all ${scored.length} matching products for "${escapeHtml(query.trim())}"`;
+            // Extract top matching category and brand chips
+            const topCats = [...catMap.entries()].sort((a,b) => b[1] - a[1]).slice(0, 2);
+            const topBrands = [...brandMap.entries()].sort((a,b) => b[1] - a[1]).slice(0, 2);
+
+            // Build Header with chips
+            let chipsHtml = '';
+            if (topCats.length || topBrands.length) {
+                chipsHtml = `
+                    <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[10px] whitespace-nowrap">
+                        <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px] mr-1">Filter in:</span>
+                        ${topCats.map(([cat, count]) => `
+                            <button type="button" onclick="if(typeof filterCategory === 'function'){ filterCategory('${escapeHtml(cat)}'); closeSearchRecommendations(); triggerSearch(); }" class="px-2 py-0.5 rounded-full bg-white border border-teal-200 hover:border-teal-500 text-teal-900 font-bold transition flex items-center gap-1 cursor-pointer">
+                                <i class="fas fa-folder text-teal-600 text-[9px]"></i> ${escapeHtml(cat)} <span class="text-teal-600 font-normal">(${count})</span>
+                            </button>
+                        `).join('')}
+                        ${topBrands.map(([brand, count]) => `
+                            <button type="button" onclick="if(typeof filterBrand === 'function'){ filterBrand('${escapeHtml(brand)}'); closeSearchRecommendations(); triggerSearch(); }" class="px-2 py-0.5 rounded-full bg-white border border-amber-200 hover:border-amber-500 text-amber-950 font-bold transition flex items-center gap-1 cursor-pointer">
+                                <i class="fas fa-tag text-amber-600 text-[9px]"></i> ${escapeHtml(brand)} <span class="text-amber-700 font-normal">(${count})</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
             }
 
             if (!currentRecItems.length) {
-                listEl.innerHTML = `
-                    <div class="py-5 px-3 text-center text-xs text-slate-500">
-                        <i class="fas fa-search text-gray-300 text-lg mb-1.5 block"></i>
-                        No direct recommendations for "<b>${escapeHtml(query.trim())}</b>".<br>
-                        <span class="text-[11px] text-teal-700 font-bold">Press Enter to search full catalogue.</span>
+                box.innerHTML = `
+                    <div class="p-6 text-center text-xs text-slate-500 space-y-3">
+                        <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto text-amber-500 text-xl border border-amber-200/80">
+                            <i class="fas fa-search-minus"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm">No direct products found for "<b>${escapeHtml(trimmedQuery)}</b>"</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Try checking for typos or explore popular electrical categories below:</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 justify-center pt-2">
+                            ${POPULAR_SEARCH_CHIPS.slice(0, 5).map(chip => `
+                                <button type="button" onclick="applySearchSuggestion('${escapeHtml(chip.query)}')" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-900 text-[11px] font-bold border border-slate-200 transition cursor-pointer">
+                                    ${chip.label}
+                                </button>
+                            `).join('')}
+                        </div>
                     </div>
                 `;
                 box.classList.remove('hidden');
@@ -576,8 +794,18 @@
                 return;
             }
 
-            listEl.innerHTML = currentRecItems.map((p, idx) => {
-                // Determine clean thumbnail image
+            const headerHtml = `
+                <div class="px-3.5 py-2 bg-gradient-to-r from-teal-50 via-teal-50/80 to-cyan-50/60 border-b border-teal-100 flex items-center justify-between text-[11px] font-bold text-teal-950">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fas fa-bolt text-amber-500 text-xs"></i> 
+                        <span>Found <b>${scored.length}</b> ${scored.length === 1 ? 'item' : 'items'} matching "<b>${escapeHtml(trimmedQuery)}</b>"</span>
+                    </span>
+                    <span class="text-[9.5px] text-slate-400 font-normal hidden sm:inline">Use ↑ ↓ arrows to pick</span>
+                </div>
+                ${chipsHtml}
+            `;
+
+            const listItemsHtml = currentRecItems.map((p, idx) => {
                 let thumbSrc = '';
                 if (p.images && p.images.length > 0 && p.images[0]) thumbSrc = p.images[0];
                 else if (p.image) thumbSrc = p.image;
@@ -587,17 +815,18 @@
 
                 const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
                 const priceDisplay = isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`;
-                const codeBadge = p.code ? `<span class="inline-flex items-center text-[9.5px] font-black font-mono bg-teal-100 text-teal-900 border border-teal-200 px-1.5 py-0.2 rounded-md">${p.code}</span>` : '';
+                const codeBadge = p.code ? `<span class="inline-flex items-center text-[9px] font-black font-mono bg-teal-950 text-teal-200 border border-teal-700/80 px-1.5 py-0.2 rounded shadow-2xs">${p.code}</span>` : '';
                 const brandText = String(p.brand || 'E-ZONE').toUpperCase();
                 const catText = String(p.category || 'General');
 
-                const highlightedName = highlightMatch(p.name, query);
+                const highlightedName = highlightMatch(p.name, trimmedQuery);
+                const specSnippet = p.spec ? escapeHtml(p.spec).substring(0, 50) + (p.spec.length > 50 ? '...' : '') : '';
 
                 return `
                     <div class="search-rec-item group flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-teal-50/90 border border-transparent hover:border-teal-200 transition-all duration-150 cursor-pointer select-none" data-product-id="${encodeURIComponent(p.id)}" data-index="${idx}" onclick="selectSearchRecommendation('${encodeURIComponent(p.id)}')">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
                             <!-- Thumbnail -->
-                            <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center p-0.5 group-hover:border-teal-400 group-hover:scale-105 transition-all">
+                            <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center p-0.5 group-hover:border-teal-400 group-hover:scale-105 transition-all shadow-2xs">
                                 ${thumbSrc 
                                     ? `<img src="${thumbSrc}" alt="" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%230f766e\\'/><text x=\\'50%\\' y=\\'50%\\' font-size=\\'18\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\' fill=\\'%23ffffff\\'>💡</text></svg>'">`
                                     : `<span class="text-base">${p.emoji || '💡'}</span>`}
@@ -605,22 +834,26 @@
 
                             <!-- Details -->
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5 flex-wrap">
+                                <div class="flex items-center gap-1.5 flex-wrap leading-none">
                                     ${codeBadge}
-                                    <span class="text-[9.5px] font-bold text-teal-700 uppercase tracking-wider">${brandText}</span>
-                                    <span class="text-[9.5px] text-gray-400">•</span>
-                                    <span class="text-[9.5px] text-gray-500 font-medium truncate">${catText}</span>
+                                    <span class="text-[9.5px] font-black text-amber-700 uppercase tracking-wider">${brandText}</span>
+                                    <span class="text-[9px] text-gray-300">•</span>
+                                    <span class="text-[9.5px] text-slate-500 font-medium truncate">${catText}</span>
                                 </div>
-                                <div class="text-xs font-bold text-slate-900 group-hover:text-teal-900 truncate leading-snug mt-0.5">
+                                <div class="text-xs font-bold text-slate-900 group-hover:text-teal-950 truncate leading-snug mt-1">
                                     ${highlightedName}
                                 </div>
+                                ${specSnippet ? `<div class="text-[10px] text-slate-400 truncate mt-0.5">${specSnippet}</div>` : ''}
                             </div>
                         </div>
 
                         <!-- Price & Arrow Action -->
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-xs font-black text-slate-900 group-hover:text-teal-800">${priceDisplay}</span>
-                            <span class="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-teal-700 group-hover:text-white text-slate-400 flex items-center justify-center text-[10px] transition-colors shadow-2xs">
+                        <div class="flex items-center gap-2.5 shrink-0 text-right">
+                            <div>
+                                <span class="text-xs font-black text-slate-900 group-hover:text-teal-800 block">${priceDisplay}</span>
+                                <span class="text-[8.5px] text-emerald-600 font-bold bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60 inline-block">In Stock</span>
+                            </div>
+                            <span class="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-teal-700 group-hover:text-white text-slate-400 flex items-center justify-center text-[10px] transition-all group-hover:translate-x-0.5 shadow-2xs">
                                 <i class="fas fa-arrow-right"></i>
                             </span>
                         </div>
@@ -628,12 +861,36 @@
                 `;
             }).join('');
 
+            const footerHtml = `
+                <div class="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-teal-800 font-bold hover:bg-teal-50 cursor-pointer transition" onclick="saveRecentSearch('${escapeHtml(trimmedQuery)}'); triggerSearch(); closeSearchRecommendations();">
+                    <span class="truncate flex items-center gap-1.5">
+                        <i class="fas fa-magnifying-glass text-teal-600 text-xs"></i> 
+                        <span>View all <b>${scored.length}</b> matching products in catalogue</span>
+                    </span>
+                    <span class="text-[10px] bg-teal-700 hover:bg-teal-800 text-white font-bold px-2.5 py-1 rounded-lg shadow-2xs shrink-0 flex items-center gap-1.5 transition">
+                        <span>Show All</span> <i class="fas fa-arrow-right text-[9px]"></i>
+                    </span>
+                </div>
+            `;
+
+            box.innerHTML = `
+                ${headerHtml}
+                <div id="search-recommendations-list" class="overflow-y-auto divide-y divide-slate-100 max-h-[380px] p-1.5 space-y-0.5">
+                    ${listItemsHtml}
+                </div>
+                ${footerHtml}
+            `;
+
             box.classList.remove('hidden');
             currentHighlightedRecIndex = -1;
         }
 
         function selectSearchRecommendation(productId) {
             const id = decodeURIComponent(productId);
+            const input = document.getElementById('search-input');
+            if (input && input.value.trim()) {
+                saveRecentSearch(input.value.trim());
+            }
             closeSearchRecommendations();
             if (typeof openProductPage === 'function') {
                 openProductPage(id);
@@ -643,26 +900,33 @@
         }
 
         (function initSearchRecommendationsListener() {
-            let debounceTimer = null;
+            let fastDebounceTimer = null;
+            let gridDebounceTimer = null;
 
             function setupSearchListeners() {
                 const searchInput = document.getElementById('search-input');
                 if (!searchInput) return;
 
-                searchInput.addEventListener('input', function(e) {
+                // Ultra-responsive live typing
+                searchInput.addEventListener('input', function() {
                     const val = searchInput.value;
-                    clearTimeout(debounceTimer);
+                    clearTimeout(fastDebounceTimer);
+                    clearTimeout(gridDebounceTimer);
 
-                    // Real-time recommendation dropdown
-                    debounceTimer = setTimeout(() => {
+                    // 1. Fast Dropdown Response (~35ms)
+                    fastDebounceTimer = setTimeout(() => {
                         renderRecommendationsDropdown(val);
-                        // Also update background products grid smoothly
+                    }, 35);
+
+                    // 2. Smooth Background Grid Update (~180ms to avoid UI stutter on 900+ products)
+                    gridDebounceTimer = setTimeout(() => {
                         if (typeof renderProducts === 'function') {
                             renderProducts();
                         }
-                    }, 70);
+                    }, 180);
                 });
 
+                // Keyboard Navigation
                 searchInput.addEventListener('keydown', function(e) {
                     const box = document.getElementById('search-recommendations-box');
                     const isBoxVisible = box && !box.classList.contains('hidden');
@@ -690,6 +954,9 @@
                             selectSearchRecommendation(currentRecItems[currentHighlightedRecIndex].id);
                             return;
                         }
+                        if (searchInput.value.trim()) {
+                            saveRecentSearch(searchInput.value.trim());
+                        }
                         closeSearchRecommendations();
                         triggerSearch();
                     } else if (e.key === 'Escape') {
@@ -697,10 +964,9 @@
                     }
                 });
 
+                // Open discovery / dropdown on focus
                 searchInput.addEventListener('focus', function() {
-                    if (searchInput.value.trim()) {
-                        renderRecommendationsDropdown(searchInput.value);
-                    }
+                    renderRecommendationsDropdown(searchInput.value);
                 });
 
                 // Dismiss recommendations when clicking outside
@@ -725,5 +991,11 @@
             window.clearSearchInput = clearSearchInput;
             window.closeSearchRecommendations = closeSearchRecommendations;
             window.renderRecommendationsDropdown = renderRecommendationsDropdown;
+            window.applySearchSuggestion = applySearchSuggestion;
+            window.removeRecentSearch = removeRecentSearch;
+            window.clearAllRecentSearches = clearAllRecentSearches;
+            window.getSearchMeta = getSearchMeta;
+            window.normalizeSearchText = normalizeSearchText;
+            window.searchTokens = searchTokens;
         }
 

@@ -5430,8 +5430,7 @@ footer p{line-height:1.7}
       const lower = q.toLowerCase();
       const currentL = normalizeLang();
 
-      // Groq AI Integration
-      const groqKey = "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";
+      // Groq AI Integration (via secure backend endpoint)
       const groqModel = "openai/gpt-oss-120b";
       try {
         roxDocChatHistory.push({ role: 'user', content: q });
@@ -5463,11 +5462,10 @@ Format responses nicely with bold points or bullet lists. Be concise, polite, an
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        const response = await fetch('/api/rox-chat', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${groqKey}`
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify({
             model: groqModel,

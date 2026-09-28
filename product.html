@@ -89,19 +89,18 @@
             <!-- LEFT COLUMN: IMAGE DISPLAY & ZOOM -->
             <div class="lg:col-span-6 space-y-4">
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-6 relative overflow-hidden group">
-                    <!-- Top Left Corner: Brand Mention -->
-                    <div class="absolute top-4 left-4 z-10 flex items-center gap-2">
-                        <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-amber-300 border border-teal-500/40 text-[11px] sm:text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 select-none" id="product-brand-badge" title="Brand">
-                            <i class="fas fa-tag text-[10px] text-amber-400"></i>
-                            <span id="detail-brand-name">Brand</span>
+                    <!-- Top Badges Header Bar: Brand & Category (Unified Responsive Container - Never Overlaps) -->
+                    <div class="product-badges-header absolute top-2.5 sm:top-4 left-2.5 sm:left-4 right-2.5 sm:right-4 z-10 flex items-center justify-between gap-1.5 sm:gap-2.5 pointer-events-none" id="product-badges-container">
+                        <!-- Brand Badge (Left) -->
+                        <div class="bg-gradient-to-r from-slate-900/95 to-teal-950/95 backdrop-blur-md text-amber-300 border border-teal-500/40 text-[9.5px] xs:text-[10.5px] sm:text-xs font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1 sm:gap-1.5 select-none pointer-events-auto shrink-0 max-w-[42%] min-w-0" id="product-brand-badge" title="Brand">
+                            <i class="fas fa-tag text-[8.5px] sm:text-[10px] text-amber-400 shrink-0"></i>
+                            <span id="detail-brand-name" class="truncate min-w-0 font-black">Brand</span>
                         </div>
-                    </div>
 
-                    <!-- Top Right Corner: Category Badge -->
-                    <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
-                        <div class="bg-gradient-to-r from-teal-900 to-cyan-950 text-cyan-200 border border-teal-500/40 text-[11px] sm:text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 select-none" id="product-top-category-badge" title="Category">
-                            <i class="fas fa-layer-group text-[10px] text-teal-400"></i>
-                            <span id="detail-category-name">Category</span>
+                        <!-- Category Badge (Right) -->
+                        <div class="bg-gradient-to-r from-teal-900/95 to-cyan-950/95 backdrop-blur-md text-cyan-200 border border-teal-500/40 text-[9.5px] xs:text-[10.5px] sm:text-xs font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1 sm:gap-1.5 select-none pointer-events-auto min-w-0 shrink max-w-[56%] cursor-pointer hover:border-cyan-400/80 active:scale-95 transition" id="product-top-category-badge" title="Category" onclick="goBackToStore(true)">
+                            <i class="fas fa-layer-group text-[8.5px] sm:text-[10px] text-teal-400 shrink-0"></i>
+                            <span id="detail-category-name" class="truncate min-w-0 font-black">Category</span>
                         </div>
                     </div>
 
@@ -388,12 +387,55 @@
             if (titleEl) titleEl.innerText = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(currentProduct.name) : currentProduct.name;
             const specEl = document.getElementById('product-short-spec');
             if (specEl) specEl.innerText = currentProduct.spec || currentProduct.description || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
+            function formatCategoryBadge(raw) {
+                if (!raw) return 'General';
+                const s = String(raw).trim();
+                const lower = s.toLowerCase();
+                const map = {
+                    'lights and decoratives light': 'Lights & Decoratives',
+                    'wires and cabiles': 'Wires & Cables',
+                    'switch and sockets': 'Switches & Sockets',
+                    'dimmers and regulators': 'Regulators & Dimmers',
+                    'pvc plastic items': 'PVC Plastics',
+                    'electrical accessories': 'Accessories',
+                    'screw and nuts': 'Screws & Nuts',
+                    'ceiling plates': 'Ceiling Plates',
+                    'modular plates': 'Modular Plates',
+                    'flex boxes': 'Flex Boxes',
+                    'power strips': 'Power Strips',
+                    'gi boxes': 'GI Boxes',
+                    'zip tie': 'Zip Ties',
+                    'wiring items': 'Wiring Items',
+                    'mcb': 'MCB & Breakers',
+                    'accesories': 'Accessories',
+                    'accessories': 'Accessories',
+                    'lightings': 'Lighting',
+                    'switches': 'Switches',
+                    'sockets': 'Sockets',
+                    'fans': 'Fans',
+                    'appliances': 'Appliances',
+                    'door bells': 'Door Bells'
+                };
+                if (map[lower]) return map[lower];
+                return s.replace(/\b\w/g, c => c.toUpperCase());
+            }
+
             const brandBadge = document.getElementById('detail-brand-name');
-            if (brandBadge) brandBadge.innerText = currentProduct.brand || 'E-ZONE';
+            if (brandBadge) {
+                const bName = currentProduct.brand || 'E-ZONE';
+                brandBadge.innerText = bName;
+                const parentBrand = document.getElementById('product-brand-badge');
+                if (parentBrand) parentBrand.setAttribute('title', `Brand: ${bName}`);
+            }
             const catBadge = document.getElementById('product-category-badge');
             if (catBadge) catBadge.innerText = currentProduct.category || 'General';
             const topCatBadge = document.getElementById('detail-category-name');
-            if (topCatBadge) topCatBadge.innerText = currentProduct.category || 'General';
+            if (topCatBadge) {
+                const rawCat = currentProduct.category || 'General';
+                topCatBadge.innerText = formatCategoryBadge(rawCat);
+                const parentCat = document.getElementById('product-top-category-badge');
+                if (parentCat) parentCat.setAttribute('title', `Category: ${rawCat} (Click to browse category)`);
+            }
 
             // Wishlist Button Sync
             const detailWishBtn = document.getElementById('detail-wishlist-btn');

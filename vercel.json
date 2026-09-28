@@ -4,6 +4,10 @@
   "cleanUrls": true,
   "routes": [
     {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
       "src": "/download-pdf",
       "dest": "/E-Zone_Products_Price_List.pdf",
       "headers": {

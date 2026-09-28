@@ -3,7 +3,7 @@
 // ================================================================
 
 const EZONE_CONFIG = {
-    GROQ_API_KEY: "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",
+    // Note: GROQ_API_KEY is securely handled on the backend (process.env.GROQ_API_KEY) and proxy endpoint /api/rox-chat
     GROQ_MODEL: "openai/gpt-oss-120b",
     FIREBASE_CONFIG: {
         apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",

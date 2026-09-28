@@ -156,18 +156,8 @@
             <div id="search-voice-status" class="search-voice-status" aria-live="polite"></div>
 
             <!-- LIVE SEARCH RECOMMENDATIONS DROPDOWN -->
-            <div id="search-recommendations-box" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white/98 backdrop-blur-lg rounded-2xl shadow-2xl border border-teal-600/30 overflow-hidden z-[99999] max-h-[460px] flex flex-col transition-all duration-200">
-                <div class="px-3.5 py-2 bg-gradient-to-r from-teal-50 to-cyan-50/60 border-b border-teal-100 flex items-center justify-between text-[11px] font-bold text-teal-900">
-                    <span class="flex items-center gap-1.5"><i class="fas fa-lightbulb text-amber-500 text-xs"></i> Matching Products</span>
-                    <span id="search-rec-count-badge" class="text-[10px] text-teal-700 bg-white/80 px-2 py-0.5 rounded-full border border-teal-200 shadow-2xs font-mono font-bold">0 found</span>
-                </div>
-                <div id="search-recommendations-list" class="overflow-y-auto divide-y divide-slate-100/80 max-h-[380px] p-1.5 space-y-1">
-                    <!-- Populated dynamically -->
-                </div>
-                <div id="search-recommendations-footer" class="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-teal-800 font-bold hover:bg-teal-50 cursor-pointer transition" onclick="triggerSearch()">
-                    <span class="truncate flex items-center gap-1.5"><i class="fas fa-magnifying-glass text-teal-600 text-xs"></i> <span id="search-view-all-label">View all matching products</span></span>
-                    <span class="text-[10px] bg-teal-700 text-white px-2 py-0.5 rounded-md shadow-2xs shrink-0 flex items-center gap-1">Search <i class="fas fa-arrow-right text-[8px]"></i></span>
-                </div>
+            <div id="search-recommendations-box" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white/98 backdrop-blur-lg rounded-2xl shadow-2xl border border-teal-600/30 overflow-hidden z-[99999] max-h-[480px] flex flex-col transition-all duration-200">
+                <!-- Populated dynamically by search.js -->
             </div>
         </div>
 

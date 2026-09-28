@@ -598,24 +598,23 @@
       roxChatHistory.push({ role: 'user', content: queryText });
       if (roxChatHistory.length > 8) roxChatHistory.shift();
 
+      // Clean up any legacy client-side cached API keys
+      try { localStorage.removeItem('ezone_groq_api_key'); } catch(e) {}
+
       const config = window.EZONE_CONFIG || {};
-      const apiKey = config.GROQ_API_KEY || localStorage.getItem('ezone_groq_api_key');
-      const model = config.GROQ_MODEL || localStorage.getItem('ezone_groq_model') || 'openai/gpt-oss-120b';
+      const model = config.GROQ_MODEL || 'openai/gpt-oss-120b';
 
-      // If Groq API Key is available, invoke Groq LLM
-      if (apiKey && apiKey.startsWith('gsk_')) {
-        try {
-          localStorage.setItem('ezone_groq_api_key', apiKey);
-          const catalogText = buildRoxCatalogSummary();
-          const store = config.STORE_INFO || {};
+      try {
+        const catalogText = buildRoxCatalogSummary();
+        const store = config.STORE_INFO || {};
 
-          const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
-          const forcedLanguage = langNames[currentL] || 'Bengali (বাংলা)';
+        const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
+        const forcedLanguage = langNames[currentL] || 'Bengali (বাংলা)';
 
-          let focusedProductContext = "";
-          const activeProd = window.currentProduct || (typeof currentProduct !== 'undefined' ? currentProduct : null);
-          if (activeProd) {
-            focusedProductContext = `
+        let focusedProductContext = "";
+        const activeProd = window.currentProduct || (typeof currentProduct !== 'undefined' ? currentProduct : null);
+        if (activeProd) {
+          focusedProductContext = `
 ACTIVE FOCUSED PRODUCT ON SCREEN:
 - Product ID: ${activeProd.id}
 - Name: ${activeProd.name}
@@ -625,9 +624,9 @@ ACTIVE FOCUSED PRODUCT ON SCREEN:
 - Specification & Technical Details: ${activeProd.spec || activeProd.details || 'Genuine standard product'}
 - Operating Voltage: 220V - 240V AC, 50Hz
 - Context Note: The customer is currently browsing this exact product page and opened the "Ask Rox AI" floating pill button. Answer their questions with deep technical accuracy about this product's wire sizing, power rating, durability, warranty, and WhatsApp order placement!`;
-          }
+        }
 
-          const systemPrompt = `You are Rox AI, the ultra-smart, professional, friendly electrical engineering & sales assistant for "E-ZONE ELECTRIC" shop.
+        const systemPrompt = `You are Rox AI, the ultra-smart, professional, friendly electrical engineering & sales assistant for "E-ZONE ELECTRIC" shop.
 Store Details:
 - Name: ${store.name || 'E-ZONE ELECTRIC'} (${store.address || 'Kataganj, Kalyani, Nadia, PIN 741250'})
 - Working Hours: ${store.hours || '9:00 AM - 9:30 PM everyday'}
@@ -654,67 +653,65 @@ Language Instruction:
 - Format responses cleanly with bold text, bullet points, or markdown tables for readability.
 - Be polite, knowledgeable, concise, and helpful.`;
 
-          const messages = [
-            { role: 'system', content: systemPrompt },
-            ...roxChatHistory
-          ];
+        const messages = [
+          { role: 'system', content: systemPrompt },
+          ...roxChatHistory
+        ];
 
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-          const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-              model: model,
-              messages: messages,
-              temperature: 0.6,
-              max_tokens: 650
-            }),
-            signal: controller.signal
-          });
+        const response = await fetch('/api/rox-chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: messages,
+            temperature: 0.6,
+            max_tokens: 650
+          }),
+          signal: controller.signal
+        });
 
-          clearTimeout(timeoutId);
+        clearTimeout(timeoutId);
 
-          if (response.ok) {
-            const data = await response.json();
-            const msg = data.choices && data.choices[0] && data.choices[0].message;
-            const rawReply = (msg && msg.content) ? msg.content : (msg && msg.reasoning ? msg.reasoning : '');
-            
-            if (rawReply) {
-              roxChatHistory.push({ role: 'assistant', content: rawReply });
-              if (roxChatHistory.length > 8) roxChatHistory.shift();
+        if (response.ok) {
+          const data = await response.json();
+          const msg = data.choices && data.choices[0] && data.choices[0].message;
+          const rawReply = (msg && msg.content) ? msg.content : (msg && msg.reasoning ? msg.reasoning : '');
+          
+          if (rawReply) {
+            roxChatHistory.push({ role: 'assistant', content: rawReply });
+            if (roxChatHistory.length > 8) roxChatHistory.shift();
 
-              let finalHtml = formatMarkdownToHtml(rawReply);
+            let finalHtml = formatMarkdownToHtml(rawReply);
 
-              // If the LLM didn't insert a product tag but mentioned a product, check and append relevant cards
-              const lowerQuery = queryText.toLowerCase();
-              if (!finalHtml.includes('roxx-product-card-preview') && typeof products !== 'undefined' && Array.isArray(products)) {
-                const autoMatched = products.filter(p => {
-                  const n = (p.name || '').toLowerCase();
-                  const b = (p.brand || '').toLowerCase();
-                  const words = lowerQuery.split(/\s+/).filter(w => w.length > 2);
-                  return words.some(w => n.includes(w) || b.includes(w));
-                }).slice(0, 2);
+            // If the LLM didn't insert a product tag but mentioned a product, check and append relevant cards
+            const lowerQuery = queryText.toLowerCase();
+            if (!finalHtml.includes('roxx-product-card-preview') && typeof products !== 'undefined' && Array.isArray(products)) {
+              const autoMatched = products.filter(p => {
+                const n = (p.name || '').toLowerCase();
+                const b = (p.brand || '').toLowerCase();
+                const words = lowerQuery.split(/\s+/).filter(w => w.length > 2);
+                return words.some(w => n.includes(w) || b.includes(w));
+              }).slice(0, 2);
 
-                if (autoMatched.length > 0) {
-                  finalHtml += '<div style="margin-top:8px;">';
-                  autoMatched.forEach(p => { finalHtml += renderRoxProductCardHtml(p.id); });
-                  finalHtml += '</div>';
-                }
+              if (autoMatched.length > 0) {
+                finalHtml += '<div style="margin-top:8px;">';
+                autoMatched.forEach(p => { finalHtml += renderRoxProductCardHtml(p.id); });
+                finalHtml += '</div>';
               }
-
-              addRoxxMessage(finalHtml, false, true);
-              speakRox(rawReply, currentL);
-              return;
             }
+
+            addRoxxMessage(finalHtml, false, true);
+            speakRox(rawReply, currentL);
+            return;
           }
-        } catch (err) {
-          console.warn("Groq AI online inference fallback:", err.message);
         }
+      } catch (err) {
+        console.warn("Groq AI online inference fallback:", err.message);
       }
 
       // -------------------------------------------------------------

@@ -20,17 +20,19 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 
-    <!-- Immediate Redirect Guard if Already Logged In -->
+    <!-- Redirect Guard: Only auto-redirect if explicit redirect parameter exists and not managing account -->
     <script>
         (function() {
             try {
                 const params = new URLSearchParams(window.location.search);
-                const redirectTarget = params.get('redirect') || 'checkout.html';
-                const userRaw = localStorage.getItem('ezone_auth_user');
-                if (userRaw) {
-                    const user = JSON.parse(userRaw);
-                    if (user && (user.uid || user.email || user.name)) {
-                        window.location.replace(redirectTarget);
+                const redirectTarget = params.get('redirect');
+                if (redirectTarget && !params.get('manage') && !params.get('account')) {
+                    const userRaw = localStorage.getItem('ezone_auth_user');
+                    if (userRaw) {
+                        const user = JSON.parse(userRaw);
+                        if (user && (user.uid || user.email || user.name)) {
+                            window.location.replace(redirectTarget);
+                        }
                     }
                 }
             } catch(e) {}
@@ -69,7 +71,66 @@
 
     <!-- MAIN AUTHENTICATION CONTAINER -->
     <main class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 my-4 sm:my-8">
-        <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-8 text-slate-800 relative">
+        <!-- ACTIVE ACCOUNT PROFILE CARD (Visible when Logged In) -->
+        <div id="auth-account-card" class="hidden w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-8 text-slate-800 text-center relative">
+            <div class="relative w-20 h-20 mx-auto mb-3">
+                <img id="account-avatar-img" src="" alt="Profile Avatar" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md hidden">
+                <div id="account-avatar-initials" class="w-full h-full bg-gradient-to-tr from-teal-700 via-teal-800 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">EZ</div>
+                <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
+            </div>
+
+            <h2 class="text-xl font-black text-slate-900" id="account-user-name">Member Name</h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="account-user-email">email@example.com</p>
+            <p class="text-xs text-slate-600 mt-1 font-semibold hidden" id="account-user-phone">
+                <i class="fas fa-phone-alt text-teal-600 text-[10px] mr-1"></i> <span id="account-phone-val"></span>
+            </p>
+
+            <div class="mt-2.5 mb-5 flex items-center justify-center gap-2">
+                <span id="account-provider-badge" class="inline-flex items-center gap-1 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                    <i class="fas fa-shield-alt text-teal-600"></i> Verified Account
+                </span>
+                <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
+            </div>
+
+            <!-- Quick Navigation Actions -->
+            <div class="grid grid-cols-2 gap-3 my-4">
+                <a href="index.html" class="p-3.5 bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-2xl transition cursor-pointer text-left group">
+                    <div class="flex items-center gap-2 text-teal-700 font-bold text-xs mb-1">
+                        <i class="fas fa-store text-sm group-hover:scale-110 transition-transform"></i>
+                        <span>Store Home</span>
+                    </div>
+                    <p class="text-[10.5px] text-slate-500">Explore electrical items</p>
+                </a>
+                <a href="checkout.html" class="p-3.5 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
+                    <div class="flex items-center gap-2 text-amber-600 font-bold text-xs mb-1">
+                        <i class="fas fa-shopping-cart text-sm group-hover:scale-110 transition-transform"></i>
+                        <span>Checkout</span>
+                    </div>
+                    <p class="text-[10.5px] text-slate-500">View cart & place order</p>
+                </a>
+            </div>
+
+            <!-- Account Actions: Sign Out & Delete Account -->
+            <div class="flex flex-col gap-2.5 pt-4 border-t border-slate-100">
+                <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sign Out</span>
+                </button>
+                <button type="button" id="delete-account-btn" onclick="handleDeleteAccount()" class="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98" title="Permanently delete your account and personal data">
+                    <i class="fas fa-trash-alt text-red-500"></i>
+                    <span>Delete Account & Personal Data</span>
+                </button>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+                <button type="button" onclick="switchAccount()" class="text-xs font-semibold text-slate-500 hover:text-teal-800 transition cursor-pointer">
+                    Sign in with another account
+                </button>
+            </div>
+        </div>
+
+        <!-- AUTHENTICATION FORM CARD (Visible when Not Logged In) -->
+        <div id="auth-form-card" class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-8 text-slate-800 relative">
             
             <!-- Logo & Brand Header -->
             <div class="text-center mb-5">
@@ -170,6 +231,39 @@
                     </div>
                 </div>
 
+                <!-- Information We Collect & Privacy Consent Box -->
+                <div class="rounded-2xl border border-teal-200/80 bg-teal-50/70 p-3 sm:p-3.5 text-left space-y-2 my-2">
+                    <div class="flex items-center gap-2 text-xs font-bold text-teal-950">
+                        <i class="fas fa-shield-halved text-teal-700"></i>
+                        <span>Information We Collect & Privacy Consent</span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-600 leading-relaxed space-y-1">
+                        <p class="text-[10px] text-slate-500 font-medium">To provide secure access and order fulfillment, E-ZONE collects:</p>
+                        <ul class="text-[10px] space-y-1 pl-1">
+                            <li class="flex items-start gap-1.5">
+                                <i class="fas fa-check-circle text-emerald-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><b>Full Name & Email Address:</b> For account authentication, login security & invoice receipts.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <i class="fas fa-check-circle text-emerald-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><b>Mobile / WhatsApp Number:</b> For live order updates, dispatch notices & electrician support.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <i class="fas fa-check-circle text-emerald-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><b>Profile Photo</b> <i>(Google Sign-In)</i>: To personalize your customer profile header.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 border-t border-teal-200/60">
+                        <label class="flex items-start gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="auth-consent-check" checked required class="mt-0.5 w-4 h-4 rounded text-teal-700 border-slate-300 focus:ring-teal-600 cursor-pointer">
+                            <span class="text-[10.5px] text-slate-700 font-semibold leading-tight">
+                                I agree to the collection and use of this information for account access, order processing & delivery communication.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
                 <!-- Primary Submit Button -->
                 <button type="submit" id="auth-submit-btn" class="w-full mt-2 bg-gradient-to-r from-teal-700 via-teal-800 to-teal-900 hover:from-teal-600 hover:to-teal-800 text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-teal-900/20 hover:shadow-xl transition active:scale-[0.98] cursor-pointer">
                     <span id="submit-btn-text">Sign In & Proceed</span>
@@ -228,6 +322,136 @@
             }, 3000);
         }
 
+        function getStoredUser() {
+            try {
+                const data = localStorage.getItem(USER_STORAGE_KEY);
+                return data ? JSON.parse(data) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function checkAuthState() {
+            const user = getStoredUser();
+            const accountCard = document.getElementById('auth-account-card');
+            const formCard = document.getElementById('auth-form-card');
+            if (!accountCard || !formCard) return;
+
+            if (user && (user.uid || user.email || user.name)) {
+                accountCard.classList.remove('hidden');
+                formCard.classList.add('hidden');
+
+                const nameEl = document.getElementById('account-user-name');
+                const emailEl = document.getElementById('account-user-email');
+                const phoneEl = document.getElementById('account-user-phone');
+                const phoneVal = document.getElementById('account-phone-val');
+                const avatarImg = document.getElementById('account-avatar-img');
+                const avatarInitials = document.getElementById('account-avatar-initials');
+                const badgeEl = document.getElementById('account-provider-badge');
+
+                if (nameEl) nameEl.innerText = user.name || 'Valued Member';
+                if (emailEl) emailEl.innerText = user.email || 'No email provided';
+                if (user.phone && phoneEl && phoneVal) {
+                    phoneVal.innerText = user.phone;
+                    phoneEl.classList.remove('hidden');
+                } else if (phoneEl) {
+                    phoneEl.classList.add('hidden');
+                }
+
+                if (user.avatar && avatarImg && avatarInitials) {
+                    avatarImg.src = user.avatar;
+                    avatarImg.classList.remove('hidden');
+                    avatarInitials.classList.add('hidden');
+                } else if (avatarImg && avatarInitials) {
+                    avatarImg.classList.add('hidden');
+                    avatarInitials.classList.remove('hidden');
+                    const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'EZ';
+                    avatarInitials.innerText = initials;
+                }
+
+                if (badgeEl) {
+                    if (user.provider === 'google') {
+                        badgeEl.innerHTML = `<svg class="w-3 h-3 inline-block" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Google Account`;
+                    } else {
+                        badgeEl.innerHTML = `<i class="fas fa-shield-alt text-teal-600"></i> Verified Account`;
+                    }
+                }
+            } else {
+                accountCard.classList.add('hidden');
+                formCard.classList.remove('hidden');
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                if (typeof firebase !== 'undefined' && firebaseAuth) {
+                    await firebaseAuth.signOut();
+                }
+            } catch (e) {
+                console.warn("Sign out warning:", e);
+            }
+            localStorage.removeItem(USER_STORAGE_KEY);
+            showToast("ℹ️ Signed out successfully");
+            checkAuthState();
+        }
+
+        function switchAccount() {
+            handleLogout();
+        }
+
+        async function handleDeleteAccount() {
+            const user = getStoredUser();
+            if (!user) return;
+
+            const confirmMsg = "⚠️ PERMANENT ACCOUNT DELETION\n\nAre you sure you want to permanently delete your E-ZONE account and all associated personal data?\n\n• Your saved profile, address details, and order session data will be permanently purged.\n• This action cannot be reversed.\n\nClick OK to confirm permanent deletion.";
+            if (!confirm(confirmMsg)) {
+                return;
+            }
+
+            const btn = document.getElementById('delete-account-btn');
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fas fa-spinner fa-spin text-red-600"></i> <span>Deleting Account & Personal Data...</span>`;
+            }
+
+            try {
+                if (typeof firebase !== 'undefined' && firebaseAuth && firebaseAuth.currentUser) {
+                    try {
+                        await firebaseAuth.currentUser.delete();
+                    } catch (fbErr) {
+                        console.warn("Firebase delete user warning:", fbErr);
+                        if (fbErr.code === 'auth/requires-recent-login') {
+                            alert("For security protection, deleting an account requires recent authentication. Please sign in again and then retry deleting your account.");
+                            await firebaseAuth.signOut();
+                            localStorage.removeItem(USER_STORAGE_KEY);
+                            checkAuthState();
+                            return;
+                        }
+                    }
+                }
+
+                // Wipe all user records from localStorage
+                localStorage.removeItem(USER_STORAGE_KEY);
+                try {
+                    localStorage.removeItem('ezone_customer_details');
+                    localStorage.removeItem('ezone_recently_viewed');
+                } catch(e) {}
+
+                alert("✅ Your E-ZONE account and all personal data have been permanently deleted.");
+                showToast("🗑️ Account and personal data deleted successfully");
+                checkAuthState();
+            } catch (err) {
+                console.error("Delete Account Error:", err);
+                alert("❌ Failed to delete account: " + (err.message || "Please contact support."));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                }
+            }
+        }
+
         function initFirebase() {
             if (typeof firebase !== 'undefined' && firebase.initializeApp) {
                 try {
@@ -235,6 +459,23 @@
                         firebase.initializeApp(FIREBASE_DEFAULT_CONFIG);
                     }
                     firebaseAuth = firebase.auth();
+                    firebaseAuth.onAuthStateChanged(function (fbUser) {
+                        if (fbUser) {
+                            const existing = getStoredUser() || {};
+                            const userObj = {
+                                uid: fbUser.uid,
+                                name: fbUser.displayName || existing.name || (fbUser.email ? fbUser.email.split('@')[0].replace(/[._]/g, ' ') : 'Member'),
+                                email: fbUser.email || existing.email || '',
+                                phone: fbUser.phoneNumber || existing.phone || '',
+                                avatar: fbUser.photoURL || existing.avatar || '',
+                                provider: fbUser.providerData && fbUser.providerData[0] ? fbUser.providerData[0].providerId : 'firebase',
+                                emailVerified: fbUser.emailVerified,
+                                loggedInAt: existing.loggedInAt || new Date().toISOString()
+                            };
+                            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
+                        }
+                        checkAuthState();
+                    });
                 } catch(e) {
                     console.warn("Firebase Auth Init Warning:", e);
                 }
@@ -302,6 +543,13 @@
         }
 
         async function handleGoogleSignIn() {
+            const consentCheck = document.getElementById('auth-consent-check');
+            if (consentCheck && !consentCheck.checked) {
+                alert("Please agree to the privacy consent terms regarding information collection to proceed.");
+                consentCheck.focus();
+                return;
+            }
+
             const btn = document.getElementById('google-signin-btn');
             const text = document.getElementById('google-btn-text');
             const originalText = text.innerText;
@@ -360,6 +608,14 @@
 
         async function handleAuthSubmit(event) {
             event.preventDefault();
+
+            const consentCheck = document.getElementById('auth-consent-check');
+            if (consentCheck && !consentCheck.checked) {
+                alert("Please agree to the privacy consent terms regarding information collection to proceed.");
+                consentCheck.focus();
+                return;
+            }
+
             const submitBtn = document.getElementById('auth-submit-btn');
             const submitText = document.getElementById('submit-btn-text');
             const emailInput = document.getElementById('auth-email');
@@ -469,6 +725,7 @@
         // Initialize Page
         document.addEventListener('DOMContentLoaded', () => {
             initFirebase();
+            checkAuthState();
             const params = new URLSearchParams(window.location.search);
             if (window.location.hash === '#signup' || params.get('tab') === 'signup' || localStorage.getItem('ezone_open_signup') === 'true') {
                 try { localStorage.removeItem('ezone_open_signup'); } catch(e) {}

@@ -1060,6 +1060,24 @@ footer {
   background: #0f766e;
 }
 
+#search-recommendations-box mark {
+  background-color: #fef08a;
+  color: #042f2e;
+  font-weight: 800;
+  border-radius: 4px;
+  padding: 0 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+  #search-recommendations-box {
+    max-height: calc(100vh - 130px) !important;
+  }
+  #search-recommendations-list {
+    max-height: calc(100vh - 220px) !important;
+  }
+}
+
 /* =========================================================
    ADD TO CART & ADD TO WISHLIST ENHANCED MICRO-ANIMATIONS
    ========================================================= */
@@ -1278,4 +1296,103 @@ footer {
 .animate-slide-down-banner {
   animation: slideDownWishlistBanner 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
+
+/* =========================================================
+   RESPONSIVE PRODUCT IMAGE BADGES (BRAND & CATEGORY)
+   - Eliminates overlapping/overwriting on all smartphones & tablets
+   - Flex container with max-width clamping & text truncation
+   - Auto-scaling font size and padding across all screen sizes
+   ========================================================= */
+.product-badges-header {
+  width: calc(100% - 1.25rem) !important;
+  max-width: 100% !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+.product-badges-header #product-brand-badge,
+.product-badges-header #product-top-category-badge {
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Extra small smartphones (<= 360px, e.g. iPhone SE, Galaxy A-series) */
+@media (max-width: 360px) {
+  .product-badges-header {
+    top: 0.5rem !important;
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    width: calc(100% - 1rem) !important;
+    gap: 0.25rem !important;
+  }
+  .product-badges-header #product-brand-badge,
+  .product-badges-header #product-top-category-badge {
+    font-size: 8.5px !important;
+    padding: 2px 6.5px !important;
+    letter-spacing: 0.02em !important;
+  }
+  .product-badges-header #product-brand-badge i,
+  .product-badges-header #product-top-category-badge i {
+    font-size: 7.5px !important;
+  }
+}
+
+/* Standard smartphones (361px - 480px, e.g. iPhone 12-16, Pixel, Galaxy S) */
+@media (min-width: 361px) and (max-width: 480px) {
+  .product-badges-header {
+    top: 0.65rem !important;
+    left: 0.65rem !important;
+    right: 0.65rem !important;
+    width: calc(100% - 1.3rem) !important;
+    gap: 0.35rem !important;
+  }
+  .product-badges-header #product-brand-badge,
+  .product-badges-header #product-top-category-badge {
+    font-size: 9.5px !important;
+    padding: 3px 8px !important;
+    letter-spacing: 0.025em !important;
+  }
+  .product-badges-header #product-brand-badge i,
+  .product-badges-header #product-top-category-badge i {
+    font-size: 8.5px !important;
+  }
+}
+
+/* Large smartphones & Foldables (481px - 640px) */
+@media (min-width: 481px) and (max-width: 640px) {
+  .product-badges-header {
+    top: 0.75rem !important;
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    width: calc(100% - 1.5rem) !important;
+    gap: 0.5rem !important;
+  }
+  .product-badges-header #product-brand-badge,
+  .product-badges-header #product-top-category-badge {
+    font-size: 10.5px !important;
+    padding: 3.5px 10px !important;
+  }
+}
+
+/* Tablets (641px - 1024px, e.g. iPad Mini, iPad Air, Galaxy Tab) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .product-badges-header {
+    top: 1rem !important;
+    left: 1rem !important;
+    right: 1rem !important;
+    width: calc(100% - 2rem) !important;
+    gap: 0.5rem !important;
+  }
+  .product-badges-header #product-brand-badge,
+  .product-badges-header #product-top-category-badge {
+    font-size: 11.5px !important;
+    padding: 4.5px 12px !important;
+  }
+}
+
 
