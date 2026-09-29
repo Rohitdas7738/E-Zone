@@ -91,6 +91,11 @@
                 "all":        { main:"#f59e0b", dark:"#b45309", soft:"#fffbeb", text:"#92400e" },
                 "philips":    { main:"#0b5ed7", dark:"#084298", soft:"#eff6ff", text:"#0b5ed7" },
                 "ecolink":    { main:"#16a34a", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
+                "gm":         { main:"#e31b23", dark:"#991b1b", soft:"#fef2f2", text:"#dc2626" },
+                "gm modular": { main:"#e31b23", dark:"#991b1b", soft:"#fef2f2", text:"#dc2626" },
+                "vmg":        { main:"#d97706", dark:"#92400e", soft:"#fffbeb", text:"#b45309" },
+                "vmg gold":   { main:"#d97706", dark:"#92400e", soft:"#fffbeb", text:"#b45309" },
+                "tejas":      { main:"#16a34a", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
                 "pritam":     { main:"#dc2626", dark:"#991b1b", soft:"#fef2f2", text:"#b91c1c" },
                 "jj ultra":   { main:"#111827", dark:"#000000", soft:"#f3f4f6", text:"#111827" },
                 "kinato":     { main:"#00b050", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
@@ -144,6 +149,11 @@
                 "philips": `<span style="color:#005eb8; font-weight:900; font-size:14px; letter-spacing:0.8px; font-family:'Segoe UI',Roboto,sans-serif;">PHILIPS</span>`,
                 "ecolink": `<img src="images/brands/ecolink.svg" alt="Ecolink" class="h-5.5 max-h-[22px] max-w-[95px] object-contain select-none pointer-events-none">`,
                 "ecolink led": `<img src="images/brands/ecolink.svg" alt="Ecolink" class="h-5.5 max-h-[22px] max-w-[95px] object-contain select-none pointer-events-none">`,
+                "gm": `<img src="images/brands/gm.svg" alt="GM" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "gm modular": `<img src="images/brands/gm.svg" alt="GM Modular" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "vmg": `<img src="images/brands/vmg.svg" alt="VMG" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "vmg gold": `<img src="images/brands/vmg.svg" alt="VMG Gold" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "tejas": `<img src="images/brands/tejas.svg" alt="Tejas" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "pritam": `<img src="images/brands/pritam.svg" alt="Pritam" class="h-6.5 max-h-[26px] max-w-[125px] object-contain select-none pointer-events-none mx-auto">`,
                 "jj ultra": `<span style="font-weight:900; font-size:14px; letter-spacing:0.4px; font-family:'Segoe UI',Roboto,sans-serif;"><span style="color:#dc2626;">JJ</span><span style="color:#0f172a; margin-left:1px;">ULTRA</span></span>`,
                 "kinato": `<img src="images/brands/kinato.svg" alt="Kinato" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
@@ -200,7 +210,7 @@
                 catContainer.appendChild(btn);
             });
 
-            const fixedBrands = ["All", "Philips", "Ecolink", "Pritam", "JJ Ultra", "Kinato", "Pahadi", "Finolex", "Polycab", "Havells", "Crompton", "Atomberg", "Orient", "Taparia", "Duracell", "Starlightx", "priti plast", "star flowrus", "Zubbix", "Lexton", "Aroma plus", "Arish", "Kabyo", "Fire Flex", "Nitcap", "Paramarsh", "Generic"];
+            const fixedBrands = ["All", "Philips", "Ecolink", "GM", "VMG", "Tejas", "Pritam", "JJ Ultra", "Kinato", "Pahadi", "Finolex", "Polycab", "Havells", "Crompton", "Atomberg", "Orient", "Taparia", "Duracell", "Starlightx", "priti plast", "star flowrus", "Zubbix", "Lexton", "Aroma plus", "Arish", "Kabyo", "Fire Flex", "Nitcap", "Paramarsh", "Generic"];
             const discoveredBrands = products.map(p => String(p.brand || '').trim()).filter(Boolean);
             const brands = [...new Set([...fixedBrands, ...discoveredBrands])];
             const brandContainer = document.getElementById('brand-filter-container');

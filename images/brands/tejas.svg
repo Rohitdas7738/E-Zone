@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 46" width="170" height="46">
+  <!-- TEJAS Official Enhanced Vector Brand Logo -->
+  <defs>
+    <linearGradient id="tejas-flame" x1="0%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="45%" stop-color="#f97316" />
+      <stop offset="85%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+  </defs>
+
+  <g id="tejas-brand">
+    <!-- Flame Icon on Left -->
+    <g transform="translate(6, 4)">
+      <!-- Outer Flame -->
+      <path d="M 11,29 C 4,28 1,22 2,16 C 3,11 6,8 8,4 C 8.5,8 10.5,10 11.5,8 C 13,5 14,2 14.5,0 C 18,5 23,12 21,19 C 20,24 16,29 11,29 Z" fill="url(#tejas-flame)" />
+      <!-- Inner Flame Highlight -->
+      <path d="M 11,27 C 7,26 5,22 6,18 C 7,14 9,12 10,9 C 10.5,12 12,13 13,11 C 14.5,14 16,18 15,22 C 14,25 13,27 11,27 Z" fill="#ffffff" opacity="0.75" />
+    </g>
+
+    <!-- 'tejas' Brand Typography -->
+    <text x="36" y="25" font-family="'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" fill="#15803d" letter-spacing="-0.3">tejas</text>
+
+    <!-- Registered Symbol ® -->
+    <circle cx="98" cy="12" r="2.8" fill="none" stroke="#15803d" stroke-width="0.8" />
+    <text x="98" y="13.8" font-family="Arial, sans-serif" font-size="3.8" font-weight="bold" fill="#15803d" text-anchor="middle">R</text>
+
+    <!-- Subtitle: Premium Cable Clips -->
+    <text x="37" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#3f6212" letter-spacing="1">Premium Cable Clips</text>
+  </g>
+</svg>

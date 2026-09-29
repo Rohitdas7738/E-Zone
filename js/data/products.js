@@ -755,7 +755,11 @@ const originalProducts = [
         "brand": "Taparia",
         "price": 55,
         "emoji": "🪛",
-        "spec": "High quality insulated spark-plug line voltage testing screwdriver"
+        "spec": "High quality insulated spark-plug line voltage testing screwdriver",
+        "image": "product-images/taparia-tester.webp",
+        "images": [
+            "product-images/taparia-tester.webp"
+        ]
     },
     {
         "id": "gi-box-sec",
@@ -766,6 +770,10 @@ const originalProducts = [
         "emoji": "📦",
         "spec": "Heavy gauge zinc galvanized iron anti-rust flush mounting switch box",
         "isGiBox": true,
+        "image": "product-images/gi-box-sec.webp",
+        "images": [
+            "product-images/gi-box-sec.webp"
+        ],
         "subVariantPrices": {
             "4*4": 49,
             "4*6": 79,
@@ -783,6 +791,10 @@ const originalProducts = [
         "emoji": "🔗",
         "spec": "High tensile strength nylon self-locking wire harness zip ties",
         "isZipTie": true,
+        "image": "product-images/zip-tie-sec.webp",
+        "images": [
+            "product-images/zip-tie-sec.webp"
+        ],
         "subVariantPrices": {
             "50mm": 25,
             "100mm": 49,
@@ -796,11 +808,15 @@ const originalProducts = [
         "id": "shuttle-clips-sec",
         "name": "Shuttle Clips Product Card",
         "category": "wiring items",
-        "brand": "star flowrus",
+        "brand": "Tejas",
         "price": 10,
         "emoji": "📌",
         "spec": "Plastic shuttle clips boxes for secure wiring layout",
         "isShuttleClips": true,
+        "image": "product-images/shuttle-clips-sec.webp",
+        "images": [
+            "product-images/shuttle-clips-sec.webp"
+        ],
         "subVariantPrices": {
             "4mm": 10,
             "5mm": 15,
@@ -820,7 +836,11 @@ const originalProducts = [
         "brand": "Generic",
         "price": 89,
         "emoji": "🪡",
-        "spec": "Precision steel threading & lacing needles for electrical motor rewinding"
+        "spec": "Precision steel threading & lacing needles for electrical motor rewinding",
+        "image": "product-images/needles-sec.webp",
+        "images": [
+            "product-images/needles-sec.webp"
+        ]
     },
     {
         "id": "capwasher-sec",
@@ -838,7 +858,11 @@ const originalProducts = [
         "brand": "Pritam",
         "price": 349,
         "emoji": "⚡",
-        "spec": "Heavy-duty AC starter for safe appliance power regulation"
+        "spec": "Heavy-duty AC starter for safe appliance power regulation",
+        "image": "product-images/ac-starter.webp",
+        "images": [
+            "product-images/ac-starter.webp"
+        ]
     },
     {
         "id": "dp-switch",
@@ -847,7 +871,11 @@ const originalProducts = [
         "brand": "Pritam",
         "price": 269,
         "emoji": "🎛️",
-        "spec": "32A Double pole master isolation switch"
+        "spec": "32A Double pole master isolation switch",
+        "image": "product-images/dp-switch.webp",
+        "images": [
+            "product-images/dp-switch.webp"
+        ]
     },
     {
         "id": "sub-meter",
@@ -856,7 +884,11 @@ const originalProducts = [
         "brand": "Generic",
         "price": 379,
         "emoji": "📊",
-        "spec": "Digital sub-meter for precise electricity consumption tracking"
+        "spec": "Digital sub-meter for precise electricity consumption tracking",
+        "image": "product-images/sub-meter.webp",
+        "images": [
+            "product-images/sub-meter.webp"
+        ]
     },
     {
         "id": "6a-3pin-top",
@@ -865,7 +897,11 @@ const originalProducts = [
         "brand": "Pritam",
         "price": 49,
         "emoji": "🔌",
-        "spec": "High-quality 6A 3-pin power plug for household appliances"
+        "spec": "High-quality 6A 3-pin power plug for household appliances",
+        "image": "product-images/6a-3pin-top.webp",
+        "images": [
+            "product-images/6a-3pin-top.webp"
+        ]
     },
     {
         "id": "16a-3pin-top",
@@ -874,7 +910,11 @@ const originalProducts = [
         "brand": "Pritam",
         "price": 79,
         "emoji": "🔌",
-        "spec": "Heavy-duty 16A 3-pin plug for high-load appliances"
+        "spec": "Heavy-duty 16A 3-pin plug for high-load appliances",
+        "image": "product-images/16a-3pin-top.webp",
+        "images": [
+            "product-images/16a-3pin-top.webp"
+        ]
     },
     {
         "id": "6a-3pin-top-zubbix",
@@ -883,7 +923,11 @@ const originalProducts = [
         "brand": "Zubbix",
         "price": 49,
         "emoji": "🔌",
-        "spec": "High-quality 6A 3-pin power plug for household appliances"
+        "spec": "High-quality 6A 3-pin power plug for household appliances",
+        "image": "product-images/6a-3pin-top-zubbix.webp",
+        "images": [
+            "product-images/6a-3pin-top-zubbix.webp"
+        ]
     },
     {
         "id": "16a-3pin-top-zubbix",
@@ -892,7 +936,11 @@ const originalProducts = [
         "brand": "Zubbix",
         "price": 79,
         "emoji": "🔌",
-        "spec": "Heavy-duty 16A 3-pin plug for high-load appliances"
+        "spec": "Heavy-duty 16A 3-pin plug for high-load appliances",
+        "image": "product-images/16a-3pin-top-zubbix.webp",
+        "images": [
+            "product-images/16a-3pin-top-zubbix.webp"
+        ]
     },
     {
         "id": "sw-2pin-top",
@@ -911,6 +959,10 @@ const originalProducts = [
         "price": 79,
         "emoji": "💡",
         "spec": "Mini compact high lumen crystal clear capsule lamp fitting",
+        "image": "product-images/lt-capsule.webp",
+        "images": [
+            "product-images/lt-capsule.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 79,
@@ -933,6 +985,10 @@ const originalProducts = [
         "price": 50,
         "emoji": "💡",
         "spec": "10W High glow base line home lighting lamp",
+        "image": "product-images/bl-10w-sf.webp",
+        "images": [
+            "product-images/bl-10w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1025,6 +1081,10 @@ const originalProducts = [
         "price": 79,
         "emoji": "💡",
         "spec": "12W High lumen efficiency distribution lamp",
+        "image": "product-images/bl-12w-pr.webp",
+        "images": [
+            "product-images/bl-12w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1048,6 +1108,10 @@ const originalProducts = [
         "price": 79,
         "emoji": "💡",
         "spec": "12W Premium heat sink housing bulb module",
+        "image": "product-images/bl-12w-jj.webp",
+        "images": [
+            "product-images/bl-12w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1117,6 +1181,10 @@ const originalProducts = [
         "price": 129,
         "emoji": "💡",
         "spec": "14W Elegant white architectural core light",
+        "image": "product-images/bl-14w-jj.webp",
+        "images": [
+            "product-images/bl-14w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1140,6 +1208,10 @@ const originalProducts = [
         "price": 149,
         "emoji": "💡",
         "spec": "15W Commercial light point fitting lamp",
+        "image": "product-images/bl-15w-sf.webp",
+        "images": [
+            "product-images/bl-15w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1186,6 +1258,10 @@ const originalProducts = [
         "price": 149,
         "emoji": "💡",
         "spec": "15W Polycarbonate anti-shatter safe casing",
+        "image": "product-images/bl-15w-jj.webp",
+        "images": [
+            "product-images/bl-15w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1209,6 +1285,10 @@ const originalProducts = [
         "price": 189,
         "emoji": "💡",
         "spec": "16W Intermediate load bright workspace bulb",
+        "image": "product-images/bl-16w-sf.webp",
+        "images": [
+            "product-images/bl-16w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1232,6 +1312,10 @@ const originalProducts = [
         "price": 189,
         "emoji": "💡",
         "spec": "16W Broad dispersion home ceiling lamp",
+        "image": "product-images/bl-16w-pr.webp",
+        "images": [
+            "product-images/bl-16w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1255,6 +1339,10 @@ const originalProducts = [
         "price": 189,
         "emoji": "💡",
         "spec": "16W Premium internal circuitry surge safe lamp",
+        "image": "product-images/bl-16w-jj.webp",
+        "images": [
+            "product-images/bl-16w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1278,6 +1366,10 @@ const originalProducts = [
         "price": 219,
         "emoji": "💡",
         "spec": "18W Deep light spreading store room bulb",
+        "image": "product-images/bl-18w-sf.webp",
+        "images": [
+            "product-images/bl-18w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1301,6 +1393,10 @@ const originalProducts = [
         "price": 219,
         "emoji": "💡",
         "spec": "18W Heavy duty utility ambient light source",
+        "image": "product-images/bl-18w-pr.webp",
+        "images": [
+            "product-images/bl-18w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {

@@ -25,7 +25,7 @@ const EZONE_CONFIG = {
         instagram: "https://www.instagram.com/kajaldas6969741?utm_source=qr&igsi=Z2FhbXNvd2Y4YjNw",
         youtube: "https://youtube.com/@e-zone.electric?si=mjbRofHO1H4zHrmx",
         hours: "Mon-Sat: 9:00 AM - 10:00 PM, Sun: 10:00 AM - 2:00 PM & 4:00 PM - 10:00 PM",
-        brands: "Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg",
+        brands: "Finolex, Philips, GM, VMG, Tejas, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg",
         services: "Electrical Wiring Calculation, House Wiring Solutions, Inverter/Battery, Light Fittings, AC Wiring, Genuine Wholesale and Retail Sales"
     }
 };
@@ -94,8 +94,8 @@ const PRODUCT_IMAGES = {
     "sub-meter": "sub-meter",
     "6a-3pin-top": "6a-3pin-top",
     "16a-3pin-top": "16a-3pin-top",
-    "6a-3pin-top-zubbix": "6a-3pin-top",
-    "16a-3pin-top-zubbix": "16a-3pin-top",
+    "6a-3pin-top-zubbix": "6a-3pin-top-zubbix",
+    "16a-3pin-top-zubbix": "16a-3pin-top-zubbix",
     "sw-2pin-top": "sw-2pin-top",
     "lt-capsule": "lt-capsule",
     "bl-10w-sf": "bl-10w-sf",
