@@ -949,7 +949,11 @@ const originalProducts = [
         "brand": "Pritam",
         "price": 17,
         "emoji": "🔌",
-        "spec": "Compact sturdy electrical 2 pin top plug for household appliances"
+        "spec": "Compact sturdy electrical 2 pin top plug for household appliances",
+        "image": "product-images/sw-2pin-top.webp",
+        "images": [
+            "product-images/sw-2pin-top.webp"
+        ]
     },
     {
         "id": "lt-capsule",
@@ -985,9 +989,10 @@ const originalProducts = [
         "price": 50,
         "emoji": "💡",
         "spec": "10W High glow base line home lighting lamp",
-        "image": "product-images/bl-10w-sf.webp",
+        "image": "product-images/bl-10w-sf-1.webp",
         "images": [
-            "product-images/bl-10w-sf.webp"
+            "product-images/bl-10w-sf-1.webp",
+            "product-images/bl-10w-sf-2.webp"
         ],
         "isWattBulb": true,
         "isColorBulb": true,
@@ -1012,6 +1017,10 @@ const originalProducts = [
         "price": 50,
         "emoji": "💡",
         "spec": "10W Crystal clear eye protection everyday bulb",
+        "image": "product-images/bl-10w-pr.webp",
+        "images": [
+            "product-images/bl-10w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1035,6 +1044,10 @@ const originalProducts = [
         "price": 50,
         "emoji": "💡",
         "spec": "10W Heavy duty backup component driver bulb",
+        "image": "product-images/bl-10w-jj.webp",
+        "images": [
+            "product-images/bl-10w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
