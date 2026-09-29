@@ -1420,6 +1420,10 @@ const originalProducts = [
         "price": 219,
         "emoji": "💡",
         "spec": "18W High grade aluminum body base heat sink",
+        "image": "product-images/bl-18w-jj.webp",
+        "images": [
+            "product-images/bl-18w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1443,6 +1447,10 @@ const originalProducts = [
         "price": 249,
         "emoji": "💡",
         "spec": "20W Multi strand protection daylight bulb",
+        "image": "product-images/bl-20w-sf.webp",
+        "images": [
+            "product-images/bl-20w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1466,6 +1474,10 @@ const originalProducts = [
         "price": 249,
         "emoji": "💡",
         "spec": "20W Wide dispersion high power structural light",
+        "image": "product-images/bl-20w-pr.webp",
+        "images": [
+            "product-images/bl-20w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1489,6 +1501,10 @@ const originalProducts = [
         "price": 269,
         "emoji": "💡",
         "spec": "20W Maximum crystal flow stable residential bulb",
+        "image": "product-images/bl-20w-jj.webp",
+        "images": [
+            "product-images/bl-20w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1512,6 +1528,10 @@ const originalProducts = [
         "price": 299,
         "emoji": "💡",
         "spec": "22W High efficiency commercial line lamp",
+        "image": "product-images/bl-22w-sf.webp",
+        "images": [
+            "product-images/bl-22w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
