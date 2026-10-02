@@ -1364,7 +1364,7 @@ const originalProducts = [
     },
     {
         "id": "bl-16w-jj",
-        "name": "16 Watt Matrix LED Light",
+        "name": "JJ Ultra 16 Watt LED Light",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 189,
@@ -1582,6 +1582,10 @@ const originalProducts = [
         "price": 299,
         "emoji": "💡",
         "spec": "22W Structural heavy component driver base bulb",
+        "image": "product-images/bl-22w-jj.webp",
+        "images": [
+            "product-images/bl-22w-jj.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1605,6 +1609,10 @@ const originalProducts = [
         "price": 689,
         "emoji": "🏮",
         "spec": "30W Large wide angle angle adjustment bulb",
+        "image": "product-images/bl-30w-sf.webp",
+        "images": [
+            "product-images/bl-30w-sf.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 69,
@@ -1624,22 +1632,13 @@ const originalProducts = [
         "name": "30 Watt High-Power Hammer Bulb",
         "category": "lights and decoratives light",
         "brand": "Pritam",
-        "price": 689,
+        "price": 300,
         "emoji": "🏮",
         "spec": "30W Shop front and outdoor commercial hammer lamp",
-        "isWattBulb": true,
-        "subVariantPrices": {
-            "3W": 69,
-            "5W": 109,
-            "7W": 149,
-            "9W": 299,
-            "12W": 269,
-            "16W": 319,
-            "18W": 389,
-            "22W": 479,
-            "30W": 689,
-            "50W": 999
-        }
+        "image": "product-images/bl-30w-pr.webp",
+        "images": [
+            "product-images/bl-30w-pr.webp"
+        ]
     },
     {
         "id": "bl-42w-sf",
@@ -1671,6 +1670,10 @@ const originalProducts = [
         "price": 989,
         "emoji": "👑",
         "spec": "42W Thick shield commercial yard premium lighting",
+        "image": "product-images/bl-42w-jj.webp",
+        "images": [
+            "product-images/bl-42w-jj.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 75,
@@ -1693,6 +1696,10 @@ const originalProducts = [
         "price": 999,
         "emoji": "👑",
         "spec": "50W High area coverage wide beam master bulb",
+        "image": "product-images/bl-50w-sf.webp",
+        "images": [
+            "product-images/bl-50w-sf.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 79,
@@ -1709,25 +1716,16 @@ const originalProducts = [
     },
     {
         "id": "bl-50w-pr",
-        "name": "50 Watt Goliath Commercial Bulb",
+        "name": "50 Watt Commercial Bulb",
         "category": "lights and decoratives light",
         "brand": "Pritam",
-        "price": 999,
+        "price": 400,
         "emoji": "👑",
         "spec": "50W Hyper throw industrial warehouse light pack",
-        "isWattBulb": true,
-        "subVariantPrices": {
-            "3W": 69,
-            "5W": 109,
-            "7W": 149,
-            "9W": 299,
-            "12W": 269,
-            "16W": 319,
-            "18W": 389,
-            "22W": 479,
-            "30W": 689,
-            "50W": 999
-        }
+        "image": "product-images/bl-50w-pr.webp",
+        "images": [
+            "product-images/bl-50w-pr.webp"
+        ]
     },
     {
         "id": "bl-50w-jj",

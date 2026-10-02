@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36">
+  <!-- BAJAJ Official Vector Logo -->
+  <g id="bajaj-brand">
+    <!-- Iconic Bajaj Chevron / Wing Symbol -->
+    <g fill="#0055a5">
+      <path d="M8 8 L22 18 L8 28 L4 24 L14 18 L4 12 Z" />
+      <path d="M18 10 L28 18 L18 26 L15 23 L21 18 L15 13 Z" />
+    </g>
+    <!-- BAJAJ Typography -->
+    <text x="35" y="25.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" letter-spacing="1.5" fill="#0055a5">BAJAJ</text>
+  </g>
+</svg>

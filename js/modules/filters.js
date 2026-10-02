@@ -97,6 +97,7 @@
                 "vmg gold":   { main:"#d97706", dark:"#92400e", soft:"#fffbeb", text:"#b45309" },
                 "tejas":      { main:"#16a34a", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
                 "pritam":     { main:"#dc2626", dark:"#991b1b", soft:"#fef2f2", text:"#b91c1c" },
+                "bajaj":      { main:"#0055a5", dark:"#003b73", soft:"#eff6ff", text:"#0055a5" },
                 "jj ultra":   { main:"#111827", dark:"#000000", soft:"#f3f4f6", text:"#111827" },
                 "kinato":     { main:"#00b050", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
                 "kineto":     { main:"#00b050", dark:"#15803d", soft:"#f0fdf4", text:"#15803d" },
@@ -163,6 +164,7 @@
                 "polycab": `<span style="color:#c8102e; font-weight:900; font-size:14px; letter-spacing:1px; font-family:'Segoe UI',Roboto,sans-serif;">POLYCAB</span>`,
                 "havells": `<img src="images/brands/havells.svg" alt="Havells" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "crompton": `<span style="color:#0057b8; font-weight:900; font-size:14px; font-family:'Segoe UI',Roboto,sans-serif;">Crompton</span>`,
+                "bajaj": `<img src="images/brands/bajaj.svg" alt="Bajaj" class="h-6 max-h-[25px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "atomberg": `<img src="images/brands/atomberg.svg" alt="Atomberg" class="h-6.5 max-h-[26px] max-w-[120px] object-contain select-none pointer-events-none mx-auto">`,
                 "orient": `<img src="images/brands/orient.svg" alt="Orient" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "taparia": `<img src="images/brands/taparia.svg" alt="Taparia" class="h-6.5 max-h-[26px] max-w-[105px] object-contain select-none pointer-events-none mx-auto">`,
@@ -210,7 +212,7 @@
                 catContainer.appendChild(btn);
             });
 
-            const fixedBrands = ["All", "Philips", "Ecolink", "GM", "VMG", "Tejas", "Pritam", "JJ Ultra", "Kinato", "Pahadi", "Finolex", "Polycab", "Havells", "Crompton", "Atomberg", "Orient", "Taparia", "Duracell", "Starlightx", "priti plast", "star flowrus", "Zubbix", "Lexton", "Aroma plus", "Arish", "Kabyo", "Fire Flex", "Nitcap", "Paramarsh", "Generic"];
+            const fixedBrands = ["All", "Philips", "Bajaj", "Ecolink", "GM", "VMG", "Tejas", "Pritam", "JJ Ultra", "Kinato", "Pahadi", "Finolex", "Polycab", "Havells", "Crompton", "Atomberg", "Orient", "Taparia", "Duracell", "Starlightx", "priti plast", "star flowrus", "Zubbix", "Lexton", "Aroma plus", "Arish", "Kabyo", "Fire Flex", "Nitcap", "Paramarsh", "Generic"];
             const discoveredBrands = products.map(p => String(p.brand || '').trim()).filter(Boolean);
             const brands = [...new Set([...fixedBrands, ...discoveredBrands])];
             const brandContainer = document.getElementById('brand-filter-container');
