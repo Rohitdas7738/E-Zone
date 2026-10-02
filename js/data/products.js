@@ -849,7 +849,12 @@ const originalProducts = [
         "brand": "Nitcap",
         "price": 15,
         "emoji": "🔘",
-        "spec": "Durable PVC screw cap washers for clean and insulated screw fastening (Price: ₹15 Per Packet)"
+        "spec": "Durable brass finish cap washers for clean, rust-resistant, and premium screw fastening (100 Pcs / Packet)",
+        "image": "product-images/capwasher-sec-1.webp",
+        "images": [
+            "product-images/capwasher-sec-1.webp",
+            "product-images/capwasher-sec-2.webp"
+        ]
     },
     {
         "id": "ac-starter",
@@ -1071,6 +1076,10 @@ const originalProducts = [
         "price": 79,
         "emoji": "💡",
         "spec": "12W Standard power saving compact bulb",
+        "image": "product-images/bl-12w-sf.webp",
+        "images": [
+            "product-images/bl-12w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1148,6 +1157,10 @@ const originalProducts = [
         "price": 129,
         "emoji": "💡",
         "spec": "14W Mid-range balanced illumination bulb",
+        "image": "product-images/bl-14w-sf.webp",
+        "images": [
+            "product-images/bl-14w-sf.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1167,10 +1180,14 @@ const originalProducts = [
         "id": "bl-14w-pr",
         "name": "14 Watt Classic LED Lamp",
         "category": "lights and decoratives light",
-        "brand": "Kinato",
+        "brand": "Bajaj",
         "price": 129,
         "emoji": "💡",
         "spec": "14W Durable voltage surge proof indoor lamp",
+        "image": "product-images/bl-14w-pr.webp",
+        "images": [
+            "product-images/bl-14w-pr.webp"
+        ],
         "isWattBulb": true,
         "isColorBulb": true,
         "subVariantPrices": {
@@ -1319,12 +1336,12 @@ const originalProducts = [
     },
     {
         "id": "bl-16w-pr",
-        "name": "16 Watt Dynamic LED Lamp",
+        "name": "15 Watt Dynamic LED Lamp",
         "category": "lights and decoratives light",
         "brand": "Kinato",
-        "price": 189,
+        "price": 149,
         "emoji": "💡",
-        "spec": "16W Broad dispersion home ceiling lamp",
+        "spec": "15W Broad dispersion home ceiling lamp",
         "image": "product-images/bl-16w-pr.webp",
         "images": [
             "product-images/bl-16w-pr.webp"
@@ -1336,7 +1353,8 @@ const originalProducts = [
             "5W": 29,
             "7W": 39,
             "9W": 50,
-            "12W": 139,
+            "12W": 119,
+            "15W": 149,
             "16W": 189,
             "18W": 219,
             "20W": 249,
@@ -1382,33 +1400,6 @@ const originalProducts = [
         "image": "product-images/bl-18w-sf.webp",
         "images": [
             "product-images/bl-18w-sf.webp"
-        ],
-        "isWattBulb": true,
-        "isColorBulb": true,
-        "subVariantPrices": {
-            "3W": 20,
-            "5W": 29,
-            "7W": 39,
-            "9W": 50,
-            "12W": 139,
-            "16W": 189,
-            "18W": 219,
-            "20W": 249,
-            "30W": 389,
-            "50W": 499
-        }
-    },
-    {
-        "id": "bl-18w-pr",
-        "name": "18 Watt Hyper Lumen Bulb",
-        "category": "lights and decoratives light",
-        "brand": "Kinato",
-        "price": 219,
-        "emoji": "💡",
-        "spec": "18W Heavy duty utility ambient light source",
-        "image": "product-images/bl-18w-pr.webp",
-        "images": [
-            "product-images/bl-18w-pr.webp"
         ],
         "isWattBulb": true,
         "isColorBulb": true,
@@ -1610,7 +1601,7 @@ const originalProducts = [
         "id": "bl-30w-sf",
         "name": "30 Watt Heavy T-Bulb Lamp",
         "category": "lights and decoratives light",
-        "brand": "star flowrus",
+        "brand": "Philips",
         "price": 689,
         "emoji": "🏮",
         "spec": "30W Large wide angle angle adjustment bulb",
@@ -1651,28 +1642,6 @@ const originalProducts = [
         }
     },
     {
-        "id": "bl-30w-jj",
-        "name": "30 Watt Ultimate Beam T-Bulb",
-        "category": "lights and decoratives light",
-        "brand": "JJ Ultra",
-        "price": 689,
-        "emoji": "🏮",
-        "spec": "30W Premium large profile modular dome lamp",
-        "isWattBulb": true,
-        "subVariantPrices": {
-            "3W": 69,
-            "5W": 109,
-            "7W": 149,
-            "9W": 299,
-            "12W": 269,
-            "16W": 319,
-            "18W": 389,
-            "22W": 479,
-            "30W": 689,
-            "50W": 999
-        }
-    },
-    {
         "id": "bl-42w-sf",
         "name": "42 Watt Industrial Power Bulb",
         "category": "lights and decoratives light",
@@ -1680,28 +1649,6 @@ const originalProducts = [
         "price": 989,
         "emoji": "👑",
         "spec": "42W High voltage capacity workshop hammer bulb",
-        "isWattBulb": true,
-        "subVariantPrices": {
-            "3W": 75,
-            "5W": 109,
-            "7W": 149,
-            "9W": 299,
-            "12W": 269,
-            "16W": 319,
-            "18W": 389,
-            "22W": 479,
-            "42W": 989,
-            "50W": 1389
-        }
-    },
-    {
-        "id": "bl-42w-pr",
-        "name": "42 Watt Mega Glow Hammer Lamp",
-        "category": "lights and decoratives light",
-        "brand": "Kinato",
-        "price": 989,
-        "emoji": "👑",
-        "spec": "42W High-lumen industrial grade master bulb",
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 75,
