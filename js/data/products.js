@@ -1648,6 +1648,10 @@ const originalProducts = [
         "price": 989,
         "emoji": "👑",
         "spec": "42W High voltage capacity workshop hammer bulb",
+        "image": "product-images/bl-42w-sf.webp",
+        "images": [
+            "product-images/bl-42w-sf.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 75,
@@ -1735,6 +1739,10 @@ const originalProducts = [
         "price": 999,
         "emoji": "👑",
         "spec": "50W Constant cool flow performance terminal bulb",
+        "image": "product-images/bl-50w-jj.webp",
+        "images": [
+            "product-images/bl-50w-jj.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 69,
@@ -1757,6 +1765,10 @@ const originalProducts = [
         "price": 1199,
         "emoji": "👑",
         "spec": "52W Highest capacity raw brightness market lamp",
+        "image": "product-images/bl-52w-sf.webp",
+        "images": [
+            "product-images/bl-52w-sf.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 69,
@@ -1773,12 +1785,19 @@ const originalProducts = [
     },
     {
         "id": "bl-52w-pr",
-        "name": "52 Watt Masterpiece Showroom Bulb",
+        "name": "65 Watt Masterpiece Showroom Bulb",
         "category": "lights and decoratives light",
-        "brand": "Kinato",
+        "brand": "Philips",
         "price": 1199,
         "emoji": "👑",
-        "spec": "52W Deep structure architectural high-throw bulb",
+        "spec": "65W Deep structure architectural high-throw bulb",
+        "image": "product-images/philips-65w-bulb-1.webp",
+        "images": [
+            "product-images/philips-65w-bulb-1.webp",
+            "product-images/philips-65w-bulb-2.webp",
+            "product-images/philips-65w-bulb-3.webp",
+            "product-images/philips-65w-bulb-4.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 69,
@@ -1790,7 +1809,7 @@ const originalProducts = [
             "18W": 399,
             "22W": 579,
             "30W": 769,
-            "52W": 1199
+            "65W": 1199
         }
     },
     {
