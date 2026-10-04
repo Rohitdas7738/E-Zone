@@ -164,7 +164,7 @@
                 "polycab": `<span style="color:#c8102e; font-weight:900; font-size:14px; letter-spacing:1px; font-family:'Segoe UI',Roboto,sans-serif;">POLYCAB</span>`,
                 "havells": `<img src="images/brands/havells.svg" alt="Havells" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "crompton": `<span style="color:#0057b8; font-weight:900; font-size:14px; font-family:'Segoe UI',Roboto,sans-serif;">Crompton</span>`,
-                "bajaj": `<img src="images/brands/bajaj.svg" alt="Bajaj" class="h-6 max-h-[25px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "bajaj": `<img src="images/brands/bajaj.svg" alt="Bajaj" class="h-6.5 max-h-[26px] max-w-[115px] object-contain select-none pointer-events-none mx-auto">`,
                 "atomberg": `<img src="images/brands/atomberg.svg" alt="Atomberg" class="h-6.5 max-h-[26px] max-w-[120px] object-contain select-none pointer-events-none mx-auto">`,
                 "orient": `<img src="images/brands/orient.svg" alt="Orient" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
                 "taparia": `<img src="images/brands/taparia.svg" alt="Taparia" class="h-6.5 max-h-[26px] max-w-[105px] object-contain select-none pointer-events-none mx-auto">`,

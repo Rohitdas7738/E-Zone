@@ -1,5 +1,110 @@
 const originalProducts = [
     {
+        "id": "jj-rope-light-25m",
+        "name": "Rope Light (120 LEDS) 25 METER",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 800,
+        "emoji": "✨",
+        "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative rope light.",
+        "isColorBulb": true,
+        "image": "product-images/jj-rope-light-warm-white.webp",
+        "images": [
+            "product-images/jj-rope-light-warm-white.webp",
+            "product-images/jj-rope-light-white.webp",
+            "product-images/jj-rope-light-blue.webp",
+            "product-images/jj-rope-light-green.webp",
+            "product-images/jj-rope-light-pink.webp",
+            "product-images/jj-rope-light-amber.webp",
+            "product-images/jj-rope-light-ice-blue.webp"
+        ],
+        "variantImages": {
+            "Warm white": "product-images/jj-rope-light-warm-white.webp",
+            "Warm White": "product-images/jj-rope-light-warm-white.webp",
+            "white": "product-images/jj-rope-light-white.webp",
+            "White": "product-images/jj-rope-light-white.webp",
+            "blue": "product-images/jj-rope-light-blue.webp",
+            "Blue": "product-images/jj-rope-light-blue.webp",
+            "green": "product-images/jj-rope-light-green.webp",
+            "Green": "product-images/jj-rope-light-green.webp",
+            "pink": "product-images/jj-rope-light-pink.webp",
+            "Pink": "product-images/jj-rope-light-pink.webp",
+            "amber": "product-images/jj-rope-light-amber.webp",
+            "Amber": "product-images/jj-rope-light-amber.webp",
+            "ice blue": "product-images/jj-rope-light-ice-blue.webp",
+            "Ice blue": "product-images/jj-rope-light-ice-blue.webp",
+            "Ice Blue": "product-images/jj-rope-light-ice-blue.webp"
+        },
+        "subVariantPrices": {
+            "Warm white": 800,
+            "White": 800,
+            "Blue": 800,
+            "Green": 800,
+            "Pink": 800,
+            "Amber": 800,
+            "Ice blue": 800
+        }
+    },
+    {
+        "id": "jj-rope-light-50m",
+        "name": "Rope Light (120 LEDS) 50 METER",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 2800,
+        "emoji": "✨",
+        "spec": "50 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative rope light.",
+        "isColorBulb": true,
+        "image": "product-images/jj-rope-light-50m-warm-white.webp",
+        "images": [
+            "product-images/jj-rope-light-50m-warm-white.webp",
+            "product-images/jj-rope-light-50m-white.webp",
+            "product-images/jj-rope-light-50m-blue.webp",
+            "product-images/jj-rope-light-50m-green.webp",
+            "product-images/jj-rope-light-50m-pink.webp",
+            "product-images/jj-rope-light-50m-amber.webp",
+            "product-images/jj-rope-light-50m-ice-blue.webp"
+        ],
+        "variantImages": {
+            "Warm white": "product-images/jj-rope-light-50m-warm-white.webp",
+            "Warm White": "product-images/jj-rope-light-50m-warm-white.webp",
+            "white": "product-images/jj-rope-light-50m-white.webp",
+            "White": "product-images/jj-rope-light-50m-white.webp",
+            "blue": "product-images/jj-rope-light-50m-blue.webp",
+            "Blue": "product-images/jj-rope-light-50m-blue.webp",
+            "green": "product-images/jj-rope-light-50m-green.webp",
+            "Green": "product-images/jj-rope-light-50m-green.webp",
+            "pink": "product-images/jj-rope-light-50m-pink.webp",
+            "Pink": "product-images/jj-rope-light-50m-pink.webp",
+            "amber": "product-images/jj-rope-light-50m-amber.webp",
+            "Amber": "product-images/jj-rope-light-50m-amber.webp",
+            "ice blue": "product-images/jj-rope-light-50m-ice-blue.webp",
+            "Ice blue": "product-images/jj-rope-light-50m-ice-blue.webp",
+            "Ice Blue": "product-images/jj-rope-light-50m-ice-blue.webp"
+        },
+        "subVariantPrices": {
+            "Warm white": 2800,
+            "White": 2800,
+            "Blue": 2800,
+            "Green": 2800,
+            "Pink": 2800,
+            "Amber": 2800,
+            "Ice blue": 2800
+        }
+    },
+    {
+        "id": "jj-rope-60leds-50m",
+        "name": "Rope 60 leds 50 meter",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 4600,
+        "emoji": "✨",
+        "spec": "50 Meter 60 LEDs/m flexible waterproof plug & play copper wire decorative RGB multi-color rope light.",
+        "image": "product-images/jj-rope-60leds-50m.webp",
+        "images": [
+            "product-images/jj-rope-60leds-50m.webp"
+        ]
+    },
+    {
         "id": "new-cob-light",
         "name": "COB Light",
         "category": "lights and decoratives light",
@@ -860,14 +965,25 @@ const originalProducts = [
         "id": "ac-starter",
         "name": "AC Starter Unit",
         "category": "switch and sockets",
-        "brand": "Pritam",
+        "brand": "Havells",
         "price": 349,
         "emoji": "⚡",
         "spec": "Heavy-duty AC starter for safe appliance power regulation",
-        "image": "product-images/ac-starter.webp",
+        "image": "product-images/ac-starter-black.webp",
         "images": [
-            "product-images/ac-starter.webp"
-        ]
+            "product-images/ac-starter-black.webp",
+            "product-images/ac-starter-white.webp"
+        ],
+        "variantImages": {
+            "Black": "product-images/ac-starter-black.webp",
+            "White": "product-images/ac-starter-white.webp",
+            "black": "product-images/ac-starter-black.webp",
+            "white": "product-images/ac-starter-white.webp"
+        },
+        "subVariantPrices": {
+            "Black": 349,
+            "White": 349
+        }
     },
     {
         "id": "dp-switch",
@@ -964,26 +1080,25 @@ const originalProducts = [
         "id": "lt-capsule",
         "name": "LED Capsule Light Bulb (Bright)",
         "category": "lights and decoratives light",
-        "brand": "Kinato",
-        "price": 79,
+        "brand": "JJ Ultra",
+        "price": 279,
         "emoji": "💡",
         "spec": "Mini compact high lumen crystal clear capsule lamp fitting",
-        "image": "product-images/lt-capsule.webp",
+        "image": "product-images/lt-capsule-20w.webp",
         "images": [
-            "product-images/lt-capsule.webp"
+            "product-images/lt-capsule-20w.webp",
+            "product-images/lt-capsule-12w.webp"
         ],
         "isWattBulb": true,
+        "variantImages": {
+            "20W": "product-images/lt-capsule-20w.webp",
+            "12W": "product-images/lt-capsule-12w.webp",
+            "20 Watt": "product-images/lt-capsule-20w.webp",
+            "12 Watt": "product-images/lt-capsule-12w.webp"
+        },
         "subVariantPrices": {
-            "3W": 79,
-            "5W": 119,
-            "7W": 139,
-            "9W": 169,
-            "12W": 199,
-            "15W": 229,
-            "18W": 299,
-            "20W": 339,
-            "30W": 449,
-            "50W": 599
+            "20W": 279,
+            "12W": 219
         }
     },
     {
@@ -1820,6 +1935,10 @@ const originalProducts = [
         "price": 130,
         "emoji": "🧪",
         "spec": "20W High efficiency original slim linear batten",
+        "image": "product-images/tl-20w-ph.webp",
+        "images": [
+            "product-images/tl-20w-ph.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 99,

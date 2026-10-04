@@ -65,6 +65,7 @@
             "Capwasher": "ক্যাপওয়াশার",
             "Capwasher (Per Packet)": "ক্যাপওয়াশার (প্রতি প্যাকেট)",
             "Shuttle Clips Product Card": "শাটল ক্লিপস",
+            "Rope Light (120 LEDS) 25 METER": "রোপ লাইট (১২০ এলইডি) ২৫ মিটার",
             "COB Light": "সিওবি লাইট",
             "3D Creative Light": "থ্রিডি ক্রিয়েটিভ লাইট",
             "Modern LED Global Wall Lamp": "মডার্ন এলইডি গ্লোবাল ওয়াল ল্যাম্প",

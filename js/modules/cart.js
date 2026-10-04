@@ -73,11 +73,24 @@
                 let variantImg = (p.variantImages && p.variantImages[k]) || (p.subVariantImages && p.subVariantImages[k]) || '';
                 let thumbHtml = variantImg ? `<img src="${variantImg}" class="w-10 h-10 object-contain bg-white rounded-lg border border-gray-200 p-0.5 shrink-0 shadow-xs" alt="${k}" onerror="this.style.display='none'">` : '';
 
+                let colorDotHtml = '';
+                const kLower = k.toLowerCase().trim();
+                if (kLower.includes('warm white') || kLower.includes('warm')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-amber-400 shadow-[0_0_6px_#f59e0b]"></span>';
+                else if (kLower === 'white' || kLower.includes('cool day') || kLower.includes('cool white')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-white border border-slate-300 shadow-[0_0_6px_#ffffff]"></span>';
+                else if (kLower.includes('ice blue')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-cyan-300 shadow-[0_0_6px_#06b6d4]"></span>';
+                else if (kLower.includes('blue')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-blue-500 shadow-[0_0_6px_#3b82f6]"></span>';
+                else if (kLower.includes('green')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-emerald-500 shadow-[0_0_6px_#10b981]"></span>';
+                else if (kLower.includes('pink')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-pink-500 shadow-[0_0_6px_#ec4899]"></span>';
+                else if (kLower.includes('amber')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-amber-600 shadow-[0_0_6px_#d97706]"></span>';
+                else if (kLower.includes('red')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-red-500 shadow-[0_0_6px_#ef4444]"></span>';
+                else if (kLower.includes('rgb') || kLower.includes('multi')) colorDotHtml = '<span class="w-3 h-3 rounded-full inline-block shrink-0 bg-gradient-to-r from-red-400 via-green-400 to-blue-400 shadow-[0_0_6px_#a855f7]"></span>';
+
                 let btn = document.createElement('div');
                 btn.className = "flex justify-between items-center bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-600 p-2 rounded-xl cursor-pointer transition shadow-sm gap-2.5";
                 btn.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
                         ${thumbHtml}
+                        ${colorDotHtml}
                         <span class="font-bold text-xs text-cyan-950 truncate">${k}</span>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">

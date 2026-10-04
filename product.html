@@ -125,13 +125,15 @@
                         </button>
                     </div>
 
-                    <!-- Multi-Angle Image Gallery Strip -->
+                    <!-- Multi-Angle / Color Variant Image Gallery Strip -->
                     <div id="product-gallery-strip" class="mt-3.5 pt-3 border-t border-slate-100 hidden">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5"><i class="fas fa-images text-teal-700"></i> Multiple Views / Angles:</span>
-                            <span class="text-[10px] text-slate-400 font-medium">Click to preview angle</span>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                <i id="gallery-title-icon" class="fas fa-palette text-teal-700 text-xs"></i>
+                                <span id="gallery-selected-title" class="font-bold text-slate-800"></span>
+                            </span>
                         </div>
-                        <div id="product-gallery-thumbnails" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
+                        <div id="product-gallery-thumbnails" class="flex items-center gap-2 overflow-x-auto py-2 px-1"></div>
                     </div>
                 </div>
 
@@ -193,14 +195,14 @@
                     </div>
 
                     <!-- Dynamic Variants Section (If product has sub-variants) -->
-                    <div id="product-variants-container" class="space-y-3 pt-2 border-t border-slate-100 hidden">
+                    <div id="product-variants-container" class="space-y-2.5 pt-2.5 border-t border-slate-100 hidden">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                                <i class="fas fa-layer-group text-teal-700"></i> Select Variant / Option:
+                            <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                <i class="fas fa-layer-group text-teal-700 text-xs"></i> Select Option:
                             </label>
-                            <span id="selected-variant-label" class="text-xs font-bold text-teal-700">Standard</span>
+                            <span id="selected-variant-label" class="text-xs font-semibold text-slate-900">Standard</span>
                         </div>
-                        <div id="variants-buttons-grid" class="flex flex-wrap gap-2">
+                        <div id="variants-buttons-grid" class="flex flex-wrap items-center gap-2.5">
                             <!-- Injected Variant Buttons -->
                         </div>
                     </div>
@@ -497,6 +499,33 @@
             if (typeof updateCartCount === 'function') updateCartCount();
         }
 
+        function formatVariantTitle(name) {
+            if (!name) return '';
+            if (/^\d+\s*w/i.test(name)) return name;
+            return name.split(' ').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : '').join(' ');
+        }
+
+        function updateGallerySelectedTitle(text) {
+            const titleEl = document.getElementById('gallery-selected-title');
+            const iconEl = document.getElementById('gallery-title-icon');
+            const formatted = formatVariantTitle(text);
+            if (titleEl) {
+                titleEl.textContent = formatted;
+            }
+            if (iconEl && currentProduct) {
+                const variantsMap = currentProduct.subVariantPrices || {};
+                const keys = Object.keys(variantsMap);
+                const isColor = currentProduct.isColorBulb || (keys.length > 0 && keys.every(k => getVariantColorConfig(k) !== null));
+                if (isColor) {
+                    iconEl.className = 'fas fa-palette text-teal-700 text-sm';
+                } else if (keys.length > 0) {
+                    iconEl.className = 'fas fa-layer-group text-teal-700 text-sm';
+                } else {
+                    iconEl.className = 'fas fa-images text-teal-700 text-sm';
+                }
+            }
+        }
+
         function setupProductGallery(p) {
             const strip = document.getElementById('product-gallery-strip');
             const container = document.getElementById('product-gallery-thumbnails');
@@ -532,20 +561,140 @@
                 const thumb = document.createElement('button');
                 thumb.type = 'button';
                 const isSelected = (mainImg && (mainImg.src.includes(src) || (idx === 0 && !mainImg.src.includes('new-cob-light-2'))));
-                thumb.className = `relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 ${isSelected ? 'border-teal-700 ring-2 ring-teal-500/40 scale-105' : 'border-slate-200 hover:border-teal-400 opacity-75 hover:opacity-100'}`;
+                thumb.className = `relative w-14 h-14 rounded-xl border p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer ${isSelected ? 'border-2 border-teal-700 ring-2 ring-teal-600/20 opacity-100 shadow-sm' : 'border-slate-200 hover:border-slate-400 opacity-70 hover:opacity-100'}`;
+                
+                // Show variant name badge if this photo corresponds to a variant
+                let badgeText = `View ${idx + 1}`;
+                const variantImgMap = p.variantImages || p.subVariantImages;
+                if (variantImgMap) {
+                    for (const [vName, vSrc] of Object.entries(variantImgMap)) {
+                        if (vSrc && (src.includes(vSrc) || vSrc.includes(src))) {
+                            badgeText = vName;
+                            break;
+                        }
+                    }
+                }
+
+                thumb.title = formatVariantTitle(badgeText);
+                thumb.setAttribute('aria-label', formatVariantTitle(badgeText));
                 thumb.innerHTML = `
-                    <img src="${src}" alt="Angle ${idx + 1}" class="w-full h-full object-contain rounded-lg">
-                    <span class="absolute bottom-0.5 right-1 bg-black/60 text-white text-[8px] font-bold px-1 rounded">View ${idx + 1}</span>
+                    <img src="${src}" alt="${formatVariantTitle(badgeText)}" class="w-full h-full object-contain rounded-lg">
                 `;
                 thumb.onclick = () => {
                     if (mainImg) mainImg.src = src;
                     Array.from(container.children).forEach(btn => {
-                        btn.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-slate-200 hover:border-teal-400 opacity-75 hover:opacity-100';
+                        btn.className = 'relative w-14 h-14 rounded-xl border border-slate-200 hover:border-slate-400 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-70 hover:opacity-100';
                     });
-                    thumb.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-teal-700 ring-2 ring-teal-500/40 scale-105';
+                    thumb.className = 'relative w-14 h-14 rounded-xl border-2 border-teal-700 ring-2 ring-teal-600/20 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-100 shadow-sm';
+
+                    updateGallerySelectedTitle(badgeText);
+                    // Only switches picture preview; does not choose variant
                 };
                 container.appendChild(thumb);
             });
+
+            // Set initial gallery selected title
+            let initialTitle = selectedVariantName;
+            if (!initialTitle && imagesList.length > 0) {
+                const variantImgMap = p.variantImages || p.subVariantImages;
+                if (variantImgMap) {
+                    for (const [vName, vSrc] of Object.entries(variantImgMap)) {
+                        if (vSrc && (imagesList[0].includes(vSrc) || vSrc.includes(imagesList[0]))) {
+                            initialTitle = vName;
+                            break;
+                        }
+                    }
+                }
+                if (!initialTitle) initialTitle = 'View 1';
+            }
+            if (initialTitle) {
+                updateGallerySelectedTitle(initialTitle);
+            }
+        }
+
+        function getVariantColorConfig(name) {
+            const n = (name || '').toLowerCase().trim();
+            if (n === 'warm white' || n.includes('warm')) {
+                return {
+                    bg: 'bg-amber-300',
+                    border: 'border-amber-400',
+                    ring: 'ring-amber-500',
+                    checkColor: 'text-amber-950'
+                };
+            }
+            if (n === 'black' || n.includes('black')) {
+                return {
+                    bg: 'bg-slate-900',
+                    border: 'border-slate-800',
+                    ring: 'ring-slate-900',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n === 'white' || n.includes('cool day') || n.includes('cool white')) {
+                return {
+                    bg: 'bg-white',
+                    border: 'border-slate-300',
+                    ring: 'ring-slate-700',
+                    checkColor: 'text-slate-800'
+                };
+            }
+            if (n.includes('ice blue')) {
+                return {
+                    bg: 'bg-cyan-300',
+                    border: 'border-cyan-400',
+                    ring: 'ring-cyan-500',
+                    checkColor: 'text-cyan-950'
+                };
+            }
+            if (n.includes('blue')) {
+                return {
+                    bg: 'bg-blue-600',
+                    border: 'border-blue-700',
+                    ring: 'ring-blue-600',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('green')) {
+                return {
+                    bg: 'bg-emerald-500',
+                    border: 'border-emerald-600',
+                    ring: 'ring-emerald-500',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('pink')) {
+                return {
+                    bg: 'bg-pink-500',
+                    border: 'border-pink-600',
+                    ring: 'ring-pink-500',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('amber')) {
+                return {
+                    bg: 'bg-amber-500',
+                    border: 'border-amber-600',
+                    ring: 'ring-amber-500',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('red')) {
+                return {
+                    bg: 'bg-red-500',
+                    border: 'border-red-600',
+                    ring: 'ring-red-500',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('rgb') || n.includes('multi')) {
+                return {
+                    bg: 'bg-gradient-to-r from-red-400 via-green-400 to-blue-400',
+                    border: 'border-purple-400',
+                    ring: 'ring-purple-500',
+                    checkColor: 'text-white'
+                };
+            }
+            return null;
         }
 
         function setupProductVariants() {
@@ -560,8 +709,22 @@
                 variantsContainer.classList.remove('hidden');
                 selectedVariantName = keys[0];
                 selectedVariantPrice = variantsMap[keys[0]];
+                
+                const isColorProduct = currentProduct.isColorBulb || keys.every(k => getVariantColorConfig(k) !== null);
+
+                // Update section title for color products
+                const titleLabel = document.querySelector('#product-variants-container label');
+                if (titleLabel) {
+                    titleLabel.innerHTML = isColorProduct 
+                        ? `<i class="fas fa-palette text-teal-700 text-xs"></i> Select Color:` 
+                        : `<i class="fas fa-layer-group text-teal-700 text-xs"></i> Select Option:`;
+                }
+
                 const firstPriceDisplay = (selectedVariantPrice === '??' || isNaN(Number(selectedVariantPrice))) ? '??' : `₹${selectedVariantPrice}`;
-                document.getElementById('selected-variant-label').innerText = `${selectedVariantName} (${firstPriceDisplay})`;
+                const labelEl = document.getElementById('selected-variant-label');
+                if (labelEl) {
+                    labelEl.innerText = isColorProduct ? `${formatVariantTitle(selectedVariantName)} · ${firstPriceDisplay}` : `${selectedVariantName} (${firstPriceDisplay})`;
+                }
 
                 const variantImgMap = currentProduct.variantImages || currentProduct.subVariantImages;
                 if (variantImgMap && variantImgMap[keys[0]]) {
@@ -579,12 +742,31 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.dataset.variantName = k;
+                    btn.title = `${formatVariantTitle(k)} (${priceText})`;
                     btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${isSelected ? 'bg-teal-700 text-white border-teal-800 shadow-sm ring-2 ring-teal-500/30' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}`;
-                    btn.innerHTML = `<span>${k}</span> <span class="font-black text-[11px] opacity-90">${priceText}</span>`;
+                    btn.setAttribute('aria-label', `${formatVariantTitle(k)} ${priceText}`);
+
+                    const colorCfg = isColorProduct ? getVariantColorConfig(k) : null;
+                    if (colorCfg) {
+                        // Minimal circular color swatch
+                        const activeClasses = `ring-2 ring-offset-2 ring-slate-800 shadow-sm opacity-100 ${colorCfg.border}`;
+                        const inactiveClasses = `${colorCfg.border} opacity-80 hover:opacity-100 hover:scale-105`;
+                        btn.className = `w-7 h-7 rounded-full cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
+                        btn.innerHTML = isSelected ? `<i class="fas fa-check ${colorCfg.checkColor} text-[10px]"></i>` : '';
+                    } else {
+                        // Minimal pill option button
+                        const activeClasses = `bg-teal-700 text-white border-teal-700 shadow-sm`;
+                        const inactiveClasses = `bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300`;
+                        btn.className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${isSelected ? activeClasses : inactiveClasses}`;
+                        btn.innerHTML = `<span>${k}</span> <span class="text-[11px] opacity-80">${priceText}</span>`;
+                    }
+
                     btn.onclick = () => { selectVariant(k, price); };
                     grid.appendChild(btn);
                 });
+
+                // Ensure initial selection syncs the gallery thumbnail and price
+                selectVariant(keys[0], variantsMap[keys[0]]);
             } else {
                 variantsContainer.classList.add('hidden');
                 selectedVariantName = null;
@@ -596,15 +778,31 @@
             selectedVariantName = variantName;
             selectedVariantPrice = price;
             const priceText = (price === '??' || isNaN(Number(price))) ? '??' : `₹${price}`;
+            const isColorProduct = currentProduct.isColorBulb || (currentProduct.subVariantPrices && Object.keys(currentProduct.subVariantPrices).every(k => getVariantColorConfig(k) !== null));
             const labelEl = document.getElementById('selected-variant-label');
             if (labelEl) {
-                labelEl.innerText = `${variantName} (${priceText})`;
+                labelEl.innerText = isColorProduct ? `${formatVariantTitle(variantName)} · ${priceText}` : `${variantName} (${priceText})`;
             }
+            
+            // Sync gallery title with selected variant / color name
+            updateGallerySelectedTitle(variantName);
             
             // Dynamically change photo to match the variant customer switched to
             const variantImgMap = currentProduct.variantImages || currentProduct.subVariantImages;
-            if (variantImgMap && variantImgMap[variantName]) {
-                const targetImg = variantImgMap[variantName];
+            let targetImg = null;
+            if (variantImgMap) {
+                targetImg = variantImgMap[variantName];
+                if (!targetImg) {
+                    const foundKey = Object.keys(variantImgMap).find(k => k.toLowerCase() === variantName.toLowerCase());
+                    if (foundKey) targetImg = variantImgMap[foundKey];
+                }
+                if (!targetImg) {
+                    targetImg = variantImgMap[variantName.replace(/\s*watt/i, 'W')] || 
+                                variantImgMap[variantName.replace(/W$/i, ' Watt')] ||
+                                variantImgMap[variantName.replace(/\s*wat/i, 'W')];
+                }
+            }
+            if (targetImg) {
                 const mainImg = document.getElementById('product-main-image');
                 if (mainImg) {
                     mainImg.src = targetImg;
@@ -613,25 +811,31 @@
                 if (container) {
                     Array.from(container.children).forEach(btn => {
                         const img = btn.querySelector('img');
-                        if (img && img.src.includes(targetImg)) {
-                            btn.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-teal-700 ring-2 ring-teal-500/40 scale-105';
+                        if (img && (img.src.includes(targetImg) || targetImg.includes(img.getAttribute('src')))) {
+                            btn.className = 'relative w-14 h-14 rounded-xl border-2 border-teal-700 ring-2 ring-teal-600/20 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-100 shadow-sm';
                         } else {
-                            btn.className = 'relative w-16 h-16 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer p-1 bg-white shadow-sm flex items-center justify-center shrink-0 border-slate-200 hover:border-teal-400 opacity-75 hover:opacity-100';
+                            btn.className = 'relative w-14 h-14 rounded-xl border border-slate-200 hover:border-slate-400 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-70 hover:opacity-100';
                         }
                     });
                 }
             }
 
-            // Re-render buttons active state using STRICT EXACT MATCH (Prevents '5W' matching '15W', '6A' matching '16A', etc.)
+            // Re-render buttons active state using STRICT EXACT MATCH
             const grid = document.getElementById('variants-buttons-grid');
             if (grid) {
                 Array.from(grid.children).forEach(btn => {
                     const isSelected = (btn.dataset.variantName === variantName);
                     btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-                    if (isSelected) {
-                        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-teal-700 text-white border-teal-800 shadow-sm ring-2 ring-teal-500/30';
+                    const colorCfg = isColorProduct ? getVariantColorConfig(btn.dataset.variantName) : null;
+                    if (colorCfg) {
+                        const activeClasses = `ring-2 ring-offset-2 ring-slate-800 shadow-sm opacity-100 ${colorCfg.border}`;
+                        const inactiveClasses = `${colorCfg.border} opacity-80 hover:opacity-100 hover:scale-105`;
+                        btn.className = `w-7 h-7 rounded-full cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
+                        btn.innerHTML = isSelected ? `<i class="fas fa-check ${colorCfg.checkColor} text-[10px]"></i>` : '';
                     } else {
-                        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100';
+                        const activeClasses = `bg-teal-700 text-white border-teal-700 shadow-sm`;
+                        const inactiveClasses = `bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300`;
+                        btn.className = `px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${isSelected ? activeClasses : inactiveClasses}`;
                     }
                 });
             }
