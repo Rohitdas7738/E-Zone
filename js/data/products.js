@@ -92,6 +92,98 @@ const originalProducts = [
         }
     },
     {
+        "id": "jj-ultra-strip-lights-120-leds",
+        "name": "Strip Lights (120 LEDS)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 240,
+        "emoji": "✨",
+        "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
+        "isColorBulb": true,
+        "image": "product-images/jj-strip-light-warm-white.webp",
+        "images": [
+            "product-images/jj-strip-light-warm-white.webp",
+            "product-images/jj-strip-light-white.webp",
+            "product-images/jj-strip-light-blue.webp",
+            "product-images/jj-strip-light-green.webp",
+            "product-images/jj-strip-light-pink.webp",
+            "product-images/jj-strip-light-amber.webp",
+            "product-images/jj-strip-light-ice-blue.webp"
+        ],
+        "variantImages": {
+            "Warm white": "product-images/jj-strip-light-warm-white.webp",
+            "Warm White": "product-images/jj-strip-light-warm-white.webp",
+            "white": "product-images/jj-strip-light-white.webp",
+            "White": "product-images/jj-strip-light-white.webp",
+            "blue": "product-images/jj-strip-light-blue.webp",
+            "Blue": "product-images/jj-strip-light-blue.webp",
+            "green": "product-images/jj-strip-light-green.webp",
+            "Green": "product-images/jj-strip-light-green.webp",
+            "pink": "product-images/jj-strip-light-pink.webp",
+            "Pink": "product-images/jj-strip-light-pink.webp",
+            "amber": "product-images/jj-strip-light-amber.webp",
+            "Amber": "product-images/jj-strip-light-amber.webp",
+            "ice blue": "product-images/jj-strip-light-ice-blue.webp",
+            "Ice blue": "product-images/jj-strip-light-ice-blue.webp",
+            "Ice Blue": "product-images/jj-strip-light-ice-blue.webp"
+        },
+        "subVariantPrices": {
+            "Warm white": 240,
+            "White": 240,
+            "Blue": 240,
+            "Green": 240,
+            "Pink": 240,
+            "Amber": 240,
+            "Ice blue": 240
+        }
+    },
+    {
+        "id": "jj-ultra-strips-240-leds",
+        "name": "Strip Lights (240 LEDS)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 240,
+        "emoji": "✨",
+        "spec": "25 Meter 240 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
+        "isColorBulb": true,
+        "image": "product-images/jj-strip-light-warm-white.webp",
+        "images": [
+            "product-images/jj-strip-light-warm-white.webp",
+            "product-images/jj-strip-light-white.webp",
+            "product-images/jj-strip-light-blue.webp",
+            "product-images/jj-strip-light-green.webp",
+            "product-images/jj-strip-light-pink.webp",
+            "product-images/jj-strip-light-amber.webp",
+            "product-images/jj-strip-light-ice-blue.webp"
+        ],
+        "variantImages": {
+            "Warm white": "product-images/jj-strip-light-warm-white.webp",
+            "Warm White": "product-images/jj-strip-light-warm-white.webp",
+            "white": "product-images/jj-strip-light-white.webp",
+            "White": "product-images/jj-strip-light-white.webp",
+            "blue": "product-images/jj-strip-light-blue.webp",
+            "Blue": "product-images/jj-strip-light-blue.webp",
+            "green": "product-images/jj-strip-light-green.webp",
+            "Green": "product-images/jj-strip-light-green.webp",
+            "pink": "product-images/jj-strip-light-pink.webp",
+            "Pink": "product-images/jj-strip-light-pink.webp",
+            "amber": "product-images/jj-strip-light-amber.webp",
+            "Amber": "product-images/jj-strip-light-amber.webp",
+            "ice blue": "product-images/jj-strip-light-ice-blue.webp",
+            "Ice blue": "product-images/jj-strip-light-ice-blue.webp",
+            "Ice Blue": "product-images/jj-strip-light-ice-blue.webp"
+        },
+        "subVariantPrices": {
+            "Warm white": 240,
+            "White": 240,
+            "Blue": 240,
+            "Green": 240,
+            "Pink": 240,
+            "Amber": 240,
+            "Ice blue": 240
+        }
+    },
+    {
         "id": "jj-rope-60leds-50m",
         "name": "Rope 60 leds 50 meter",
         "category": "lights and decoratives light",
