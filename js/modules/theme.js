@@ -4,19 +4,25 @@
 
 (function () {
     const THEME_STORAGE_KEY = 'ezone_theme';
+    const THEME_INIT_KEY = 'ezone_theme_init_light_v1';
 
     /**
-     * Get preferred theme: stored choice or system preference
+     * Get preferred theme: defaults strictly to 'light' mode
      */
     function getInitialTheme() {
         try {
+            // One-time initialization to ensure all returning/existing clients reset to Light mode by default
+            if (!localStorage.getItem(THEME_INIT_KEY)) {
+                localStorage.setItem(THEME_INIT_KEY, '1');
+                localStorage.setItem(THEME_STORAGE_KEY, 'light');
+                return 'light';
+            }
+
             const saved = localStorage.getItem(THEME_STORAGE_KEY);
             if (saved === 'dark' || saved === 'light') return saved;
         } catch (e) {}
 
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-        }
+        // Default strictly to light mode
         return 'light';
     }
 
@@ -103,14 +109,4 @@
         syncThemeUI(currentTheme);
     }
 
-    // Listen for OS system theme changes if user hasn't explicitly set one
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-            try {
-                if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-                    applyTheme(e.matches ? 'dark' : 'light');
-                }
-            } catch (err) {}
-        });
-    }
 })();
