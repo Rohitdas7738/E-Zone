@@ -10,12 +10,17 @@
     <link rel="apple-touch-icon" href="images/favicon-192.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Modular Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/splash.css">
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/safe-enhancements.css">
     <link rel="stylesheet" href="css/roxx-ai.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <!-- Payment QR and Theme Engine -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="js/modules/state-preserver.js"></script>
+    <script src="js/modules/theme.js"></script>
     <script>
         function handleProductImageFallback(img) {
             img.onerror = null;
@@ -62,6 +67,12 @@
                 <span id="nav-login-text" class="whitespace-nowrap inline-block leading-none text-center" data-key="nav-login">Sign In</span>
             </button>
 
+            <!-- Theme Toggle Button (Navbar) -->
+            <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn" id="nav-theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
+            </button>
+
             <!-- Cart Trigger -->
             <button type="button" onclick="openCartWhatsApp()" class="hover:text-amber-400 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer relative bg-teal-900/70 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]">
                 <i class="fas fa-shopping-cart text-sm text-amber-400 shrink-0"></i>
@@ -82,6 +93,48 @@
             <span class="text-slate-300">/</span>
             <span id="bc-product-name" class="text-slate-900 font-bold truncate max-w-xs sm:max-w-md">Product Details</span>
         </nav>
+
+        <!-- Product Hero Promo Banner (Matching Reference Desktop Mockup) -->
+        <div id="product-hero-promo-banner" class="hidden mb-8 relative rounded-3xl overflow-hidden border border-teal-900/60 shadow-2xl bg-gradient-to-r from-[#031519] via-[#05262e] to-[#021418] text-white p-6 lg:p-8">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Left Details -->
+                <div class="space-y-3 max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-bold tracking-wide uppercase">
+                        <i class="fas fa-certificate text-amber-400"></i> Premium Grade Architectural Light
+                    </div>
+                    <div>
+                        <h2 class="text-2xl lg:text-3xl font-black text-amber-400 tracking-tight" id="promo-banner-title">ROPE LIGHT PLUG N LIGHT</h2>
+                        <p class="text-xs lg:text-sm font-semibold text-slate-300 mt-1" id="promo-banner-subtitle">High-Efficiency Architectural & Decorative Illumination</p>
+                    </div>
+                    <ul class="space-y-1.5 text-xs text-slate-300 font-medium">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-teal-400 text-xs"></i> 50,000 Working Hours Rated Lifespan</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-teal-400 text-xs"></i> 80% Energy Saving High-Lumen Output</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-teal-400 text-xs"></i> Eco-Friendly Waterproof Plug &amp; Play Design</li>
+                    </ul>
+                    <div class="pt-2 flex items-center gap-3">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/50 bg-amber-400/10 text-amber-300 font-extrabold text-xs">
+                            <i class="fas fa-award text-amber-400"></i> 100% Copper Wire
+                        </div>
+                        <span class="text-sm font-black text-white bg-teal-950/80 px-3 py-1.5 rounded-full border border-teal-700/60" id="promo-banner-length-tag">50 MTR.</span>
+                    </div>
+                </div>
+
+                <!-- Right Brand & Visual Display -->
+                <div class="flex items-center justify-center relative shrink-0">
+                    <div class="text-right hidden lg:block mr-6">
+                        <div class="text-xl font-black tracking-widest text-white flex items-center justify-end gap-1.5">
+                            <span class="text-amber-400 font-black">JJ</span> ULTRA
+                        </div>
+                        <div class="text-[10px] tracking-widest text-amber-400 font-extrabold uppercase">GOLD SERIES</div>
+                    </div>
+                    <div class="w-48 h-36 lg:w-56 lg:h-44 relative flex items-center justify-center">
+                        <img id="promo-banner-img" src="product-images/jj-rope-light-50m-warm-white.webp" alt="Rope Light Banner" class="max-h-full max-w-full object-contain drop-shadow-[0_10px_25px_rgba(245,158,11,0.35)]">
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Product Core Hero Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
@@ -106,10 +159,25 @@
 
                     <!-- Main Image Display -->
                     <div class="w-full aspect-square max-h-[420px] rounded-2xl bg-slate-50 flex items-center justify-center overflow-hidden relative" id="main-image-container">
-                        <img id="product-main-image" src="" alt="Product Image" class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" onerror="handleProductImageFallback(this)">
+                        <img id="product-main-image" src="" alt="Product Image" class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105 cursor-pointer" onclick="openFullscreenImage()" onerror="handleProductImageFallback(this)">
                         
-                        <!-- Bottom Left Corner: Share Button -->
-                        <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="absolute bottom-3 left-3 z-10 bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share" title="Share this Product" aria-label="Share this Product">
+                        <!-- Left Navigation Arrow (Desktop/Mobile Gallery) -->
+                        <button type="button" id="gallery-prev-btn" onclick="event.stopPropagation(); prevProductImage(event)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white backdrop-blur flex items-center justify-center transition active:scale-90 border border-white/20 cursor-pointer shadow-lg opacity-85 hover:opacity-100 hidden" aria-label="Previous image">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Right Navigation Arrow (Desktop/Mobile Gallery) -->
+                        <button type="button" id="gallery-next-btn" onclick="event.stopPropagation(); nextProductImage(event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white backdrop-blur flex items-center justify-center transition active:scale-90 border border-white/20 cursor-pointer shadow-lg opacity-85 hover:opacity-100 hidden" aria-label="Next image">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Slide Counter Badge (Matching Reference Smartphone 1/6 indicator) -->
+                        <div id="gallery-counter-badge" class="absolute bottom-3 left-3 z-10 bg-slate-950/75 backdrop-blur-md text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-500/30 select-none shadow-md hidden">
+                            1/1
+                        </div>
+
+                        <!-- Share Button (Bottom Left next to counter or offset) -->
+                        <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="absolute bottom-3 left-16 z-10 bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share" title="Share this Product" aria-label="Share this Product">
                             <i class="fas fa-share-alt text-teal-600 group-hover/share:text-white text-xs"></i>
                             <span class="font-bold">Share</span>
                         </button>
@@ -317,7 +385,7 @@
     </div>
 
     <!-- FOOTER -->
-    <footer class="bg-cyan-950 text-gray-300 pt-8 pb-8 px-4 sm:px-6 md:px-12 border-t-2 border-teal-900 mt-12">
+    <footer class="bg-cyan-950 text-gray-300 pt-8 pb-8 px-4 sm:px-6 md:px-12 border-t-2 border-teal-900 mt-6">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-center md:text-left">
             <div>
                 <h4 class="text-white font-black text-sm">E-ZONE ELECTRIC SHOP</h4>
@@ -357,6 +425,8 @@
         let selectedVariantName = null;
         let selectedVariantPrice = 0;
         let currentQuantity = 1;
+        let currentGalleryImages = [];
+        let currentGalleryIndex = 0;
 
         function getQueryProductId() {
             const params = new URLSearchParams(window.location.search);
@@ -383,6 +453,24 @@
             if (bcCat) bcCat.innerText = currentProduct.category || 'General';
             const bcProd = document.getElementById('bc-product-name');
             if (bcProd) bcProd.innerText = currentProduct.name;
+
+            // Hero Promo Banner Check (Matching Reference Mockup)
+            const promoBanner = document.getElementById('product-hero-promo-banner');
+            if (promoBanner) {
+                if (currentProduct.id && (currentProduct.id.includes('rope') || currentProduct.name.toLowerCase().includes('rope'))) {
+                    promoBanner.classList.remove('hidden');
+                    const lengthTag = document.getElementById('promo-banner-length-tag');
+                    if (lengthTag) {
+                        lengthTag.textContent = currentProduct.name.includes('25') ? '25 MTR.' : (currentProduct.name.includes('50') ? '50 MTR.' : 'PREMIUM');
+                    }
+                    const promoImg = document.getElementById('promo-banner-img');
+                    if (promoImg && currentProduct.image) {
+                        promoImg.src = currentProduct.image;
+                    }
+                } else {
+                    promoBanner.classList.add('hidden');
+                }
+            }
 
             // Core Details
             const titleEl = document.getElementById('product-title');
@@ -526,6 +614,64 @@
             }
         }
 
+        function syncGalleryControls(index) {
+            if (!currentGalleryImages || currentGalleryImages.length <= 1) {
+                const prevBtn = document.getElementById('gallery-prev-btn');
+                const nextBtn = document.getElementById('gallery-next-btn');
+                const badge = document.getElementById('gallery-counter-badge');
+                if (prevBtn) prevBtn.classList.add('hidden');
+                if (nextBtn) nextBtn.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            currentGalleryIndex = (index + currentGalleryImages.length) % currentGalleryImages.length;
+            const targetSrc = currentGalleryImages[currentGalleryIndex];
+
+            // Update main display image
+            const mainImg = document.getElementById('product-main-image');
+            if (mainImg && targetSrc) {
+                mainImg.src = targetSrc;
+            }
+
+            // Update Counter Badge (Matching Reference 1/6 indicator)
+            const badge = document.getElementById('gallery-counter-badge');
+            if (badge) {
+                badge.textContent = `${currentGalleryIndex + 1}/${currentGalleryImages.length}`;
+                badge.classList.remove('hidden');
+            }
+
+            // Show Navigation Arrows
+            const prevBtn = document.getElementById('gallery-prev-btn');
+            const nextBtn = document.getElementById('gallery-next-btn');
+            if (prevBtn) prevBtn.classList.remove('hidden');
+            if (nextBtn) nextBtn.classList.remove('hidden');
+
+            // Sync Thumbnails
+            const container = document.getElementById('product-gallery-thumbnails');
+            if (container && container.children.length > currentGalleryIndex) {
+                Array.from(container.children).forEach((btn, idx) => {
+                    if (idx === currentGalleryIndex) {
+                        btn.className = 'relative w-14 h-14 rounded-xl border-2 border-teal-700 ring-2 ring-teal-600/20 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-100 shadow-sm';
+                        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        if (btn.title) updateGallerySelectedTitle(btn.title);
+                    } else {
+                        btn.className = 'relative w-14 h-14 rounded-xl border border-slate-200 hover:border-slate-400 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-70 hover:opacity-100';
+                    }
+                });
+            }
+        }
+
+        function prevProductImage(e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            syncGalleryControls(currentGalleryIndex - 1);
+        }
+
+        function nextProductImage(e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            syncGalleryControls(currentGalleryIndex + 1);
+        }
+
         function setupProductGallery(p) {
             const strip = document.getElementById('product-gallery-strip');
             const container = document.getElementById('product-gallery-thumbnails');
@@ -549,8 +695,12 @@
                 ];
             }
 
+            currentGalleryImages = imagesList;
+            currentGalleryIndex = 0;
+
             if (imagesList.length <= 1) {
                 strip.classList.add('hidden');
+                syncGalleryControls(0);
                 return;
             }
 
@@ -581,19 +731,12 @@
                     <img src="${src}" alt="${formatVariantTitle(badgeText)}" class="w-full h-full object-contain rounded-lg">
                 `;
                 thumb.onclick = () => {
-                    if (mainImg) mainImg.src = src;
-                    Array.from(container.children).forEach(btn => {
-                        btn.className = 'relative w-14 h-14 rounded-xl border border-slate-200 hover:border-slate-400 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-70 hover:opacity-100';
-                    });
-                    thumb.className = 'relative w-14 h-14 rounded-xl border-2 border-teal-700 ring-2 ring-teal-600/20 p-1 bg-white flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer opacity-100 shadow-sm';
-
-                    updateGallerySelectedTitle(badgeText);
-                    // Only switches picture preview; does not choose variant
+                    syncGalleryControls(idx);
                 };
                 container.appendChild(thumb);
             });
 
-            // Set initial gallery selected title
+            // Set initial gallery selected title and sync controls
             let initialTitle = selectedVariantName;
             if (!initialTitle && imagesList.length > 0) {
                 const variantImgMap = p.variantImages || p.subVariantImages;
@@ -610,6 +753,7 @@
             if (initialTitle) {
                 updateGallerySelectedTitle(initialTitle);
             }
+            syncGalleryControls(0);
         }
 
         function getVariantColorConfig(name) {
@@ -806,6 +950,14 @@
                 const mainImg = document.getElementById('product-main-image');
                 if (mainImg) {
                     mainImg.src = targetImg;
+                }
+                if (currentGalleryImages && currentGalleryImages.length > 0) {
+                    const foundIdx = currentGalleryImages.findIndex(src => src.includes(targetImg) || targetImg.includes(src));
+                    if (foundIdx !== -1) {
+                        currentGalleryIndex = foundIdx;
+                        const badge = document.getElementById('gallery-counter-badge');
+                        if (badge) badge.textContent = `${currentGalleryIndex + 1}/${currentGalleryImages.length}`;
+                    }
                 }
                 const container = document.getElementById('product-gallery-thumbnails');
                 if (container) {
@@ -1079,7 +1231,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
             finalRelated.forEach(p => {
                 const card = document.createElement('div');
-                card.className = "bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer group relative";
+                card.className = "product-card bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer group relative";
                 card.onclick = () => { window.location.href = `product.html?id=${encodeURIComponent(p.id)}`; };
 
                 const embedded = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
@@ -1238,7 +1390,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
         <!-- PILL BUTTON TRIGGER (Visible when collapsed) -->
         <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Ask Rox Ai" class="roxx-pill-btn">
             <span class="roxx-ai-pill-dot"></span>
-            <i class="fas fa-robot text-teal-300"></i>
+            <img src="images/rox-ai-logo.png" alt="Rox Ai" class="roxx-ai-pill-logo">
             <span class="roxx-ai-pill-text">Ask Rox Ai</span>
             <span class="roxx-ai-pill-sparkle"><i class="fas fa-sparkles"></i></span>
         </button>
@@ -1249,7 +1401,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             <div class="roxx-chat-header">
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
-                        <i class="fas fa-robot"></i>
+                        <img src="images/rox-ai-logo.png" alt="Rox Ai">
                         <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">
@@ -1328,77 +1480,19 @@ I have full technical details for this item. Ask me about wire sizing, load comp
         </div>
     </div>
 
-    <!-- WISHLIST MODAL -->
-    <div id="wishlist-modal" class="fixed inset-0 bg-black/80 z-[1000000] hidden items-center justify-center p-3 md:p-6" onclick="closeWishlistModal()">
-        <div class="w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border-4 border-rose-600 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-rose-700 via-rose-600 to-pink-600 text-white px-5 py-4 flex items-center justify-between shadow-md shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
-                        <i class="fas fa-heart text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg md:text-xl font-black uppercase tracking-wide">My Wishlist</h3>
-                        <p class="text-xs text-rose-100 font-medium"><span id="wishlist-items-count-text">0 items saved</span></p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="addAllWishlistToCart()" id="wishlist-add-all-btn" class="bg-white hover:bg-rose-50 text-rose-700 text-xs font-black px-3 py-1.5 rounded-xl shadow transition cursor-pointer hidden">
-                        <i class="fas fa-cart-plus mr-1"></i> Add All to Cart
-                    </button>
-                    <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white text-base cursor-pointer">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Body Items -->
-            <div id="wishlist-items-container" class="p-4 md:p-6 overflow-y-auto flex-1 space-y-3 bg-gray-50">
-                <!-- Dynamic Items or Empty State -->
-            </div>
-
-            <!-- Footer -->
-            <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-between shrink-0">
-                <button type="button" onclick="clearWishlist()" class="text-xs font-bold text-gray-500 hover:text-rose-600 transition cursor-pointer">
-                    <i class="fas fa-trash-alt mr-1"></i> Clear Wishlist
-                </button>
-                <button type="button" onclick="closeWishlistModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
-                    Continue Shopping
-                </button>
-            </div>
-        </div>
+    <!-- MOBILE STICKY ACTION BAR (MATCHING REFERENCE SMARTPHONE VIEW) -->
+    <div id="mobile-product-actions-bar" class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#031418]/95 backdrop-blur-xl border-t border-teal-500/25 px-4 py-2.5 shadow-2xl flex items-center gap-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)]">
+        <button type="button" onclick="if (typeof openRoxxChatModal === 'function') { openRoxxChatModal(); } else if (window.RoxAgent && window.RoxAgent.openChat) { window.RoxAgent.openChat(); }" class="mobile-rox-btn flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-black transition active:scale-95 cursor-pointer shadow-lg" aria-label="Ask Rox Ai Assistant">
+            <img src="images/rox-ai-logo.png" alt="Rox Ai" class="w-5 h-5 rounded-full object-contain inline-block filter drop-shadow">
+            <span>Ask Rox Ai</span>
+        </button>
+        <button type="button" onclick="buyProductNow(event)" class="mobile-buynow-btn flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-black transition active:scale-95 cursor-pointer shadow-lg shadow-amber-500/20" aria-label="Buy Now">
+            <i class="fas fa-bolt text-amber-950 text-base"></i>
+            <span>Buy Now</span>
+        </button>
     </div>
 
-    <!-- BOTTOM NAVIGATION DOCK (FIXED/CONSTANT FOR SMARTPHONES & TABLETS: HOME, PRODUCTS, SERVICES, WISHLIST, CART) -->
-    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
-        <div class="bottom-nav-inner">
-            <button type="button" onclick="goBackToStore()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
-                <i class="fas fa-home text-lg sm:text-xl mb-0.5"></i>
-                <span>Home</span>
-            </button>
-            <button type="button" onclick="goBackToStore(true)" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors cursor-pointer">
-                <i class="fas fa-boxes text-lg sm:text-xl mb-0.5"></i>
-                <span>Products</span>
-            </button>
-            <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
-                <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
-                <span>Services</span>
-            </a>
-            <button type="button" onclick="openWishlistModal()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
-                <div class="relative">
-                    <i class="fas fa-heart text-lg sm:text-xl mb-0.5 text-rose-500"></i>
-                    <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
-                </div>
-                <span>Wishlist</span>
-            </button>
-            <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Cart">
-                <div class="relative">
-                    <i class="fas fa-shopping-cart text-lg sm:text-xl mb-0.5 text-amber-400"></i>
-                    <span id="mobile-bottom-cart-count" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
-                </div>
-                <span>Cart</span>
-            </button>
-        </div>
-    </div>
+    <!-- BOTTOM NAVIGATION DOCK (HIDDEN ON PRODUCT PAGE IN FAVOR OF ACTION BAR) -->
+    <div id="mobile-bottom-nav" class="hidden"></div>
 </body>
 </html>

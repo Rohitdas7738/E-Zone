@@ -8,25 +8,25 @@ const originalProducts = [
         "emoji": "✨",
         "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative rope light.",
         "isColorBulb": true,
-        "image": "product-images/jj-rope-light-warm-white.webp",
+        "image": "product-images/jj-rope-light-green.webp",
         "images": [
+            "product-images/jj-rope-light-green.webp",
             "product-images/jj-rope-light-warm-white.webp",
             "product-images/jj-rope-light-white.webp",
             "product-images/jj-rope-light-blue.webp",
-            "product-images/jj-rope-light-green.webp",
             "product-images/jj-rope-light-pink.webp",
             "product-images/jj-rope-light-amber.webp",
             "product-images/jj-rope-light-ice-blue.webp"
         ],
         "variantImages": {
+            "Green": "product-images/jj-rope-light-green.webp",
+            "green": "product-images/jj-rope-light-green.webp",
             "Warm white": "product-images/jj-rope-light-warm-white.webp",
             "Warm White": "product-images/jj-rope-light-warm-white.webp",
             "white": "product-images/jj-rope-light-white.webp",
             "White": "product-images/jj-rope-light-white.webp",
             "blue": "product-images/jj-rope-light-blue.webp",
             "Blue": "product-images/jj-rope-light-blue.webp",
-            "green": "product-images/jj-rope-light-green.webp",
-            "Green": "product-images/jj-rope-light-green.webp",
             "pink": "product-images/jj-rope-light-pink.webp",
             "Pink": "product-images/jj-rope-light-pink.webp",
             "amber": "product-images/jj-rope-light-amber.webp",
@@ -36,10 +36,10 @@ const originalProducts = [
             "Ice Blue": "product-images/jj-rope-light-ice-blue.webp"
         },
         "subVariantPrices": {
+            "Green": 800,
             "Warm white": 800,
             "White": 800,
             "Blue": 800,
-            "Green": 800,
             "Pink": 800,
             "Amber": 800,
             "Ice blue": 800
@@ -100,17 +100,19 @@ const originalProducts = [
         "emoji": "✨",
         "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
         "isColorBulb": true,
-        "image": "product-images/jj-strip-light-warm-white.webp",
+        "image": "product-images/jj-strip-light-pink.webp",
         "images": [
+            "product-images/jj-strip-light-pink.webp",
             "product-images/jj-strip-light-warm-white.webp",
             "product-images/jj-strip-light-white.webp",
             "product-images/jj-strip-light-blue.webp",
             "product-images/jj-strip-light-green.webp",
-            "product-images/jj-strip-light-pink.webp",
             "product-images/jj-strip-light-amber.webp",
             "product-images/jj-strip-light-ice-blue.webp"
         ],
         "variantImages": {
+            "Pink": "product-images/jj-strip-light-pink.webp",
+            "pink": "product-images/jj-strip-light-pink.webp",
             "Warm white": "product-images/jj-strip-light-warm-white.webp",
             "Warm White": "product-images/jj-strip-light-warm-white.webp",
             "white": "product-images/jj-strip-light-white.webp",
@@ -119,8 +121,6 @@ const originalProducts = [
             "Blue": "product-images/jj-strip-light-blue.webp",
             "green": "product-images/jj-strip-light-green.webp",
             "Green": "product-images/jj-strip-light-green.webp",
-            "pink": "product-images/jj-strip-light-pink.webp",
-            "Pink": "product-images/jj-strip-light-pink.webp",
             "amber": "product-images/jj-strip-light-amber.webp",
             "Amber": "product-images/jj-strip-light-amber.webp",
             "ice blue": "product-images/jj-strip-light-ice-blue.webp",
@@ -128,11 +128,11 @@ const originalProducts = [
             "Ice Blue": "product-images/jj-strip-light-ice-blue.webp"
         },
         "subVariantPrices": {
+            "Pink": 240,
             "Warm white": 240,
             "White": 240,
             "Blue": 240,
             "Green": 240,
-            "Pink": 240,
             "Amber": 240,
             "Ice blue": 240
         }
@@ -146,17 +146,20 @@ const originalProducts = [
         "emoji": "✨",
         "spec": "25 Meter 240 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
         "isColorBulb": true,
-        "image": "product-images/jj-strip-light-warm-white.webp",
+        "image": "product-images/jj-strip-light-ice-blue.webp",
         "images": [
+            "product-images/jj-strip-light-ice-blue.webp",
             "product-images/jj-strip-light-warm-white.webp",
             "product-images/jj-strip-light-white.webp",
             "product-images/jj-strip-light-blue.webp",
             "product-images/jj-strip-light-green.webp",
             "product-images/jj-strip-light-pink.webp",
-            "product-images/jj-strip-light-amber.webp",
-            "product-images/jj-strip-light-ice-blue.webp"
+            "product-images/jj-strip-light-amber.webp"
         ],
         "variantImages": {
+            "Ice blue": "product-images/jj-strip-light-ice-blue.webp",
+            "Ice Blue": "product-images/jj-strip-light-ice-blue.webp",
+            "ice blue": "product-images/jj-strip-light-ice-blue.webp",
             "Warm white": "product-images/jj-strip-light-warm-white.webp",
             "Warm White": "product-images/jj-strip-light-warm-white.webp",
             "white": "product-images/jj-strip-light-white.webp",
@@ -168,20 +171,30 @@ const originalProducts = [
             "pink": "product-images/jj-strip-light-pink.webp",
             "Pink": "product-images/jj-strip-light-pink.webp",
             "amber": "product-images/jj-strip-light-amber.webp",
-            "Amber": "product-images/jj-strip-light-amber.webp",
-            "ice blue": "product-images/jj-strip-light-ice-blue.webp",
-            "Ice blue": "product-images/jj-strip-light-ice-blue.webp",
-            "Ice Blue": "product-images/jj-strip-light-ice-blue.webp"
+            "Amber": "product-images/jj-strip-light-amber.webp"
         },
         "subVariantPrices": {
+            "Ice blue": 240,
             "Warm white": 240,
             "White": 240,
             "Blue": 240,
             "Green": 240,
             "Pink": 240,
-            "Amber": 240,
-            "Ice blue": 240
+            "Amber": 240
         }
+    },
+    {
+        "id": "jj-strip-light-rgb-25m",
+        "name": "Strip Lights RGB 25 MTR",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": "??",
+        "emoji": "✨",
+        "spec": "25 Meter flexible waterproof Plug N Light decorative RGB multi-color strip light (50,000 working hours, 80% energy saving, eco-friendly, Model W1601).",
+        "image": "product-images/jj-strip-light-rgb-25m.webp",
+        "images": [
+            "product-images/jj-strip-light-rgb-25m.webp"
+        ]
     },
     {
         "id": "jj-rope-60leds-50m",

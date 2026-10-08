@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>My Saved Wishlist | E-ZONE Electric Shop</title>
+    <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="shortcut icon" href="images/favicon.webp">
+    <link rel="apple-touch-icon" href="images/favicon-192.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern-ui.css">
+    <link rel="stylesheet" href="css/safe-enhancements.css">
+    <link rel="stylesheet" href="css/roxx-ai.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script src="js/modules/theme.js"></script>
+    <style>
+        .wishlist-product-card {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+        }
+        .wishlist-product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 63, 94, 0.45);
+            box-shadow: 0 16px 32px -8px rgba(244, 63, 94, 0.15), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+        }
+        html.dark .wishlist-product-card {
+            background: #062329 !important;
+            border-color: rgba(45, 212, 191, 0.25) !important;
+        }
+        html.dark .wishlist-product-card:hover {
+            border-color: rgba(244, 63, 94, 0.6) !important;
+            box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(244, 63, 94, 0.25) !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
+
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Left: Brand Logo & Title -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='images/logo.png'">
+                <div>
+                    <span class="font-black text-base sm:text-lg tracking-wider text-amber-300 block leading-tight">E - ZONE</span>
+                    <span class="text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block">Electric Shop</span>
+                </div>
+            </a>
+
+            <!-- Right: Quick Navigation Links -->
+            <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold">
+                <!-- Theme Toggle Button -->
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                    <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                    <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
+                </button>
+
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-3 rounded-xl hover:bg-slate-800/80">
+                    <i class="fas fa-arrow-left text-teal-400"></i>
+                    <span class="hidden sm:inline">Continue</span> Shopping
+                </a>
+
+                <!-- Wishlist (Active State) -->
+                <a href="wishlist.html" class="inline-flex items-center gap-1.5 text-rose-400 bg-rose-950/60 border border-rose-500/40 py-1.5 px-3 rounded-xl shadow-sm relative" title="Wishlist">
+                    <i class="fas fa-heart text-rose-500 text-sm"></i>
+                    <span class="hidden md:inline font-black">Wishlist</span>
+                    <span id="nav-wishlist-count" class="bg-rose-600 text-white font-black text-[9.5px] min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center border border-black shadow" style="display:none;">0</span>
+                </a>
+
+                <!-- Cart Link -->
+                <a href="cart.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-400 transition py-1.5 px-2.5 rounded-xl hover:bg-slate-800/80 relative" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart text-amber-400 text-sm"></i>
+                    <span class="hidden md:inline">Cart</span>
+                    <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[9.5px] min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center border border-black shadow">0</span>
+                </a>
+
+                <a href="tel:8276969741" class="hidden lg:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition">
+                    <i class="fas fa-headset text-amber-400"></i>
+                    <span>8276969741</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WISHLIST PAGE LAYOUT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- Breadcrumb & Header Title -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <nav class="flex items-center text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1.5 gap-2" aria-label="Breadcrumb">
+                    <a href="index.html" class="hover:text-teal-700 dark:hover:text-teal-400 flex items-center gap-1"><i class="fas fa-home"></i> Home</a>
+                    <span class="text-slate-300 dark:text-gray-600">/</span>
+                    <span class="text-slate-900 dark:text-white font-bold">My Saved Wishlist</span>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-500 flex items-center justify-center text-lg shadow-sm">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2.5">
+                            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">My Saved Wishlist</h1>
+                            <span id="wishlist-page-count-badge" class="bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 font-black text-xs px-2.5 py-0.5 rounded-full border border-rose-200 dark:border-rose-800/80">0 items</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Your personal curated collection of favorite electrical equipment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div id="wishlist-page-actions" class="flex items-center gap-2.5">
+                <button type="button" onclick="addAllWishlistToCart()" id="wishlist-add-all-btn" class="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black py-2.5 px-4 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-2 cursor-pointer" style="display:none;">
+                    <i class="fas fa-cart-plus"></i>
+                    <span>Move All to Bag</span>
+                </button>
+                <button type="button" onclick="clearWishlist()" id="wishlist-clear-all-btn" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 py-2.5 px-3.5 rounded-xl border border-rose-200 dark:border-rose-800/60 transition cursor-pointer flex items-center gap-1.5" style="display:none;">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Clear Wishlist</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- DYNAMIC CONTENT CONTAINER (FILLED VIA JAVASCRIPT) -->
+        <div id="wishlist-page-container" class="mt-6">
+            <!-- Loading Skeleton State -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 animate-pulse">
+                <div class="bg-white dark:bg-cyan-950/40 rounded-2xl p-4 border border-slate-200 dark:border-teal-800/50 h-72"></div>
+                <div class="bg-white dark:bg-cyan-950/40 rounded-2xl p-4 border border-slate-200 dark:border-teal-800/50 h-72"></div>
+                <div class="bg-white dark:bg-cyan-950/40 rounded-2xl p-4 border border-slate-200 dark:border-teal-800/50 h-72"></div>
+                <div class="bg-white dark:bg-cyan-950/40 rounded-2xl p-4 border border-slate-200 dark:border-teal-800/50 h-72"></div>
+            </div>
+        </div>
+
+        <!-- WHOLESALE ASSISTANCE BANNER -->
+        <div class="mt-12 bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-900 border border-teal-500/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-cyan-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        <i class="fas fa-bolt"></i> Wholesale Direct Pricing
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">Need a bulk quotation for your wishlist items?</h3>
+                    <p class="text-xs sm:text-sm text-teal-100/90 max-w-xl">
+                        Send your saved wishlist list directly to Raju Das on WhatsApp for custom contractor rates, bulk electrician discounts, and on-site project deliveries.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="https://wa.me/919330507738?text=Hi%20E-ZONE%20Electric,%20I%20have%20saved%20items%20in%20my%20wishlist%20and%20need%20a%20wholesale%20quotation" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-black py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition active:scale-95">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Inquire on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRUST BADGES -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white dark:bg-cyan-950/30 border border-slate-200 dark:border-teal-800/40 p-4 rounded-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h4 class="font-black text-slate-800 dark:text-white">100% Genuine Brands</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-gray-400">Finolex, Polycab, Havells, GM, Anchor</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-cyan-950/30 border border-slate-200 dark:border-teal-800/40 p-4 rounded-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div>
+                    <h4 class="font-black text-slate-800 dark:text-white">Wholesale Rate Guarantee</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-gray-400">Direct distributor savings for everyone</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-cyan-950/30 border border-slate-200 dark:border-teal-800/40 p-4 rounded-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <div>
+                    <h4 class="font-black text-slate-800 dark:text-white">Fast Local Dispatch</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-gray-400">Kataganj, Kalyani, Nadia, and nearby sites</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto bg-slate-900 border-t border-slate-800 text-slate-400 pt-8 pb-24 sm:pb-8 text-xs text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <p class="font-bold text-slate-200 tracking-wide text-xs sm:text-sm">E-ZONE ELECTRIC SHOP • Kataganj, West Bengal</p>
+            <p class="text-teal-400/90 text-[11px] font-medium tracking-wide">Direct Wholesale &amp; Retail Pricing • Powered by Rox AI</p>
+            
+            <div class="flex items-center justify-center gap-3 pt-1">
+                <a href="https://wa.me/919330507738?text=Hi%20E-ZONE,%20I%20have%20an%20inquiry" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 hover:text-white hover:bg-emerald-600 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Chat on WhatsApp" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp text-sm"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1DbrrcyMT8/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-blue-950/80 border border-blue-500/50 text-blue-400 hover:text-white hover:bg-blue-600 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Visit Facebook Page" aria-label="Facebook">
+                    <i class="fab fa-facebook text-sm"></i>
+                </a>
+                <a href="https://www.instagram.com/kajaldas6969741?utm_source=qr&igsi=Z2FhbXNvd2Y4YjNw" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-pink-950/80 border border-pink-500/50 text-pink-400 hover:text-white hover:bg-pink-600 hover:border-pink-400 hover:shadow-lg hover:shadow-pink-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Visit Instagram Profile" aria-label="Instagram">
+                    <i class="fab fa-instagram text-sm"></i>
+                </a>
+                <a href="https://youtube.com/@e-zone.electric?si=mjbRofHO1H4zHrmx" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-red-950/80 border border-red-500/50 text-red-400 hover:text-white hover:bg-red-600 hover:border-red-400 hover:shadow-lg hover:shadow-red-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Visit YouTube Channel" aria-label="YouTube">
+                    <i class="fab fa-youtube text-sm"></i>
+                </a>
+                <a href="tel:8276969741" class="w-9 h-9 rounded-full bg-teal-950/80 border border-teal-500/50 text-teal-400 hover:text-white hover:bg-teal-600 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Call Us" aria-label="Phone Call">
+                    <i class="fas fa-phone text-xs"></i>
+                </a>
+            </div>
+            
+            <p class="text-[10px] text-slate-500 pt-2">&copy; 2026 E-ZONE Electric. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM NAVIGATION DOCK (FIXED ON SMARTPHONES & TABLETS) -->
+    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+        <div class="bottom-nav-inner">
+            <a href="index.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-home text-lg sm:text-xl mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="index.html#categories-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-boxes text-lg sm:text-xl mb-0.5"></i>
+                <span>Products</span>
+            </a>
+            <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
+                <span>Services</span>
+            </a>
+            <a href="wishlist.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-rose-400 transition-colors relative cursor-pointer" aria-label="Wishlist">
+                <div class="relative">
+                    <i class="fas fa-heart text-lg sm:text-xl mb-0.5 text-rose-500"></i>
+                    <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
+                </div>
+                <span>Wishlist</span>
+            </a>
+            <a href="cart.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative" aria-label="Cart">
+                <div class="relative">
+                    <i class="fas fa-shopping-cart text-lg sm:text-xl mb-0.5 text-amber-400"></i>
+                    <span id="mobile-bottom-cart-count" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-cyan-950 font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow">0</span>
+                </div>
+                <span>Cart</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
+    <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
+        <!-- PILL BUTTON TRIGGER (Visible when collapsed) -->
+        <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Open Rox Ai Assistant" class="roxx-pill-btn">
+            <span class="roxx-ai-pill-dot"></span>
+            <img src="images/rox-ai-logo.png" alt="Rox Ai" class="roxx-ai-pill-logo">
+            <span class="roxx-ai-pill-text">Rox Ai</span>
+            <span class="roxx-ai-pill-sparkle"><i class="fas fa-sparkles"></i></span>
+        </button>
+
+        <!-- CHATBOX EXPANDED STATE (Smoothly morphs from the pill button) -->
+        <div id="roxx-ai-chatbox" class="roxx-chat-box" role="dialog" aria-modal="true" aria-label="Rox Ai Chatbox" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="roxx-chat-header">
+                <div class="roxx-chat-header-left">
+                    <div class="roxx-chat-avatar">
+                        <img src="images/rox-ai-logo.png" alt="Rox Ai">
+                        <span class="roxx-avatar-status"></span>
+                    </div>
+                    <div class="roxx-chat-header-info">
+                        <div class="roxx-chat-header-title">
+                            <h3>Rox Ai</h3>
+                            <span class="roxx-badge-pro">AI ASSISTANT</span>
+                        </div>
+                        <p class="roxx-chat-header-subtitle">
+                            <span class="roxx-online-dot"></span>
+                            <span id="roxx-header-status-text">Online • E-Zone Assistant</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="roxx-chat-header-actions">
+                    <button type="button" class="roxx-hdr-btn roxx-lang-btn" id="roxx-lang-toggle-btn" onclick="cycleRoxxLanguage(event)" title="Change Language (বাংলা / English / हिन्दी)" aria-label="Change Language">
+                        <i class="fas fa-globe"></i>
+                        <span id="roxx-current-lang-pill">BN</span>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox Ai" aria-label="Minimize Rox Ai">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Language Switcher Bar -->
+            <div class="roxx-chat-lang-bar" id="roxx-chat-lang-bar">
+                <div class="roxx-lang-chips-group">
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
+                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">English</button>
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+                </div>
+                <div class="roxx-dev-badge" title="Developed by Rohit Das">
+                    <i class="fas fa-award roxx-dev-icon"></i>
+                    <span>Rohit Das</span>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="roxx-chat-messages" id="roxx-chat-msg-container">
+                <!-- Dynamic messages populate here -->
+            </div>
+
+            <!-- Suggestion Chips Bar -->
+            <div class="roxx-chat-suggestions" id="roxx-chat-suggestions">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="LED Lights">💡 LED Lights</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Finolex Wire">⚡ Finolex Wire</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="BLDC Fan">🌀 BLDC Fans</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="MCB Safety">🛡️ MCB Safety</button>
+            </div>
+
+            <!-- Input Bar -->
+            <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
+                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask Rox Ai anything about products..." autocomplete="off">
+                <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Voice Search" aria-label="Voice Search">
+                    <i class="fas fa-microphone" id="roxx-mic-icon"></i>
+                </button>
+                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
+    <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-cyan-950 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-teal-500 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/data/locales.js"></script>
+    <script src="js/data/products.js"></script>
+    <script src="js/data/config.js"></script>
+    <script src="js/modules/state.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/share.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/wishlist.js"></script>
+    <script src="js/modules/rox-agent.js"></script>
+    <script src="js/modules/rox-splash.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof window.renderWishlistPage === 'function') {
+                window.renderWishlistPage();
+            }
+        });
+    </script>
+</body>
+</html>

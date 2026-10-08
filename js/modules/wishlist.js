@@ -14,6 +14,9 @@
             wishlist = [];
         }
         updateWishlistCount();
+        if (typeof renderWishlistPage === 'function') {
+            renderWishlistPage();
+        }
     }
 
     function saveWishlist() {
@@ -43,9 +46,17 @@
         if (countText) {
             countText.textContent = `${count} ${count === 1 ? 'item' : 'items'} saved`;
         }
+        const pageBadge = document.getElementById('wishlist-page-count-badge');
+        if (pageBadge) {
+            pageBadge.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+        }
         const addAllBtn = document.getElementById('wishlist-add-all-btn');
         if (addAllBtn) {
             addAllBtn.style.display = count > 0 ? 'inline-flex' : 'none';
+        }
+        const clearAllBtn = document.getElementById('wishlist-clear-all-btn');
+        if (clearAllBtn) {
+            clearAllBtn.style.display = count > 0 ? 'inline-flex' : 'none';
         }
     }
 
@@ -308,6 +319,11 @@
             showToastMessage(added ? `❤️ Added "${name}" to Wishlist` : `Removed from Wishlist`);
         }
 
+        // If on dedicated wishlist page, re-render
+        if (typeof renderWishlistPage === 'function') {
+            renderWishlistPage();
+        }
+
         // If modal open, re-render
         const modal = document.getElementById('wishlist-modal');
         if (modal && !modal.classList.contains('hidden')) {
@@ -315,13 +331,17 @@
         }
     };
 
+    window.openWishlistPage = function() {
+        window.location.href = 'wishlist.html';
+    };
+
     window.openWishlistModal = function() {
-        const modal = document.getElementById('wishlist-modal');
-        if (!modal) return;
-        renderWishlistItems();
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+        if (window.location.pathname.endsWith('wishlist.html') || window.location.pathname.includes('wishlist.html')) {
+            if (typeof renderWishlistPage === 'function') renderWishlistPage();
+            return;
+        }
+        // Seamlessly navigate to dedicated wishlist page
+        window.location.href = 'wishlist.html';
     };
 
     window.closeWishlistModal = function() {
@@ -421,6 +441,7 @@
             wishlist.splice(index, 1);
             saveWishlist();
             renderWishlistItems();
+            renderWishlistPage();
         }
     };
 
@@ -435,6 +456,7 @@
         wishlist = [];
         saveWishlist();
         renderWishlistItems();
+        renderWishlistPage();
         if (typeof showToastMessage === 'function') {
             showToastMessage("🎉 All wishlist items moved to your shopping cart!");
         }
@@ -446,12 +468,138 @@
             wishlist = [];
             saveWishlist();
             renderWishlistItems();
+            renderWishlistPage();
             document.querySelectorAll('[data-wishlist-id]').forEach(btn => {
                 const icon = btn.querySelector('i');
                 if (icon) icon.className = 'far fa-heart text-gray-400 hover:text-rose-500 text-sm';
             });
         }
     };
+
+    /**
+     * Render the full dedicated Wishlist page (wishlist.html)
+     */
+    function renderWishlistPage() {
+        const container = document.getElementById('wishlist-page-container');
+        if (!container) return;
+
+        updateWishlistCount();
+
+        if (wishlist.length === 0) {
+            const loggedIn = isUserLoggedIn();
+            const guestPrompt = !loggedIn ? `
+                <div class="mt-4 p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-700/60 rounded-2xl text-left flex items-start gap-3 max-w-md mx-auto">
+                    <i class="fas fa-lock text-amber-600 dark:text-amber-400 text-sm mt-0.5 shrink-0"></i>
+                    <div class="text-xs text-amber-900 dark:text-amber-200 leading-normal">
+                        <strong class="font-bold text-amber-950 dark:text-amber-100">Sync with Account:</strong> You are browsing as a guest. <a href="login.html?redirect=wishlist.html" class="underline font-black text-teal-800 dark:text-teal-400 hover:text-teal-950">Log in</a> to keep your wishlist synced across your phone and PC.
+                    </div>
+                </div>
+            ` : '';
+
+            container.innerHTML = `
+                <div class="bg-white dark:bg-cyan-950/30 rounded-3xl p-8 sm:p-14 border border-slate-200 dark:border-teal-800/40 text-center shadow-sm max-w-2xl mx-auto my-6">
+                    <div class="w-20 h-20 bg-rose-50 dark:bg-rose-950/50 text-rose-500 rounded-3xl flex items-center justify-center mx-auto text-3xl shadow-inner mb-4">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">Your Wishlist is Empty</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 max-w-md mx-auto mt-2 leading-relaxed">
+                        You have not saved any electrical products yet. Tap the heart button on any wire, conduit, switchboard, or lighting product to keep it saved here!
+                    </p>
+                    ${guestPrompt}
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <a href="index.html#categories-section" class="bg-gradient-to-r from-rose-600 via-pink-600 to-teal-700 hover:from-rose-500 hover:to-teal-600 text-white font-black text-xs sm:text-sm py-3 px-6 rounded-xl shadow-lg transition active:scale-95 flex items-center gap-2">
+                            <i class="fas fa-boxes"></i> <span>Explore Catalog</span>
+                        </a>
+                        <a href="cart.html" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl border border-slate-300 dark:border-slate-700 transition">
+                            <i class="fas fa-shopping-cart"></i> <span>View Cart</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const pList = (typeof products !== 'undefined' && Array.isArray(products)) ? products :
+                      ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+
+        let html = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">';
+
+        wishlist.forEach(id => {
+            const p = pList.find(x => String(x.id) === String(id));
+            if (!p) return;
+
+            const mrp = Number((p.price * 1.25).toFixed(0));
+            const discount = p.discountPercent || Math.round(((mrp - p.price) / mrp) * 100) || 20;
+            const imgUrl = p.customImage || (typeof getEmbeddedProductImage === 'function' ? getEmbeddedProductImage(p) : 'images/logo.webp') || 'images/logo.webp';
+            const displayName = typeof getLocalizedProductName === 'function' ? getLocalizedProductName(p.name) : p.name;
+            const formattedPrice = Number(p.price).toLocaleString('en-IN');
+            const formattedMrp = mrp.toLocaleString('en-IN');
+
+            html += `
+                <div class="wishlist-product-card bg-white dark:bg-cyan-950/40 rounded-2xl sm:rounded-3xl p-4 border border-slate-200 dark:border-teal-800/50 shadow-sm flex flex-col justify-between relative group">
+                    <div>
+                        <!-- Top Image Area -->
+                        <div class="aspect-square bg-slate-50 dark:bg-cyan-950/60 rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center relative p-3">
+                            <img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">
+                            
+                            <!-- Remove Wishlist Button -->
+                            <button type="button" onclick="toggleWishlistItem('${p.id}', event)" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-rose-600 hover:bg-rose-600 hover:text-white shadow-md flex items-center justify-center text-xs transition active:scale-90 cursor-pointer" title="Remove from Wishlist" aria-label="Remove from Wishlist">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+
+                            <!-- Discount Tag -->
+                            <span class="absolute bottom-2.5 left-2.5 bg-rose-600 text-white font-black text-[10px] px-2 py-0.5 rounded-full shadow-sm">
+                                ${discount}% OFF
+                            </span>
+                        </div>
+
+                        <!-- Product Metadata -->
+                        <div class="mt-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 font-black text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded-md">
+                                    ${p.brand || 'E-ZONE'}
+                                </span>
+                                <span class="text-[10px] text-slate-400 dark:text-gray-400 font-semibold truncate">
+                                    ${p.category || 'Electrical'}
+                                </span>
+                            </div>
+
+                            <a href="product.html?id=${encodeURIComponent(p.id)}" class="font-bold text-sm text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 line-clamp-2 mt-1.5 transition leading-snug" title="${displayName}">
+                                ${displayName}
+                            </a>
+
+                            <!-- Pricing -->
+                            <div class="flex items-baseline gap-2 mt-2">
+                                <span class="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-400">₹${formattedPrice}/-</span>
+                                <span class="text-xs text-slate-400 line-through">₹${formattedMrp}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-teal-900/40 space-y-2">
+                        <button type="button" onclick="moveWishlistToCart('${p.id}', event)" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 active:scale-95 text-white text-xs font-black py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                            <i class="fas fa-cart-plus"></i>
+                            <span>Move to Bag</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <a href="product.html?id=${encodeURIComponent(p.id)}" class="flex-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-gray-300 text-xs font-bold py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-1 transition text-center">
+                                <i class="fas fa-eye text-teal-600"></i> View Details
+                            </a>
+                            <button type="button" onclick="if(window.shareProduct) window.shareProduct('${p.id}', event)" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-900/40 text-slate-600 dark:text-gray-300 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs transition cursor-pointer" title="Share Product">
+                                <i class="fas fa-share-alt text-teal-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    window.renderWishlistPage = renderWishlistPage;
 
     window.isProductWishlisted = isWishlisted;
 

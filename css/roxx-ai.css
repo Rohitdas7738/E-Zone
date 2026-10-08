@@ -3,13 +3,14 @@
    ================================================================ */
 
 #roxx-ai-widget {
-  position: fixed;
-  left: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  z-index: 999998;
+  position: fixed !important;
+  left: 20px !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 9999999 !important;
   font-family: inherit;
-  contain: layout;
   user-select: none;
+  display: block !important;
+  pointer-events: auto !important;
 }
 
 /* ----------------- PILL BUTTON TRIGGER ----------------- */
@@ -207,14 +208,31 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: #022c22;
+  background: #021a1f;
   border: 1.5px solid #2dd4bf;
   color: #2dd4bf;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), 0 0 12px rgba(45, 212, 191, 0.35);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.roxx-chat-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.roxx-ai-pill-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.7));
   flex-shrink: 0;
 }
 
@@ -659,21 +677,21 @@
   transform: scale(0.95);
 }
 
-/* Splash, Modal and state preservation rules */
+/* Splash, Modal and state preservation rules - hide widget only when full modals/splash are actively open */
 #rox-splash:not(.rox-splash-hide) ~ #roxx-ai-widget,
+body:not(.home-loaded) #roxx-ai-widget,
 #ezone-auth-modal:not(.hidden) ~ #roxx-ai-widget,
-body:has(#ezone-auth-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#cart-summary-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#wishlist-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#share-product-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#fullscreen-image-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#image-popup-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#subitem-modal:not(.hidden)) #roxx-ai-widget,
-body:has(#rox-product-modal.rox-open) #roxx-ai-widget {
+#cart-summary-modal:not(.hidden) ~ #roxx-ai-widget,
+#wishlist-modal:not(.hidden) ~ #roxx-ai-widget,
+#fullscreen-image-modal:not(.hidden) ~ #roxx-ai-widget,
+#image-popup-modal:not(.hidden) ~ #roxx-ai-widget,
+#subitem-modal:not(.hidden) ~ #roxx-ai-widget,
+#rox-product-modal.rox-open ~ #roxx-ai-widget,
+body.modal-open #roxx-ai-widget {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  transform: scale(0.8) !important;
+  transform: scale(0.85) !important;
 }
 
 /* Mobile & Tablet Responsive */

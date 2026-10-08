@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/safe-enhancements.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script src="js/modules/theme.js"></script>
     
     <!-- Firebase Official SDK (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -57,7 +59,13 @@
             </div>
         </a>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <!-- Theme Toggle Button -->
+            <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
+            </button>
+
             <a href="cart.html" class="text-xs font-bold text-gray-300 hover:text-amber-400 transition flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/70 border border-teal-800/80">
                 <i class="fas fa-shopping-cart text-amber-400 text-xs"></i>
                 <span class="hidden sm:inline">Return to</span> Cart

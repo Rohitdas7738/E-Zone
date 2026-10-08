@@ -16,9 +16,11 @@
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/safe-enhancements.css">
     <link rel="stylesheet" href="css/roxx-ai.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
     <!-- E-ZONE PAYMENT QR ENGINE: keeps the same UPI account and adds the exact cart amount -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="js/modules/state-preserver.js"></script>
+    <script src="js/modules/theme.js"></script>
     <script>
         // Early language helpers to ensure instant interactivity before full app loads
         window.toggleLangMenu = function(e, menuId) {
@@ -136,8 +138,11 @@
                 </div>
             </div>
 
-            <!-- Mobile Top Quick Actions (Account / Login) -->
-            <div class="flex md:hidden items-center shrink-0">
+            <!-- Mobile Top Quick Actions (Theme Toggle & Account) -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                    <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                </button>
                 <button type="button" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer min-h-[34px]" title="Account / Login" aria-label="Account">
                     <i class="fas fa-user-circle text-sm text-teal-400"></i>
                     <span id="mobile-nav-login-text" data-key="nav-login">Login</span>
@@ -167,13 +172,13 @@
             <a href="index.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
             <a href="#categories-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
             <a href="#services-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
-            <button type="button" id="nav-wishlist-btn" onclick="openWishlistModal()" class="desktop-nav-link-item hidden xl:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
+            <a href="wishlist.html" id="nav-wishlist-btn" class="desktop-nav-link-item hidden xl:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
                 <div class="relative">
                     <i class="fas fa-heart text-base mb-0.5 group-hover:scale-110 text-rose-500 transition-transform"></i>
                     <span id="nav-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[10px] min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
                 </div>
                 <span data-key="nav-wishlist">Wishlist</span>
-            </button>
+            </a>
             <button type="button" id="nav-cart-btn" onclick="openCartWhatsApp()" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center text-gray-300 transition cursor-pointer relative group" title="Shopping Cart" aria-label="Shopping Cart">
                 <div class="relative">
                     <i class="fas fa-shopping-cart text-base mb-0.5 group-hover:scale-110 transition-transform"></i>
@@ -182,6 +187,11 @@
                 <span data-key="nav-cart">Cart</span>
             </button>
 
+            <!-- Theme Toggle Button (Navbar) -->
+            <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                <span class="theme-toggle-text hidden lg:inline text-[11px] font-bold">Theme</span>
+            </button>
 
             <!-- Login / Account Button: ALWAYS VISIBLE ON TABLETS & DESKTOPS -->
             <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 text-gray-200 transition cursor-pointer relative group active:scale-95 shadow-sm shrink-0 min-h-[36px]" title="Account / Login" aria-label="Login">
@@ -206,13 +216,13 @@
                 <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
                 <span data-key="nav-services">Services</span>
             </a>
-            <button type="button" onclick="openWishlistModal()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
+            <a href="wishlist.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
                 <div class="relative">
                     <i class="fas fa-heart text-lg sm:text-xl mb-0.5 text-rose-500"></i>
                     <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
                 </div>
                 <span data-key="nav-wishlist">Wishlist</span>
-            </button>
+            </a>
             <button type="button" onclick="openCartWhatsApp()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Cart">
                 <div class="relative">
                     <i class="fas fa-shopping-cart text-lg sm:text-xl mb-0.5 text-amber-400"></i>
@@ -486,20 +496,59 @@
         </div>
     </div>
 
-    <!-- Services Section -->
-    <section id="services-section" class="mx-4 md:mx-12 my-10 bg-gradient-to-br from-teal-800 to-cyan-900 text-white p-6 rounded-xl shadow border border-teal-700">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="space-y-2">
-                <span class="bg-amber-400 text-cyan-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Services Department</span>
-                <h3 class="text-xl font-black" data-key="srv-title">Fan Repairing & Structural Electrical Wiring</h3>
-                <p class="text-xs text-teal-100 max-w-xl" data-key="srv-body">Get fast expert engineering deployment for structural building internal wiring, distribution layout fixes, and complete ceiling/table fan breakdown servicing with guaranteed high-conductivity copper rewinding tools.</p>
+    <!-- Services Department Banner -->
+    <section id="services-section" class="services-department-banner mx-4 md:mx-12 my-10 relative overflow-hidden rounded-2xl md:rounded-3xl border border-teal-500/40 shadow-2xl">
+        <!-- Ambient Glow & Overlay Elements -->
+        <div class="services-banner-ambient-glow" aria-hidden="true"></div>
+        <div class="services-banner-pattern" aria-hidden="true"></div>
+        <div class="services-banner-top-accent" aria-hidden="true"></div>
+
+        <div class="relative z-10 p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row justify-between items-center gap-8">
+            <!-- Left Info Area -->
+            <div class="space-y-4 max-w-2xl text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-cyan-950 text-[11px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
+                    <span class="w-2 h-2 rounded-full bg-cyan-950 animate-ping"></span>
+                    <i class="fas fa-bolt text-xs"></i>
+                    <span>Services Department</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight" data-key="srv-title">
+                    Fan Repairing &amp; Structural Electrical Wiring
+                </h3>
+                <p class="text-xs sm:text-sm text-teal-100/90 leading-relaxed font-normal" data-key="srv-body">
+                    Get fast expert engineering deployment for structural building internal wiring, distribution layout fixes, and complete ceiling/table fan breakdown servicing with guaranteed high-conductivity copper rewinding tools.
+                </p>
+                <!-- Feature Badges -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-[11px] font-semibold text-teal-200">
+                    <span class="bg-cyan-950/60 border border-teal-500/30 px-3 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-sm">
+                        <i class="fas fa-shield-alt text-amber-400"></i> Certified Safety Wiring
+                    </span>
+                    <span class="bg-cyan-950/60 border border-teal-500/30 px-3 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-sm">
+                        <i class="fas fa-sync-alt text-teal-400"></i> Copper Rewinding
+                    </span>
+                    <span class="bg-cyan-950/60 border border-teal-500/30 px-3 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-sm">
+                        <i class="fas fa-truck-pickup text-emerald-400"></i> Rapid On-Site Dispatch
+                    </span>
+                </div>
             </div>
-            <div class="text-center bg-cyan-950/80 p-4 rounded-lg border border-teal-600 w-full md:w-auto min-w-[240px]">
-                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Service Call Hotline</p>
-                <a href="tel:+918276969741" class="text-xl font-black text-white hover:text-teal-300 transition block mt-0.5 jump-blink-hotline">8276969741</a>
-                <a href="https://wa.me/919330507738?text=Hi%20E-ZONE%20Electric" target="_blank" class="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-4 rounded flex items-center justify-center gap-2 transition glowing-whatsapp-btn">
-                    <i class="fab fa-whatsapp"></i> <span data-key="srv-btn-wa">Book on WhatsApp</span>
-                </a>
+
+            <!-- Right Hotline Card -->
+            <div class="services-hotline-card bg-cyan-950/85 backdrop-blur-md p-5 sm:p-6 rounded-2xl border-2 border-teal-400/40 w-full sm:w-auto min-w-[270px] max-w-sm text-center shadow-xl relative overflow-hidden">
+                <div class="hotline-card-glow" aria-hidden="true"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-center gap-1.5 text-[11px] text-teal-300 font-bold uppercase tracking-widest mb-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Service Call Hotline</span>
+                    </div>
+                    <a href="tel:+918276969741" class="text-2xl sm:text-3xl font-black text-white hover:text-teal-300 transition-colors block tracking-wide py-0.5 jump-blink-hotline" title="Call E-Zone Support">
+                        8276969741
+                    </a>
+                    <p class="text-[10px] text-teal-200/70 mb-3">Instant technician support &amp; inquiries</p>
+                    <a href="https://wa.me/919330507738?text=Hi%20E-ZONE%20Electric,%20I%20need%20electrical%20services/wiring/repair" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-black py-2.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg hover:shadow-emerald-500/30 transition-all duration-200 active:scale-95 glowing-whatsapp-btn">
+                        <i class="fab fa-whatsapp text-base"></i>
+                        <span data-key="srv-btn-wa">Book on WhatsApp</span>
+                    </a>
+                    <span class="block text-[9.5px] text-gray-400 mt-2 font-medium">Monday – Sunday • Direct Store Assistance</span>
+                </div>
             </div>
         </div>
     </section>
@@ -536,8 +585,8 @@
         
         <div class="border-t border-teal-900/80 pt-6 pb-4 flex flex-col items-center justify-center text-center gap-3">
             <p class="text-xs text-gray-500">&copy; 2026 E-ZONE Electric Shop. All Rights Reserved.</p>
-            <div class="ezone-powered-by-rox" aria-label="Powered by Rox AI">
-                <span class="rox-mini-dot"></span>
+            <div class="ezone-powered-by-rox flex items-center justify-center gap-1.5" aria-label="Powered by Rox AI">
+                <img src="images/rox-ai-logo.png" alt="Rox AI Logo" class="w-4 h-4 rounded-full object-contain inline-block">
                 <span>Powered by Rox AI</span>
             </div>
             <div class="glowing-rohit-text bg-cyan-900/80 text-teal-200 px-6 py-2.5 rounded-xl font-mono font-black text-sm md:text-base border-2 border-teal-500/60 shadow-xl tracking-wider uppercase">
@@ -552,7 +601,7 @@
         <div class="rox-dialog" role="dialog" aria-modal="true" aria-labelledby="rox-title">
             <div class="rox-head">
                 <div class="rox-head-left">
-                    <div class="rox-logo">RX</div>
+                    <div class="rox-logo"><img src="images/rox-ai-logo.png" alt="ROX AI"></div>
                     <div>
                         <div class="font-black text-base">ROX</div>
                         <div id="rox-agent-subtitle" class="text-[9px] text-teal-100 font-bold tracking-wider uppercase">Product Marketing Agent</div>
@@ -652,54 +701,13 @@
     </div>
 
 
-    <!-- WISHLIST MODAL -->
-    <div id="wishlist-modal" class="fixed inset-0 bg-black/80 z-[1000000] hidden items-center justify-center p-3 md:p-6" onclick="closeWishlistModal()">
-        <div class="w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border-4 border-rose-600 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-rose-700 via-rose-600 to-pink-600 text-white px-5 py-4 flex items-center justify-between shadow-md shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
-                        <i class="fas fa-heart text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg md:text-xl font-black uppercase tracking-wide">My Wishlist</h3>
-                        <p class="text-xs text-rose-100 font-medium"><span id="wishlist-items-count-text">0 items saved</span></p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="addAllWishlistToCart()" id="wishlist-add-all-btn" class="bg-white hover:bg-rose-50 text-rose-700 text-xs font-black px-3 py-1.5 rounded-xl shadow transition cursor-pointer hidden">
-                        <i class="fas fa-cart-plus mr-1"></i> Add All to Bag
-                    </button>
-                    <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white text-base cursor-pointer">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Body Items -->
-            <div id="wishlist-items-container" class="p-4 md:p-6 overflow-y-auto flex-1 space-y-3 bg-gray-50">
-                <!-- Dynamic Items or Empty State -->
-            </div>
-
-            <!-- Footer -->
-            <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-between shrink-0">
-                <button type="button" onclick="clearWishlist()" class="text-xs font-bold text-gray-500 hover:text-rose-600 transition cursor-pointer">
-                    <i class="fas fa-trash-alt mr-1"></i> Clear Wishlist
-                </button>
-                <button type="button" onclick="closeWishlistModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
-                    Continue Shopping
-                </button>
-            </div>
-        </div>
-    </div>
-
 
     <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
     <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
         <!-- PILL BUTTON TRIGGER (Visible when collapsed) -->
         <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Open Rox Ai Assistant" class="roxx-pill-btn">
             <span class="roxx-ai-pill-dot"></span>
-            <i class="fas fa-robot text-teal-300"></i>
+            <img src="images/rox-ai-logo.png" alt="Rox Ai" class="roxx-ai-pill-logo">
             <span class="roxx-ai-pill-text">Rox Ai</span>
             <span class="roxx-ai-pill-sparkle"><i class="fas fa-sparkles"></i></span>
         </button>
@@ -710,7 +718,7 @@
             <div class="roxx-chat-header">
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
-                        <i class="fas fa-robot"></i>
+                        <img src="images/rox-ai-logo.png" alt="Rox Ai">
                         <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">

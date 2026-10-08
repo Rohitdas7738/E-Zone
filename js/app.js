@@ -285,7 +285,7 @@
                 card.innerHTML = `
                     ${deleteBadgeOrButton}
                     <div class="flex flex-col h-full justify-between">
-                        <div class="relative w-full overflow-hidden bg-slate-50 border-b border-slate-100">
+                        <div class="product-card-img-wrapper relative w-full overflow-hidden bg-slate-50 border-b border-slate-100">
                             ${imgHtml}
                             <!-- Top Left: Brand Mention -->
                             <span class="product-card-brand-badge absolute top-2.5 left-2.5 z-10 bg-slate-900/90 backdrop-blur text-amber-300 border border-teal-500/40 text-[9.5px] font-black px-2.5 py-0.5 rounded-full shadow uppercase tracking-wider max-w-[120px] truncate select-none" title="Brand: ${p.brand || 'E-ZONE'}">
@@ -301,23 +301,23 @@
                                 <i class="${isWish ? 'fas fa-heart text-rose-600' : 'far fa-heart text-slate-500'} text-sm"></i>
                             </button>
                         </div>
-                        <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
+                        <div class="product-card-details p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                             <div>
-                                <div class="text-[10px] font-black uppercase tracking-wider text-teal-700 truncate">
+                                <div class="product-card-brand-text text-[10px] font-black uppercase tracking-wider text-teal-700 truncate">
                                     ${p.brand || 'E-ZONE'}
                                 </div>
-                                <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug line-clamp-2 mt-0.5 group-hover:text-teal-700 transition-colors">
+                                <h4 class="product-card-title font-bold text-xs sm:text-sm text-slate-900 leading-snug line-clamp-2 mt-0.5 group-hover:text-teal-700 transition-colors">
                                     ${displayName}
                                 </h4>
                             </div>
                             <div class="pt-2 mt-auto border-t border-slate-100 flex items-baseline justify-between gap-1">
                                 <div class="flex items-baseline gap-1.5 flex-wrap">
-                                    <span class="text-base sm:text-lg font-black text-slate-900">
+                                    <span class="product-card-price text-base sm:text-lg font-black text-slate-900">
                                         ${isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`}
                                     </span>
-                                    ${(!isUnknownPrice && discountPercent > 0) ? `<span class="text-[10px] text-slate-400 line-through">₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</span>` : ''}
+                                    ${(!isUnknownPrice && discountPercent > 0) ? `<span class="product-card-mrp text-[10px] text-slate-400 line-through">₹${Number(originalEstimatePrice).toLocaleString('en-IN')}</span>` : ''}
                                 </div>
-                                ${(!isUnknownPrice && discountPercent > 0) ? `<span class="text-[10px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 shrink-0">${discountPercent}% OFF</span>` : `<span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full shrink-0 group-hover:bg-teal-700 group-hover:text-white transition-colors">View <i class="fas fa-arrow-right text-[8px] ml-0.5"></i></span>`}
+                                ${(!isUnknownPrice && discountPercent > 0) ? `<span class="product-card-discount-badge text-[10px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 shrink-0">${discountPercent}% OFF</span>` : `<span class="product-card-view-btn text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full shrink-0 group-hover:bg-teal-700 group-hover:text-white transition-colors">View <i class="fas fa-arrow-right text-[8px] ml-0.5"></i></span>`}
                             </div>
                         </div>
                     </div>`;

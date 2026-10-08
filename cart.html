@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/safe-enhancements.css">
     <link rel="stylesheet" href="css/roxx-ai.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script src="js/modules/theme.js"></script>
     <style>
         .cart-item-card {
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -47,17 +49,23 @@
             </a>
 
             <!-- Center/Right: Quick Nav Links -->
-            <div class="flex items-center gap-3 sm:gap-6 text-xs font-bold">
+            <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
+                <!-- Theme Toggle Button (Navbar) -->
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                    <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                    <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
+                </button>
+
                 <a href="index.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-3 rounded-xl hover:bg-slate-800/80">
                     <i class="fas fa-arrow-left text-teal-400"></i>
                     <span class="hidden sm:inline">Continue</span> Shopping
                 </a>
                 
-                <button type="button" onclick="openWishlistModal()" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-rose-400 transition py-1.5 px-2.5 rounded-xl hover:bg-slate-800/80 cursor-pointer relative" title="Wishlist">
+                <a href="wishlist.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-rose-400 transition py-1.5 px-2.5 rounded-xl hover:bg-slate-800/80 cursor-pointer relative" title="Wishlist">
                     <i class="fas fa-heart text-rose-500 text-sm"></i>
                     <span class="hidden md:inline">Wishlist</span>
                     <span id="nav-wishlist-count" class="bg-rose-600 text-white font-black text-[9.5px] min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center border border-black shadow" style="display:none;">0</span>
-                </button>
+                </a>
 
                 <a href="tel:8276969741" class="hidden lg:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition">
                     <i class="fas fa-headset text-amber-400"></i>
@@ -262,29 +270,6 @@
             <p class="text-[10.5px] text-slate-500 pt-0.5">&copy; 2026 E-ZONE Electric. All Rights Reserved.</p>
         </div>
     </footer>
-
-    <!-- SHARED WISHLIST MODAL -->
-    <div id="wishlist-modal" class="fixed inset-0 bg-black/80 z-[1000000] hidden items-center justify-center p-3 md:p-6">
-        <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border-4 border-rose-800">
-            <div class="sticky top-0 z-10 bg-gradient-to-r from-rose-950 via-rose-900 to-rose-800 text-white px-5 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-rose-700/60 flex items-center justify-center text-amber-300">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-base sm:text-lg font-black uppercase tracking-wide">My Saved Wishlist</h2>
-                        <span id="wishlist-items-count-text" class="text-[11px] text-rose-200">0 items saved</span>
-                    </div>
-                </div>
-                <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="p-4 sm:p-6 space-y-4">
-                <div id="wishlist-items-container" class="space-y-3"></div>
-            </div>
-        </div>
-    </div>
 
     <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
     <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-cyan-950 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-teal-500 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
@@ -625,13 +610,13 @@
                 <i class="fas fa-tools text-lg sm:text-xl mb-0.5"></i>
                 <span>Services</span>
             </a>
-            <button type="button" onclick="openWishlistModal()" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
+            <a href="wishlist.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
                 <div class="relative">
                     <i class="fas fa-heart text-lg sm:text-xl mb-0.5 text-rose-500"></i>
                     <span id="mobile-bottom-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[9px] min-w-[15px] h-[15px] px-0.5 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
                 </div>
                 <span>Wishlist</span>
-            </button>
+            </a>
             <a href="cart.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-amber-400 transition-colors relative" aria-label="Cart">
                 <div class="relative">
                     <i class="fas fa-shopping-cart text-lg sm:text-xl mb-0.5 text-amber-400"></i>

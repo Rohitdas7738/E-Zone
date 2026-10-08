@@ -36,6 +36,8 @@
     <link rel="stylesheet" href="css/modern-ui.css">
     <link rel="stylesheet" href="css/safe-enhancements.css">
     <link rel="stylesheet" href="css/roxx-ai.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <script src="js/modules/theme.js"></script>
 
     <!-- QRCode Generator for Dynamic UPI Payment -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -102,6 +104,12 @@
                         <i class="fas fa-sign-out-alt text-[11px]"></i>
                     </button>
                 </div>
+
+                <!-- Theme Toggle Button (Navbar) -->
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                    <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                    <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
+                </button>
 
                 <a href="cart.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-3 rounded-xl hover:bg-slate-800/80">
                     <i class="fas fa-arrow-left text-teal-400"></i>
