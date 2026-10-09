@@ -710,6 +710,10 @@ html.dark .mobile-rox-btn {
     box-shadow: 0 0 15px rgba(20, 184, 166, 0.25) !important;
 }
 
+html.dark .mobile-rox-btn span {
+    color: #ffffff !important;
+}
+
 html.dark .mobile-rox-btn:hover {
     background: rgba(13, 148, 136, 0.35) !important;
 }
@@ -720,6 +724,11 @@ html.dark .mobile-buynow-btn {
     color: #020617 !important;
     font-weight: 900 !important;
     box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45) !important;
+}
+
+html.dark .mobile-buynow-btn span,
+html.dark .mobile-buynow-btn i {
+    color: #020617 !important;
 }
 
 /* --------------------------------------------------------------------------

@@ -631,6 +631,97 @@ footer {
     padding-left: 12px !important;
     padding-right: 12px !important;
   }
+
+  /* =========================================================
+     SMARTPHONE ONLY: MULTI-LINE PRODUCT CARD VARIANTS & THUMBNAILS
+     Wraps overflowing variants to the 2nd line so all 7 (or more)
+     variants remain 100% visible with zero horizontal scrolling.
+     ========================================================= */
+  #product-gallery-thumbnails {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    gap: 8px !important;
+    padding-top: 4px !important;
+    padding-bottom: 6px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #product-gallery-thumbnails button {
+    flex-shrink: 0 !important;
+  }
+
+  #variants-buttons-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #product-variants-container {
+    overflow-x: visible !important;
+    width: 100% !important;
+  }
+}
+
+/* =========================================================
+   MOBILE STICKY ACTION BAR (LIGHT MODE DEFAULT)
+   ========================================================= */
+#mobile-product-actions-bar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Ask Rox Ai Mobile Action Button (Light Mode) */
+.mobile-rox-btn {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0f766e !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3) !important;
+}
+
+.mobile-rox-btn span {
+  color: #ffffff !important;
+}
+
+.mobile-rox-btn:hover {
+  background: linear-gradient(135deg, #115e59 0%, #0f766e 100%) !important;
+}
+
+/* Buy Now Mobile Action Button (Light Mode) */
+.mobile-buynow-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #0f172a !important;
+  border: 1.5px solid #d97706 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4) !important;
+}
+
+.mobile-buynow-btn span,
+.mobile-buynow-btn i {
+  color: #0f172a !important;
+}
+
+.mobile-buynow-btn:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+}
+
+/* Hide duplicate floating trigger pill on mobile product page (actions bar provides launcher) */
+@media (max-width: 1023px) {
+  body.product-details-page #roxx-ai-widget.roxx-pill-mode {
+    display: none !important;
+  }
 }
 
 /* Medium smartphones (481px to 767px, ~6.5" to 7" screens and landscape phones) */

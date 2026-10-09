@@ -2063,10 +2063,15 @@ const originalProducts = [
         "id": "tl-20w-jj",
         "name": "20 Watt Ultra Rigid Tube Light",
         "category": "lights and decoratives light",
-        "brand": "JJ Ultra",
+        "brand": "Bajaj",
         "price": 120,
         "emoji": "🧪",
         "spec": "20W Shockproof polycarbonate housing layout batten",
+        "image": "product-images/tl-20w-jj.webp",
+        "images": [
+            "product-images/tl-20w-jj.webp",
+            "product-images/tl-20w-jj-2.webp"
+        ],
         "isWattBulb": true,
         "subVariantPrices": {
             "3W": 99,
