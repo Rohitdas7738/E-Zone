@@ -116,6 +116,19 @@
             pointer-events: none;
         }
 
+        /* Remove the floating pill button on Wishlist page */
+        #roxx-ai-widget.roxx-pill-mode,
+        #roxx-ai-pill-trigger {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        #roxx-ai-widget.roxx-expanded-mode {
+            display: block !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
         /* Dropdown popover */
         .card-popover-menu {
             transform-origin: top right;
@@ -125,51 +138,55 @@
             from { opacity: 0; transform: scale(0.92); }
             to { opacity: 1; transform: scale(1); }
         }
+        /* Navbar brand title single-line protection */
+        .brand-title-text {
+            white-space: nowrap !important;
+            word-break: keep-all !important;
+            overflow: visible !important;
+        }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
 
     <!-- TOP NAVBAR (Matching Reference Emerald Header) -->
     <header class="sticky top-0 z-50 bg-[#005244] text-white shadow-md select-none">
-        <div class="max-w-4xl mx-auto px-4 h-15 flex items-center justify-between gap-3">
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 h-15 flex items-center justify-between gap-2 sm:gap-3">
             
-            <!-- Left: Hamburger Menu & Electrical Brand Emblem -->
-            <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleNavMenuDrawer()" class="w-9 h-9 rounded-xl flex items-center justify-center text-white/95 hover:bg-white/10 active:scale-95 transition cursor-pointer" aria-label="Menu" title="Categories & Store Menu">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
+            <!-- Left: Back Button & E-Zone Logo with Brand Name -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+                <a href="index.html" class="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white/95 hover:bg-white/15 active:scale-95 transition cursor-pointer bg-white/10 sm:bg-transparent shrink-0" aria-label="Back to Home" title="Back to Home">
+                    <i class="fas fa-arrow-left text-sm sm:text-base"></i>
+                </a>
 
-                <a href="index.html" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-full bg-emerald-700/90 border border-emerald-400/40 flex items-center justify-center text-amber-300 shadow-sm transition-transform group-hover:scale-105">
-                        <i class="fas fa-bolt text-sm"></i>
-                    </div>
-                    <div>
-                        <span class="font-black text-sm sm:text-base tracking-wider text-white uppercase block leading-none">E-ZONE ELECTRIC</span>
-                        <span class="text-[9.5px] sm:text-[10px] text-emerald-200/90 font-semibold block tracking-wide mt-0.5">Powering Your Life</span>
+                <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+                    <img src="images/logo.webp" alt="E-ZONE Logo" class="h-8 sm:h-9 w-auto max-w-[36px] sm:max-w-[42px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
+                    <div class="shrink-0 whitespace-nowrap min-w-0">
+                        <span class="brand-title-text font-black text-xs sm:text-base tracking-wide sm:tracking-wider text-white uppercase block leading-none whitespace-nowrap">E-ZONE ELECTRIC</span>
+                        <span class="text-[9px] sm:text-[10px] text-emerald-200/90 font-semibold block tracking-wide mt-0.5 whitespace-nowrap">Powering Your Life</span>
                     </div>
                 </a>
             </div>
 
             <!-- Right: Search, WhatsApp, Cart & Theme Toggle -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
                 <!-- Search Button -->
-                <button type="button" onclick="window.location.href='index.html#search-section'" class="w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Search Products" aria-label="Search">
-                    <i class="fas fa-search text-base"></i>
+                <button type="button" onclick="window.location.href='index.html#search-section'" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 active:scale-95 transition cursor-pointer shrink-0" title="Search Products" aria-label="Search">
+                    <i class="fas fa-search text-sm sm:text-base"></i>
                 </button>
 
                 <!-- WhatsApp Button -->
-                <a href="https://wa.me/919330507738?text=Hi%20E-ZONE%20Electric,%20I%20have%20an%20inquiry%20regarding%20products" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 active:scale-95 transition cursor-pointer" title="WhatsApp Chat" aria-label="WhatsApp">
-                    <i class="fab fa-whatsapp text-xl"></i>
+                <a href="https://wa.me/919330507738?text=Hi%20E-ZONE%20Electric,%20I%20have%20an%20inquiry%20regarding%20products" target="_blank" rel="noopener noreferrer" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 active:scale-95 transition cursor-pointer shrink-0" title="WhatsApp Chat" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp text-lg sm:text-xl"></i>
                 </a>
 
                 <!-- Cart Button with Bubble Badge -->
-                <a href="cart.html" class="w-9 h-9 rounded-full flex items-center justify-center text-white hover:bg-white/10 active:scale-95 transition relative cursor-pointer" title="Cart" aria-label="Cart">
-                    <i class="fas fa-shopping-cart text-lg"></i>
-                    <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-white text-emerald-800 font-black text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center border border-emerald-800 shadow">0</span>
+                <a href="cart.html" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white hover:bg-white/10 active:scale-95 transition relative cursor-pointer shrink-0" title="Cart" aria-label="Cart">
+                    <i class="fas fa-shopping-cart text-base sm:text-lg"></i>
+                    <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-white text-emerald-800 font-black text-[9.5px] sm:text-[10px] min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center border border-emerald-800 shadow">0</span>
                 </a>
 
                 <!-- Subtle Theme Switcher -->
-                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[32px] !px-2.5 !py-1 text-xs ml-1" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[32px] !w-8 sm:!w-auto !h-8 sm:!h-auto !p-0 sm:!px-2.5 sm:!py-1 text-xs shrink-0" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
                     <i class="fas fa-moon text-teal-200 theme-toggle-icon"></i>
                 </button>
             </div>
@@ -292,21 +309,26 @@
     <div id="wishlist-bottom-dock" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-teal-900/60 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] pb-[calc(env(safe-area-inset-bottom,0px)+12px)] select-none">
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
             
-            <!-- Left Button: Back to Shop -->
-            <button type="button" onclick="window.location.href='index.html'" class="flex-1 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border-2 border-emerald-700/40 text-emerald-900 dark:text-emerald-300 rounded-2xl py-2 sm:py-2.5 px-3 sm:px-4 flex items-center justify-center gap-2.5 sm:gap-3 transition shadow-xs active:scale-98 cursor-pointer">
-                <i class="fas fa-arrow-left text-sm sm:text-base text-emerald-700 dark:text-emerald-400"></i>
+            <!-- Left Button: Access Rox AI -->
+            <button type="button" onclick="toggleRoxxChat(true)" class="flex-1 bg-white dark:bg-slate-800 hover:bg-teal-50/80 dark:hover:bg-teal-950/40 border-2 border-teal-600/40 dark:border-teal-500/40 text-emerald-900 dark:text-emerald-300 rounded-2xl py-2 sm:py-2.5 px-3 sm:px-4 flex items-center justify-center gap-2.5 sm:gap-3 transition shadow-xs active:scale-98 cursor-pointer group">
+                <div class="relative w-8 h-8 rounded-full bg-gradient-to-tr from-teal-500 to-emerald-400 p-0.5 shrink-0 flex items-center justify-center shadow-xs">
+                    <img src="images/rox-ai-logo.png" alt="Rox AI" class="w-full h-full object-contain rounded-full">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full animate-pulse"></span>
+                </div>
                 <div class="text-left leading-tight">
-                    <div class="text-xs sm:text-sm font-extrabold text-emerald-950 dark:text-white">Back to Shop</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Continue Shopping</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-teal-950 dark:text-teal-200 flex items-center gap-1">
+                        Rox AI <i class="fas fa-sparkles text-[10px] text-amber-500"></i>
+                    </div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Ask Assistant</div>
                 </div>
             </button>
 
-            <!-- Right Button: Buy Selected (X) with Total Savings -->
+            <!-- Right Button: Buy Selected (X) with Total Price -->
             <button type="button" id="buy-selected-btn" onclick="buySelectedWishlistItems()" class="flex-1 bg-[#005244] hover:bg-[#004237] text-white rounded-2xl py-2 sm:py-2.5 px-3 sm:px-4 flex items-center justify-center gap-2.5 sm:gap-3 transition shadow-md shadow-emerald-950/20 active:scale-98 cursor-pointer">
                 <i class="fas fa-shopping-cart text-sm sm:text-base text-white"></i>
                 <div class="text-left leading-tight">
                     <div class="text-xs sm:text-sm font-extrabold text-white" id="buy-selected-title">Buy Selected (0)</div>
-                    <div class="text-[10px] text-emerald-200 font-medium" id="buy-selected-sub">Save ₹0.00</div>
+                    <div class="text-[10px] text-emerald-200 font-medium" id="buy-selected-sub">Total: ₹0</div>
                 </div>
             </button>
         </div>

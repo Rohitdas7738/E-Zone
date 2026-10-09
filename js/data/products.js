@@ -197,6 +197,150 @@ const originalProducts = [
         ]
     },
     {
+        "id": "jj-2in1-strip-light-10m",
+        "name": "2in1 Strip Light (10MTR)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": "??",
+        "emoji": "✨",
+        "spec": "10 Meter 2 in 1 flexible waterproof IP65 plug & play 100% copper wire decorative strip light (50,000 working hours, 80% energy saving, eco friendly, Model W1601).",
+        "isColorBulb": true,
+        "image": "product-images/jj-2in1-strip-light-10m-warm-white.webp",
+        "images": [
+            "product-images/jj-2in1-strip-light-10m-warm-white.webp",
+            "product-images/jj-2in1-strip-light-10m-white.webp",
+            "product-images/jj-2in1-strip-light-10m-green.webp",
+            "product-images/jj-2in1-strip-light-10m-blue.webp",
+            "product-images/jj-2in1-strip-light-10m-pink.webp",
+            "product-images/jj-2in1-strip-light-10m-amber.webp",
+            "product-images/jj-2in1-strip-light-10m-ice-blue.webp"
+        ],
+        "variantImages": {
+            "Warm white": "product-images/jj-2in1-strip-light-10m-warm-white.webp",
+            "Warm White": "product-images/jj-2in1-strip-light-10m-warm-white.webp",
+            "warm white": "product-images/jj-2in1-strip-light-10m-warm-white.webp",
+            "White": "product-images/jj-2in1-strip-light-10m-white.webp",
+            "white": "product-images/jj-2in1-strip-light-10m-white.webp",
+            "Green": "product-images/jj-2in1-strip-light-10m-green.webp",
+            "green": "product-images/jj-2in1-strip-light-10m-green.webp",
+            "Blue": "product-images/jj-2in1-strip-light-10m-blue.webp",
+            "blue": "product-images/jj-2in1-strip-light-10m-blue.webp",
+            "Pink": "product-images/jj-2in1-strip-light-10m-pink.webp",
+            "pink": "product-images/jj-2in1-strip-light-10m-pink.webp",
+            "Amber": "product-images/jj-2in1-strip-light-10m-amber.webp",
+            "amber": "product-images/jj-2in1-strip-light-10m-amber.webp",
+            "Ice blue": "product-images/jj-2in1-strip-light-10m-ice-blue.webp",
+            "Ice Blue": "product-images/jj-2in1-strip-light-10m-ice-blue.webp",
+            "ice blue": "product-images/jj-2in1-strip-light-10m-ice-blue.webp"
+        },
+        "subVariantPrices": {
+            "Warm white": "??",
+            "White": "??",
+            "Green": "??",
+            "Blue": "??",
+            "Pink": "??",
+            "Amber": "??",
+            "Ice blue": "??"
+        },
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Series": "JJ Ultra Gold 2 in 1 Strip Light",
+            "Length": "10 Metre (10MTR)",
+            "Waterproof": "IP65 Waterproof",
+            "Wire": "100% Copper Wire",
+            "Life": "50,000 Working Hours",
+            "Efficiency": "80% Energy Saving, Eco Friendly",
+            "Model": "W1601",
+            "Category": "Decoratives & Lights"
+        }
+    },
+    {
+        "id": "moving-rgb-rainbow-tube",
+        "name": "Moving RGB Rainbow tube",
+        "category": "lights and decoratives light",
+        "brand": "Generic",
+        "price": 179,
+        "originalPrice": 299,
+        "discountPercent": 40,
+        "emoji": "🌈",
+        "spec": "Moving RGB Rainbow Tube featuring 96 auto-changing colorful light patterns, IP65 waterproof rating, unbreakable & durable design.",
+        "image": "product-images/moving-rgb-rainbow-tube.webp",
+        "images": [
+            "product-images/moving-rgb-rainbow-tube.webp"
+        ],
+        "specifications": {
+            "Brand": "Generic",
+            "Model": "Moving RGB Rainbow Tube",
+            "Patterns": "96 Auto-Changing Colorful Light Patterns",
+            "Waterproof": "IP65 Waterproof",
+            "Durability": "Unbreakable & Durable",
+            "Category": "Decoratives & Lights"
+        }
+    },
+    {
+        "id": "philips-smart-led-bulb",
+        "name": "Philips Smart LED Bulb",
+        "category": "lights and decoratives light",
+        "brand": "Philips",
+        "price": 499,
+        "originalPrice": 899,
+        "discountPercent": 44,
+        "emoji": "💡",
+        "spec": "Philips Smart LED Bulb (Wi-Fi Enabled, Connected by WiZ) featuring 16 million colors, warm-to-cool tuneable white light, dimmable controls, scheduling & timers, and voice assistant support (Alexa, Google Assistant, Siri).",
+        "isWattBulb": true,
+        "image": "product-images/philips-smart-bulb-9w.webp",
+        "images": [
+            "product-images/philips-smart-bulb-9w.webp",
+            "product-images/philips-smart-bulb-10w.webp",
+            "product-images/philips-smart-bulb-12w.webp"
+        ],
+        "variantImages": {
+            "9W": "product-images/philips-smart-bulb-9w.webp",
+            "10W": "product-images/philips-smart-bulb-10w.webp",
+            "12W": "product-images/philips-smart-bulb-12w.webp",
+            "9 Watt": "product-images/philips-smart-bulb-9w.webp",
+            "10 Watt": "product-images/philips-smart-bulb-10w.webp",
+            "12 Watt": "product-images/philips-smart-bulb-12w.webp"
+        },
+        "subVariantPrices": {
+            "9W": 499,
+            "10W": 549,
+            "12W": 599
+        },
+        "specifications": {
+            "Brand": "Philips",
+            "Model": "Smart LED Bulb",
+            "Smart Platform": "WiZ Connected (Wi-Fi + Bluetooth)",
+            "Available Wattage": "9W, 10W, 12W",
+            "Cap Fitting": "E27 / B22 Standard Base",
+            "Color Output": "16 Million Colors (Full RGB + Tuneable White)",
+            "Voice Control": "Works with Amazon Alexa, Google Assistant & Siri",
+            "Dimmable": "Yes via WiZ App and Voice",
+            "Category": "Decoratives & Lights"
+        }
+    },
+    {
+        "id": "rgb-tube-light",
+        "name": "RGB Tube Light",
+        "category": "lights and decoratives light",
+        "brand": "Generic",
+        "price": 199,
+        "originalPrice": 349,
+        "discountPercent": 43,
+        "emoji": "💡",
+        "spec": "RGB Tube Light linear batten fixture with multicolor ambient glow, sleek profile, energy saving decorative illumination.",
+        "image": "product-images/rgb-tube-light.webp",
+        "images": [
+            "product-images/rgb-tube-light.webp"
+        ],
+        "specifications": {
+            "Brand": "Generic",
+            "Model": "RGB Tube Light",
+            "Lighting Type": "Multicolor Linear Batten Light",
+            "Category": "Decoratives & Lights"
+        }
+    },
+    {
         "id": "jj-rope-60leds-50m",
         "name": "Rope 60 leds 50 meter",
         "category": "lights and decoratives light",

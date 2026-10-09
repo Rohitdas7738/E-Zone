@@ -168,7 +168,7 @@
             p.qty = origQty;
         }
 
-        window.location.href = 'checkout.html';
+        window.location.href = 'cart.html';
     };
 
     // Buy Selected items at bottom dock
@@ -193,7 +193,7 @@
             }
         });
 
-        window.location.href = 'checkout.html';
+        window.location.href = 'cart.html';
     };
 
     // Toggle 3-dots card popover menu
@@ -329,7 +329,7 @@
             buyTitle.textContent = `Buy Selected (${selectedCount})`;
         }
         if (buySub) {
-            buySub.textContent = totalSavings > 0 ? `Save ₹${totalSavings.toFixed(2)}` : `Total ₹${totalPrice.toFixed(2)}`;
+            buySub.textContent = `Total: ₹${totalPrice.toLocaleString('en-IN')}`;
         }
 
         if (buyBtn) {
@@ -469,13 +469,28 @@
             const qty = wishlistQuantities[strId];
             const isSelected = selectedWishlistItems.has(strId);
 
-            // Calculations
-            const price = Number(p.price) || 0;
+            // Calculations & Unknown Price Handling
+            const isPriceUnknown = (!p.price || p.price === '??' || String(p.price).trim() === '??' || isNaN(Number(p.price)));
+            const price = isPriceUnknown ? 0 : Number(p.price);
             const mrp = p.originalPrice || Math.round(price * 1.25);
-            const discount = p.discountPercent || Math.round(((mrp - price) / mrp) * 100) || 20;
+            const discount = isPriceUnknown ? 0 : (p.discountPercent || Math.round(((mrp - price) / mrp) * 100) || 20);
 
             const formattedPrice = price % 1 === 0 ? price : price.toFixed(2);
             const formattedMrp = mrp % 1 === 0 ? mrp : mrp.toFixed(0);
+
+            let priceContentHtml = '';
+            if (isPriceUnknown) {
+                priceContentHtml = `
+                    <span class="text-sm sm:text-base font-black text-amber-500 dark:text-amber-400">Price: ??</span>
+                    <span class="text-[9.5px] font-extrabold text-teal-700 bg-teal-50 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/40 px-2 py-0.5 rounded-md leading-none">Best Price on Call</span>
+                `;
+            } else {
+                priceContentHtml = `
+                    <span class="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-400">₹${formattedPrice}/-</span>
+                    <span class="text-xs text-slate-400 line-through">₹${formattedMrp}</span>
+                    <span class="text-[9.5px] font-extrabold text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/40 px-1.5 py-0.5 rounded-md leading-none">${discount}% OFF</span>
+                `;
+            }
 
             // Image
             const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
@@ -488,111 +503,98 @@
             const catText = String(p.category || 'SWITCHES').toUpperCase();
 
             html += `
-                <div id="wishlist-card-${strId}" class="wishlist-ref-card group bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-teal-900/40 rounded-2xl p-3 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 relative select-none">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-                        
-                        <!-- Left: Checkbox + Product Image & Badge -->
-                        <div class="flex items-center gap-3 shrink-0">
-                            <!-- Rounded Custom Checkbox -->
-                            <input type="checkbox" data-check-id="${strId}" onchange="toggleWishlistSelection('${strId}', event)" class="wishlist-checkbox" ${isSelected ? 'checked' : ''} aria-label="Select ${displayName}">
+                <div id="wishlist-card-${strId}" class="wishlist-ref-card group bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-teal-900/40 rounded-2xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 relative select-none">
+                    
+                    <!-- Top Row: Checkbox + Brand/Category Tag ON LEFT | Heart + 3-Dots Menu ON RIGHT -->
+                    <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" data-check-id="${strId}" onchange="toggleWishlistSelection('${strId}', event)" class="wishlist-checkbox shrink-0" ${isSelected ? 'checked' : ''} aria-label="Select ${displayName}">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-teal-700 dark:text-teal-300 font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider truncate border border-slate-200/60 dark:border-slate-700/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0"></span>
+                                <span class="truncate">${brandText} • ${catText}</span>
+                            </div>
+                        </div>
 
-                            <!-- Product Thumbnail Box -->
-                            <div class="flex flex-col items-center">
-                                <div class="w-18 h-18 sm:w-22 sm:h-22 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-100 dark:border-slate-700/60 p-1.5 flex items-center justify-center relative overflow-hidden cursor-pointer group-hover:border-emerald-300 transition" onclick="window.location.href='product.html?id=${encodeURIComponent(strId)}'">
-                                    <img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="toggleWishlistItem('${strId}', event)" class="w-8 h-8 rounded-full flex items-center justify-center text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 active:scale-90 transition cursor-pointer" title="Remove from Wishlist" aria-label="Remove from Wishlist">
+                                <i class="fas fa-heart text-sm sm:text-base text-rose-500"></i>
+                            </button>
+                            <div class="relative">
+                                <button type="button" onclick="toggleCardMenu('${strId}', event)" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition cursor-pointer" title="More Options" aria-label="More Options">
+                                    <i class="fas fa-ellipsis-vertical text-sm"></i>
+                                </button>
+                                <div id="card-menu-${strId}" class="card-popover-menu hidden absolute right-0 top-9 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-teal-900 rounded-xl shadow-xl py-1 w-40 text-xs">
+                                    <a href="product.html?id=${encodeURIComponent(strId)}" class="flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700">
+                                        <i class="fas fa-eye text-teal-600"></i> View Details
+                                    </a>
+                                    <button type="button" onclick="copyProductLink('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
+                                        <i class="fas fa-link text-blue-500"></i> Copy Link
+                                    </button>
+                                    <button type="button" onclick="shareOnWhatsApp('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
+                                        <i class="fab fa-whatsapp text-emerald-500"></i> WhatsApp
+                                    </button>
+                                    <div class="border-t border-slate-100 dark:border-slate-700 my-1"></div>
+                                    <button type="button" onclick="toggleWishlistItem('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
                                 </div>
-                                <span class="${meta.badgeStyle} text-[9px] sm:text-[9.5px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 mt-1 shadow-xs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Row: Product Thumbnail ON LEFT | Details, Ratings, Pricing ON RIGHT -->
+                    <div class="flex items-center gap-3.5 sm:gap-4">
+                        <div class="relative shrink-0">
+                            <div class="w-22 h-22 sm:w-26 sm:h-26 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-150 dark:border-slate-700/60 p-2 flex items-center justify-center overflow-hidden cursor-pointer group-hover:border-emerald-400/80 transition" onclick="window.location.href='product.html?id=${encodeURIComponent(strId)}'">
+                                <img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">
+                            </div>
+                            <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                                <span class="${meta.badgeStyle} text-[8.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full inline-flex items-center gap-1 shadow-sm leading-none border border-white/20">
                                     ${meta.badgeIcon} ${meta.badgeText}
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Middle: Brand • Category, Title, Rating, Price -->
-                        <div class="flex-1 min-w-0 pr-1 sm:pr-2">
-                            <!-- Category & Brand Breadcrumb -->
-                            <div class="text-[10px] sm:text-[10.5px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wide truncate">
-                                ${brandText} • ${catText}
-                            </div>
-
-                            <!-- Product Title -->
-                            <a href="product.html?id=${encodeURIComponent(strId)}" class="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400 line-clamp-2 leading-snug mt-0.5 transition block" title="${displayName}">
+                        <div class="flex-1 min-w-0 pr-1">
+                            <a href="product.html?id=${encodeURIComponent(strId)}" class="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400 line-clamp-2 leading-snug transition block" title="${displayName}">
                                 ${displayName}
                             </a>
 
-                            <!-- Star Rating & Review Count -->
-                            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1.5">
                                 <span class="text-amber-400 font-black flex items-center gap-1">
                                     <i class="fas fa-star text-[11px]"></i> ${meta.rating}
                                 </span>
                                 <span class="text-[11px] text-slate-400">(${meta.reviews} reviews)</span>
                             </div>
 
-                            <!-- Price, MRP, Discount -->
-                            <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                                <span class="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-400">₹${formattedPrice}/-</span>
-                                <span class="text-xs text-slate-400 line-through">₹${formattedMrp}</span>
-                                <span class="text-[9.5px] font-extrabold text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/40 px-1.5 py-0.5 rounded-md leading-none">
-                                    ${discount}% OFF
-                                </span>
+                            <div class="flex items-baseline gap-2 mt-2 flex-wrap">
+                                ${priceContentHtml}
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Right: Heart/Options, Stepper, Add to Cart, Buy Now -->
-                        <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2.5 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800/80">
-                            
-                            <!-- Top: Heart Button & Three Dots Dropdown -->
-                            <div class="flex items-center gap-1">
-                                <button type="button" onclick="toggleWishlistItem('${strId}', event)" class="w-8 h-8 rounded-full flex items-center justify-center text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer" title="Remove from Wishlist" aria-label="Remove from Wishlist">
-                                    <i class="fas fa-heart text-base text-rose-500"></i>
-                                </button>
-                                
-                                <div class="relative">
-                                    <button type="button" onclick="toggleCardMenu('${strId}', event)" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" title="More Options" aria-label="More Options">
-                                        <i class="fas fa-ellipsis-vertical text-sm"></i>
-                                    </button>
+                    <!-- Bottom Row: Quantity Stepper ON LEFT | Add to Cart & Buy Now ON RIGHT -->
+                    <div class="flex items-center justify-between gap-2.5 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <div class="inline-flex items-center justify-between border border-emerald-200/90 dark:border-teal-800/80 bg-emerald-50/60 dark:bg-teal-950/50 rounded-xl px-1.5 py-1 w-24 shrink-0 select-none shadow-xs">
+                            <button type="button" onclick="changeWishlistQty('${strId}', -1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Decrease Quantity">
+                                <i class="fas fa-minus text-[10px]"></i>
+                            </button>
+                            <span id="wishlist-qty-val-${strId}" class="text-xs font-black text-slate-800 dark:text-white px-1">${qty}</span>
+                            <button type="button" onclick="changeWishlistQty('${strId}', 1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Increase Quantity">
+                                <i class="fas fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
 
-                                    <!-- Popover Dropdown -->
-                                    <div id="card-menu-${strId}" class="card-popover-menu hidden absolute right-0 top-9 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-teal-900 rounded-xl shadow-xl py-1 w-40 text-xs">
-                                        <a href="product.html?id=${encodeURIComponent(strId)}" class="flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700">
-                                            <i class="fas fa-eye text-teal-600"></i> View Details
-                                        </a>
-                                        <button type="button" onclick="copyProductLink('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
-                                            <i class="fas fa-link text-blue-500"></i> Copy Link
-                                        </button>
-                                        <button type="button" onclick="shareOnWhatsApp('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
-                                            <i class="fab fa-whatsapp text-emerald-500"></i> WhatsApp
-                                        </button>
-                                        <div class="border-t border-slate-100 dark:border-slate-700 my-1"></div>
-                                        <button type="button" onclick="toggleWishlistItem('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
-                                            <i class="fas fa-trash-alt"></i> Remove
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="flex items-center gap-2 grow justify-end">
+                            <button type="button" onclick="addWishlistItemToCart('${strId}', event)" class="flex-1 sm:flex-none max-w-[130px] sm:max-w-none bg-[#005244] hover:bg-[#004237] text-white text-xs font-bold py-2 px-3 sm:px-4 rounded-xl shadow-xs hover:shadow transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
+                                <i class="fas fa-shopping-cart text-[11px]"></i>
+                                <span>Add to Cart</span>
+                            </button>
 
-                            <!-- Stepper Container (− 1 +) -->
-                            <div class="inline-flex items-center justify-between border border-emerald-200/80 dark:border-teal-800/70 bg-emerald-50/40 dark:bg-teal-950/40 rounded-xl px-1.5 py-1 w-24 select-none">
-                                <button type="button" onclick="changeWishlistQty('${strId}', -1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Decrease Quantity">
-                                    <i class="fas fa-minus text-[10px]"></i>
-                                </button>
-                                <span id="wishlist-qty-val-${strId}" class="text-xs font-black text-slate-800 dark:text-white px-1">${qty}</span>
-                                <button type="button" onclick="changeWishlistQty('${strId}', 1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Increase Quantity">
-                                    <i class="fas fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-
-                            <!-- Buttons (Add to Cart & Buy Now) -->
-                            <div class="flex sm:flex-col gap-2 w-full sm:w-36">
-                                <button type="button" onclick="addWishlistItemToCart('${strId}', event)" class="flex-1 sm:flex-none bg-[#005244] hover:bg-[#004237] text-white text-xs font-bold py-2 px-3.5 rounded-xl shadow-xs hover:shadow transition flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer">
-                                    <i class="fas fa-shopping-cart text-[11px]"></i>
-                                    <span>Add to Cart</span>
-                                </button>
-
-                                <button type="button" onclick="buyWishlistItemNow('${strId}', event)" class="flex-1 sm:flex-none bg-[#d7f5ea] hover:bg-[#c3eedd] text-[#005244] text-xs font-bold py-2 px-3.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer">
-                                    <i class="fas fa-bolt text-[11px] text-[#005244]"></i>
-                                    <span>Buy Now</span>
-                                </button>
-                            </div>
+                            <button type="button" onclick="buyWishlistItemNow('${strId}', event)" class="flex-1 sm:flex-none max-w-[110px] sm:max-w-none bg-[#d7f5ea] hover:bg-[#c3eedd] text-[#005244] text-xs font-bold py-2 px-3 sm:px-4 rounded-xl transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
+                                <i class="fas fa-bolt text-[11px] text-[#005244]"></i>
+                                <span>Buy Now</span>
+                            </button>
                         </div>
                     </div>
                 </div>
