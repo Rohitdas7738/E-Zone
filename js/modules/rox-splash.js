@@ -509,7 +509,8 @@
 
       return `
         <div class="roxx-product-card-preview" style="margin-top:6px;margin-bottom:6px;">
-          <div class="roxx-product-card-img">
+          <div class="roxx-product-card-img" style="position:relative;">
+            <span class="roxx-ad-pill-tag">AD</span>
             <img src="${imgUrl}" alt="${p.name}" onerror="this.onerror=null; this.src='images/logo.png';">
           </div>
           <div class="roxx-product-card-details">

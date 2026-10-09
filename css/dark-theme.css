@@ -701,21 +701,22 @@ html.dark #mobile-bottom-nav {
     box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6) !important;
 }
 
-/* Ask Rox Ai Mobile Button */
-html.dark .mobile-rox-btn {
-    background: rgba(13, 148, 136, 0.2) !important;
-    border: 1.5px solid #14b8a6 !important;
+/* Add to Cart Mobile Button */
+html.dark .mobile-cart-btn {
+    background: linear-gradient(135deg, #059669 0%, #064e3b 100%) !important;
+    border: 1.5px solid #10b981 !important;
     color: #ffffff !important;
-    font-weight: 800 !important;
-    box-shadow: 0 0 15px rgba(20, 184, 166, 0.25) !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35) !important;
 }
 
-html.dark .mobile-rox-btn span {
+html.dark .mobile-cart-btn span,
+html.dark .mobile-cart-btn i {
     color: #ffffff !important;
 }
 
-html.dark .mobile-rox-btn:hover {
-    background: rgba(13, 148, 136, 0.35) !important;
+html.dark .mobile-cart-btn:hover {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
 }
 
 /* Buy Now Mobile Button */
@@ -907,3 +908,73 @@ html.dark .wishlist-product-card:hover {
     border-color: rgba(244, 63, 94, 0.6) !important;
     box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(244, 63, 94, 0.25) !important;
 }
+
+/* --------------------------------------------------------------------------
+   17. Rox AI Sponsored Ad Cards (Inside Chatbot Dark Mode)
+   -------------------------------------------------------------------------- */
+html.dark .roxx-ad-chat-msg {
+    background: rgba(3, 27, 33, 0.95) !important;
+    border-color: rgba(45, 212, 191, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .roxx-ad-title-text {
+    color: #f1f5f9 !important;
+}
+
+html.dark .roxx-ad-subtitle-text {
+    color: #94a3b8 !important;
+}
+
+html.dark .roxx-ad-badge-promoted {
+    background: rgba(245, 158, 11, 0.2) !important;
+    color: #fbbf24 !important;
+    border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+html.dark .roxx-ad-product-card {
+    background: rgba(4, 38, 46, 0.95) !important;
+    border-color: rgba(45, 212, 191, 0.22) !important;
+}
+
+html.dark .roxx-ad-product-card:hover {
+    border-color: #2dd4bf !important;
+    box-shadow: 0 4px 14px rgba(45, 212, 191, 0.25) !important;
+}
+
+html.dark .roxx-ad-img-box {
+    background: #02161b !important;
+    border-color: rgba(45, 212, 191, 0.2) !important;
+}
+
+html.dark .roxx-ad-brand {
+    color: #2dd4bf !important;
+}
+
+html.dark .roxx-ad-name {
+    color: #f8fafc !important;
+}
+
+html.dark .roxx-ad-price {
+    color: #34d399 !important;
+}
+
+html.dark .roxx-ad-mrp {
+    color: #64748b !important;
+}
+
+html.dark .roxx-ad-discount {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #fbbf24 !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+html.dark .roxx-ad-cart-btn {
+    background: #00756d !important;
+    box-shadow: 0 2px 8px rgba(0, 117, 109, 0.4) !important;
+}
+
+html.dark .roxx-ad-cart-btn:hover {
+    background: #0d9488 !important;
+}
+

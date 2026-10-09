@@ -293,7 +293,8 @@
 
                     <!-- Action Buttons -->
                     <div class="space-y-2.5 pt-2">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Desktop Buy Box Buttons (Hidden on mobile where sticky footer bar has Add to Cart & Buy Now) -->
+                        <div class="hidden lg:grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" onclick="addProductToBag(event)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition cursor-pointer">
                                 <i class="fas fa-cart-plus text-base"></i> ADD TO CART
                             </button>
@@ -1098,6 +1099,110 @@
             }, 100);
         }
 
+        /* -------------------------------------------------------------
+           ROX AI SPONSORED PRODUCTS & AD CARDS ENGINE
+           ------------------------------------------------------------- */
+        function addProductToBagById(productId, event) {
+            if (event) event.stopPropagation();
+            const list = (typeof products !== 'undefined' && Array.isArray(products)) 
+                ? products 
+                : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+            const p = list.find(x => x.id === productId);
+            if (!p) return;
+            const btnEl = event ? (event.currentTarget || event.target) : null;
+            const img = p.image || (p.images && p.images[0]) || '';
+            if (typeof addToCart === 'function') {
+                addToCart(p.id, btnEl, img);
+            }
+            if (typeof showToastMessage === 'function') {
+                showToastMessage(`🛒 Added "${p.name}" to cart!`);
+            }
+        }
+
+        function getRoxAdProducts(currentProd, count = 2) {
+            const list = (typeof products !== 'undefined' && Array.isArray(products)) 
+                ? products 
+                : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+            if (!list || !list.length) return [];
+
+            const currentId = currentProd ? currentProd.id : '';
+            const currentCat = currentProd ? (currentProd.category || '').toLowerCase().trim() : '';
+
+            // 1. Complementary / related products from the same category first (excluding current product)
+            let candidates = list.filter(p => p.id !== currentId && (p.category || '').toLowerCase().trim() === currentCat);
+            
+            // 2. If not enough products in same category, append best-selling popular products
+            if (candidates.length < count) {
+                const others = list.filter(p => p.id !== currentId && !candidates.some(c => c.id === p.id));
+                candidates = candidates.concat(others);
+            }
+            return candidates.slice(0, count);
+        }
+
+        function renderRoxChatAdCards(container, p) {
+            const adProducts = getRoxAdProducts(p, 2);
+            if (!adProducts || !adProducts.length) return;
+
+            const adDiv = document.createElement('div');
+            adDiv.className = 'roxx-msg roxx-msg-ai roxx-ad-chat-msg';
+            
+            const l = (typeof currentLang !== 'undefined' ? currentLang : 'en');
+            const adTitle = (l === 'bn') 
+                ? 'Rox AI প্রস্তাবিত ডিল' 
+                : ((l === 'hi') ? 'Rox AI अनुशंसित डील्स' : 'Rox AI Recommended Deals');
+            const subTitle = (l === 'bn') 
+                ? 'স্পন্সরড • একসাথে কেনার জন্য প্রস্তাবিত' 
+                : ((l === 'hi') ? 'स्पॉन्सर्ड • अक्सर साथ खरीदा जाता है' : 'Sponsored • Frequently Bought Together');
+            
+            let itemsHtml = '';
+            adProducts.forEach(item => {
+                const mrp = Math.round(item.price * 1.25);
+                const discount = item.discountPercent || 20;
+                const img = item.image || (item.images && item.images[0]) || 'images/logo.webp';
+                itemsHtml += `
+                    <div class="roxx-ad-product-card" onclick="window.location.href='product.html?id=${encodeURIComponent(item.id)}'">
+                        <div class="roxx-ad-img-box">
+                            <span class="roxx-ad-pill-tag">AD</span>
+                            <img src="${img}" alt="${item.name}" onerror="this.onerror=null; this.src='images/logo.png';">
+                        </div>
+                        <div class="roxx-ad-info-box">
+                            <div class="roxx-ad-brand">${item.brand || 'E-ZONE'}</div>
+                            <div class="roxx-ad-name" title="${item.name}">${item.name}</div>
+                            <div class="roxx-ad-pricing">
+                                <span class="roxx-ad-price">₹${item.price}</span>
+                                <span class="roxx-ad-mrp">₹${mrp}</span>
+                                <span class="roxx-ad-discount">${discount}% OFF</span>
+                            </div>
+                        </div>
+                        <div class="roxx-ad-actions" onclick="event.stopPropagation()">
+                            <button type="button" class="roxx-ad-cart-btn" onclick="addRoxxProductToCartFromChat('${item.id}', event)" title="Quick Add to Cart">
+                                <i class="fas fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            adDiv.innerHTML = `
+                <div class="roxx-ad-header-bar">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-teal-800 text-white flex items-center justify-center text-[10px] font-black shrink-0 shadow-xs">
+                            <i class="fas fa-sparkles text-[10px]"></i>
+                        </span>
+                        <div>
+                            <span class="roxx-ad-title-text">${adTitle}</span>
+                            <span class="roxx-ad-subtitle-text">${subTitle}</span>
+                        </div>
+                    </div>
+                    <span class="roxx-ad-badge-promoted">AD</span>
+                </div>
+                <div class="roxx-ad-list-container">
+                    ${itemsHtml}
+                </div>
+            `;
+            container.appendChild(adDiv);
+        }
+
         function setupProductRoxWidget() {
             if (!currentProduct) return;
             window.currentProduct = currentProduct;
@@ -1148,6 +1253,9 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             div.className = 'roxx-msg roxx-msg-ai';
             div.innerHTML = greeting;
             container.appendChild(div);
+
+            // Render Sponsored / Recommended Products Ad Card inside Rox AI Chat
+            renderRoxChatAdCards(container, p);
         }
 
         function updateProductSuggestionChips() {
@@ -1484,9 +1592,9 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
     <!-- MOBILE STICKY ACTION BAR (MATCHING REFERENCE SMARTPHONE VIEW) -->
     <div id="mobile-product-actions-bar" class="lg:hidden fixed bottom-0 left-0 right-0 z-50 px-4 py-2.5 flex items-center gap-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)]">
-        <button type="button" onclick="if (typeof toggleRoxxChat === 'function') { toggleRoxxChat(true); } else if (typeof openRoxxChatModal === 'function') { openRoxxChatModal(); } else if (window.RoxAgent && window.RoxAgent.openChat) { window.RoxAgent.openChat(); }" class="mobile-rox-btn flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-black transition active:scale-95 cursor-pointer shadow-lg" aria-label="Ask Rox Ai Assistant">
-            <img src="images/rox-ai-logo.png" alt="Rox Ai" class="w-5 h-5 rounded-full object-contain inline-block filter drop-shadow">
-            <span>Ask Rox Ai</span>
+        <button type="button" onclick="addProductToBag(event)" class="mobile-cart-btn flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-black transition active:scale-95 cursor-pointer shadow-lg" aria-label="Add to Cart">
+            <i class="fas fa-cart-plus text-base"></i>
+            <span>Add to Cart</span>
         </button>
         <button type="button" onclick="buyProductNow(event)" class="mobile-buynow-btn flex-1 py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-black transition active:scale-95 cursor-pointer shadow-lg" aria-label="Buy Now">
             <i class="fas fa-bolt text-base"></i>

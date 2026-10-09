@@ -682,21 +682,22 @@ footer {
   box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.08) !important;
 }
 
-/* Ask Rox Ai Mobile Action Button (Light Mode) */
-.mobile-rox-btn {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%) !important;
+/* Add to Cart Mobile Action Button (Light Mode) */
+.mobile-cart-btn {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
   color: #ffffff !important;
-  border: 1.5px solid #0f766e !important;
-  font-weight: 800 !important;
-  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3) !important;
+  border: 1.5px solid #047857 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
 }
 
-.mobile-rox-btn span {
+.mobile-cart-btn span,
+.mobile-cart-btn i {
   color: #ffffff !important;
 }
 
-.mobile-rox-btn:hover {
-  background: linear-gradient(135deg, #115e59 0%, #0f766e 100%) !important;
+.mobile-cart-btn:hover {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%) !important;
 }
 
 /* Buy Now Mobile Action Button (Light Mode) */
@@ -717,10 +718,13 @@ footer {
   background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
 }
 
-/* Hide duplicate floating trigger pill on mobile product page (actions bar provides launcher) */
+/* Ensure Rox AI floating pill button is positioned nicely above the mobile sticky action bar */
 @media (max-width: 1023px) {
-  body.product-details-page #roxx-ai-widget.roxx-pill-mode {
-    display: none !important;
+  #roxx-ai-widget.roxx-pill-mode {
+    display: block !important;
+    left: 14px !important;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9999999 !important;
   }
 }
 
@@ -1570,6 +1574,197 @@ footer {
   border-color: rgba(244, 63, 94, 0.45) !important;
   box-shadow: 0 16px 32px -8px rgba(244, 63, 94, 0.15), 0 8px 16px -4px rgba(0, 0, 0, 0.06) !important;
 }
+
+/* ================================================================
+   ROX AI SPONSORED PRODUCT AD CARDS (INSIDE CHATBOT ONLY)
+   ================================================================ */
+.roxx-ad-chat-msg {
+  background: #f0fdf9 !important;
+  border: 1.5px solid #a7f3d0 !important;
+  border-radius: 18px !important;
+  padding: 12px !important;
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08) !important;
+  margin-top: 10px !important;
+  margin-bottom: 6px !important;
+}
+
+.roxx-ad-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.roxx-ad-title-text {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #0f172a;
+  display: block;
+  line-height: 1.2;
+}
+
+.roxx-ad-subtitle-text {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  display: block;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.roxx-ad-badge-promoted {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.roxx-ad-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roxx-ad-product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roxx-ad-product-card:hover {
+  border-color: #14b8a6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.12);
+}
+
+.roxx-ad-img-box {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.roxx-ad-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.roxx-ad-pill-tag {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  font-size: 7.5px;
+  font-weight: 900;
+  background: #f59e0b;
+  color: #ffffff;
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 1.1;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.roxx-ad-info-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.roxx-ad-brand {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #0f766e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.roxx-ad-name {
+  font-size: 12px;
+  font-weight: 900;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.roxx-ad-pricing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.roxx-ad-price {
+  font-size: 13px;
+  font-weight: 900;
+  color: #047857;
+}
+
+.roxx-ad-mrp {
+  font-size: 10.5px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.roxx-ad-discount {
+  font-size: 9.5px;
+  font-weight: 900;
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.roxx-ad-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.roxx-ad-cart-btn {
+  background: #00756d;
+  color: #ffffff;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 117, 109, 0.3);
+}
+
+.roxx-ad-cart-btn:hover {
+  background: #005b55;
+  transform: translateY(-1px);
+}
+
 
 
 
