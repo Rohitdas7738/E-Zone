@@ -9,24 +9,7 @@
     <link rel="shortcut icon" href="images/favicon.webp">
     <link rel="apple-touch-icon" href="images/favicon-192.png">
 
-    <!-- MANDATORY AUTHENTICATION GUARD: REDIRECT TO LOGIN IF NOT LOGGED IN -->
-    <script>
-        (function enforceCheckoutAuth() {
-            try {
-                const userRaw = localStorage.getItem('ezone_auth_user');
-                let user = null;
-                if (userRaw) {
-                    try { user = JSON.parse(userRaw); } catch(e) {}
-                }
-                const isValid = user && (user.uid || user.email || user.name);
-                if (!isValid) {
-                    window.location.replace('login.html?redirect=' + encodeURIComponent('checkout.html'));
-                }
-            } catch (err) {
-                window.location.replace('login.html?redirect=' + encodeURIComponent('checkout.html'));
-            }
-        })();
-    </script>
+
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -66,11 +49,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             
             <!-- Left: Brand Logo & Title -->
-            <a href="index.html" class="flex items-center gap-3 group">
-                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='images/logo.png'">
-                <div>
-                    <span class="font-black text-base sm:text-lg tracking-wider text-amber-300 block leading-tight">E - ZONE</span>
-                    <span class="text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block">Electric Shop</span>
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
+                <div class="shrink-0">
+                    <span class="font-black text-base sm:text-lg tracking-wider text-amber-300 block leading-tight whitespace-nowrap">E - ZONE</span>
+                    <span class="text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block whitespace-nowrap">Electric Shop</span>
                 </div>
             </a>
 
