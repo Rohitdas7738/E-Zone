@@ -592,6 +592,17 @@
             <div class="glowing-rohit-text bg-cyan-900/80 text-teal-200 px-6 py-2.5 rounded-xl font-mono font-black text-sm md:text-base border-2 border-teal-500/60 shadow-xl tracking-wider uppercase">
                 Developed and design by Rohit Das
             </div>
+            <!-- Policy & Terms Buttons under Developed and design by Rohit Das -->
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs select-none">
+                <button type="button" onclick="openPolicyModal('privacy')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan-950/80 hover:bg-teal-900/90 border border-teal-600/60 text-teal-300 hover:text-white transition active:scale-95 cursor-pointer shadow-sm">
+                    <i class="fas fa-user-shield text-[11px]"></i>
+                    <span class="font-bold">Privacy Policy</span>
+                </button>
+                <button type="button" onclick="openPolicyModal('terms')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan-950/80 hover:bg-teal-900/90 border border-teal-600/60 text-teal-300 hover:text-white transition active:scale-95 cursor-pointer shadow-sm">
+                    <i class="fas fa-file-contract text-[11px]"></i>
+                    <span class="font-bold">Terms &amp; Conditions</span>
+                </button>
+            </div>
         </div>
     </footer>
 
@@ -818,5 +829,96 @@
 
     <!-- Splash & AI Modules -->
     <script src="js/modules/rox-splash.js"></script>
+
+    <!-- POLICY & TERMS MODAL DIALOG -->
+    <div id="policy-modal-container" class="fixed inset-0 z-[2000000] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity">
+        <div class="bg-white dark:bg-[#07242c] text-slate-900 dark:text-slate-100 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-teal-800/80 relative select-none">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-teal-900/60">
+                <div class="flex items-center gap-2.5">
+                    <div id="policy-modal-icon" class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-base">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3 id="policy-modal-title" class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Store Policy</h3>
+                        <p id="policy-modal-subtitle" class="text-[10px] text-slate-400 mt-0.5">E-ZONE Electric • Kataganj Hub</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition active:scale-90 cursor-pointer">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="py-4 space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300" id="policy-modal-body">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-teal-900/40 text-[11.5px] space-y-2.5">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fas fa-clock text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>Detailed legal information, terms and store privacy policy will be provided and published here shortly.</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i class="fab fa-whatsapp text-emerald-500 mt-0.5 shrink-0"></i>
+                        <span>For immediate inquiries regarding customer privacy, replacement warranties, or order delivery, feel free to contact <strong>Rohit Das</strong> directly at <strong>+91 8276969741</strong>.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="pt-3.5 border-t border-slate-100 dark:border-teal-900/60 flex items-center justify-end gap-2">
+                <button type="button" onclick="closePolicyModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition active:scale-95 cursor-pointer">
+                    Close
+                </button>
+                <a href="https://wa.me/918276969741?text=Hi%20Rohit,%20I%20have%20a%20question%20regarding%20E-ZONE%20store%20policy" target="_blank" class="px-4 py-2 rounded-xl bg-[#005244] hover:bg-[#004237] text-white font-bold text-xs transition active:scale-95 cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
+                    <i class="fab fa-whatsapp text-xs"></i>
+                    <span>Contact on WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for Policy Modal -->
+    <script>
+        function openPolicyModal(type) {
+            const modal = document.getElementById('policy-modal-container');
+            const titleEl = document.getElementById('policy-modal-title');
+            const iconEl = document.getElementById('policy-modal-icon');
+            const subEl = document.getElementById('policy-modal-subtitle');
+            if (!modal) return;
+
+            if (type === 'terms') {
+                if (titleEl) titleEl.innerText = 'Terms & Conditions';
+                if (iconEl) iconEl.innerHTML = '<i class="fas fa-file-contract"></i>';
+                if (subEl) subEl.innerText = 'Terms of Purchase, Delivery & Local Pickup at E-ZONE Electric.';
+            } else {
+                if (titleEl) titleEl.innerText = 'Privacy Policy';
+                if (iconEl) iconEl.innerHTML = '<i class="fas fa-user-shield"></i>';
+                if (subEl) subEl.innerText = 'Customer Data Protection & Privacy Policy at E-ZONE Electric.';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policy-modal-container');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const policyModal = document.getElementById('policy-modal-container');
+            if (policyModal) {
+                policyModal.addEventListener('click', (e) => {
+                    if (e.target === policyModal) closePolicyModal();
+                });
+            }
+        });
+
+        window.openPolicyModal = openPolicyModal;
+        window.closePolicyModal = closePolicyModal;
+    </script>
 </body>
 </html>
