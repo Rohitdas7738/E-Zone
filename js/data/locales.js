@@ -61,6 +61,7 @@
             "Channel Type MCB": "চ্যানেল টাইপ এমসিবি",
             "2 Pole MCB": "২ পোল এমসিবি",
             "GI Boxes Product Card": "জিআই বক্স",
+            "GL Boxes": "জিআই বক্স",
             "Zip Tie": "জিপ টাই",
             "Capwasher": "ক্যাপওয়াশার",
             "Capwasher (Per Packet)": "ক্যাপওয়াশার (প্রতি প্যাকেট)",

@@ -494,7 +494,9 @@
 
             // Image
             const embeddedImage = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
-            const imgUrl = p.customImage || (Array.isArray(p.images) && p.images[0]) || p.image || embeddedImage || 'images/logo.webp';
+            const actualImg = p.customImage || (Array.isArray(p.images) && p.images[0]) || p.image || embeddedImage;
+            const hasImg = !!actualImg;
+            const imgUrl = actualImg || 'images/logo.webp';
             const displayName = typeof getLocalizedProductName === 'function' ? getLocalizedProductName(p.name) : p.name;
 
             // Metadata & Badges
@@ -545,8 +547,18 @@
                     <!-- Middle Row: Product Thumbnail ON LEFT | Details, Ratings, Pricing ON RIGHT -->
                     <div class="flex items-center gap-3.5 sm:gap-4">
                         <div class="relative shrink-0">
-                            <div class="w-22 h-22 sm:w-26 sm:h-26 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-150 dark:border-slate-700/60 p-2 flex items-center justify-center overflow-hidden cursor-pointer group-hover:border-emerald-400/80 transition" onclick="window.location.href='product.html?id=${encodeURIComponent(strId)}'">
-                                <img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">
+                            <div class="w-22 h-22 sm:w-26 sm:h-26 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-150 dark:border-slate-700/60 p-1 flex items-center justify-center overflow-hidden cursor-pointer group-hover:border-emerald-400/80 transition" onclick="window.location.href='product.html?id=${encodeURIComponent(strId)}'">
+                                ${hasImg 
+                                    ? `<img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">`
+                                    : `<div class="prod-placeholder-inner w-full h-full p-1">
+                                        <div class="prod-placeholder-icon-wrap w-8 h-8 mb-1">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        </div>
+                                        <span class="prod-coming-soon-badge text-[8px] px-1.5 py-0.2">
+                                            <span class="pulse-dot"></span>
+                                            <span>Coming Soon</span>
+                                        </span>
+                                       </div>`}
                             </div>
                             <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
                                 <span class="${meta.badgeStyle} text-[8.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full inline-flex items-center gap-1 shadow-sm leading-none border border-white/20">

@@ -328,6 +328,23 @@ function getEmbeddedProductImage(product) {
 }
 
 /**
+ * Minimalistic Coming Soon Product Image Placeholder
+ */
+function getComingSoonPlaceholderHtml(customClass = '') {
+    return `<div class="prod-placeholder-inner ${customClass}">
+        <div class="prod-placeholder-icon-wrap">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+        </div>
+        <span class="prod-coming-soon-badge">
+            <span class="pulse-dot"></span>
+            <span>Coming Soon</span>
+        </span>
+    </div>`;
+}
+
+/**
  * Image Error Fallback Handler
  */
 function tryNextProductImage(img) {
@@ -337,12 +354,8 @@ function tryNextProductImage(img) {
     if (!base || index >= PRODUCT_IMAGE_EXTENSIONS.length) {
         img.style.display = "none";
         const parent = img.parentElement;
-        if (parent && !parent.querySelector('.product-image-fallback')) {
-            parent.classList.add('bg-teal-50');
-            const span = document.createElement('span');
-            span.className = 'product-image-fallback text-4xl';
-            span.textContent = img.dataset.emoji || '💡';
-            parent.appendChild(span);
+        if (parent && !parent.querySelector('.prod-placeholder-inner')) {
+            parent.innerHTML = getComingSoonPlaceholderHtml();
         }
         return;
     }
@@ -357,6 +370,7 @@ if (typeof window !== 'undefined') {
     window.PRODUCT_IMAGE_FOLDER = PRODUCT_IMAGE_FOLDER;
     window.PRODUCT_IMAGE_EXTENSIONS = PRODUCT_IMAGE_EXTENSIONS;
     window.getEmbeddedProductImage = getEmbeddedProductImage;
+    window.getComingSoonPlaceholderHtml = getComingSoonPlaceholderHtml;
     window.tryNextProductImage = tryNextProductImage;
 }
 
@@ -368,6 +382,7 @@ if (typeof module !== 'undefined' && module.exports) {
         PRODUCT_IMAGE_FOLDER,
         PRODUCT_IMAGE_EXTENSIONS,
         getEmbeddedProductImage,
+        getComingSoonPlaceholderHtml,
         tryNextProductImage
     };
 }

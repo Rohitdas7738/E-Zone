@@ -23,8 +23,25 @@
     <script src="js/modules/theme.js"></script>
     <script>
         function handleProductImageFallback(img) {
-            img.onerror = null;
-            img.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${(typeof currentProduct !== 'undefined' && currentProduct) ? (currentProduct.emoji || '💡') : '💡'}</text></svg>`;
+            if (!img) return;
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            if (parent && !parent.querySelector('.prod-placeholder-inner')) {
+                const ph = document.createElement('div');
+                ph.className = 'prod-placeholder-inner w-full h-full';
+                ph.innerHTML = `
+                    <div class="prod-placeholder-icon-wrap w-16 h-16 sm:w-20 sm:h-20 rounded-2xl mb-3">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="prod-coming-soon-badge text-xs sm:text-sm px-4 py-1.5">
+                        <span class="pulse-dot"></span>
+                        <span>Coming Soon</span>
+                    </span>
+                `;
+                parent.appendChild(ph);
+            }
         }
     </script>
 </head>
@@ -552,8 +569,11 @@
             if (imgEl) {
                 if (productImage) {
                     imgEl.src = productImage;
+                    imgEl.style.display = 'block';
+                    const existingPh = document.getElementById('main-image-container')?.querySelector('.prod-placeholder-inner');
+                    if (existingPh) existingPh.remove();
                 } else {
-                    imgEl.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${currentProduct.emoji || '💡'}</text></svg>`;
+                    handleProductImageFallback(imgEl);
                 }
             }
 
@@ -1345,11 +1365,17 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 card.onclick = () => { window.location.href = `product.html?id=${encodeURIComponent(p.id)}`; };
 
                 const embedded = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
-                const pImg = p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embedded;
-                const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${encodeURIComponent(p.emoji || '💡')}</text></svg>`;
                 const imgTag = pImg 
-                    ? `<img src="${pImg}" alt="${p.name}" class="w-full aspect-square min-h-[140px] sm:min-h-[160px] object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">` 
-                    : `<div class="w-full aspect-square min-h-[140px] sm:min-h-[160px] bg-teal-50 rounded-xl flex items-center justify-center text-4xl mb-2">${p.emoji || '💡'}</div>`;
+                    ? `<img src="${pImg}" alt="${p.name}" class="w-full aspect-square min-h-[140px] sm:min-h-[160px] object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="handleProductImageFallback(this)">` 
+                    : `<div class="prod-placeholder-inner w-full aspect-square min-h-[140px] sm:min-h-[160px] rounded-xl mb-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                        <div class="prod-placeholder-icon-wrap w-10 h-10 mb-1.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <span class="prod-coming-soon-badge text-[9.5px] px-2 py-0.5">
+                            <span class="pulse-dot"></span>
+                            <span>Coming Soon</span>
+                        </span>
+                       </div>`;
 
                 const isRelWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(p.id) : false;
                 const isUnknown = (p.price === '??' || isNaN(Number(p.price)));
@@ -1392,11 +1418,6 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
         function closeFullscreenImage() {
             document.getElementById('fullscreen-image-modal').classList.add('hidden');
-        }
-
-        function handleProductImageFallback(img) {
-            img.onerror = null;
-            img.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%230f766e'/><text x='50%' y='50%' font-size='120' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff'>${currentProduct ? (currentProduct.emoji || '💡') : '💡'}</text></svg>`;
         }
 
         function toggleLangMenu(e, menuId) {

@@ -126,22 +126,6 @@
                         <span>Browse Products</span>
                     </a>
                 </div>
-
-                <!-- Wholesale Support Banner -->
-                <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-white rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-sm">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-teal-800/80 border border-teal-500/40 text-amber-300 flex items-center justify-center text-lg shrink-0">
-                            <i class="fas fa-bolt"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xs sm:text-sm font-black text-amber-300">Wholesale & Contractor Orders</h3>
-                            <p class="text-[11px] text-teal-200 font-medium">Bulk electrician discounts & custom project estimates available on WhatsApp.</p>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/919330507738?text=Hi%20E-ZONE,%20I%20need%20a%20wholesale%20estimate" target="_blank" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5">
-                        <i class="fab fa-whatsapp text-sm"></i> Chat Now
-                    </a>
-                </div>
             </div>
 
             <!-- RIGHT COLUMN: ORDER SUMMARY & PROCEED TO CHECKOUT (5 COLS) -->
@@ -240,6 +224,22 @@
                 <!-- Dynamically populated via renderRecentlyViewed() -->
             </div>
         </section>
+
+        <!-- Wholesale Support Banner (Moved under Recently Viewed Items section) -->
+        <div class="mt-8 sm:mt-10 bg-gradient-to-r from-slate-900 to-teal-950 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm border border-slate-800">
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-teal-800/80 border border-teal-500/40 text-amber-300 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-black text-amber-300">Wholesale & Contractor Orders</h3>
+                    <p class="text-[11px] text-teal-200 font-medium">Bulk electrician discounts & custom project estimates available on WhatsApp.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/919330507738?text=Hi%20E-ZONE,%20I%20need%20a%20wholesale%20estimate" target="_blank" class="shrink-0 self-end sm:self-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                <i class="fab fa-whatsapp text-sm"></i> Chat Now
+            </a>
+        </div>
     </main>
 
     <!-- FOOTER WITH SOCIAL MEDIA ICONS -->
@@ -514,7 +514,15 @@
                             <a href="product.html?id=${encodeURIComponent(p.id)}" class="block relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-2.5 p-2 flex items-center justify-center">
                                 ${resolvedImg 
                                     ? `<img src="${resolvedImg.replace(/"/g, '&quot;')}" alt="${safeName}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="handleCartImageError(this, '${p.emoji || '💡'}')">` 
-                                    : `<span class="text-3xl sm:text-4xl">${p.emoji || '📦'}</span>`}
+                                    : `<div class="prod-placeholder-inner w-full h-full p-2">
+                                        <div class="prod-placeholder-icon-wrap w-9 h-9 mb-1">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        </div>
+                                        <span class="prod-coming-soon-badge text-[9px] px-2 py-0.5">
+                                            <span class="pulse-dot"></span>
+                                            <span>Coming Soon</span>
+                                        </span>
+                                       </div>`}
                                 ${info.discountPercent > 0 ? `<span class="absolute top-1.5 right-1.5 bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.2 rounded shadow-2xs">${info.discountPercent}% OFF</span>` : ''}
                             </a>
 
