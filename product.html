@@ -2186,11 +2186,9 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             }
         }
 
-        document.addEventListener("click", function(e) {
-            if (!e.target.closest(".lang-dropdown-container, #lang-dropdown-container")) {
-                document.querySelectorAll(".lang-dropdown-menu, #product-lang-menu, #lang-menu").forEach(m => {
-                    m.classList.add("hidden");
-                });
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'ezone_language' && e.newValue && e.newValue !== currentLang) {
+                changeLanguage(e.newValue);
             }
         });
 

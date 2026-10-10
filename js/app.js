@@ -85,19 +85,55 @@
 
         function getLocalizedProductName(originalName) {
             if (!originalName) return '';
-            const key = String(originalName).trim();
-            const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
+            let raw = String(originalName).trim();
+            const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 
+                         ((typeof localStorage !== 'undefined') ? (localStorage.getItem('ezone_language') || 'en') : 'en'));
             const bnDict = typeof translationsBn !== 'undefined' ? translationsBn : (window.translationsBn || {});
             const hiDict = typeof translationsHi !== 'undefined' ? translationsHi : (window.translationsHi || {});
 
             if(lang === 'bn') {
-                if(bnDict[key]) return bnDict[key];
+                if(bnDict[raw]) return bnDict[raw];
                 if(bnDict[originalName]) return bnDict[originalName];
             }
             if(lang === 'hi') {
-                if(hiDict[key]) return hiDict[key];
+                if(hiDict[raw]) return hiDict[raw];
                 if(hiDict[originalName]) return hiDict[originalName];
             }
+
+            // Check if name has appended "[Option: ...]" or "(Option: ...)"
+            const optionMatch = raw.match(/^(.*?)\s*(\[(?:Option|ভ্যারিয়েন্ট|विकल्प|অপশন):\s*([^\]]+)\]|\((?:Option|ভ্যারিয়েন্ট|विकल्प|অপশন):\s*([^)]+)\))$/i);
+            if (optionMatch) {
+                const baseName = optionMatch[1].trim();
+                const optionVal = (optionMatch[3] || optionMatch[4] || '').trim();
+                
+                let translatedBase = baseName;
+                if (lang === 'bn' && bnDict && (bnDict[baseName] || bnDict[baseName.trim()])) {
+                    translatedBase = bnDict[baseName] || bnDict[baseName.trim()];
+                } else if (lang === 'hi' && hiDict && (hiDict[baseName] || hiDict[baseName.trim()])) {
+                    translatedBase = hiDict[baseName] || hiDict[baseName.trim()];
+                }
+
+                const colorTranslations = {
+                    bn: { 
+                        'Pink': 'গোলাপি', 'Green': 'সবুজ', 'Warm White': 'ওয়ার্ম হোয়াইট', 'White': 'সাদা', 
+                        'Blue': 'নীল', 'Red': 'লাল', 'Yellow': 'হলুদ', 'Ice Blue': 'আইস ব্লু', 'RGB': 'আরজিবি',
+                        '25 Meter': '২৫ মিটার', '50 Meter': '৫০ মিটার', '15 Meter': '১৫ মিটার', '10 Meter': '১০ মিটার'
+                    },
+                    hi: { 
+                        'Pink': 'गुलाबी', 'Green': 'हरा', 'Warm White': 'वार्म व्हाइट', 'White': 'सफेद', 
+                        'Blue': 'नीला', 'Red': 'लाल', 'Yellow': 'पीला', 'Ice Blue': 'आइस ब्लू', 'RGB': 'आरजीबी',
+                        '25 Meter': '25 मीटर', '50 Meter': '50 मीटर', '15 Meter': '15 मीटर', '10 Meter': '10 मीटर'
+                    }
+                };
+                let translatedOpt = optionVal;
+                if (colorTranslations[lang] && colorTranslations[lang][optionVal]) {
+                    translatedOpt = colorTranslations[lang][optionVal];
+                }
+
+                const optionWord = (lang === 'bn') ? 'অপশন' : ((lang === 'hi') ? 'विकल्प' : 'Option');
+                return `${translatedBase} [${optionWord}: ${translatedOpt}]`;
+            }
+
             return originalName;
         }
 
