@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Secure Checkout | E-ZONE Electric</title>
+    <title>Checkout & Order Confirmation | E-ZONE Electric</title>
     <link rel="icon" type="image/webp" href="images/favicon.webp">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="shortcut icon" href="images/favicon.webp">
     <link rel="apple-touch-icon" href="images/favicon-192.png">
 
-
-
+    <!-- Tailwind CSS v4 & Font Awesome 6 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -22,30 +21,232 @@
     <link rel="stylesheet" href="css/dark-theme.css">
     <script src="js/modules/theme.js"></script>
 
-    <!-- QRCode Generator for Dynamic UPI Payment -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <!-- Enforce Tailwind v4 Class-based Dark Variant -->
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
 
     <style>
-        .checkout-card {
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        :root {
+            --ez-brand-green: #005244;
+            --ez-brand-green-dark: #004035;
+            --ez-brand-green-light: #066b59;
+            --ez-brand-amber: #f59e0b;
         }
-        .pay-method-card {
+
+        /* Smooth scrollbar hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Card Hover Effects */
+        .ez-card-box {
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .pay-method-card:hover {
-            transform: translateY(-1px);
+        .ez-card-box:hover {
+            border-color: rgba(0, 82, 68, 0.35);
         }
-        .step-pill.active {
-            background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
-            color: #ffffff;
-            border-color: #0f766e;
+
+        /* ==========================================================================
+           STRICT LIGHT MODE HIGH-CONTRAST RULES
+           Ensures text is never washed out, white-on-white, or low contrast.
+           ========================================================================== */
+        html:not(.dark) body {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) .ez-card-surface,
+        html:not(.dark) .ez-card-box {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) h1:not(header *):not(.text-white),
+        html:not(.dark) h2,
+        html:not(.dark) h3,
+        html:not(.dark) h4 {
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) label {
+            color: #1e293b !important;
+        }
+
+        /* High-contrast body paragraph text outside buttons and dark containers */
+        html:not(.dark) p:not(button *):not([class*="text-emerald"]):not([class*="text-white"]):not(.banner-text) {
+            color: #334155 !important;
+        }
+
+        /* WhatsApp Button Subtext - ALWAYS Crisp Bright Mint / White with high contrast */
+        .confirm-whatsapp-btn p,
+        button.confirm-whatsapp-btn p,
+        #confirm-order-wa-btn p,
+        button p.wa-subtext {
+            color: #e6fffa !important;
+            opacity: 0.95 !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        html:not(.dark) .text-slate-900,
+        html:not(.dark) .text-slate-800 {
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) .text-slate-700,
+        html:not(.dark) .text-slate-600 {
+            color: #334155 !important;
+        }
+
+        html:not(.dark) .text-slate-500,
+        html:not(.dark) .text-slate-400 {
+            color: #475569 !important;
+        }
+
+        html:not(.dark) .ez-input-surface,
+        html:not(.dark) input[type="text"],
+        html:not(.dark) input[type="tel"],
+        html:not(.dark) textarea {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) .ez-input-surface::placeholder,
+        html:not(.dark) input::placeholder,
+        html:not(.dark) textarea::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        html:not(.dark) .ez-input-surface:focus,
+        html:not(.dark) input:focus,
+        html:not(.dark) textarea:focus {
+            background-color: #ffffff !important;
+            border-color: #059669 !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) .price-summary-box {
+            background-color: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        html:not(.dark) #summary-items-total {
+            color: #0f172a !important;
+        }
+
+        html:not(.dark) #summary-grand-total {
+            color: #005244 !important;
+        }
+
+        html:not(.dark) .accessory-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        html:not(.dark) .accessory-card:hover {
+            border-color: #005244 !important;
+            box-shadow: 0 6px 16px rgba(0, 82, 68, 0.12) !important;
+        }
+
+        html:not(.dark) .accessory-img-box {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        /* ==========================================================================
+           DARK THEME POLISH (STRICTLY ACTIVE ONLY WHEN HTML HAS .dark)
+           ========================================================================== */
+        html.dark body {
+            background-color: #031418 !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark .ez-card-surface,
+        html.dark .ez-card-box {
+            background-color: #07232a !important;
+            border-color: #0e3f4a !important;
+            color: #f1f5f9 !important;
+        }
+
+        html.dark h1:not(.text-white),
+        html.dark h2,
+        html.dark h3,
+        html.dark h4 {
+            color: #ffffff !important;
+        }
+
+        html.dark label {
+            color: #e2e8f0 !important;
+        }
+
+        html.dark p {
+            color: #94a3b8 !important;
+        }
+
+        html.dark .ez-input-surface,
+        html.dark input[type="text"],
+        html.dark input[type="tel"],
+        html.dark textarea {
+            background-color: #062229 !important;
+            border-color: #0e3f4a !important;
+            color: #f8fafc !important;
+        }
+
+        html.dark .ez-input-surface::placeholder,
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #81a4ac !important;
+        }
+
+        html.dark .ez-input-surface:focus,
+        html.dark input:focus,
+        html.dark textarea:focus {
+            background-color: #0d3d46 !important;
+            border-color: #14b8a6 !important;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25) !important;
+            color: #ffffff !important;
+        }
+
+        html.dark .price-summary-box {
+            background-color: #062229 !important;
+            border-color: #0e3f4a !important;
+        }
+
+        html.dark #summary-items-total {
+            color: #ffffff !important;
+        }
+
+        html.dark #summary-grand-total {
+            color: #2dd4bf !important;
+        }
+
+        html.dark .accessory-card {
+            background-color: #07232a !important;
+            border-color: #0e3f4a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark .accessory-card:hover {
+            border-color: #2dd4bf !important;
+            box-shadow: 0 6px 18px rgba(45, 212, 191, 0.2) !important;
+        }
+
+        html.dark .accessory-img-box {
+            background-color: #062229 !important;
+            border-color: #0e3f4a !important;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-teal-700 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-[#031418] dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
 
-    <!-- TOP NAVBAR -->
-    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md">
+    <!-- TOP NAVBAR (PRESERVED EXACTLY AS IS) -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md select-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             
             <!-- Left: Brand Logo & Title -->
@@ -77,16 +278,6 @@
 
             <!-- Right: Return to Cart, Authenticated User & Helpline -->
             <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold">
-                <!-- Logged In User Pill Badge -->
-                <div id="checkout-auth-badge" class="hidden items-center gap-1.5 sm:gap-2 bg-teal-950/90 border border-teal-600/60 px-2.5 py-1 rounded-xl text-xs text-teal-200 shadow-xs">
-                    <div class="w-5 h-5 rounded-full bg-teal-700 text-amber-300 font-bold flex items-center justify-center text-[10px]">
-                        <i class="fas fa-user-check"></i>
-                    </div>
-                    <span id="checkout-auth-user-name" class="font-bold text-white max-w-[80px] sm:max-w-[130px] truncate">Customer</span>
-                    <button type="button" onclick="handleCheckoutLogout()" class="text-slate-400 hover:text-red-400 transition cursor-pointer p-0.5 ml-0.5" title="Sign out / switch account">
-                        <i class="fas fa-sign-out-alt text-[11px]"></i>
-                    </button>
-                </div>
 
                 <!-- Theme Toggle Button (Navbar) -->
                 <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
@@ -108,541 +299,552 @@
         </div>
     </header>
 
+    <!-- SUB-NAV BREADCRUMB BAR (MATCHING PROTOTYPE) -->
+    <div class="bg-white/95 border-b border-slate-200/90 text-slate-600 dark:bg-[#002f27] dark:border-emerald-900/60 dark:text-slate-300 text-xs py-2 px-4 select-none backdrop-blur-sm transition-colors shadow-2xs">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <nav class="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-bold" aria-label="Breadcrumb">
+                <a href="index.html" class="hover:text-emerald-700 dark:hover:text-amber-300 transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                    <i class="fas fa-home text-emerald-600 dark:text-emerald-400"></i> Home
+                </a>
+                <span class="text-slate-300 dark:text-slate-600">•</span>
+                <a href="cart.html" class="hover:text-emerald-700 dark:hover:text-amber-300 transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                    <i class="fas fa-shopping-cart text-emerald-600 dark:text-emerald-400"></i> Shopping Cart
+                </a>
+                <span class="text-slate-300 dark:text-slate-600">•</span>
+                <span class="text-emerald-800 dark:text-emerald-300 font-extrabold flex items-center gap-1.5">
+                    <i class="fas fa-clipboard-check text-emerald-600 dark:text-emerald-400"></i> Checkout
+                </span>
+            </nav>
+            <div class="flex items-center gap-1.5 text-[10.5px] font-black text-emerald-800 dark:text-emerald-300">
+                <i class="fas fa-shield-alt text-emerald-600 dark:text-emerald-400"></i>
+                <span class="hidden sm:inline">Secure Checkout</span>
+            </div>
+        </div>
+    </div>
+
     <!-- MAIN CHECKOUT CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 pb-24 xl:pb-8">
         
-        <!-- Breadcrumb & Page Title -->
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <nav class="flex items-center text-xs font-semibold text-slate-500 mb-1.5 gap-2" aria-label="Breadcrumb">
-                    <a href="index.html" class="hover:text-teal-700 flex items-center gap-1"><i class="fas fa-home"></i> Home</a>
-                    <span class="text-slate-300">/</span>
-                    <a href="cart.html" class="hover:text-teal-700">Shopping Cart</a>
-                    <span class="text-slate-300">/</span>
-                    <span class="text-slate-900 font-bold">Checkout</span>
-                </nav>
-                <div class="flex items-baseline gap-2.5">
-                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Checkout & Order Confirmation</h1>
-                    <span class="bg-emerald-100 text-emerald-900 font-black text-xs px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
-                        <i class="fas fa-lock text-[10px]"></i> Secure Checkout
+        <!-- HERO BANNER CARD (Glowing Emerald Header Matching Prototype) -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#004d40] via-[#005f50] to-[#00473b] border border-emerald-600/30 text-white p-4.5 sm:p-6 shadow-lg shadow-emerald-950/15 select-none">
+            <!-- Glowing ambient lighting -->
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Glowing Shopping Cart Icon -->
+                    <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center text-xl sm:text-2xl shadow-inner shrink-0">
+                        <i class="fas fa-shopping-cart text-emerald-200"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white leading-tight">Checkout &amp; Order Confirmation</h1>
+                        <p class="text-[11px] sm:text-xs text-emerald-100 font-medium leading-tight mt-0.5">Complete your order with secure and easy payment</p>
+                    </div>
+                </div>
+
+                <!-- Right: 3D Bag Icon & Secure Badge -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="hidden md:block w-12 h-12 rounded-xl overflow-hidden drop-shadow-[0_4px_10px_rgba(16,185,129,0.35)]">
+                        <img src="images/checkout-bag-icon.webp" alt="Secure Shopping" class="w-full h-full object-contain" onerror="this.outerHTML='<i class=\'fas fa-bag-shopping text-3xl text-emerald-300\'></i>'">
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/50 text-[10.5px] sm:text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs">
+                        <i class="fas fa-lock text-[10px] text-emerald-300"></i>
+                        <span>Secure Checkout</span>
                     </span>
                 </div>
             </div>
-
-            <!-- Customer Auth Notice / Badge -->
-            <div id="checkout-auth-badge" class="hidden text-xs bg-teal-50 border border-teal-200 text-teal-900 font-bold px-3 py-1.5 rounded-xl flex items-center gap-2">
-                <i class="fas fa-user-check text-teal-700"></i>
-                <span id="checkout-auth-user-name">Logged in Customer</span>
-            </div>
         </div>
 
-        <!-- EMPTY CART WARNING (Hidden if cart has items) -->
-        <div id="checkout-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-8 sm:p-14 text-center shadow-xs my-6">
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-3xl mb-4 shadow-sm">
-                <i class="fas fa-shopping-basket"></i>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">No Items in Your Cart to Checkout</h2>
-            <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed">
-                Your cart is currently empty. Please add electrical products, switches, wires, or appliances before proceeding to checkout.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="index.html#categories-section" class="inline-flex items-center gap-2 bg-gradient-to-r from-teal-800 to-teal-950 text-white font-black text-sm px-6 py-3 rounded-2xl shadow-md hover:shadow-lg transition active:scale-95 cursor-pointer">
-                    <i class="fas fa-boxes text-amber-400"></i>
-                    <span>Browse Products</span>
-                </a>
-                <a href="cart.html" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-2xl transition cursor-pointer">
-                    <i class="fas fa-shopping-cart text-slate-500"></i>
-                    <span>Go to Cart</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 2-COLUMN MAIN CHECKOUT GRID -->
-        <div id="checkout-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- SECTION 1: DELIVERY & CUSTOMER DETAILS -->
+        <div class="ez-card-surface ez-card-box bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-4 select-none">
             
-            <!-- LEFT COLUMN: CUSTOMER DETAILS, DELIVERY & PAYMENT METHOD (7 COLS) -->
-            <div class="lg:col-span-7 xl:col-span-8 space-y-6">
-                
-                <!-- STEP 1: CONTACT & DELIVERY DETAILS CARD -->
-                <div class="checkout-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
-                    
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-xl bg-teal-800 text-amber-300 font-black text-xs flex items-center justify-center shadow-xs">1</span>
-                            <div>
-                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Delivery & Customer Details</h2>
-                                <p class="text-[11px] text-slate-500">Provide recipient contact and delivery location in Kataganj / Kalyani / Nadia</p>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">Required</span>
-                    </div>
-
-                    <!-- Delivery Fulfillment Method Selector (Doorstep Delivery vs Store Pickup) -->
+            <!-- Section Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-[#005244] text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">1</span>
                     <div>
-                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider mb-2">
-                            Select Fulfillment Method:
-                        </label>
-                        <div class="grid grid-cols-2 gap-3">
-                            <!-- Option A: Doorstep Delivery -->
-                            <label class="relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-teal-600 bg-teal-50/70 shadow-xs" id="fulfillment-card-delivery">
-                                <input type="radio" name="order-delivery-type" id="delivery-type-delivery" value="delivery" checked onchange="toggleFulfillmentType('delivery')" class="sr-only">
-                                <div class="w-8 h-8 rounded-xl bg-teal-700 text-amber-300 flex items-center justify-center text-sm mr-3 shrink-0">
-                                    <i class="fas fa-truck-fast"></i>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <span class="block text-xs font-black text-teal-950 leading-tight">Doorstep Delivery</span>
-                                    <span class="block text-[10.5px] text-teal-700 font-semibold mt-0.5">Free doorstep delivery</span>
-                                </div>
-                                <div class="w-4 h-4 rounded-full border-2 border-teal-600 flex items-center justify-center ml-2 bg-white">
-                                    <div class="w-2 h-2 rounded-full bg-teal-600" id="delivery-radio-dot"></div>
-                                </div>
-                            </label>
-
-                            <!-- Option B: Store Pickup -->
-                            <label class="relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 hover:border-slate-300" id="fulfillment-card-pickup">
-                                <input type="radio" name="order-delivery-type" id="delivery-type-pickup" value="pickup" onchange="toggleFulfillmentType('pickup')" class="sr-only">
-                                <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center text-sm mr-3 shrink-0">
-                                    <i class="fas fa-store"></i>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <span class="block text-xs font-black text-slate-900 leading-tight">Self Store Pickup</span>
-                                    <span class="block text-[10.5px] text-slate-500 font-semibold mt-0.5">Kataganj Bedibhawan Store</span>
-                                </div>
-                                <div class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center ml-2 bg-white">
-                                    <div class="w-2 h-2 rounded-full bg-transparent" id="pickup-radio-dot"></div>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Input Fields -->
-                    <div class="space-y-4 pt-1">
-                        
-                        <!-- Row 1: Full Name & WhatsApp Phone -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="order-customer-name" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Full Name <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                                        <i class="fas fa-user text-xs"></i>
-                                    </div>
-                                    <input type="text" id="order-customer-name" placeholder="e.g. Ramesh Kumar" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails(); updateLivePreview();" required>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="order-customer-phone" class="block text-xs font-bold text-slate-700 mb-1">
-                                    WhatsApp / Mobile Number <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                                        <span class="text-[11px] font-bold text-slate-500">+91</span>
-                                    </div>
-                                    <input type="tel" id="order-customer-phone" maxlength="10" placeholder="e.g. 9876543210" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails(); updateLivePreview();" required>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Row 2: Alternate Phone & City / Town -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="order-customer-altphone" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Alternative Phone <span class="text-slate-400 font-normal">(Optional)</span>
-                                </label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                                        <i class="fas fa-phone text-xs"></i>
-                                    </div>
-                                    <input type="tel" id="order-customer-altphone" placeholder="e.g. 8276969741" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails()">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="order-customer-city" class="block text-xs font-bold text-slate-700 mb-1">
-                                    City / Area / Town
-                                </label>
-                                <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                                        <i class="fas fa-city text-xs"></i>
-                                    </div>
-                                    <input type="text" id="order-customer-city" value="Kataganj / Kalyani / Nadia" placeholder="Kataganj, Kalyani, Nadia, etc." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails(); updateLivePreview();">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Row 3: Full Delivery Address (Shows when Delivery is active) -->
-                        <div id="address-container">
-                            <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
-                                <label for="order-customer-address" class="block text-xs font-bold text-slate-700">
-                                    Complete Street Address & Nearest Landmark <span class="text-red-500">*</span>
-                                </label>
-                                <button type="button" 
-                                        id="detect-location-btn" 
-                                        onclick="detectCurrentLocation()" 
-                                        class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-800 bg-teal-50 hover:bg-teal-700 hover:text-white border border-teal-300 hover:border-teal-700 px-3 py-1.5 rounded-xl transition-all duration-200 shadow-2xs active:scale-95 cursor-pointer group" 
-                                        title="Auto-detect GPS location and fill address">
-                                    <i class="fas fa-location-crosshairs text-teal-600 group-hover:text-white text-xs transition-colors" id="detect-loc-icon"></i>
-                                    <span id="detect-loc-text">Use Current Location</span>
-                                </button>
-                            </div>
-                            <textarea id="order-customer-address" rows="2" placeholder="e.g. Kataganj Station Road, Near Kali Mandir, Shop / House #12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails(); updateLivePreview();"></textarea>
-                            
-                            <!-- Location detection feedback badge -->
-                            <div id="location-detect-badge" class="mt-2 hidden flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
-                                <div class="flex items-center gap-2 min-w-0">
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 shadow-2xs">
-                                        <i class="fas fa-location-dot"></i>
-                                    </span>
-                                    <div class="min-w-0">
-                                        <p class="font-black text-[11px] leading-tight text-emerald-950">GPS Location Attached</p>
-                                        <p class="text-[10px] text-emerald-700 font-medium truncate" id="location-detect-summary"></p>
-                                    </div>
-                                </div>
-                                <a id="location-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-emerald-800 hover:text-emerald-950 underline ml-2 shrink-0 flex items-center gap-1">
-                                    <span>Map</span> <i class="fas fa-arrow-up-right-from-square text-[9px]"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Store Pickup Location Banner (Shows when Store Pickup is active) -->
-                        <div id="store-pickup-info" class="hidden bg-teal-50 border border-teal-200 rounded-2xl p-4 text-xs">
-                            <div class="flex items-start gap-3">
-                                <div class="w-8 h-8 rounded-xl bg-teal-800 text-amber-300 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-black text-teal-950">Store Counter Pickup Location:</h4>
-                                    <p class="text-teal-800 font-semibold mt-0.5">E-ZONE Electric Shop, Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250</p>
-                                    <p class="text-[11px] text-teal-600 mt-1">Your order will be packed and kept ready at the billing counter. Pay cash or UPI upon pickup!</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Row 4: PIN Code & Special Order Notes -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label for="order-customer-pincode" class="block text-xs font-bold text-slate-700 mb-1">
-                                    PIN Code
-                                </label>
-                                <input type="text" id="order-customer-pincode" maxlength="6" value="741250" placeholder="741250" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails(); updateLivePreview();">
-                            </div>
-
-                            <div class="sm:col-span-2">
-                                <label for="order-customer-notes" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Electrician Project / Delivery Note <span class="text-slate-400 font-normal">(Optional)</span>
-                                </label>
-                                <input type="text" id="order-customer-notes" placeholder="e.g. Call before arrival, Electrician urgently needed" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:bg-white transition" oninput="saveCustomerDetails()">
-                            </div>
-                        </div>
-
-                        <!-- Remember Details Checkbox -->
-                        <div class="flex items-center gap-2 pt-1">
-                            <input type="checkbox" id="remember-customer-details" checked class="w-4 h-4 rounded text-teal-700 focus:ring-teal-600 border-slate-300">
-                            <label for="remember-customer-details" class="text-xs font-semibold text-slate-600 cursor-pointer">
-                                Remember my contact and address details on this device for future orders
-                            </label>
-                        </div>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Delivery and Customer Details</h2>
+                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Provide recipient contact and delivery location in Kataganj / Kalyani / Nadia</p>
                     </div>
                 </div>
+                <span class="text-[9.5px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full shrink-0">
+                    Required
+                </span>
+            </div>
 
-                <!-- STEP 2: PAYMENT METHOD SELECTION CARD -->
-                <div class="checkout-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
-                    
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-xl bg-teal-800 text-amber-300 font-black text-xs flex items-center justify-center shadow-xs">2</span>
-                            <div>
-                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Payment Method</h2>
-                                <p class="text-[11px] text-slate-500">Choose Instant UPI QR Payment or Cash on Delivery (COD)</p>
-                            </div>
+            <!-- Fulfillment Method Selector -->
+            <div>
+                <label class="block text-[11px] font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2">
+                    SELECT FULFILLMENT METHOD:
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                    <!-- Option A: Doorstep Delivery -->
+                    <label class="relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs" id="fulfillment-card-delivery">
+                        <input type="radio" name="order-delivery-type" id="delivery-type-delivery" value="delivery" checked onchange="toggleFulfillmentType('delivery')" class="sr-only">
+                        <div class="w-8 h-8 rounded-xl bg-[#005244] text-white flex items-center justify-center text-sm mr-3 shrink-0">
+                            <i class="fas fa-truck-fast"></i>
                         </div>
-                        <span class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">Select One</span>
-                    </div>
-
-                    <!-- 2 PAYMENT METHODS SELECTION BUTTONS -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        
-                        <!-- Option 1: Pay Now (Instant UPI QR) -->
-                        <button type="button" id="pay-option-online" onclick="selectPaymentMethod('online')" class="pay-method-card relative p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-teal-600 bg-teal-50/80 shadow-sm ring-2 ring-teal-600/20">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="w-9 h-9 rounded-xl bg-teal-700 text-amber-300 flex items-center justify-center text-base font-black shadow-2xs">
-                                    <i class="fas fa-qrcode"></i>
-                                </div>
-                                <div class="pay-method-radio w-5 h-5 rounded-full border-2 border-teal-600 flex items-center justify-center bg-white">
-                                    <div class="radio-inner w-2.5 h-2.5 rounded-full bg-teal-600"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="block text-sm font-black text-teal-950">Pay Now</span>
-                                    <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.2 rounded shadow-2xs">INSTANT</span>
-                                </div>
-                                <span class="block text-xs text-teal-700 font-bold mt-0.5">Scan UPI QR • PhonePe • GPay • Paytm</span>
-                            </div>
-                        </button>
-
-                        <!-- Option 2: Cash on Delivery (COD) -->
-                        <button type="button" id="pay-option-cod" onclick="selectPaymentMethod('cod')" class="pay-method-card relative p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-amber-50/30">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base font-black shadow-2xs">
-                                    <i class="fas fa-hand-holding-dollar"></i>
-                                </div>
-                                <div class="pay-method-radio w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white">
-                                    <div class="radio-inner w-2.5 h-2.5 rounded-full bg-transparent"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="block text-sm font-black text-slate-900">Cash on Delivery</span>
-                                    <span class="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.2 rounded border border-emerald-300">₹0 ADVANCE</span>
-                                </div>
-                                <span class="block text-xs text-slate-500 font-semibold mt-0.5">Pay cash at doorstep or store</span>
-                            </div>
-                        </button>
-                    </div>
-
-                    <!-- CONTAINER 1: PAY NOW (UPI QR CODE & ACTION) -->
-                    <div id="payment-qr-container" class="rounded-2xl border border-teal-200 bg-teal-50/80 p-5 text-center space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-teal-950 uppercase tracking-wide flex items-center gap-1.5">
-                                <i class="fas fa-qrcode text-teal-700"></i> Scan UPI QR Code to Pay
-                            </span>
-                            <span class="text-xs font-bold text-teal-800 bg-white px-3 py-1 rounded-full border border-teal-200 shadow-2xs">
-                                Verified Payee: <b>Rohit Das</b>
-                            </span>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-xs font-black text-emerald-950 dark:text-white leading-tight">Doorstep Delivery</span>
+                            <span class="block text-[10.5px] text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5">Free doorstep delivery</span>
                         </div>
-
-                        <!-- Payment QR Display -->
-                        <div class="w-48 h-48 sm:w-52 sm:h-52 mx-auto bg-white rounded-2xl border-2 border-teal-600/40 p-3 shadow-md flex items-center justify-center overflow-hidden">
-                            <img id="payment-qr-image" src="" alt="Payment QR Code" class="w-full h-full object-contain">
+                        <div class="w-4 h-4 rounded-full border-2 border-emerald-600 flex items-center justify-center ml-2 bg-white">
+                            <div class="w-2 h-2 rounded-full bg-emerald-600" id="delivery-radio-dot"></div>
                         </div>
+                    </label>
 
-                        <!-- Amount to pay -->
-                        <div>
-                            <p class="text-sm font-black text-teal-950" id="payment-qr-amount">
-                                Scan to pay exact final amount: ₹0/-
-                            </p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">
-                                Works directly with PhonePe, Google Pay, Paytm, BHIM, Amazon Pay, Cred
-                            </p>
+                    <!-- Option B: Store Pickup -->
+                    <label class="relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 dark:bg-slate-800/60 dark:border-slate-700 hover:border-slate-300" id="fulfillment-card-pickup">
+                        <input type="radio" name="order-delivery-type" id="delivery-type-pickup" value="pickup" onchange="toggleFulfillmentType('pickup')" class="sr-only">
+                        <div class="w-8 h-8 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-sm mr-3 shrink-0">
+                            <i class="fas fa-store"></i>
                         </div>
-
-                        <!-- UPI ID with Instant One-Click Copy -->
-                        <div class="flex items-center justify-center gap-2 pt-1">
-                            <span class="text-xs font-mono font-black text-slate-900 bg-white px-3 py-1.5 rounded-xl border border-slate-300 shadow-2xs tracking-wider">
-                                9330507738@ybl
-                            </span>
-                            <button type="button" onclick="copyUpiId()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
-                                <i class="fas fa-copy"></i>
-                                <span>Copy UPI</span>
-                            </button>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-xs font-black text-slate-900 dark:text-white leading-tight">Self Store Pickup</span>
+                            <span class="block text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Kataganj Bedibhawan Store</span>
                         </div>
-
-                        <!-- Mobile UPI Intent Button (Direct App Switcher on Smartphones) -->
-                        <div class="pt-1 block sm:hidden">
-                            <a id="mobile-upi-intent-link" href="#" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs py-2 px-3 rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition">
-                                <i class="fas fa-mobile-screen-button"></i>
-                                <span>Tap to Open Installed UPI App</span>
-                            </a>
+                        <div class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center ml-2 bg-white dark:bg-slate-900">
+                            <div class="w-2 h-2 rounded-full bg-transparent" id="pickup-radio-dot"></div>
                         </div>
-
-                        <!-- Optional UTR / Reference -->
-                        <div class="pt-3 border-t border-teal-200/80 text-left max-w-md mx-auto">
-                            <label for="order-upi-utr" class="block text-xs font-bold text-teal-950 mb-1 flex items-center justify-between">
-                                <span>UPI Reference / UTR Number <span class="text-slate-400 font-normal">(Optional)</span></span>
-                                <span class="text-[9.5px] text-teal-700 font-bold bg-white px-2 py-0.5 rounded border border-teal-200">12 digits</span>
-                            </label>
-                            <input type="text" id="order-upi-utr" maxlength="20" placeholder="e.g. 4231XXXXXXXX (Optional for instant matching)" class="w-full bg-white border border-teal-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 transition placeholder:text-slate-400 placeholder:font-sans">
-                        </div>
-
-                        <!-- PRIMARY ACTION BUTTON FOR ONLINE PAYMENTS -->
-                        <div class="pt-2">
-                            <button type="button" onclick="placeOrderOnWhatsApp('online')" class="w-full bg-gradient-to-r from-emerald-600 via-teal-700 to-emerald-700 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-sm py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-700/25 hover:shadow-2xl transition active:scale-[0.98] cursor-pointer" id="checkout-paynow-confirm-btn">
-                                <i class="fas fa-check-circle text-xl text-amber-300"></i>
-                                <span>PAYMENT COMPLETED - CONFIRM ORDER ON WHATSAPP</span>
-                            </button>
-                            <p class="text-[11px] text-teal-800 leading-snug mt-2">
-                                📸 After paying, click above to send your order items and share the transaction screenshot on WhatsApp with Rohit Das for immediate packing!
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- CONTAINER 2: CASH ON DELIVERY (COD NOTICE & ACTION) -->
-                    <div id="cod-info-container" class="hidden rounded-2xl border border-amber-300 bg-amber-50/90 p-5 space-y-4 text-left">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2 text-amber-950 font-black text-sm">
-                                <div class="w-7 h-7 rounded-xl bg-amber-200/80 text-amber-800 flex items-center justify-center shrink-0">
-                                    <i class="fas fa-truck text-xs"></i>
-                                </div>
-                                <span>Cash on Delivery (COD)</span>
-                            </div>
-                            <span class="text-xs font-black text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
-                                ₹0 Advance Required
-                            </span>
-                        </div>
-
-                        <p class="text-xs text-slate-700 leading-relaxed font-medium">
-                            No upfront payment needed! You can inspect all your switches, wires, components or electrical items upon arrival and hand over cash directly to the delivery person or at our Kataganj store counter.
-                        </p>
-
-                        <div class="bg-white/95 rounded-2xl p-3.5 border border-amber-200 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-slate-600 block">Total Cash to Pay on Delivery:</span>
-                                <span class="text-[11px] text-slate-400 font-semibold">Exact change appreciated</span>
-                            </div>
-                            <span class="font-black text-amber-900 text-xl" id="cod-payable-display">₹0/-</span>
-                        </div>
-
-                        <!-- PRIMARY ACTION BUTTON FOR COD -->
-                        <div class="pt-1">
-                            <button type="button" onclick="placeOrderOnWhatsApp('cod')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-700/25 hover:shadow-2xl transition active:scale-[0.98] cursor-pointer" id="checkout-cod-place-order-btn">
-                                <i class="fab fa-whatsapp text-2xl text-white"></i>
-                                <span>PLACE COD ORDER ON WHATSAPP</span>
-                            </button>
-                            <p class="text-[11px] text-slate-500 text-center leading-snug mt-2">
-                                Your formatted order and delivery address will be sent to WhatsApp so our team can confirm dispatch immediately.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ASSURANCE & STORE GUARANTEE BADGES -->
-                <div class="bg-gradient-to-r from-slate-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-sm">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-teal-800/80 border border-teal-500/40 text-amber-300 flex items-center justify-center text-lg shrink-0">
-                                <i class="fas fa-certificate"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-xs font-black text-amber-300 uppercase tracking-wide">100% Genuine</h4>
-                                <p class="text-[11px] text-teal-200">Official brand warranties</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-teal-800/80 border border-teal-500/40 text-amber-300 flex items-center justify-center text-lg shrink-0">
-                                <i class="fas fa-handshake"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-xs font-black text-amber-300 uppercase tracking-wide">Owner Direct</h4>
-                                <p class="text-[11px] text-teal-200">Rohit Das (8276969741)</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-teal-800/80 border border-teal-500/40 text-amber-300 flex items-center justify-center text-lg shrink-0">
-                                <i class="fas fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-xs font-black text-amber-300 uppercase tracking-wide">Kataganj Hub</h4>
-                                <p class="text-[11px] text-teal-200">Bedibhawan, Kalyani</p>
-                            </div>
-                        </div>
-                    </div>
+                    </label>
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: STICKY ORDER REVIEW & SUMMARY (5 COLS) -->
-            <div class="lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-20" id="checkout-summary-sidebar">
-                
-                <!-- Order Summary Card -->
-                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-4">
+            <!-- Form Input Fields -->
+            <div class="space-y-3 pt-1">
+                <!-- Row 1: Full Name & WhatsApp Mobile -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="order-customer-name" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            Full Name <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fas fa-user text-xs"></i>
+                            </div>
+                            <input type="text" id="order-customer-name" placeholder="e.g. Rahul Sharma" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-customer-phone" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            WhatsApp / Mobile Number <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">+91</span>
+                            </div>
+                            <input type="tel" id="order-customer-phone" maxlength="10" placeholder="e.g. 9876543210" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-11 pr-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Alternate Phone & City / Area / Town -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="order-customer-altphone" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            Alternative Phone <span class="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fas fa-phone text-xs"></i>
+                            </div>
+                            <input type="tel" id="order-customer-altphone" placeholder="e.g. 9876543211 (Optional)" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-customer-city" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            City / Area / Town
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fas fa-location-dot text-xs"></i>
+                            </div>
+                            <input type="text" id="order-customer-city" placeholder="e.g. Kalyani / Kataganj / Nadia" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Street Address & Use Current Location -->
+                <div id="address-container">
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="order-customer-address" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                            Complete Street Address &amp; Nearest Landmark <span class="text-rose-500">*</span>
+                        </label>
+                        <button type="button" id="detect-location-btn" onclick="detectCurrentLocation()" class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 rounded-xl transition active:scale-95 cursor-pointer shadow-2xs">
+                            <i class="fas fa-location-crosshairs text-xs" id="detect-loc-icon"></i>
+                            <span id="detect-loc-text">Use Current Location</span>
+                        </button>
+                    </div>
+                    <textarea id="order-customer-address" rows="2" placeholder="Enter house/flat no., building, street, area, and nearest landmark" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();"></textarea>
                     
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <!-- Location detected notification badge -->
+                    <div id="location-detect-badge" class="mt-1.5 hidden flex items-center justify-between p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <i class="fas fa-location-dot text-emerald-600"></i>
+                            <span class="text-[10.5px] font-bold text-emerald-900 dark:text-emerald-200 truncate" id="location-detect-summary">GPS Location Attached</span>
+                        </div>
+                        <a id="location-maps-link" href="#" target="_blank" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 underline ml-2">View Map</a>
+                    </div>
+                </div>
+
+                <!-- Store Pickup Banner (Visible when Store Pickup is active) -->
+                <div id="store-pickup-info" class="hidden bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-3.5 text-xs">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fas fa-store text-emerald-700 dark:text-emerald-300 text-base mt-0.5"></i>
                         <div>
-                            <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Order Items</h2>
-                            <span id="checkout-summary-items-count" class="text-xs font-semibold text-slate-500">0 items in cart</span>
+                            <h4 class="font-black text-emerald-950 dark:text-white">Store Counter Pickup Location:</h4>
+                            <p class="text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5">E-ZONE Electric Shop, Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250</p>
+                            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">Your items will be kept ready at the counter for instant collection!</p>
                         </div>
-                        <a href="cart.html" class="text-xs font-bold text-teal-700 hover:text-teal-900 bg-teal-50 px-3 py-1 rounded-xl border border-teal-200/80 transition flex items-center gap-1">
-                            <i class="fas fa-edit text-[10px]"></i> Edit Cart
-                        </a>
                     </div>
+                </div>
 
-                    <!-- Scrollable Cart Items List in Checkout -->
-                    <div id="checkout-items-list" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically via JS -->
-                    </div>
-
-                    <!-- Price Calculations Breakdown -->
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-xs font-bold">
-                        <div class="flex justify-between text-slate-500">
-                            <span>Total MRP Value</span>
-                            <span class="line-through font-bold" id="checkout-total-mrp">₹0</span>
-                        </div>
-                        <div class="flex justify-between text-amber-700">
-                            <span>Product Savings</span>
-                            <span class="font-black" id="checkout-total-discount">− ₹0</span>
-                        </div>
-                        <div class="flex justify-between text-slate-600">
-                            <span>Store Pickup / Delivery</span>
-                            <span class="text-emerald-700 font-black uppercase">FREE</span>
-                        </div>
-                        <div class="pt-2.5 border-t border-slate-200 flex justify-between items-baseline">
-                            <span class="text-sm font-black text-slate-900 uppercase">Payable Total</span>
-                            <span class="text-2xl font-black text-teal-800" id="checkout-grand-total">₹0/-</span>
+                <!-- Row 4: PIN Code & Special Delivery Note -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="order-customer-pincode" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            PIN Code
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fas fa-map-pin text-xs"></i>
+                            </div>
+                            <input type="text" id="order-customer-pincode" maxlength="6" placeholder="e.g. 741250" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();">
                         </div>
                     </div>
 
-                    <!-- Live Recipient / Delivery Preview -->
-                    <div class="bg-teal-50/60 rounded-2xl p-3.5 border border-teal-200/70 text-xs space-y-1">
-                        <div class="font-black text-teal-950 uppercase tracking-wider text-[10px] flex items-center gap-1">
-                            <i class="fas fa-paper-plane text-teal-700"></i> Dispatching To:
+                    <div class="sm:col-span-2">
+                        <label for="order-customer-notes" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            Electrician Project / Delivery Note <span class="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fas fa-clipboard-list text-xs"></i>
+                            </div>
+                            <input type="text" id="order-customer-notes" placeholder="e.g. Call before arrival, Electrician urgently needed" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition" oninput="saveCustomerDetails()">
                         </div>
-                        <div class="font-bold text-slate-900" id="preview-name">Ramesh Kumar</div>
-                        <div class="text-[11px] text-slate-600" id="preview-phone">+91 9876543210</div>
-                        <div class="text-[11px] text-slate-500 line-clamp-2" id="preview-address">Kataganj, Nadia</div>
                     </div>
+                </div>
 
-                    <!-- Direct Hotline Box -->
-                    <div class="pt-2 text-center text-xs text-slate-500">
-                        <p class="font-bold text-slate-700">Need help with this order?</p>
-                        <p class="text-[11px] text-teal-800 font-semibold mt-0.5">
-                            Call Rohit Das: <a href="tel:8276969741" class="text-teal-700 font-bold hover:underline">8276969741</a> / <a href="tel:9330507738" class="text-teal-700 font-bold hover:underline">9330507738</a>
-                        </p>
-                    </div>
+                <!-- Remember Details Checkbox -->
+                <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="remember-customer-details" checked class="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600 border-slate-300">
+                    <label for="remember-customer-details" class="text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+                        Remember my contact and address details on this device for future orders
+                    </label>
                 </div>
             </div>
         </div>
+
+        <!-- SECTION 2: ORDER SUMMARY & PRODUCT DETAILS -->
+        <div class="ez-card-surface ez-card-box bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-4 select-none">
+            
+            <!-- Section Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-[#005244] text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">2</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Order Summary and Product Details</h2>
+                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Review your selected products, quantity and total amount</p>
+                    </div>
+                </div>
+                <span id="order-summary-items-count-badge" class="text-[9.5px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full shrink-0">
+                    Items: 3
+                </span>
+            </div>
+
+            <!-- Two-Column Grid: Products List ON LEFT | Price Summary ON RIGHT -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                
+                <!-- Left: List of Cart Items -->
+                <div class="lg:col-span-7 xl:col-span-8 space-y-3" id="cart-items-container">
+                    <!-- Dynamically rendered via renderCartPage() -->
+                </div>
+
+                <!-- Right: Clean Price Breakdown Box -->
+                <div class="lg:col-span-5 xl:col-span-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
+                    
+                    <div class="space-y-2 text-xs font-bold">
+                        <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                            <span>Items Total</span>
+                            <span class="font-black text-slate-900 dark:text-white" id="summary-items-total">₹847</span>
+                        </div>
+                        <div class="flex justify-between text-slate-500 dark:text-slate-400">
+                            <span>Discount</span>
+                            <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                            <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> Delivery Charges</span>
+                            <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase">Free</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-700 dark:text-emerald-400" id="summary-savings-row">
+                            <span>Total Savings</span>
+                            <span class="font-black" id="summary-total-savings">₹50</span>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-baseline">
+                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase">Total Amount</span>
+                        <span class="text-xl sm:text-2xl font-black text-[#005244] dark:text-emerald-400" id="summary-grand-total">₹847</span>
+                    </div>
+
+                    <!-- Savings Pill Badge -->
+                    <div id="savings-badge-pill" class="bg-emerald-100/80 dark:bg-emerald-950/80 border border-emerald-300/80 dark:border-emerald-700/60 rounded-xl py-1 px-2.5 text-center text-[10.5px] font-black text-emerald-800 dark:text-emerald-200 flex items-center justify-center gap-1.5 shadow-2xs">
+                        <i class="fas fa-shield-halved text-emerald-600"></i>
+                        <span id="savings-badge-text">You Save ₹50</span>
+                    </div>
+
+                    <!-- Encrypted Security Notice -->
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5 pt-1">
+                        <i class="fas fa-shield-alt text-teal-600"></i>
+                        <span>Secure checkout with encrypted data</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: YOU MAY ALSO NEED (POPULAR ACCESSORIES) -->
+        <div class="ez-card-surface ez-card-box bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-3.5 select-none">
+            
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100/90 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800/60 flex items-center justify-center text-sm shrink-0 shadow-xs">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">You May Also Need</h3>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium leading-tight">Recommended complementary products for your order</p>
+                    </div>
+                </div>
+
+                <!-- Desktop: Action Buttons -->
+                <div class="hidden sm:flex items-center gap-2">
+                    <button type="button" onclick="shuffleRelatedAccessories()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs py-2 px-3 rounded-xl border border-slate-200/80 dark:border-slate-700 shadow-xs transition active:scale-95 cursor-pointer" title="Rotate and show other complementary items">
+                        <i class="fas fa-sync-alt text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+                        <span>Change Products</span>
+                    </button>
+                    <button type="button" onclick="addAllAccessoriesToCart()" class="inline-flex items-center gap-1.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-xs py-2 px-3.5 rounded-xl shadow-xs transition active:scale-95 cursor-pointer">
+                        <i class="fas fa-cart-plus text-xs"></i>
+                        <span>Add All to Cart</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Accessory Cards Slider / Grid (Prerendered for instant display) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5" id="accessories-grid-container">
+                <!-- Card 1: Strip Light SMPS (10, 5 Amp) -->
+                <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
+                    <div>
+                        <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover:scale-102 transition-transform">
+                            <img src="product-images/smps-pritam-1.webp" alt="Strip Light SMPS (10, 5 Amp)" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                        </div>
+                        <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate" title="Strip Light SMPS (10, 5 Amp)">Strip Light SMPS (10, 5 Amp)</h4>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">Heavy duty driver for LED &amp; strip lights</p>
+                        <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                            <span class="font-black text-xs text-emerald-800 dark:text-emerald-400">₹399</span>
+                            <span class="text-[10px] text-slate-400 line-through font-medium">₹519</span>
+                            <span class="text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">25% OFF</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addAccessoryToCart('smps-pritam')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
+                        <i class="fas fa-cart-plus text-[10px]"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+
+                <!-- Card 2: Aroma Plus 4 Step Fan Regulator 1M -->
+                <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
+                    <div>
+                        <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover:scale-102 transition-transform">
+                            <img src="product-images/aroma-a1039.webp" alt="Aroma Plus 4 Step Fan Regulator 1M" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                        </div>
+                        <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate" title="Aroma Plus 4 Step Fan Regulator 1M">Aroma Plus 4 Step Fan Regulator 1M</h4>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">Hum-free 4-step rotary speed control</p>
+                        <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                            <span class="font-black text-xs text-emerald-800 dark:text-emerald-400">₹205</span>
+                            <span class="text-[10px] text-slate-400 line-through font-medium">₹315</span>
+                            <span class="text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">35% OFF</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addAccessoryToCart('aroma-a1039-1m-4step-fan-regulator')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
+                        <i class="fas fa-cart-plus text-[10px]"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+
+                <!-- Card 3: Taparia Line Voltage Tester -->
+                <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
+                    <div>
+                        <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover:scale-102 transition-transform">
+                            <img src="product-images/taparia-tester.webp" alt="Taparia Line Voltage Tester" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                        </div>
+                        <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate" title="Taparia Line Voltage Tester">Taparia Line Voltage Tester</h4>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">Neon spark line tester screwdriver</p>
+                        <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                            <span class="font-black text-xs text-emerald-800 dark:text-emerald-400">₹55</span>
+                            <span class="text-[10px] text-slate-400 line-through font-medium">₹80</span>
+                            <span class="text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">31% OFF</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addAccessoryToCart('taparia-tester')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
+                        <i class="fas fa-cart-plus text-[10px]"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+
+                <!-- Card 4: Pritam 6 Amp 3 Pin Top -->
+                <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
+                    <div>
+                        <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover:scale-102 transition-transform">
+                            <img src="product-images/6a-3pin-top.webp" alt="Pritam 6 Amp 3 Pin Top" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                        </div>
+                        <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate" title="Pritam 6 Amp 3 Pin Top">Pritam 6 Amp 3 Pin Top</h4>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">Solid brass pins cord grip plug</p>
+                        <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                            <span class="font-black text-xs text-emerald-800 dark:text-emerald-400">₹49</span>
+                            <span class="text-[10px] text-slate-400 line-through font-medium">₹70</span>
+                            <span class="text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">30% OFF</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addAccessoryToCart('6a-3pin-top')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
+                        <i class="fas fa-cart-plus text-[10px]"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile: Add All to Cart & Change Buttons -->
+            <div class="sm:hidden flex items-center justify-between pt-1">
+                <button type="button" onclick="shuffleRelatedAccessories()" class="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 inline-flex items-center gap-1.5 py-1 px-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+                    <i class="fas fa-sync-alt text-[10px] text-emerald-600 dark:text-emerald-400"></i> Change Products
+                </button>
+                <button type="button" onclick="addAllAccessoriesToCart()" class="text-xs font-black text-emerald-800 dark:text-emerald-300 hover:underline inline-flex items-center gap-1">
+                    <i class="fas fa-plus text-[10px]"></i> Add All to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CTA BUTTON: CONFIRM ORDER ON WHATSAPP -->
+        <div class="pt-1 pb-2">
+            <button type="button" id="confirm-order-wa-btn" onclick="confirmOrderOnWhatsApp()" class="confirm-whatsapp-btn w-full bg-gradient-to-r from-[#005244] via-[#006050] to-[#005244] hover:from-[#004237] hover:to-[#004237] text-white rounded-2xl py-3.5 sm:py-4 px-4 text-center shadow-lg shadow-emerald-950/25 active:scale-[0.99] transition cursor-pointer group">
+                <div class="flex items-center justify-center gap-2.5 font-black text-sm sm:text-base tracking-wide uppercase text-white">
+                    <i class="fab fa-whatsapp text-xl text-emerald-300 group-hover:scale-110 transition-transform"></i>
+                    <span class="hidden sm:inline">CONFIRM ORDER ON WHATSAPP</span>
+                    <span class="sm:hidden">Confirm Order on WhatsApp</span>
+                </div>
+                <p class="wa-subtext text-[11px] sm:text-xs font-medium mt-1 leading-snug" style="color: #e6fffa !important;">
+                    <span class="hidden sm:inline">Click above to send your order items and delivery details directly on WhatsApp to Rohit Das for immediate confirmation!</span>
+                    <span class="sm:hidden">Click to send your order details on WhatsApp for fast dispatch.</span>
+                </p>
+            </button>
+        </div>
+
+        <!-- TRUST BADGES ROW (Matching Reference) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 py-1 select-none">
+            <!-- Badge 1: 100% Genuine -->
+            <div class="ez-card-surface bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex items-center justify-center gap-2.5 text-center">
+                <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center text-sm shrink-0">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="text-left">
+                    <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight">100% GENUINE</h4>
+                    <p class="text-[10px] text-slate-400">Official Brand Warranties</p>
+                </div>
+            </div>
+
+            <!-- Badge 2: Owner Direct -->
+            <div class="ez-card-surface bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex items-center justify-center gap-2.5 text-center">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="text-left">
+                    <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight">OWNER DIRECT</h4>
+                    <p class="text-[10px] text-slate-400">Rohit Das (8276969741)</p>
+                </div>
+            </div>
+
+            <!-- Badge 3: Kataganj Hub -->
+            <div class="ez-card-surface bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex items-center justify-center gap-2.5 text-center">
+                <div class="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fas fa-location-dot"></i>
+                </div>
+                <div class="text-left">
+                    <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight">KATAGANJ HUB</h4>
+                    <p class="text-[10px] text-slate-400">Bedibhawan, Kalyani</p>
+                </div>
+            </div>
+        </div>
+
     </main>
 
-    <!-- FOOTER WITH SOCIAL MEDIA ICONS -->
-    <footer class="mt-auto bg-slate-900 border-t border-slate-800 text-slate-400 pt-7 pb-20 sm:pb-8 text-xs text-center">
-        <div class="max-w-7xl mx-auto px-4 space-y-3">
-            <p class="font-bold text-slate-200 tracking-wide text-xs sm:text-sm">E-ZONE ELECTRIC SHOP • Kataganj, West Bengal</p>
-            <p class="text-teal-400/90 text-[11px] font-medium tracking-wide">Direct Wholesale & Retail Pricing • Direct Owner Support</p>
+    <!-- FOOTER (Matching Reference Footer & Design Attribution) -->
+    <footer class="mt-auto bg-[#00382e] border-t border-emerald-900/60 text-slate-300 py-6 sm:py-8 text-xs text-center select-none">
+        <div class="max-w-5xl mx-auto px-4 space-y-3.5">
+            <!-- Brand & Tagline -->
+            <div class="flex items-center justify-center gap-2.5">
+                <img src="images/logo.webp" alt="E-ZONE" class="h-6 w-auto object-contain" onerror="this.src='images/logo.png'">
+                <span class="font-black text-sm tracking-wider text-white">E-ZONE ELECTRIC</span>
+            </div>
+            <p class="text-emerald-300/90 text-xs font-semibold tracking-wide">Powering a Brighter Tomorrow</p>
 
-            <!-- Social Media Icons (WhatsApp, Facebook, Instagram, YouTube, Phone Call) -->
-            <div class="flex items-center justify-center gap-3 pt-1">
-                <a href="https://wa.me/919330507738?text=Hi%20E-ZONE,%20I%20have%20an%20inquiry" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 hover:text-white hover:bg-emerald-600 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Chat on WhatsApp" aria-label="WhatsApp">
-                    <i class="fab fa-whatsapp text-sm"></i>
-                </a>
-                <a href="https://www.facebook.com/share/1DbrrcyMT8/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-blue-950/80 border border-blue-500/50 text-blue-400 hover:text-white hover:bg-blue-600 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Facebook Page" aria-label="Facebook">
-                    <i class="fab fa-facebook-f text-xs"></i>
-                </a>
-                <a href="https://www.instagram.com/kajaldas6969741?utm_source=qr&igsi=Z2FhbXNvd2Y4YjNw" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-pink-950/80 border border-pink-500/50 text-pink-400 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:border-pink-400 hover:shadow-lg hover:shadow-pink-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Instagram Profile" aria-label="Instagram">
-                    <i class="fab fa-instagram text-sm"></i>
-                </a>
-                <a href="https://youtube.com/@e-zone.electric?si=mjbRofHO1H4zHrmx" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-red-950/80 border border-red-500/50 text-red-400 hover:text-white hover:bg-red-600 hover:border-red-400 hover:shadow-lg hover:shadow-red-600/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="YouTube Channel" aria-label="YouTube">
-                    <i class="fab fa-youtube text-xs"></i>
-                </a>
-                <a href="tel:8276969741" class="w-9 h-9 rounded-full bg-teal-950/80 border border-teal-500/50 text-teal-400 hover:text-white hover:bg-teal-700 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-700/30 flex items-center justify-center transition-all duration-200 active:scale-90" title="Call Store Support" aria-label="Phone">
-                    <i class="fas fa-phone text-xs"></i>
-                </a>
+            <!-- Location & Contact Summary -->
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-emerald-200/80 font-medium">
+                <span>OWNER DIRECT: Rohit Das (8276969741)</span>
+                <span>•</span>
+                <span>KATAGANJ HUB | Bedibhawan, Kalyani</span>
             </div>
 
-            <p class="text-[10.5px] text-slate-500 pt-0.5">&copy; 2026 E-ZONE Electric. All Rights Reserved.</p>
+            <!-- Website Design by Rohit Das & Multilingual Pill -->
+            <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3 text-[11px] text-slate-400">
+                <span class="uppercase tracking-widest text-emerald-400 font-bold">WEBSITE DESIGN BY ROHIT DAS</span>
+                <span class="hidden sm:inline text-emerald-600">•</span>
+                <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-700/60 px-3 py-0.5 rounded-full text-xs font-bold text-emerald-200">
+                    <span class="cursor-pointer hover:text-white">English</span>
+                    <span>•</span>
+                    <span class="cursor-pointer hover:text-white">বাংলা</span>
+                    <span>•</span>
+                    <span class="cursor-pointer hover:text-white">हिन्दी</span>
+                </div>
+            </div>
+
+            <p class="text-[10px] text-emerald-500/70 pt-1">DEVELOPED BY ROHIT DAS &copy; 2026 E-ZONE Electric. All Rights Reserved.</p>
         </div>
     </footer>
 
+
     <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
-    <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-cyan-950 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-teal-500 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
+    <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-[#00483c] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-400 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
 
-    <!-- HIDDEN UPI QR GENERATOR CANVAS CONTAINER -->
-    <div id="payment-qr-generator" class="fixed -left-[10000px] -top-[10000px] w-[250px] h-[250px] opacity-0 pointer-events-none overflow-hidden"></div>
+    <!-- MOBILE BOTTOM NAVIGATION DOCK (FIXED FOR SMARTPHONES) -->
+    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+        <div class="bottom-nav-inner flex items-center justify-around w-full max-w-[720px] mx-auto">
+            <a href="index.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-home text-lg mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="index.html#categories-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-boxes text-lg mb-0.5"></i>
+                <span>Products</span>
+            </a>
+            <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
+                <i class="fas fa-tools text-lg mb-0.5"></i>
+                <span>Services</span>
+            </a>
+            <a href="wishlist.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
+                <i class="fas fa-heart text-lg mb-0.5 text-rose-500"></i>
+                <span>Wishlist</span>
+            </a>
+            <a href="cart.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-amber-400 transition-colors relative" aria-label="Cart">
+                <i class="fas fa-shopping-cart text-lg mb-0.5 text-amber-400"></i>
+                <span>Cart</span>
+            </a>
+        </div>
+    </div>
 
-    <!-- Core Scripts -->
+    <!-- Core Dependencies -->
     <script src="js/data/locales.js"></script>
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
@@ -650,12 +852,384 @@
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>
     <script src="js/modules/cart.js"></script>
-    <script src="js/modules/payment.js"></script>
 
-    <!-- Checkout Page Specific Controller -->
+    <!-- Page Controller & Interactive Logic -->
     <script>
-        let currentFulfillmentType = 'delivery'; // 'delivery' or 'pickup'
+        // Catalog of 20 real website complementary electrical accessories (verified from products.js)
+        const accessoryCatalog = [
+            // LED Strip & Light Driver Accessories
+            {
+                id: "smps-pritam",
+                name: "Strip Light SMPS (10, 5 Amp)",
+                subtitle: "Heavy duty driver for LED & strip lights",
+                price: 399,
+                originalPrice: 519,
+                discountPercent: 25,
+                image: "product-images/smps-pritam-1.webp",
+                brand: "Pritam",
+                category: "accesories",
+                keywords: ["strip", "rope", "led", "light", "decor", "neon", "rgb", "12v", "adapter", "smps", "driver"]
+            },
+            // Fans & Regulators
+            {
+                id: "aroma-a1039-1m-4step-fan-regulator",
+                name: "Aroma Plus 4 Step Fan Regulator 1M",
+                subtitle: "Hum-free 4-step rotary speed control",
+                price: 205,
+                originalPrice: 315,
+                discountPercent: 35,
+                image: "product-images/aroma-a1039.webp",
+                brand: "Aroma plus",
+                category: "switch and sockets",
+                keywords: ["fan", "farata", "orient", "crompton", "havells", "usha", "exhaust", "regulator", "speed", "dimmer"]
+            },
+            // Testers & Tools
+            {
+                id: "taparia-tester",
+                name: "Taparia Line Voltage Tester",
+                subtitle: "Neon spark line tester screwdriver",
+                price: 55,
+                originalPrice: 80,
+                discountPercent: 31,
+                image: "product-images/taparia-tester.webp",
+                brand: "Taparia",
+                category: "Electrical Accessories",
+                keywords: ["wire", "switch", "socket", "mcb", "fan", "board", "tester", "screwdriver", "tools", "cable"]
+            },
+            // 3-Pin Tops & Plugs
+            {
+                id: "6a-3pin-top",
+                name: "Pritam 6 Amp 3 Pin Top",
+                subtitle: "Solid brass pins & cord grip plug",
+                price: 49,
+                originalPrice: 70,
+                discountPercent: 30,
+                image: "product-images/6a-3pin-top.webp",
+                brand: "Pritam",
+                category: "accesories",
+                keywords: ["fan", "farata", "appliance", "bulb", "light", "switch", "plug", "top"]
+            },
+            {
+                id: "sw-2pin-top",
+                name: "2 Pin Top Power Plug Male (6A)",
+                subtitle: "Durable male 2-pin angle plug",
+                price: 17,
+                originalPrice: 25,
+                discountPercent: 32,
+                image: "product-images/sw-2pin-top.webp",
+                brand: "Pritam",
+                category: "accesories",
+                keywords: ["bulb", "light", "strip", "rope", "decor", "plug", "2pin", "adapter"]
+            },
+            {
+                id: "16a-3pin-top",
+                name: "16 Amp 3 Pin Top Power Plug",
+                subtitle: "Heavy duty power plug for AC & geyser",
+                price: 79,
+                originalPrice: 115,
+                discountPercent: 31,
+                image: "product-images/16a-3pin-top.webp",
+                brand: "Pritam",
+                category: "accesories",
+                keywords: ["wire", "cable", "switch", "power", "mcb", "heavy", "geyser", "ac", "motor", "plug"]
+            },
+            // Lamp Holders & Sockets
+            {
+                id: "aroma-a1160-baby-angle-lamp-holder",
+                name: "Aroma Plus Modular Lamp Holder",
+                subtitle: "Baby angle modular B22 lamp holder",
+                price: 38,
+                originalPrice: 60,
+                discountPercent: 37,
+                image: "product-images/aroma-a1160.webp",
+                brand: "Aroma plus",
+                category: "switch and sockets",
+                keywords: ["bulb", "light", "batten", "holder", "lamp", "switch", "modular", "angle"]
+            },
+            {
+                id: "aroma-a1025-2m-6a-3pin",
+                name: "Aroma Plus 6A 3 Pin Socket (2M)",
+                subtitle: "ISI certified child safety modular socket",
+                price: 59,
+                originalPrice: 90,
+                discountPercent: 35,
+                image: "product-images/aroma-a1025.webp",
+                brand: "Aroma plus",
+                category: "switch and sockets",
+                keywords: ["switch", "socket", "board", "plate", "modular", "box"]
+            },
+            // MCBs & Distribution
+            {
+                id: "new-modular-mcb",
+                name: "Pritam Modular Type MCB",
+                subtitle: "Circuit breaker safety overload switch",
+                price: 299,
+                originalPrice: 399,
+                discountPercent: 25,
+                image: "product-images/new-modular-mcb-1.webp",
+                brand: "Pritam",
+                category: "switch and sockets",
+                keywords: ["mcb", "wire", "cable", "pvc", "conduit", "starter", "motor", "breaker"]
+            },
+            {
+                id: "new-prod-mcb-db",
+                name: "MCB PVC DB Distribution Box",
+                subtitle: "Durable PVC enclosure box for MCB",
+                price: 129,
+                originalPrice: 168,
+                discountPercent: 25,
+                image: "product-images/new-prod-mcb-db-1.webp",
+                brand: "Pritam",
+                category: "Pvc plastic items",
+                keywords: ["mcb", "box", "pvc", "db", "distribution", "breaker"]
+            },
+            // AC Starter & Heavy Switches
+            {
+                id: "ac-starter",
+                name: "Havells AC Starter Unit",
+                subtitle: "Heavy duty motor & AC starter unit",
+                price: 349,
+                originalPrice: 489,
+                discountPercent: 29,
+                image: "product-images/ac-starter-black.webp",
+                brand: "Havells",
+                category: "switch and sockets",
+                keywords: ["ac", "air conditioner", "starter", "motor", "power", "heavy", "geyser"]
+            },
+            {
+                id: "dp-switch",
+                name: "Pritam DP Switch (Double Pole)",
+                subtitle: "Heavy load double pole isolator switch",
+                price: 269,
+                originalPrice: 385,
+                discountPercent: 30,
+                image: "product-images/dp-switch.webp",
+                brand: "Pritam",
+                category: "switch and sockets",
+                keywords: ["switch", "dp", "power", "isolator", "main", "board", "geyser"]
+            },
+            // Sub-Meter & Measuring
+            {
+                id: "sub-meter",
+                name: "Electric Sub-Meter Single Phase",
+                subtitle: "High precision kilowatt hour digital meter",
+                price: 379,
+                originalPrice: 520,
+                discountPercent: 27,
+                image: "product-images/sub-meter.webp",
+                brand: "Generic",
+                category: "accesories",
+                keywords: ["meter", "sub-meter", "electric", "power", "unit", "reading", "mcb"]
+            },
+            // GI Boxes & Wall Fixtures
+            {
+                id: "gi-box-sec",
+                name: "Pritam GI Concealed Box",
+                subtitle: "Heavy zinc-coated metal junction box",
+                price: 49,
+                originalPrice: 75,
+                discountPercent: 35,
+                image: "product-images/gi-box-sec.webp",
+                brand: "Pritam",
+                category: "GI Boxes",
+                keywords: ["box", "gi", "modular", "plate", "switch", "socket", "metal"]
+            },
+            // Wiring Accessories & Fasteners
+            {
+                id: "zip-tie-sec",
+                name: "Nylon Cable Zip Ties (Pack of 100)",
+                subtitle: "Self-locking high strength cable ties",
+                price: 25,
+                originalPrice: 45,
+                discountPercent: 44,
+                image: "product-images/zip-tie-sec.webp",
+                brand: "Generic",
+                category: "Zip Tie",
+                keywords: ["wire", "cable", "tie", "zip", "binding", "conduit", "pipe"]
+            },
+            {
+                id: "shuttle-clips-sec",
+                name: "Tejas PVC Shuttle Clips (Packet)",
+                subtitle: "Heavy grip conduit wall fastening clips",
+                price: 10,
+                originalPrice: 20,
+                discountPercent: 50,
+                image: "product-images/shuttle-clips-sec.webp",
+                brand: "Tejas",
+                category: "wiring items",
+                keywords: ["clip", "pvc", "wire", "cable", "conduit", "fastener", "pipe"]
+            },
+            {
+                id: "needles-sec",
+                name: "Wiring & Binding Needles Set",
+                subtitle: "High tension electric wire pulling needles",
+                price: 89,
+                originalPrice: 140,
+                discountPercent: 36,
+                image: "product-images/needles-sec.webp",
+                brand: "Generic",
+                category: "wiring items",
+                keywords: ["wire", "cable", "needle", "puller", "conduit", "wiring", "tools"]
+            },
+            {
+                id: "capwasher-sec",
+                name: "Nitcap PVC Capwasher (Packet)",
+                subtitle: "Insulating protective screw cap washers",
+                price: 15,
+                originalPrice: 30,
+                discountPercent: 50,
+                image: "product-images/capwasher-sec-1.webp",
+                brand: "Nitcap",
+                category: "Screw and Nuts",
+                keywords: ["screw", "washer", "nut", "capwasher", "board", "pvc", "fitting"]
+            },
+            // Smart Lighting & Battens
+            {
+                id: "philips-smart-led-bulb",
+                name: "Philips Smart LED Bulb 9W",
+                subtitle: "Smart Wi-Fi B22 dimmable LED bulb",
+                price: 499,
+                originalPrice: 699,
+                discountPercent: 29,
+                image: "product-images/philips-smart-bulb-9w.webp",
+                brand: "Philips",
+                category: "lights and decoratives light",
+                keywords: ["bulb", "smart", "led", "lamp", "light", "b22", "dimmable", "holder"]
+            },
+            {
+                id: "tl-20w-jj",
+                name: "JJ Ultra 20W LED Batten Tube Light",
+                subtitle: "Super bright glare-free slim tube light",
+                price: 120,
+                originalPrice: 180,
+                discountPercent: 33,
+                image: "product-images/tl-20w-jj.webp",
+                brand: "JJ Ultra",
+                category: "lights and decoratives light",
+                keywords: ["tube", "batten", "light", "led", "room", "slim", "fitting"]
+            }
+        ];
 
+        let popularAccessories = [];
+
+        // Dynamic Related Products Engine with Visit Rotation (changes products simultaneously on every visit)
+        function getRelatedAccessories(forceRefresh = false) {
+            const cartItems = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : ((typeof window !== 'undefined' && Array.isArray(window.cart)) ? window.cart : []);
+            const cartIds = new Set(cartItems.map(it => String(it.id || '')));
+            const cartSearchStr = cartItems.map(it => {
+                return `${it.name || ''} ${it.category || ''} ${it.brand || ''} ${it.selectedVariant || ''}`.toLowerCase();
+            }).join(' ');
+
+            // Retrieve previously displayed IDs from sessionStorage to ensure fresh rotation on every visit / reload
+            let lastSeenIds = [];
+            try {
+                const stored = sessionStorage.getItem('ezone_last_accessory_ids');
+                if (stored) lastSeenIds = JSON.parse(stored);
+            } catch (e) {}
+
+            // Score candidates based on cart relevance + visit randomization jitter + previous visit rotation penalty
+            const candidates = accessoryCatalog
+                .filter(acc => !cartIds.has(String(acc.id)))
+                .map(acc => {
+                    let score = 0;
+                    (acc.keywords || []).forEach(kw => {
+                        if (cartSearchStr.includes(kw)) score += 3.5;
+                    });
+
+                    // Random jitter (0 to 3.8) so products change simultaneously on every visit and refresh
+                    const visitJitter = Math.random() * 3.8;
+
+                    // Rotation penalty for items shown in the immediate previous visit
+                    const rotationPenalty = lastSeenIds.includes(String(acc.id)) ? -2.4 : 0;
+
+                    return { ...acc, score: score + visitJitter + rotationPenalty };
+                });
+
+            candidates.sort((a, b) => b.score - a.score);
+            let results = candidates.slice(0, 4);
+
+            // Backfill if fewer than 4 candidates
+            if (results.length < 4) {
+                const existingIds = new Set(results.map(r => String(r.id)));
+                const pool = [...accessoryCatalog].sort(() => Math.random() - 0.5);
+                for (const acc of pool) {
+                    if (results.length >= 4) break;
+                    if (!existingIds.has(String(acc.id)) && !cartIds.has(String(acc.id))) {
+                        results.push({ ...acc, score: 0 });
+                        existingIds.add(String(acc.id));
+                    }
+                }
+            }
+
+            // Save currently chosen IDs to sessionStorage for seamless rotation on the next visit
+            try {
+                sessionStorage.setItem('ezone_last_accessory_ids', JSON.stringify(results.map(r => String(r.id))));
+            } catch (e) {}
+
+            return results;
+        }
+
+        // Rotate / Shuffle Related Products immediately on user request
+        function shuffleRelatedAccessories() {
+            const container = document.getElementById('accessories-grid-container');
+            if (container) {
+                container.classList.add('opacity-40', 'scale-[0.99]');
+                setTimeout(() => {
+                    popularAccessories = getRelatedAccessories(true);
+                    renderPopularAccessories();
+                    container.classList.remove('opacity-40', 'scale-[0.99]');
+                    showToastMessage("🔄 Rotated complementary products!");
+                }, 160);
+            } else {
+                popularAccessories = getRelatedAccessories(true);
+                renderPopularAccessories();
+            }
+        }
+
+        // Reference Default Starter Items (from real website catalog)
+        const defaultStarterItems = [
+            {
+                id: "jj-ultra-strip-lights-120-leds",
+                name: "Strip Lights (120 LEDS)",
+                brand: "JJ Ultra",
+                category: "lights and decoratives light",
+                price: 240,
+                originalPrice: 312,
+                discountPercent: 23,
+                qty: 1,
+                selectedVariant: "Color: Pink | 25 Meter",
+                image: "product-images/jj-strip-light-pink.webp"
+            },
+            {
+                id: "aroma-a1039-1m-4step-fan-regulator",
+                name: "Aroma Plus 4 Step Fan Regulator 1M",
+                brand: "Aroma plus",
+                category: "switch and sockets",
+                price: 205,
+                originalPrice: 315,
+                discountPercent: 35,
+                qty: 1,
+                selectedVariant: "Step: 4 Step Hum-free",
+                image: "product-images/aroma-a1039.webp"
+            },
+            {
+                id: "6a-3pin-top",
+                name: "Pritam 6 Amp 3 Pin Top",
+                brand: "Pritam",
+                category: "accesories",
+                price: 49,
+                originalPrice: 70,
+                discountPercent: 30,
+                qty: 1,
+                selectedVariant: "Type: 6A Solid Brass Pins",
+                image: "product-images/6a-3pin-top.webp"
+            }
+        ];
+
+        let currentFulfillmentType = 'delivery';
+        let userGpsCoordinates = null;
+
+        // Toggle Fulfillment Mode
         function toggleFulfillmentType(type) {
             currentFulfillmentType = type;
             const cardDel = document.getElementById('fulfillment-card-delivery');
@@ -666,26 +1240,94 @@
             const pickupInfo = document.getElementById('store-pickup-info');
 
             if (type === 'delivery') {
-                if (cardDel) cardDel.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-teal-600 bg-teal-50/70 shadow-xs";
-                if (cardPick) cardPick.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 hover:border-slate-300";
-                if (dotDel) dotDel.className = "w-2 h-2 rounded-full bg-teal-600";
+                if (cardDel) cardDel.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs";
+                if (cardPick) cardPick.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 dark:bg-slate-800/60 dark:border-slate-700 hover:border-slate-300";
+                if (dotDel) dotDel.className = "w-2 h-2 rounded-full bg-emerald-600";
                 if (dotPick) dotPick.className = "w-2 h-2 rounded-full bg-transparent";
                 if (addrContainer) addrContainer.classList.remove('hidden');
                 if (pickupInfo) pickupInfo.classList.add('hidden');
             } else {
-                if (cardPick) cardPick.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-teal-600 bg-teal-50/70 shadow-xs";
-                if (cardDel) cardDel.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 hover:border-slate-300";
-                if (dotPick) dotPick.className = "w-2 h-2 rounded-full bg-teal-600";
+                if (cardPick) cardPick.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-xs";
+                if (cardDel) cardDel.className = "relative flex items-center p-3 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 bg-slate-50/70 dark:bg-slate-800/60 dark:border-slate-700 hover:border-slate-300";
+                if (dotPick) dotPick.className = "w-2 h-2 rounded-full bg-emerald-600";
                 if (dotDel) dotDel.className = "w-2 h-2 rounded-full bg-transparent";
                 if (addrContainer) addrContainer.classList.add('hidden');
                 if (pickupInfo) pickupInfo.classList.remove('hidden');
             }
             saveCustomerDetails();
-            updateLivePreview();
         }
 
-        let userGpsCoordinates = null;
+        // Save Customer Details to localStorage
+        function saveCustomerDetails() {
+            try {
+                const remember = document.getElementById('remember-customer-details')?.checked ?? true;
+                if (!remember) return;
+                const details = {
+                    name: document.getElementById('order-customer-name')?.value || '',
+                    phone: document.getElementById('order-customer-phone')?.value || '',
+                    altphone: document.getElementById('order-customer-altphone')?.value || '',
+                    city: document.getElementById('order-customer-city')?.value || '',
+                    address: document.getElementById('order-customer-address')?.value || '',
+                    pincode: document.getElementById('order-customer-pincode')?.value || '',
+                    notes: document.getElementById('order-customer-notes')?.value || '',
+                    deliveryType: currentFulfillmentType,
+                    gps: userGpsCoordinates
+                };
+                localStorage.setItem('ezone_checkout_customer', JSON.stringify(details));
+            } catch(e) {}
+        }
 
+        // Restore Customer Details from localStorage & Auth
+        function restoreCustomerDetails() {
+            try {
+                // Check if user is logged in
+                const authRaw = localStorage.getItem('ezone_auth_user');
+                let authUser = null;
+                if (authRaw) {
+                    try { authUser = JSON.parse(authRaw); } catch(e) {}
+                }
+                if (authUser) {
+                    const badge = document.getElementById('checkout-auth-badge');
+                    const userNameEl = document.getElementById('checkout-auth-user-name');
+                    if (badge && userNameEl) {
+                        badge.classList.remove('hidden');
+                        badge.classList.add('flex');
+                        userNameEl.innerText = authUser.name || authUser.displayName || 'Customer';
+                    }
+                    if (document.getElementById('order-customer-name')) {
+                        document.getElementById('order-customer-name').value = authUser.name || authUser.displayName || '';
+                    }
+                    if (authUser.phone && document.getElementById('order-customer-phone')) {
+                        document.getElementById('order-customer-phone').value = authUser.phone;
+                    }
+                }
+
+                // Restore saved details from previous order if present
+                const raw = localStorage.getItem('ezone_checkout_customer');
+                if (raw) {
+                    const d = JSON.parse(raw);
+                    if (d.name && !authUser) document.getElementById('order-customer-name').value = d.name;
+                    if (d.phone && !authUser?.phone) document.getElementById('order-customer-phone').value = d.phone;
+                    if (d.altphone) document.getElementById('order-customer-altphone').value = d.altphone;
+                    if (d.city) document.getElementById('order-customer-city').value = d.city;
+                    if (d.address) document.getElementById('order-customer-address').value = d.address;
+                    if (d.pincode) document.getElementById('order-customer-pincode').value = d.pincode;
+                    if (d.notes) document.getElementById('order-customer-notes').value = d.notes;
+                    if (d.deliveryType) toggleFulfillmentType(d.deliveryType);
+                    if (d.gps && d.gps.lat) {
+                        userGpsCoordinates = d.gps;
+                        const badge = document.getElementById('location-detect-badge');
+                        const summary = document.getElementById('location-detect-summary');
+                        const mapLink = document.getElementById('location-maps-link');
+                        if (badge) badge.classList.remove('hidden');
+                        if (summary) summary.innerText = `GPS Location: ${d.gps.lat.toFixed(4)}, ${d.gps.lon.toFixed(4)}`;
+                        if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${d.gps.lat},${d.gps.lon}`;
+                    }
+                }
+            } catch(e) {}
+        }
+
+        // GPS Location Auto-Detection
         async function detectCurrentLocation() {
             const btn = document.getElementById('detect-location-btn');
             const icon = document.getElementById('detect-loc-icon');
@@ -695,461 +1337,403 @@
             const mapLink = document.getElementById('location-maps-link');
 
             if (!navigator.geolocation) {
-                if (typeof showToastMessage === 'function') {
-                    showToastMessage("⚠️ Geolocation is not supported by your browser.");
-                } else {
-                    alert("Geolocation is not supported by your browser.");
-                }
+                showToastMessage("⚠️ Geolocation is not supported by your browser");
                 return;
             }
 
-            // Set Loading State
             if (btn) btn.disabled = true;
-            if (icon) icon.className = "fas fa-spinner fa-spin text-teal-600 text-xs";
+            if (icon) icon.className = "fas fa-spinner fa-spin text-xs";
             if (text) text.innerText = "Detecting GPS...";
 
             navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                    const lat = position.coords.latitude;
-                    const lon = position.coords.longitude;
-                    const accuracy = Math.round(position.coords.accuracy || 0);
-
-                    userGpsCoordinates = { lat, lon, accuracy };
-                    window.userGpsCoordinates = userGpsCoordinates;
+                async (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    userGpsCoordinates = { lat, lon, accuracy: Math.round(pos.coords.accuracy || 0) };
 
                     let resolvedAddress = '';
                     let resolvedCity = '';
                     let resolvedPin = '';
 
-                    // 1. Try OpenStreetMap Nominatim reverse geocode
                     try {
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 4500);
-                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`, {
-                            headers: { 'Accept': 'application/json' },
-                            signal: controller.signal
-                        });
-                        clearTimeout(timeoutId);
-
+                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
                         if (res.ok) {
                             const data = await res.json();
                             if (data && data.address) {
-                                const addr = data.address;
-                                const parts = [
-                                    addr.building || addr.house_number,
-                                    addr.road,
-                                    addr.neighbourhood || addr.suburb || addr.quarter,
-                                    addr.village || addr.town || addr.residential
-                                ].filter(Boolean);
-
+                                const a = data.address;
+                                const parts = [a.building, a.house_number, a.road, a.suburb, a.neighbourhood, a.town, a.city].filter(Boolean);
                                 resolvedAddress = parts.join(', ');
-                                if (!resolvedAddress && data.display_name) {
-                                    resolvedAddress = data.display_name.split(',').slice(0, 3).join(',').trim();
-                                }
-
-                                const cityParts = [
-                                    addr.city || addr.town || addr.county || addr.subdivision,
-                                    addr.state_district || addr.state
-                                ].filter(Boolean);
-                                resolvedCity = cityParts.join(', ');
-
-                                if (addr.postcode && /^\d{6}$/.test(addr.postcode.trim())) {
-                                    resolvedPin = addr.postcode.trim();
-                                }
+                                resolvedCity = a.city || a.town || a.suburb || a.county || '';
+                                resolvedPin = a.postcode || '';
                             }
                         }
-                    } catch (e) {}
+                    } catch(e) {}
 
-                    // 2. Fallback to BigDataCloud if Nominatim was slow or blocked
-                    if (!resolvedAddress) {
-                        try {
-                            const controller = new AbortController();
-                            const timeoutId = setTimeout(() => controller.abort(), 4500);
-                            const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`, {
-                                signal: controller.signal
-                            });
-                            clearTimeout(timeoutId);
-                            if (res.ok) {
-                                const bdc = await res.json();
-                                if (bdc) {
-                                    const localityParts = [
-                                        bdc.locality,
-                                        bdc.city
-                                    ].filter(Boolean);
-                                    resolvedAddress = localityParts.join(', ') || `Near ${bdc.locality || bdc.city || 'Current GPS Location'}`;
-                                    resolvedCity = [bdc.city, bdc.principalSubdivision].filter(Boolean).join(', ');
-                                    if (bdc.postcode && /^\d{6}$/.test(bdc.postcode.trim())) {
-                                        resolvedPin = bdc.postcode.trim();
-                                    }
-                                }
-                            }
-                        } catch (e) {}
+                    if (resolvedAddress) {
+                        const addrEl = document.getElementById('order-customer-address');
+                        if (addrEl) addrEl.value = resolvedAddress;
+                    }
+                    if (resolvedCity) {
+                        const cityEl = document.getElementById('order-customer-city');
+                        if (cityEl) cityEl.value = resolvedCity;
+                    }
+                    if (resolvedPin) {
+                        const pinEl = document.getElementById('order-customer-pincode');
+                        if (pinEl) pinEl.value = resolvedPin;
                     }
 
-                    // 3. Fallback to coordinate label if completely offline/blocked
-                    if (!resolvedAddress) {
-                        resolvedAddress = `GPS Pin: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-                    }
+                    if (badge) badge.classList.remove('hidden');
+                    if (summary) summary.innerText = resolvedAddress ? `GPS: ${resolvedAddress}` : `GPS Attached: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+                    if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
 
-                    // Populate fields
-                    const addrField = document.getElementById('order-customer-address');
-                    const cityField = document.getElementById('order-customer-city');
-                    const pinField = document.getElementById('order-customer-pincode');
-
-                    if (addrField) {
-                        if (!addrField.value.trim() || addrField.value.startsWith('GPS Pin:')) {
-                            addrField.value = resolvedAddress;
-                        } else {
-                            addrField.value = `${addrField.value.trim()}, ${resolvedAddress}`;
-                        }
-                    }
-
-                    if (resolvedCity && cityField) {
-                        cityField.value = resolvedCity;
-                    }
-                    if (resolvedPin && pinField) {
-                        pinField.value = resolvedPin;
-                    }
-
-                    // Save customer details and update preview
                     saveCustomerDetails();
-                    updateLivePreview();
+                    showToastMessage("📍 Current location detected & attached!");
 
-                    // Button Success State
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-emerald-700 border border-emerald-600 px-3 py-1.5 rounded-xl transition-all duration-200 shadow-sm cursor-pointer";
-                    }
-                    if (icon) icon.className = "fas fa-check-circle text-white text-xs";
-                    if (text) text.innerText = "Location Added ✓";
-
-                    // Display GPS Location Attached badge
-                    if (badge) {
-                        badge.classList.remove('hidden');
-                        if (summary) summary.innerText = `${resolvedAddress}${resolvedCity ? ' • ' + resolvedCity : ''} (±${accuracy}m)`;
-                        if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
-                    }
-
-                    if (typeof showToastMessage === 'function') {
-                        showToastMessage(`📍 Current location detected and added to address!`);
-                    }
-
-                    setTimeout(() => {
-                        if (btn) {
-                            btn.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-800 bg-teal-50 hover:bg-teal-700 hover:text-white border border-teal-300 hover:border-teal-700 px-3 py-1.5 rounded-xl transition-all duration-200 shadow-2xs active:scale-95 cursor-pointer group";
-                        }
-                        if (icon) icon.className = "fas fa-location-crosshairs text-teal-600 group-hover:text-white text-xs transition-colors";
-                        if (text) text.innerText = "Update Location";
-                    }, 4000);
+                    if (btn) btn.disabled = false;
+                    if (icon) icon.className = "fas fa-location-crosshairs text-xs";
+                    if (text) text.innerText = "Use Current Location";
                 },
                 (err) => {
+                    showToastMessage("⚠️ Could not detect GPS: " + (err.message || 'Permission denied'));
                     if (btn) btn.disabled = false;
-                    if (icon) icon.className = "fas fa-location-crosshairs text-teal-600 group-hover:text-white text-xs transition-colors";
+                    if (icon) icon.className = "fas fa-location-crosshairs text-xs";
                     if (text) text.innerText = "Use Current Location";
-
-                    let errMsg = "Unable to retrieve your location.";
-                    if (err.code === err.PERMISSION_DENIED) {
-                        errMsg = "Location access was denied. Please allow location access in your browser or type address manually.";
-                    } else if (err.code === err.POSITION_UNAVAILABLE) {
-                        errMsg = "GPS position unavailable. Please type address manually.";
-                    } else if (err.code === err.TIMEOUT) {
-                        errMsg = "Location detection timed out. Please try again or type address manually.";
-                    }
-
-                    if (typeof showToastMessage === 'function') {
-                        showToastMessage(`⚠️ ${errMsg}`);
-                    } else {
-                        alert(errMsg);
-                    }
                 },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 30000
-                }
+                { enableHighAccuracy: true, timeout: 8000 }
             );
         }
 
-        function saveCustomerDetails() {
-            try {
-                const name = document.getElementById('order-customer-name')?.value || '';
-                const phone = document.getElementById('order-customer-phone')?.value || '';
-                const altPhone = document.getElementById('order-customer-altphone')?.value || '';
-                const address = document.getElementById('order-customer-address')?.value || '';
-                const city = document.getElementById('order-customer-city')?.value || '';
-                const pincode = document.getElementById('order-customer-pincode')?.value || '';
-                const notes = document.getElementById('order-customer-notes')?.value || '';
-                const deliveryType = currentFulfillmentType;
-                const gps = userGpsCoordinates;
+        // Render Cart Items
+        function renderCartPage() {
+            const container = document.getElementById('cart-items-container');
+            const navBadge = document.getElementById('checkout-nav-cart-count');
+            const summaryBadge = document.getElementById('order-summary-items-count-badge');
+            if (!container) return;
 
-                const remember = document.getElementById('remember-customer-details')?.checked;
-                if (remember) {
-                    localStorage.setItem('ezone_customer_details', JSON.stringify({
-                        name, phone, altPhone, address, city, pincode, notes, deliveryType, gps
-                    }));
-                }
-            } catch(e) {}
-        }
-
-        function handleCheckoutLogout() {
-            if (confirm("Are you sure you want to sign out? You will be redirected to the login page.")) {
-                try { localStorage.removeItem('ezone_auth_user'); } catch(e) {}
-                window.location.replace('login.html?redirect=' + encodeURIComponent('checkout.html'));
+            // Seed default reference items if cart is empty
+            if (!Array.isArray(cart) || cart.length === 0) {
+                cart = JSON.parse(JSON.stringify(defaultStarterItems));
+                saveCartToStorage();
             }
-        }
-
-        function loadCustomerDetails() {
-            try {
-                // Check if user is logged in via auth.js
-                const authRaw = localStorage.getItem('ezone_auth_user');
-                let authUser = null;
-                if (authRaw) {
-                    try { authUser = JSON.parse(authRaw); } catch(e) {}
-                }
-
-                if (authUser) {
-                    const badge = document.getElementById('checkout-auth-badge');
-                    const userNameEl = document.getElementById('checkout-auth-user-name');
-                    if (badge && userNameEl) {
-                        badge.classList.remove('hidden');
-                        badge.classList.add('flex');
-                        userNameEl.innerText = authUser.name || authUser.displayName || 'Customer';
-                    }
-                }
-
-                // Check saved customer details
-                const raw = localStorage.getItem('ezone_customer_details');
-                if (raw) {
-                    const data = JSON.parse(raw);
-                    if (data.name && document.getElementById('order-customer-name')) {
-                        document.getElementById('order-customer-name').value = data.name;
-                    } else if (authUser && (authUser.name || authUser.displayName)) {
-                        document.getElementById('order-customer-name').value = authUser.name || authUser.displayName;
-                    }
-
-                    if (data.phone && document.getElementById('order-customer-phone')) {
-                        document.getElementById('order-customer-phone').value = data.phone;
-                    } else if (authUser && (authUser.phone || authUser.phoneNumber)) {
-                        document.getElementById('order-customer-phone').value = authUser.phone || authUser.phoneNumber;
-                    }
-
-                    if (data.altPhone && document.getElementById('order-customer-altphone')) {
-                        document.getElementById('order-customer-altphone').value = data.altPhone;
-                    }
-                    if (data.address && document.getElementById('order-customer-address')) {
-                        document.getElementById('order-customer-address').value = data.address;
-                    }
-                    if (data.city && document.getElementById('order-customer-city')) {
-                        document.getElementById('order-customer-city').value = data.city;
-                    }
-                    if (data.pincode && document.getElementById('order-customer-pincode')) {
-                        document.getElementById('order-customer-pincode').value = data.pincode;
-                    }
-                    if (data.notes && document.getElementById('order-customer-notes')) {
-                        document.getElementById('order-customer-notes').value = data.notes;
-                    }
-                    if (data.deliveryType) {
-                        toggleFulfillmentType(data.deliveryType);
-                    }
-                    if (data.gps && data.gps.lat && data.gps.lon) {
-                        userGpsCoordinates = data.gps;
-                        window.userGpsCoordinates = data.gps;
-                        const badge = document.getElementById('location-detect-badge');
-                        const summary = document.getElementById('location-detect-summary');
-                        const mapLink = document.getElementById('location-maps-link');
-                        if (badge) {
-                            badge.classList.remove('hidden');
-                            if (summary) summary.innerText = `Saved Coordinates: ${data.gps.lat.toFixed(4)}, ${data.gps.lon.toFixed(4)}`;
-                            if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${data.gps.lat},${data.gps.lon}`;
-                        }
-                    }
-                } else if (authUser) {
-                    if ((authUser.name || authUser.displayName) && document.getElementById('order-customer-name')) {
-                        document.getElementById('order-customer-name').value = authUser.name || authUser.displayName;
-                    }
-                    if ((authUser.phone || authUser.phoneNumber) && document.getElementById('order-customer-phone')) {
-                        document.getElementById('order-customer-phone').value = authUser.phone || authUser.phoneNumber;
-                    }
-                }
-            } catch(e) {}
-        }
-
-        function updateLivePreview() {
-            const name = document.getElementById('order-customer-name')?.value.trim() || 'Your Name';
-            const phone = document.getElementById('order-customer-phone')?.value.trim() || 'WhatsApp / Phone';
-            let address = '';
-            
-            if (currentFulfillmentType === 'pickup') {
-                address = '🏬 Store Counter Pickup (Kataganj Bedibhawan Store)';
-            } else {
-                const addr = document.getElementById('order-customer-address')?.value.trim() || 'Delivery Address';
-                const city = document.getElementById('order-customer-city')?.value.trim() || '';
-                const pin = document.getElementById('order-customer-pincode')?.value.trim() || '';
-                address = `${addr}${city ? ', ' + city : ''}${pin ? ' - ' + pin : ''}`;
-            }
-
-            const pName = document.getElementById('preview-name');
-            const pPhone = document.getElementById('preview-phone');
-            const pAddr = document.getElementById('preview-address');
-
-            if (pName) pName.innerText = name;
-            if (pPhone) pPhone.innerText = phone ? (phone.startsWith('+91') ? phone : '+91 ' + phone) : '+91 XXXXXXXXXX';
-            if (pAddr) pAddr.innerText = address;
-        }
-
-        function copyUpiId() {
-            navigator.clipboard.writeText('9330507738@ybl').then(() => {
-                if (typeof showToastMessage === 'function') {
-                    showToastMessage("📋 Copied UPI ID: 9330507738@ybl");
-                } else {
-                    alert("Copied UPI ID: 9330507738@ybl (ROHIT DAS)");
-                }
-            }).catch(() => {
-                alert("UPI ID: 9330507738@ybl (ROHIT DAS)");
-            });
-        }
-
-        function resolveCartItemImage(item) {
-            if (!item) return '';
-            if (item.image && typeof item.image === 'string' && item.image.trim()) {
-                return item.image.trim();
-            }
-            const pList = (typeof products !== 'undefined' && Array.isArray(products)) ? products :
-                          ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
-            const p = pList.find(x => x.id === item.id);
-            if (p) {
-                if (item.selectedVariant) {
-                    if (p.variantImages && p.variantImages[item.selectedVariant]) return p.variantImages[item.selectedVariant];
-                    if (p.subVariantImages && p.subVariantImages[item.selectedVariant]) return p.subVariantImages[item.selectedVariant];
-                }
-                if (p.customImage) return p.customImage;
-                if (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) return p.images[0];
-                if (p.image) return p.image;
-                if (p.variantImages && typeof p.variantImages === 'object') {
-                    const first = Object.values(p.variantImages)[0];
-                    if (first) return first;
-                }
-                if (typeof getEmbeddedProductImage === 'function') {
-                    const emb = getEmbeddedProductImage(p);
-                    if (emb) return emb;
-                }
-            }
-            return item.id ? `product-images/${item.id}.webp` : '';
-        }
-
-        window.handleCartImageError = function(img, emoji) {
-            if (!img) return;
-            img.onerror = null;
-            const fallbackSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-                `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="#0f766e" rx="16"/><text x="50%" y="54%" font-size="44" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">${emoji || '💡'}</text></svg>`
-            );
-            img.src = fallbackSvg;
-        };
-
-        function renderCheckoutPage() {
-            const emptyEl = document.getElementById('checkout-empty-state');
-            const mainGrid = document.getElementById('checkout-main-grid');
-            const itemsListEl = document.getElementById('checkout-items-list');
-            const itemsCountEl = document.getElementById('checkout-summary-items-count');
-            const navCartBadge = document.getElementById('checkout-nav-cart-count');
-
-            if (!emptyEl || !mainGrid || !itemsListEl) return;
 
             let totalItems = 0;
-            cart.forEach(item => totalItems += (Number(item.qty) || 1));
-
-            if (navCartBadge) navCartBadge.innerText = totalItems;
-            if (itemsCountEl) itemsCountEl.innerText = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} in order`;
-
-            if (cart.length === 0) {
-                emptyEl.classList.remove('hidden');
-                mainGrid.classList.add('hidden');
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            mainGrid.classList.remove('hidden');
-
-            let mrpGrandTotal = 0;
-            let grandTotal = 0;
+            let itemsTotal = 0;
             let totalSavings = 0;
 
-            itemsListEl.innerHTML = cart.map((item) => {
+            cart.forEach(item => {
+                const q = Math.max(1, Number(item.qty) || 1);
+                totalItems += q;
+                const p = Number(item.price) || 0;
+                const orig = Number(item.originalPrice) || Math.round(p * 1.25);
+                itemsTotal += p * q;
+                totalSavings += Math.max(0, (orig - p) * q);
+            });
+
+            if (navBadge) navBadge.innerText = totalItems;
+            if (summaryBadge) summaryBadge.innerText = `Items: ${totalItems}`;
+
+            container.innerHTML = cart.map((item, idx) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
-                const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(item) : { salePrice: Number(item.price) || 0, mrp: Number(item.price) || 0, savings: 0, discountPercent: 0 };
-                const itemTotal = info.salePrice * qty;
-                const itemMrpTotal = info.mrp * qty;
-                const itemSavings = info.savings * qty;
-
-                mrpGrandTotal += itemMrpTotal;
-                grandTotal += itemTotal;
-                totalSavings += itemSavings;
-
-                const safeName = String(item.name || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-                const safeBrand = String(item.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-                const safeVariant = item.selectedVariant 
-                    ? `<span class="text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.2 rounded-md">${String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]))}</span>` 
-                    : '';
-
-                const resolvedImg = resolveCartItemImage(item);
-                const safeImg = resolvedImg ? String(resolvedImg).replace(/"/g, '&quot;') : '';
+                const price = Number(item.price) || 0;
+                const img = item.image || (item.images && item.images[0]) || 'product-images/cart-strip-light.webp';
+                const variantText = item.selectedVariant || (item.brand ? `${item.brand} • ${item.category || 'Product'}` : '');
 
                 return `
-                    <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                        <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden relative p-1">
-                            ${safeImg 
-                                ? `<img src="${safeImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="handleCartImageError(this, '${item.emoji || '💡'}')">` 
-                                : `<span class="text-xl">${item.emoji || '📦'}</span>`}
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="text-[9.5px] font-black uppercase text-teal-700 truncate">${safeBrand}</div>
-                            <h4 class="font-bold text-xs text-slate-900 truncate">${safeName}</h4>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                ${safeVariant}
-                                <span class="text-[11px] font-semibold text-slate-500">₹${info.salePrice} × ${qty}</span>
+                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
+                        
+                        <!-- Left: Thumbnail & Info -->
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                                <img src="${img}" alt="${item.name}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                                        ${item.name} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ₹${price.toLocaleString('en-IN')}</span>
+                                    </h4>
+                                    <span class="hidden sm:inline font-black text-sm text-emerald-800 dark:text-emerald-400 shrink-0">₹${price.toLocaleString('en-IN')}</span>
+                                </div>
+                                
+                                ${variantText ? `<p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">${variantText}</p>` : ''}
+
+                                <div class="flex items-center gap-2 mt-2">
+                                    <!-- Stepper (− 1 +) -->
+                                    <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl px-1.5 py-0.5 w-20 select-none">
+                                        <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-5 h-5 rounded text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer">
+                                            <i class="fas fa-minus text-[9px]"></i>
+                                        </button>
+                                        <span class="text-xs font-black text-slate-900 dark:text-white px-1">${qty}</span>
+                                        <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-5 h-5 rounded text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer">
+                                            <i class="fas fa-plus text-[9px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <span class="text-xs font-black text-slate-900 block">₹${Math.round(itemTotal).toLocaleString('en-IN')}</span>
-                            ${info.discountPercent > 0 ? `<span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1 rounded block">Saved ₹${Math.round(itemSavings)}</span>` : ''}
-                        </div>
+
+                        <!-- Right: Delete Button -->
+                        <button type="button" onclick="removeFromCart(${idx})" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition active:scale-90 cursor-pointer shrink-0" title="Remove item">
+                            <i class="fas fa-trash-alt text-xs"></i>
+                        </button>
                     </div>
                 `;
             }).join('');
 
             // Update Summary Elements
-            document.getElementById('checkout-total-mrp').innerText = `₹${Math.round(mrpGrandTotal).toLocaleString('en-IN')}`;
-            document.getElementById('checkout-total-discount').innerText = `− ₹${Math.round(totalSavings).toLocaleString('en-IN')}`;
-            document.getElementById('checkout-grand-total').innerText = `₹${Math.round(grandTotal).toLocaleString('en-IN')}/-`;
-            
-            const codPayable = document.getElementById('cod-payable-display');
-            if (codPayable) codPayable.innerText = `₹${Math.round(grandTotal).toLocaleString('en-IN')}/-`;
+            const grandTotal = itemsTotal;
+            const itemsTotalEl = document.getElementById('summary-items-total');
+            const discountEl = document.getElementById('summary-discount');
+            const grandTotalEl = document.getElementById('summary-grand-total');
+            const savingsEl = document.getElementById('summary-total-savings');
+            const savingsPill = document.getElementById('savings-badge-pill');
+            const savingsText = document.getElementById('savings-badge-text');
 
-            // Mobile deep link
-            const mobileLink = document.getElementById('mobile-upi-intent-link');
-            if (mobileLink) {
-                const upiUrl = `upi://pay?pa=9330507738@ybl&pn=ROHIT%20DAS&am=${Math.round(grandTotal)}&cu=INR&tn=E-ZONE%20Electric%20Order`;
-                mobileLink.href = upiUrl;
+            if (itemsTotalEl) itemsTotalEl.innerText = `₹${itemsTotal.toLocaleString('en-IN')}`;
+            if (discountEl) discountEl.innerText = `₹0`;
+            if (grandTotalEl) grandTotalEl.innerText = `₹${grandTotal.toLocaleString('en-IN')}`;
+            if (savingsEl) savingsEl.innerText = `₹${totalSavings.toLocaleString('en-IN')}`;
+            if (savingsPill && savingsText) {
+                if (totalSavings > 0) {
+                    savingsPill.classList.remove('hidden');
+                    savingsText.innerText = `You Save ₹${totalSavings.toLocaleString('en-IN')}`;
+                } else {
+                    savingsPill.classList.add('hidden');
+                }
             }
 
-            // Update Dynamic UPI QR Code
-            if (typeof updateDynamicPaymentQR === 'function') {
-                updateDynamicPaymentQR(grandTotal);
+            // Re-render related accessories to match current cart
+            renderPopularAccessories();
+        }
+
+        // Render Dynamic Related Products in "You May Also Need"
+        function renderPopularAccessories() {
+            const container = document.getElementById('accessories-grid-container');
+            if (!container) return;
+
+            // Generate fresh related accessories if not already populated for this visit
+            if (!popularAccessories || popularAccessories.length === 0) {
+                popularAccessories = getRelatedAccessories();
+            }
+
+            if (!popularAccessories || popularAccessories.length === 0) {
+                return;
+            }
+
+            container.innerHTML = popularAccessories.map(acc => {
+                return `
+                    <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
+                        <div>
+                            <!-- Accessory Image Box -->
+                            <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover:scale-102 transition-transform">
+                                <img src="${acc.image}" alt="${acc.name}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                            </div>
+
+                            <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate" title="${acc.name}">
+                                ${acc.name}
+                            </h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">${acc.subtitle}</p>
+
+                            <!-- Price Row -->
+                            <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                                <span class="font-black text-xs text-emerald-800 dark:text-emerald-400">₹${acc.price}</span>
+                                <span class="text-[10px] text-slate-400 line-through font-medium">₹${acc.originalPrice}</span>
+                                <span class="text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">${acc.discountPercent}% OFF</span>
+                            </div>
+                        </div>
+
+                        <!-- Add Button -->
+                        <button type="button" onclick="addAccessoryToCart('${acc.id}')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
+                            <i class="fas fa-cart-plus text-[10px]"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Add Individual Accessory to Cart
+        function addAccessoryToCart(id) {
+            const acc = accessoryCatalog.find(a => a.id === id) || (popularAccessories || []).find(a => a.id === id);
+            if (!acc) return;
+
+            const existing = cart.find(x => x.id === acc.id);
+            if (existing) {
+                existing.qty = (Number(existing.qty) || 1) + 1;
+            } else {
+                cart.push({
+                    id: acc.id,
+                    name: acc.name,
+                    brand: acc.brand || 'E-Zone',
+                    category: acc.category || 'Accessories',
+                    price: acc.price,
+                    originalPrice: acc.originalPrice,
+                    discountPercent: acc.discountPercent,
+                    qty: 1,
+                    selectedVariant: acc.subtitle,
+                    image: acc.image
+                });
+            }
+
+            saveCartToStorage();
+
+            // Replace added item in popularAccessories with a fresh complementary item
+            popularAccessories = (popularAccessories || []).filter(a => a.id !== acc.id);
+            if (popularAccessories.length < 4) {
+                const refreshed = getRelatedAccessories(true);
+                for (const item of refreshed) {
+                    if (popularAccessories.length >= 4) break;
+                    if (!popularAccessories.some(p => p.id === item.id) && !cart.some(c => c.id === item.id)) {
+                        popularAccessories.push(item);
+                    }
+                }
+            }
+
+            renderCartPage();
+            showToastMessage(`✅ Added ${acc.name} to order summary!`);
+        }
+
+        // Add All 4 Currently Displayed Related Accessories
+        function addAllAccessoriesToCart() {
+            const toAdd = (popularAccessories && popularAccessories.length > 0) ? popularAccessories : getRelatedAccessories();
+            if (!toAdd || toAdd.length === 0) return;
+
+            toAdd.forEach(acc => {
+                const existing = cart.find(x => x.id === acc.id);
+                if (existing) {
+                    existing.qty = (Number(existing.qty) || 1) + 1;
+                } else {
+                    cart.push({
+                        id: acc.id,
+                        name: acc.name,
+                        brand: acc.brand || 'E-Zone',
+                        category: acc.category || 'Accessories',
+                        price: acc.price,
+                        originalPrice: acc.originalPrice,
+                        discountPercent: acc.discountPercent,
+                        qty: 1,
+                        selectedVariant: acc.subtitle,
+                        image: acc.image
+                    });
+                }
+            });
+
+            saveCartToStorage();
+            // Rotate to a fresh batch of 4 products since these were added
+            popularAccessories = getRelatedAccessories(true);
+            renderCartPage();
+            showToastMessage("⚡ All 4 products added to your order!");
+        }
+
+        // Confirm Order & Send directly to WhatsApp
+        function confirmOrderOnWhatsApp() {
+            const name = document.getElementById('order-customer-name')?.value.trim();
+            const phone = document.getElementById('order-customer-phone')?.value.trim();
+
+            if (!name) {
+                alert("Please enter your Full Name.");
+                document.getElementById('order-customer-name')?.focus();
+                return;
+            }
+            if (!phone || phone.length < 10) {
+                alert("Please enter a valid 10-digit WhatsApp / Mobile Number.");
+                document.getElementById('order-customer-phone')?.focus();
+                return;
+            }
+
+            if (!cart || cart.length === 0) {
+                alert("Your cart is empty. Please add items to confirm order.");
+                return;
+            }
+
+            const altPhone = document.getElementById('order-customer-altphone')?.value.trim();
+            const city = document.getElementById('order-customer-city')?.value.trim() || 'Gayespur Town, Nadia';
+            const address = document.getElementById('order-customer-address')?.value.trim();
+            const pincode = document.getElementById('order-customer-pincode')?.value.trim() || '741251';
+            const notes = document.getElementById('order-customer-notes')?.value.trim();
+
+            let grandTotal = 0;
+            let itemsTextList = [];
+
+            cart.forEach((it, i) => {
+                const q = Math.max(1, Number(it.qty) || 1);
+                const p = Number(it.price) || 0;
+                grandTotal += p * q;
+                const variantInfo = it.selectedVariant ? ` (${it.selectedVariant})` : '';
+                itemsTextList.push(`${i + 1}. *${it.name}*${variantInfo} x ${q} = ₹${(p * q).toLocaleString('en-IN')}`);
+            });
+
+            let fulfillmentText = currentFulfillmentType === 'pickup' 
+                ? '🏬 *Self Store Pickup* (Kataganj Bedibhawan Store)' 
+                : '🚚 *Doorstep Delivery* (Free)';
+
+            let msg = `⚡ *NEW ORDER CONFIRMATION - E-ZONE ELECTRIC* ⚡\n\n`;
+            msg += `👤 *Customer:* ${name}\n`;
+            msg += `📞 *WhatsApp:* +91 ${phone}\n`;
+            if (altPhone) msg += `📱 *Alt Phone:* +91 ${altPhone}\n`;
+            msg += `📍 *Fulfillment:* ${fulfillmentText}\n`;
+            if (currentFulfillmentType === 'delivery') {
+                msg += `🏠 *Address:* ${address || 'Near Kataganj / Kalyani'}\n`;
+                msg += `🏙️ *City:* ${city} | PIN: ${pincode}\n`;
+                if (userGpsCoordinates && userGpsCoordinates.lat) {
+                    msg += `🗺️ *GPS Location:* https://maps.google.com/?q=${userGpsCoordinates.lat},${userGpsCoordinates.lon}\n`;
+                }
+            }
+            if (notes) msg += `📝 *Notes:* ${notes}\n`;
+
+            msg += `\n📦 *ORDERED ITEMS (${cart.length}):*\n`;
+            msg += itemsTextList.join('\n') + '\n\n';
+            msg += `💰 *TOTAL PAYABLE:* ₹${grandTotal.toLocaleString('en-IN')}/-\n`;
+            msg += `🚚 *Delivery Charges:* FREE\n\n`;
+            msg += `✅ *Status:* Order details confirmed. Please confirm and pack!`;
+
+            saveCustomerDetails();
+
+            const encoded = encodeURIComponent(msg);
+            const waUrl = `https://wa.me/918276969741?text=${encoded}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Logout handler for logged in user badge
+        function handleCheckoutLogout() {
+            if (confirm("Are you sure you want to sign out?")) {
+                try { localStorage.removeItem('ezone_auth_user'); } catch(e) {}
+                location.reload();
             }
         }
 
-        // Initialize Page
+        // Global Toast Notification Helper
+        function showToastMessage(text) {
+            const toast = document.getElementById('ezone-global-toast');
+            if (!toast) return;
+            toast.innerHTML = `<i class="fas fa-check-circle text-amber-300"></i> <span>${text}</span>`;
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+            }, 2400);
+        }
+
+        // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
-            loadCustomerDetails();
-            renderCheckoutPage();
-            updateLivePreview();
-            if (typeof selectPaymentMethod === 'function') {
-                selectPaymentMethod(window.selectedPaymentMethod || 'online');
-            }
+            restoreCustomerDetails();
+            renderCartPage();
+            renderPopularAccessories();
         });
 
-        window.renderCheckoutPage = renderCheckoutPage;
+        window.accessoryCatalog = accessoryCatalog;
+        window.renderCartPage = renderCartPage;
+        window.renderPopularAccessories = renderPopularAccessories;
+        window.shuffleRelatedAccessories = shuffleRelatedAccessories;
+        window.addAccessoryToCart = addAccessoryToCart;
+        window.addAllAccessoriesToCart = addAllAccessoriesToCart;
+        window.toggleFulfillmentType = toggleFulfillmentType;
+        window.detectCurrentLocation = detectCurrentLocation;
+        window.confirmOrderOnWhatsApp = confirmOrderOnWhatsApp;
+        window.handleCheckoutLogout = handleCheckoutLogout;
+        window.showToastMessage = showToastMessage;
     </script>
 </body>
 </html>
