@@ -274,6 +274,32 @@
             border-color: rgba(45, 212, 191, 0.5) !important;
             box-shadow: 0 6px 20px rgba(13, 148, 136, 0.25) !important;
         }
+
+        /* Smooth auto-scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Validation Error Highlight & Pulse Effect */
+        .ez-input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28) !important;
+            background-color: #fff1f2 !important;
+            animation: ez-input-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        html.dark .ez-input-error {
+            border-color: #f43f5e !important;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.35) !important;
+            background-color: #381017 !important;
+        }
+
+        @keyframes ez-input-shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-[#031418] dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
@@ -392,7 +418,7 @@
         </div>
 
         <!-- SECTION 1: DELIVERY & CUSTOMER DETAILS -->
-        <div class="ez-card-surface ez-card-box bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-4 select-none">
+        <div id="checkout-delivery-details-section" class="ez-card-surface ez-card-box bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-sm space-y-4 select-none">
             
             <!-- Section Header -->
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -602,14 +628,25 @@
                 <!-- Right: Clean Price Breakdown Box -->
                 <div class="lg:col-span-5 xl:col-span-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
                     
-                    <div class="space-y-2 text-xs font-bold">
+                    <!-- Products Added for Buying (Itemized Mini-Preview with Pictures & Names) -->
+                    <div id="summary-products-preview" class="space-y-2 pb-3 border-b border-slate-200/80 dark:border-slate-700">
+                        <div class="flex items-center justify-between text-xs font-black text-slate-900 dark:text-white pb-0.5">
+                            <span class="flex items-center gap-1.5"><i class="fas fa-boxes-stacked text-emerald-600"></i> <span>Order Items</span></span>
+                            <span id="summary-preview-count" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-full">3 Items</span>
+                        </div>
+                        <div id="summary-products-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                            <!-- Dynamically rendered mini items with photo, name, qty and price -->
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs font-bold pt-1">
                         <div class="flex justify-between text-slate-600 dark:text-slate-300">
-                            <span data-key="checkout-items-total-label">Items Total</span>
+                            <span data-key="cart-subtotal">Total MRP Value</span>
                             <span class="font-black text-slate-900 dark:text-white" id="summary-items-total">₹847</span>
                         </div>
-                        <div class="flex justify-between text-slate-500 dark:text-slate-400">
+                        <div class="flex justify-between text-emerald-700 dark:text-emerald-400">
                             <span data-key="cart-discount-savings">Discount</span>
-                            <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount">₹0</span>
+                            <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount">− ₹0</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-300">
                             <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> <span data-key="checkout-delivery-fee-label">Delivery Charges</span></span>
@@ -1527,6 +1564,8 @@
             const container = document.getElementById('cart-items-container');
             const navBadge = document.getElementById('checkout-nav-cart-count');
             const summaryBadge = document.getElementById('order-summary-items-count-badge');
+            const miniListContainer = document.getElementById('summary-products-list');
+            const miniPreviewCount = document.getElementById('summary-preview-count');
             if (!container) return;
 
             // Only seed starter items if customer has NEVER visited store before (fresh empty first visit)
@@ -1538,6 +1577,15 @@
             if (!Array.isArray(cart) || cart.length === 0) {
                 if (navBadge) navBadge.innerText = '0';
                 if (summaryBadge) summaryBadge.innerText = 'Items: 0';
+                if (miniPreviewCount) miniPreviewCount.innerText = '0 Items';
+                if (miniListContainer) {
+                    miniListContainer.innerHTML = `
+                        <div class="text-center py-4 text-slate-400 text-xs">
+                            <i class="fas fa-shopping-basket text-base mb-1"></i>
+                            <p class="font-bold">No products added for buying</p>
+                        </div>
+                    `;
+                }
                 container.innerHTML = `
                     <div class="text-center py-10 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 shadow-xs">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center text-xl mb-2.5 shadow-inner">
@@ -1554,17 +1602,24 @@
                 const discountEl = document.getElementById('summary-discount');
                 const grandTotalEl = document.getElementById('summary-grand-total');
                 const savingsEl = document.getElementById('summary-total-savings');
+                const savingsPill = document.getElementById('savings-badge-pill');
                 if (itemsTotalEl) itemsTotalEl.innerText = '₹0';
-                if (discountEl) discountEl.innerText = '₹0';
+                if (discountEl) discountEl.innerText = '− ₹0';
                 if (grandTotalEl) grandTotalEl.innerText = '₹0/-';
                 if (savingsEl) savingsEl.innerText = '₹0';
+                if (savingsPill) savingsPill.classList.add('hidden');
                 return;
             }
 
             let totalItems = 0;
             let itemsTotal = 0;
+            let mrpTotal = 0;
             let totalSavings = 0;
             let hasUnknownPrice = false;
+
+            const catalogList = (typeof products !== 'undefined' && Array.isArray(products)) 
+                ? products 
+                : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
 
             cart.forEach(item => {
                 const q = Math.max(1, Number(item.qty) || 1);
@@ -1574,9 +1629,15 @@
                     hasUnknownPrice = true;
                 } else {
                     const p = Number(item.price) || 0;
-                    const orig = Number(item.originalPrice) || Math.round(p * 1.25);
+                    const discountInfo = (typeof getDiscountInfo === 'function') 
+                        ? getDiscountInfo(item) 
+                        : { discountPercent: (item.discountPercent || 20), mrp: Math.round(p * 1.25) };
+                    const mrp = Number(item.originalPrice) || Math.round(discountInfo.mrp) || Math.round(p * 1.25);
+                    const itemSaving = Math.max(0, mrp - p);
+
                     itemsTotal += p * q;
-                    totalSavings += Math.max(0, (orig - p) * q);
+                    mrpTotal += mrp * q;
+                    totalSavings += itemSaving * q;
                 }
             });
 
@@ -1585,62 +1646,161 @@
                 const countUnit = (window.currentLang === 'bn') ? 'টি আইটেম' : ((window.currentLang === 'hi') ? 'आइटम' : 'Items');
                 summaryBadge.innerText = `${countUnit}: ${totalItems}`;
             }
+            if (miniPreviewCount) {
+                miniPreviewCount.innerText = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'}`;
+            }
 
+            // Render Right Box Mini-Itemized Preview
+            if (miniListContainer) {
+                miniListContainer.innerHTML = cart.map(item => {
+                    const qty = Math.max(1, Number(item.qty) || 1);
+                    const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
+                    const unitPrice = isUnknown ? 0 : Number(item.price);
+                    const subtotalText = isUnknown ? '??' : `₹${(unitPrice * qty).toLocaleString('en-IN')}`;
+
+                    const catalogProduct = catalogList.find(x => x.id === item.id);
+                    const resolvedImg = (typeof getProductCartImage === 'function' && catalogProduct)
+                        ? getProductCartImage(catalogProduct, item.selectedVariant, item.image)
+                        : (item.image || (catalogProduct && catalogProduct.image) || (item.images && item.images[0]) || (catalogProduct && catalogProduct.images && catalogProduct.images[0]) || 'images/logo.png');
+
+                    const rawName = catalogProduct?.name || item.name || 'Product';
+                    const localizedName = (typeof getLocalizedProductName === 'function') 
+                        ? getLocalizedProductName(rawName) 
+                        : rawName;
+                    const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+                    const variantText = item.selectedVariant ? String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch])) : '';
+
+                    return `
+                        <div class="flex items-center justify-between gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 last:border-b-0 text-xs">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1 shrink-0 flex items-center justify-center overflow-hidden shadow-2xs">
+                                    <img src="${resolvedImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 dark:text-white truncate text-xs leading-tight">${safeName}</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
+                                        ${variantText ? `<span class="text-teal-700 dark:text-teal-300 font-semibold">${variantText} • </span>` : ''}
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">Qty: ${qty}</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-black text-xs text-slate-900 dark:text-white block">${subtotalText}</span>
+                                ${unitPrice > 0 ? `<span class="text-[9.5px] text-slate-400 font-medium block">₹${unitPrice} each</span>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Left Column Product Cards
             container.innerHTML = cart.map((item, idx) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
                 const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
-                const priceDisplay = isUnknown ? '??' : `₹${Number(item.price).toLocaleString('en-IN')}`;
-                const img = item.image || (item.images && item.images[0]) || 'product-images/cart-strip-light.webp';
-                const variantText = item.selectedVariant || (item.brand ? `${item.brand} • ${item.category || 'Product'}` : '');
+                const unitPrice = isUnknown ? 0 : Number(item.price);
+                const priceDisplay = isUnknown ? '??' : `₹${unitPrice.toLocaleString('en-IN')}`;
+                const itemTotal = isUnknown ? '??' : `₹${(unitPrice * qty).toLocaleString('en-IN')}`;
 
+                const catalogProduct = catalogList.find(x => x.id === item.id);
+                const resolvedImg = (typeof getProductCartImage === 'function' && catalogProduct)
+                    ? getProductCartImage(catalogProduct, item.selectedVariant, item.image)
+                    : (item.image || (catalogProduct && catalogProduct.image) || (item.images && item.images[0]) || (catalogProduct && catalogProduct.images && catalogProduct.images[0]) || 'images/logo.png');
+
+                const rawName = catalogProduct?.name || item.name || 'Product';
                 const localizedName = (typeof getLocalizedProductName === 'function') 
-                    ? getLocalizedProductName(item.name) 
-                    : item.name;
+                    ? getLocalizedProductName(rawName) 
+                    : rawName;
                 const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
 
+                const safeBrand = String(item.brand || catalogProduct?.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+                const safeCategory = String(item.category || catalogProduct?.category || 'Electrical').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+
+                const variantText = item.selectedVariant ? String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch])) : '';
+
+                const discountInfo = (typeof getDiscountInfo === 'function') 
+                    ? getDiscountInfo(item) 
+                    : { discountPercent: (item.discountPercent || 20), mrp: Math.round(unitPrice * 1.25) };
+                const mrp = Number(item.originalPrice) || Math.round(discountInfo.mrp) || Math.round(unitPrice * 1.25);
+                const discountPercent = Number(item.discountPercent) || discountInfo.discountPercent || (mrp > unitPrice ? Math.round(((mrp - unitPrice) / mrp) * 100) : 0);
+                const itemSavings = Math.max(0, (mrp - unitPrice) * qty);
+
                 return `
-                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
+                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-emerald-500/40 transition-all">
                         
                         <!-- Left: Thumbnail & Info -->
-                        <div class="flex items-center gap-3 min-w-0 flex-1">
-                            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-                                <img src="${img}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                            <!-- Product Picture Box with high quality thumbnail and error recovery -->
+                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs group-hover:scale-102 transition-transform">
+                                <img src="${resolvedImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                ${discountPercent > 0 ? `
+                                    <span class="absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">
+                                        ${discountPercent}% OFF
+                                    </span>
+                                ` : ''}
                             </div>
 
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                                        ${safeName} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ${priceDisplay}</span>
-                                    </h4>
-                                    <span class="hidden sm:inline font-black text-sm text-emerald-800 dark:text-emerald-400 shrink-0">${priceDisplay}</span>
+                                <!-- Title and Category/Brand Badge -->
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">
+                                        ${safeBrand} • ${safeCategory}
+                                    </span>
+                                    ${discountPercent > 0 ? `
+                                        <span class="hidden sm:inline-block text-[9px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1.5 py-0.2 rounded">
+                                            ${discountPercent}% OFF
+                                        </span>
+                                    ` : ''}
                                 </div>
-                                
-                                ${variantText ? `<p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">${variantText}</p>` : ''}
 
-                                <div class="flex items-center gap-2 mt-2">
-                                    <!-- Stepper (− 1 +) -->
-                                    <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl px-1.5 py-0.5 w-20 select-none">
-                                        <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-5 h-5 rounded text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer">
-                                            <i class="fas fa-minus text-[9px]"></i>
-                                        </button>
-                                        <span class="text-xs font-black text-slate-900 dark:text-white px-1">${qty}</span>
-                                        <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-5 h-5 rounded text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer">
-                                            <i class="fas fa-plus text-[9px]"></i>
-                                        </button>
+                                <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">
+                                    ${safeName}
+                                </h4>
+                                
+                                ${variantText ? `
+                                    <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-lg mt-1">
+                                        <i class="fas fa-layer-group text-[9px] text-emerald-600"></i>
+                                        <span>${variantText}</span>
                                     </div>
+                                ` : ''}
+
+                                <!-- Price Row with MRP strikethrough -->
+                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
+                                    <span class="font-black text-sm sm:text-base text-emerald-800 dark:text-emerald-400">${priceDisplay}</span>
+                                    ${mrp > unitPrice ? `<span class="text-xs text-slate-400 line-through font-semibold">₹${Math.round(mrp).toLocaleString('en-IN')}</span>` : ''}
+                                    ${itemSavings > 0 ? `<span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hidden xs:inline">(Save ₹${itemSavings.toLocaleString('en-IN')})</span>` : ''}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right: Delete Button -->
-                        <button type="button" onclick="removeFromCart(${idx})" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition active:scale-90 cursor-pointer shrink-0" title="Remove item">
-                            <i class="fas fa-trash-alt text-xs"></i>
-                        </button>
+                        <!-- Right: Stepper, Item Total & Delete Button -->
+                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                            <!-- Stepper (− 1 +) -->
+                            <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-2 py-1 w-24 select-none shadow-2xs">
+                                <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity">
+                                    <i class="fas fa-minus text-[9.5px]"></i>
+                                </button>
+                                <span class="text-xs font-black text-slate-900 dark:text-white px-1.5">${qty}</span>
+                                <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity">
+                                    <i class="fas fa-plus text-[9.5px]"></i>
+                                </button>
+                            </div>
+
+                            <!-- Total Price for this item -->
+                            <div class="text-right min-w-[70px]">
+                                <span class="text-[10px] text-slate-400 block font-medium">Subtotal</span>
+                                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${itemTotal}</span>
+                            </div>
+
+                            <!-- Delete Button -->
+                            <button type="button" onclick="removeFromCart(${idx})" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product" aria-label="Remove product">
+                                <i class="fas fa-trash-alt text-xs"></i>
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join('');
 
-            // Update Summary Elements
+            // Update Summary Price Breakdown Elements
             const grandTotalText = hasUnknownPrice 
                 ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') 
                 : `₹${itemsTotal.toLocaleString('en-IN')}/-`;
@@ -1651,15 +1811,16 @@
             const savingsPill = document.getElementById('savings-badge-pill');
             const savingsText = document.getElementById('savings-badge-text');
 
-            if (itemsTotalEl) itemsTotalEl.innerText = hasUnknownPrice ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') : `₹${itemsTotal.toLocaleString('en-IN')}`;
-            if (discountEl) discountEl.innerText = `₹0`;
+            if (itemsTotalEl) itemsTotalEl.innerText = hasUnknownPrice ? (mrpTotal > 0 ? `₹${Math.round(mrpTotal).toLocaleString('en-IN')} + ??` : '??') : `₹${Math.round(mrpTotal).toLocaleString('en-IN')}`;
+            if (discountEl) discountEl.innerText = (totalSavings > 0) ? `− ₹${Math.round(totalSavings).toLocaleString('en-IN')}` : `₹0`;
             if (grandTotalEl) grandTotalEl.innerText = grandTotalText;
-            if (savingsEl) savingsEl.innerText = `₹${totalSavings.toLocaleString('en-IN')}`;
+            if (savingsEl) savingsEl.innerText = `₹${Math.round(totalSavings).toLocaleString('en-IN')}`;
             if (savingsPill && savingsText) {
                 if (totalSavings > 0) {
                     savingsPill.classList.remove('hidden');
+                    const pct = mrpTotal > 0 ? Math.round((totalSavings / mrpTotal) * 100) : 0;
                     const savePrefix = (window.currentLang === 'bn') ? 'আপনার সাশ্রয়' : ((window.currentLang === 'hi') ? 'आपकी बचत' : 'You Save');
-                    savingsText.innerText = `${savePrefix} ₹${totalSavings.toLocaleString('en-IN')}`;
+                    savingsText.innerText = `${savePrefix} ₹${Math.round(totalSavings).toLocaleString('en-IN')}${pct > 0 ? ` (${pct}% OFF)` : ''}`;
                 } else {
                     savingsPill.classList.add('hidden');
                 }
@@ -1797,41 +1958,123 @@
 
         // Confirm Order & Send directly to WhatsApp
         function confirmOrderOnWhatsApp() {
-            const name = document.getElementById('order-customer-name')?.value.trim();
-            const phone = document.getElementById('order-customer-phone')?.value.trim();
-
-            if (!name) {
-                alert("Please enter your Full Name.");
-                document.getElementById('order-customer-name')?.focus();
-                return;
-            }
-            if (!phone || phone.length < 10) {
-                alert("Please enter a valid 10-digit WhatsApp / Mobile Number.");
-                document.getElementById('order-customer-phone')?.focus();
-                return;
-            }
-
+            // Cart Empty Check
             if (!cart || cart.length === 0) {
-                alert("Your cart is empty. Please add items to confirm order.");
+                const emptyMsg = (window.currentLang === 'bn') 
+                    ? "🛒 আপনার কার্ট খালি! অর্ডার দিতে পণ্য যোগ করুন।" 
+                    : ((window.currentLang === 'hi') 
+                        ? "🛒 आपकी कार्ट खाली है! ऑर्डर के लिए उत्पाद जोड़ें।" 
+                        : "🛒 Your cart is empty! Please add items to confirm order.");
+                showToastMessage(emptyMsg, true);
+                return;
+            }
+
+            const nameInput = document.getElementById('order-customer-name');
+            const phoneInput = document.getElementById('order-customer-phone');
+            const addressInput = document.getElementById('order-customer-address');
+
+            // Clear any previous error styling
+            [nameInput, phoneInput, addressInput].forEach(el => {
+                if (el) el.classList.remove('ez-input-error');
+            });
+
+            const name = (nameInput?.value || '').trim();
+            const phone = (phoneInput?.value || '').trim();
+            const cleanPhone = phone.replace(/\D/g, '');
+            const address = (addressInput?.value || '').trim();
+
+            const invalidInputs = [];
+            if (!name) {
+                invalidInputs.push({ el: nameInput, key: 'name' });
+            }
+            if (!cleanPhone || cleanPhone.length < 10) {
+                invalidInputs.push({ el: phoneInput, key: 'phone' });
+            }
+            if (currentFulfillmentType === 'delivery' && !address) {
+                invalidInputs.push({ el: addressInput, key: 'address' });
+            }
+
+            // If any required field is missing, smoothly scroll upwards to Section 1, highlight errors and focus
+            if (invalidInputs.length > 0) {
+                invalidInputs.forEach(item => {
+                    if (item.el) {
+                        item.el.classList.add('ez-input-error');
+                        const clearError = () => {
+                            item.el.classList.remove('ez-input-error');
+                            item.el.removeEventListener('input', clearError);
+                            item.el.removeEventListener('change', clearError);
+                        };
+                        item.el.addEventListener('input', clearError);
+                        item.el.addEventListener('change', clearError);
+                    }
+                });
+
+                // Auto-scroll smoothly upwards to Section 1 (Delivery and Customer Details)
+                const sec1 = document.getElementById('checkout-delivery-details-section');
+                if (sec1) {
+                    sec1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                // Focus the first invalid field after smooth scroll initiates
+                setTimeout(() => {
+                    if (invalidInputs[0] && invalidInputs[0].el) {
+                        invalidInputs[0].el.focus();
+                    }
+                }, 350);
+
+                let errorMsg = "Please complete the required details above";
+                const firstKey = invalidInputs[0].key;
+                if (firstKey === 'name') {
+                    errorMsg = (window.currentLang === 'bn') ? "অনুগ্রহ করে আপনার পুরো নাম লিখুন" : ((window.currentLang === 'hi') ? "कृपया अपना पूरा नाम दर्ज करें" : "Please enter your Full Name");
+                } else if (firstKey === 'phone') {
+                    errorMsg = (window.currentLang === 'bn') ? "অনুগ্রহ করে সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন" : ((window.currentLang === 'hi') ? "कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें" : "Please enter a valid 10-digit WhatsApp number");
+                } else if (firstKey === 'address') {
+                    errorMsg = (window.currentLang === 'bn') ? "অনুগ্রহ করে আপনার সম্পূর্ণ ডেলিভারি ঠিকানা দিন" : ((window.currentLang === 'hi') ? "कृपया अपना पूरा डिलीवरी पता दर्ज करें" : "Please enter your complete street delivery address");
+                }
+                showToastMessage(`⚠️ ${errorMsg}`, true);
                 return;
             }
 
             const altPhone = document.getElementById('order-customer-altphone')?.value.trim();
             const city = document.getElementById('order-customer-city')?.value.trim() || 'Gayespur Town, Nadia';
-            const address = document.getElementById('order-customer-address')?.value.trim();
             const pincode = document.getElementById('order-customer-pincode')?.value.trim() || '741251';
             const notes = document.getElementById('order-customer-notes')?.value.trim();
 
-            let grandTotal = 0;
+            const catalogList = (window.accessoryCatalog || []).concat(window.catalogProducts || []);
+
+            let itemsTotal = 0;
+            let mrpTotal = 0;
+            let hasUnknownPrice = false;
             let itemsTextList = [];
 
             cart.forEach((it, i) => {
                 const q = Math.max(1, Number(it.qty) || 1);
-                const p = Number(it.price) || 0;
-                grandTotal += p * q;
-                const variantInfo = it.selectedVariant ? ` (${it.selectedVariant})` : '';
-                itemsTextList.push(`${i + 1}. *${it.name}*${variantInfo} x ${q} = ₹${(p * q).toLocaleString('en-IN')}`);
+                const isUnknown = (it.price === '??' || isNaN(Number(it.price)));
+                if (isUnknown) hasUnknownPrice = true;
+                const unitPrice = isUnknown ? 0 : Number(it.price);
+                const itemLineTotal = unitPrice * q;
+                itemsTotal += itemLineTotal;
+
+                const catalogProduct = catalogList.find(x => x.id === it.id);
+                const discountInfo = (typeof getDiscountInfo === 'function') 
+                    ? getDiscountInfo(it) 
+                    : { discountPercent: (it.discountPercent || 20), mrp: Math.round(unitPrice * 1.25) };
+                const unitMrp = Number(it.originalPrice) || Math.round(discountInfo.mrp) || (unitPrice > 0 ? Math.round(unitPrice * 1.25) : 0);
+                mrpTotal += unitMrp * q;
+
+                const rawName = catalogProduct?.name || it.name || 'Product';
+                const localizedName = (typeof getLocalizedProductName === 'function') 
+                    ? getLocalizedProductName(rawName) 
+                    : rawName;
+                const variantInfo = it.selectedVariant ? ` [${it.selectedVariant}]` : '';
+                const priceStr = isUnknown ? 'Price on Request (??)' : `₹${itemLineTotal.toLocaleString('en-IN')}`;
+                const mrpNote = (!isUnknown && unitMrp > unitPrice) ? ` *(MRP: ₹${(unitMrp * q).toLocaleString('en-IN')})*` : '';
+
+                itemsTextList.push(`${i + 1}. *${localizedName}*${variantInfo} × ${q} = *${priceStr}*${mrpNote}`);
             });
+
+            const totalSavings = Math.max(0, mrpTotal - itemsTotal);
+            const savingsPercent = (mrpTotal > 0 && totalSavings > 0) ? Math.round((totalSavings / mrpTotal) * 100) : 0;
 
             let fulfillmentText = currentFulfillmentType === 'pickup' 
                 ? '🏬 *Self Store Pickup* (Kataganj Bedibhawan Store)' 
@@ -1839,7 +2082,7 @@
 
             let msg = `⚡ *NEW ORDER CONFIRMATION - E-ZONE ELECTRIC* ⚡\n\n`;
             msg += `👤 *Customer:* ${name}\n`;
-            msg += `📞 *WhatsApp:* +91 ${phone}\n`;
+            msg += `📞 *WhatsApp:* +91 ${cleanPhone}\n`;
             if (altPhone) msg += `📱 *Alt Phone:* +91 ${altPhone}\n`;
             msg += `📍 *Fulfillment:* ${fulfillmentText}\n`;
             if (currentFulfillmentType === 'delivery') {
@@ -1853,7 +2096,12 @@
 
             msg += `\n📦 *ORDERED ITEMS (${cart.length}):*\n`;
             msg += itemsTextList.join('\n') + '\n\n';
-            msg += `💰 *TOTAL PAYABLE:* ₹${grandTotal.toLocaleString('en-IN')}/-\n`;
+
+            if (totalSavings > 0) {
+                msg += `🏷️ *Total MRP Value:* ₹${Math.round(mrpTotal).toLocaleString('en-IN')}\n`;
+                msg += `🎁 *Discount Saved:* −₹${Math.round(totalSavings).toLocaleString('en-IN')}${savingsPercent > 0 ? ` (${savingsPercent}% OFF)` : ''}\n`;
+            }
+            msg += `💰 *TOTAL PAYABLE:* ${hasUnknownPrice ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') : `₹${itemsTotal.toLocaleString('en-IN')}/-`}\n`;
             msg += `🚚 *Delivery Charges:* FREE\n\n`;
             msg += `✅ *Status:* Order details confirmed. Please confirm and pack!`;
 
@@ -1873,16 +2121,27 @@
         }
 
         // Global Toast Notification Helper
-        function showToastMessage(text) {
+        function showToastMessage(text, isError = false) {
             const toast = document.getElementById('ezone-global-toast');
             if (!toast) return;
-            toast.innerHTML = `<i class="fas fa-check-circle text-amber-300"></i> <span>${text}</span>`;
+            const icon = isError 
+                ? '<i class="fas fa-exclamation-triangle text-amber-300"></i>' 
+                : '<i class="fas fa-check-circle text-amber-300"></i>';
+            if (isError) {
+                toast.classList.remove('bg-[#00483c]', 'border-emerald-400', 'text-white');
+                toast.classList.add('bg-rose-950', 'border-rose-500', 'text-rose-100');
+            } else {
+                toast.classList.remove('bg-rose-950', 'border-rose-500', 'text-rose-100');
+                toast.classList.add('bg-[#00483c]', 'border-emerald-400', 'text-white');
+            }
+            toast.innerHTML = `${icon} <span class="font-bold">${text}</span>`;
             toast.classList.remove('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
             toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
+            if (toast._timer) clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
-            }, 2400);
+            }, 3000);
         }
 
         // Open Product Details Page

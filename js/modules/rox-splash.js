@@ -880,6 +880,7 @@ Language Instruction:
     document.addEventListener('click', function(e) {
       const widget = document.getElementById('roxx-ai-widget');
       if (!widget || !widget.classList.contains('roxx-expanded-mode')) return;
+      if (e.target.closest('#wishlist-rox-ai-btn') || e.target.closest('[onclick*="toggleRoxxChat"]') || e.target.closest('[onclick*="handleWishlistRoxAIClick"]') || e.target.closest('#roxx-ai-pill-trigger') || e.target.closest('.roxx-open-trigger')) return;
       if (!widget.contains(e.target) && !e.target.closest('#roxx-ai-widget')) {
         window.toggleRoxxChat(false);
       }

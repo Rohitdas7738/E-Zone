@@ -190,6 +190,35 @@
         showToastMessage(`🛒 Added ${qty}x "${p.name}" to Cart!`);
     };
 
+    // Helper to ensure direct cart persistence even if external state is unready
+    function addProductToCartStorage(p, qty) {
+        try {
+            let c = [];
+            const raw = localStorage.getItem('ezone_cart');
+            if (raw) c = JSON.parse(raw);
+            if (!Array.isArray(c)) c = [];
+            const strId = String(p.id);
+            let existing = c.find(item => String(item.id) === strId && !item.selectedVariant);
+            if (existing) {
+                existing.qty = (Number(existing.qty) || 1) + qty;
+            } else {
+                c.push({
+                    id: p.id,
+                    name: p.name,
+                    brand: p.brand || 'E-Zone',
+                    category: p.category || 'Electrical',
+                    price: p.price,
+                    originalPrice: p.originalPrice || Math.round(Number(p.price || 0) * 1.25),
+                    discountPercent: p.discountPercent || 20,
+                    qty: qty,
+                    selectedVariant: null,
+                    image: p.customImage || (Array.isArray(p.images) && p.images[0]) || p.image || 'images/logo.png'
+                });
+            }
+            localStorage.setItem('ezone_cart', JSON.stringify(c));
+        } catch(e) {}
+    }
+
     // Buy Now: Add single item and navigate immediately to checkout
     window.buyWishlistItemNow = function(id, event) {
         if (event) event.stopPropagation();
@@ -206,9 +235,15 @@
             p.qty = qty;
             window.addToCart(strId, event);
             p.qty = origQty;
+        } else {
+            addProductToCartStorage(p, qty);
         }
 
-        window.location.href = 'cart.html';
+        if (typeof saveCartToStorage === 'function') {
+            saveCartToStorage();
+        }
+
+        window.location.href = 'checkout.html';
     };
 
     // Buy Selected items at bottom dock
@@ -230,10 +265,16 @@
                 p.qty = qty;
                 window.addToCart(id);
                 p.qty = origQty;
+            } else {
+                addProductToCartStorage(p, qty);
             }
         });
 
-        window.location.href = 'cart.html';
+        if (typeof saveCartToStorage === 'function') {
+            saveCartToStorage();
+        }
+
+        window.location.href = 'checkout.html';
     };
 
     // Toggle 3-dots card popover menu
@@ -583,7 +624,7 @@
             const catText = String(p.category || 'SWITCHES').toUpperCase();
 
             html += `
-                <div id="wishlist-card-${strId}" class="wishlist-ref-card group bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-teal-900/40 rounded-2xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 relative select-none">
+                <div id="wishlist-card-${strId}" class="wishlist-ref-card group bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-teal-900/40 rounded-2xl p-3 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 relative select-none overflow-hidden">
                     
                     <!-- Top Row: Checkbox + Brand/Category Tag ON LEFT | Heart + 3-Dots Menu ON RIGHT -->
                     <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800/80">
@@ -664,26 +705,26 @@
                     </div>
 
                     <!-- Bottom Row: Quantity Stepper ON LEFT | Add to Cart & Buy Now ON RIGHT -->
-                    <div class="flex items-center justify-between gap-2.5 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="inline-flex items-center justify-between border border-emerald-200/90 dark:border-teal-800/80 bg-emerald-50/60 dark:bg-teal-950/50 rounded-xl px-1.5 py-1 w-24 shrink-0 select-none shadow-xs">
-                            <button type="button" onclick="changeWishlistQty('${strId}', -1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Decrease Quantity">
-                                <i class="fas fa-minus text-[10px]"></i>
+                    <div class="flex items-center justify-between gap-1.5 sm:gap-2.5 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 min-w-0">
+                        <div class="inline-flex items-center justify-between border border-emerald-200/90 dark:border-teal-800/80 bg-emerald-50/60 dark:bg-teal-950/50 rounded-xl px-1 sm:px-1.5 py-1 w-20 sm:w-24 shrink-0 select-none shadow-xs">
+                            <button type="button" onclick="changeWishlistQty('${strId}', -1, event)" class="w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Decrease Quantity">
+                                <i class="fas fa-minus text-[9px] sm:text-[10px]"></i>
                             </button>
-                            <span id="wishlist-qty-val-${strId}" class="text-xs font-black text-slate-800 dark:text-white px-1">${qty}</span>
-                            <button type="button" onclick="changeWishlistQty('${strId}', 1, event)" class="w-6 h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Increase Quantity">
-                                <i class="fas fa-plus text-[10px]"></i>
+                            <span id="wishlist-qty-val-${strId}" class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-white px-0.5 sm:px-1">${qty}</span>
+                            <button type="button" onclick="changeWishlistQty('${strId}', 1, event)" class="w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-lg text-emerald-800 dark:text-emerald-300 font-black flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-teal-800/60 active:scale-90 transition cursor-pointer" aria-label="Increase Quantity">
+                                <i class="fas fa-plus text-[9px] sm:text-[10px]"></i>
                             </button>
                         </div>
 
-                        <div class="flex items-center gap-2 grow justify-end">
-                            <button type="button" onclick="addWishlistItemToCart('${strId}', event)" class="flex-1 sm:flex-none max-w-[130px] sm:max-w-none bg-[#005244] hover:bg-[#004237] text-white text-xs font-bold py-2 px-3 sm:px-4 rounded-xl shadow-xs hover:shadow transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
-                                <i class="fas fa-shopping-cart text-[11px]"></i>
-                                <span>${addBtnText}</span>
+                        <div class="flex items-center gap-1.5 sm:gap-2 grow min-w-0 justify-end">
+                            <button type="button" onclick="addWishlistItemToCart('${strId}', event)" class="flex-1 sm:flex-initial max-w-[125px] sm:max-w-none bg-[#005244] hover:bg-[#004237] text-white text-[11px] sm:text-xs font-bold py-2 px-2 sm:px-3.5 rounded-xl shadow-xs hover:shadow transition flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer shrink min-w-0">
+                                <i class="fas fa-shopping-cart text-[10px] sm:text-[11px] shrink-0"></i>
+                                <span class="truncate">${addBtnText}</span>
                             </button>
 
-                            <button type="button" onclick="buyWishlistItemNow('${strId}', event)" class="flex-1 sm:flex-none max-w-[110px] sm:max-w-none bg-[#d7f5ea] hover:bg-[#c3eedd] text-[#005244] text-xs font-bold py-2 px-3 sm:px-4 rounded-xl transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
-                                <i class="fas fa-bolt text-[11px] text-[#005244]"></i>
-                                <span>${buyNowBtnText}</span>
+                            <button type="button" onclick="buyWishlistItemNow('${strId}', event)" class="flex-1 sm:flex-initial max-w-[110px] sm:max-w-none bg-[#d7f5ea] hover:bg-[#c3eedd] text-[#005244] text-[11px] sm:text-xs font-bold py-2 px-2 sm:px-3.5 rounded-xl transition flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer shrink min-w-0">
+                                <i class="fas fa-bolt text-[10px] sm:text-[11px] text-[#005244] shrink-0"></i>
+                                <span class="truncate">${buyNowBtnText}</span>
                             </button>
                         </div>
                     </div>
