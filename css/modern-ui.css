@@ -1765,6 +1765,92 @@ footer {
   transform: translateY(-1px);
 }
 
+/* =========================================================
+   ULTRA-SMOOTH PROFESSIONAL ANIMATIONS & TRANSITIONS SUITE
+   - Hardware-accelerated cubic-bezier curves
+   - Instant silky image fade-in & progressive decoding
+   - Spring modal entrances
+   - Polished card & interactive feedback
+   ========================================================= */
+
+/* High-speed image loading & fade-in */
+.main-prod-img {
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: opacity, transform;
+}
+
+.main-prod-img.loaded,
+.main-prod-img[loading="eager"] {
+  opacity: 1;
+}
+
+/* Modal Pop & Spring Transitions */
+@keyframes ezModalScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#ezone-auth-modal:not(.hidden) > div,
+#cart-summary-modal:not(.hidden) > div,
+#wishlist-modal:not(.hidden) > div,
+#share-product-modal:not(.hidden) > div,
+#policy-modal-container:not(.hidden) > div,
+#subitem-modal:not(.hidden) > div,
+#image-popup-modal:not(.hidden) > div,
+#admin-pin-modal:not(.hidden) > div,
+#admin-pricing-modal:not(.hidden) > div,
+#admin-product-editor-modal:not(.hidden) > div,
+#add-product-modal:not(.hidden) > div {
+  animation: ezModalScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: transform, opacity;
+}
+
+/* Smooth Category and Filter Tab Switching */
+.cat-pill-btn,
+.brand-filter-btn {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.2s ease, 
+              border-color 0.2s ease,
+              color 0.2s ease !important;
+}
+
+/* Product Card High-Refinement Interaction */
+.product-card {
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.2s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.product-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+.product-card:active {
+  transform: scale(0.985) !important;
+}
+
+/* Button & Action Tactile Press */
+button:not(:disabled):active,
+.btn-action:not(:disabled):active {
+  transform: scale(0.965);
+}
+
+/* Toast Notification Smooth Slide */
+#ezone-global-toast {
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.26s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, opacity;
+}
+
 
 
 

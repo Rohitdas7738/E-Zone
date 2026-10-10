@@ -1365,7 +1365,6 @@
         function saveCustomerDetails() {
             try {
                 const remember = document.getElementById('remember-customer-details')?.checked ?? true;
-                if (!remember) return;
                 const details = {
                     name: document.getElementById('order-customer-name')?.value || '',
                     phone: document.getElementById('order-customer-phone')?.value || '',
@@ -1375,14 +1374,15 @@
                     pincode: document.getElementById('order-customer-pincode')?.value || '',
                     notes: document.getElementById('order-customer-notes')?.value || '',
                     deliveryType: currentFulfillmentType,
-                    gps: userGpsCoordinates
+                    gps: userGpsCoordinates,
+                    remember: remember
                 };
                 localStorage.setItem('ezone_checkout_customer', JSON.stringify(details));
             } catch(e) {}
         }
 
         // Restore Customer Details from localStorage & Auth
-        function restoreCustomerDetails() {
+        function restoreCustomerDetails(force = false) {
             try {
                 // Check if user is logged in
                 const authRaw = localStorage.getItem('ezone_auth_user');
@@ -1398,26 +1398,38 @@
                         badge.classList.add('flex');
                         userNameEl.innerText = authUser.name || authUser.displayName || 'Customer';
                     }
-                    if (document.getElementById('order-customer-name')) {
-                        document.getElementById('order-customer-name').value = authUser.name || authUser.displayName || '';
+                    const nameInput = document.getElementById('order-customer-name');
+                    if (nameInput && (!nameInput.value || force)) {
+                        nameInput.value = authUser.name || authUser.displayName || '';
                     }
-                    if (authUser.phone && document.getElementById('order-customer-phone')) {
-                        document.getElementById('order-customer-phone').value = authUser.phone;
+                    const phoneInput = document.getElementById('order-customer-phone');
+                    if (authUser.phone && phoneInput && (!phoneInput.value || force)) {
+                        phoneInput.value = authUser.phone;
                     }
                 }
 
-                // Restore saved details from previous order if present
+                // Restore saved details from previous order or in-progress session
                 const raw = localStorage.getItem('ezone_checkout_customer');
                 if (raw) {
                     const d = JSON.parse(raw);
-                    if (d.name && !authUser) document.getElementById('order-customer-name').value = d.name;
-                    if (d.phone && !authUser?.phone) document.getElementById('order-customer-phone').value = d.phone;
-                    if (d.altphone) document.getElementById('order-customer-altphone').value = d.altphone;
-                    if (d.city) document.getElementById('order-customer-city').value = d.city;
-                    if (d.address) document.getElementById('order-customer-address').value = d.address;
-                    if (d.pincode) document.getElementById('order-customer-pincode').value = d.pincode;
-                    if (d.notes) document.getElementById('order-customer-notes').value = d.notes;
-                    if (d.deliveryType) toggleFulfillmentType(d.deliveryType);
+                    const setVal = (id, val) => {
+                        const el = document.getElementById(id);
+                        if (el && (val !== undefined && val !== null && val !== '') && (!el.value || force)) {
+                            el.value = val;
+                        }
+                    };
+                    if (d.name && !authUser) setVal('order-customer-name', d.name);
+                    if (d.phone && !authUser?.phone) setVal('order-customer-phone', d.phone);
+                    if (d.altphone) setVal('order-customer-altphone', d.altphone);
+                    if (d.city) setVal('order-customer-city', d.city);
+                    if (d.address) setVal('order-customer-address', d.address);
+                    if (d.pincode) setVal('order-customer-pincode', d.pincode);
+                    if (d.notes) setVal('order-customer-notes', d.notes);
+                    if (d.deliveryType && typeof toggleFulfillmentType === 'function') toggleFulfillmentType(d.deliveryType);
+                    if (d.remember !== undefined) {
+                        const remEl = document.getElementById('remember-customer-details');
+                        if (remEl) remEl.checked = d.remember;
+                    }
                     if (d.gps && d.gps.lat) {
                         userGpsCoordinates = d.gps;
                         const badge = document.getElementById('location-detect-badge');
@@ -1514,23 +1526,55 @@
             const summaryBadge = document.getElementById('order-summary-items-count-badge');
             if (!container) return;
 
-            // Seed default reference items if cart is empty
-            if (!Array.isArray(cart) || cart.length === 0) {
+            // Only seed starter items if customer has NEVER visited store before (fresh empty first visit)
+            if (localStorage.getItem('ezone_cart') === null && (!Array.isArray(cart) || cart.length === 0)) {
                 cart = JSON.parse(JSON.stringify(defaultStarterItems));
                 saveCartToStorage();
+            }
+
+            if (!Array.isArray(cart) || cart.length === 0) {
+                if (navBadge) navBadge.innerText = '0';
+                if (summaryBadge) summaryBadge.innerText = 'Items: 0';
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 shadow-xs">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center text-xl mb-2.5 shadow-inner">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <h3 class="font-black text-sm sm:text-base text-slate-900 dark:text-white">Your Shopping Cart is Empty</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Explore our product catalog to add lights, switches, or accessories.</p>
+                        <a href="index.html" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-black text-xs uppercase tracking-wider shadow-md transition active:scale-95">
+                            <i class="fas fa-arrow-left"></i> Browse Store
+                        </a>
+                    </div>
+                `;
+                const itemsTotalEl = document.getElementById('summary-items-total');
+                const discountEl = document.getElementById('summary-discount');
+                const grandTotalEl = document.getElementById('summary-grand-total');
+                const savingsEl = document.getElementById('summary-total-savings');
+                if (itemsTotalEl) itemsTotalEl.innerText = '₹0';
+                if (discountEl) discountEl.innerText = '₹0';
+                if (grandTotalEl) grandTotalEl.innerText = '₹0/-';
+                if (savingsEl) savingsEl.innerText = '₹0';
+                return;
             }
 
             let totalItems = 0;
             let itemsTotal = 0;
             let totalSavings = 0;
+            let hasUnknownPrice = false;
 
             cart.forEach(item => {
                 const q = Math.max(1, Number(item.qty) || 1);
                 totalItems += q;
-                const p = Number(item.price) || 0;
-                const orig = Number(item.originalPrice) || Math.round(p * 1.25);
-                itemsTotal += p * q;
-                totalSavings += Math.max(0, (orig - p) * q);
+                const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
+                if (isUnknown) {
+                    hasUnknownPrice = true;
+                } else {
+                    const p = Number(item.price) || 0;
+                    const orig = Number(item.originalPrice) || Math.round(p * 1.25);
+                    itemsTotal += p * q;
+                    totalSavings += Math.max(0, (orig - p) * q);
+                }
             });
 
             if (navBadge) navBadge.innerText = totalItems;
@@ -1538,7 +1582,8 @@
 
             container.innerHTML = cart.map((item, idx) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
-                const price = Number(item.price) || 0;
+                const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
+                const priceDisplay = isUnknown ? '??' : `₹${Number(item.price).toLocaleString('en-IN')}`;
                 const img = item.image || (item.images && item.images[0]) || 'product-images/cart-strip-light.webp';
                 const variantText = item.selectedVariant || (item.brand ? `${item.brand} • ${item.category || 'Product'}` : '');
 
@@ -1554,9 +1599,9 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-baseline justify-between gap-2">
                                     <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                                        ${item.name} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ₹${price.toLocaleString('en-IN')}</span>
+                                        ${item.name} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ${priceDisplay}</span>
                                     </h4>
-                                    <span class="hidden sm:inline font-black text-sm text-emerald-800 dark:text-emerald-400 shrink-0">₹${price.toLocaleString('en-IN')}</span>
+                                    <span class="hidden sm:inline font-black text-sm text-emerald-800 dark:text-emerald-400 shrink-0">${priceDisplay}</span>
                                 </div>
                                 
                                 ${variantText ? `<p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">${variantText}</p>` : ''}
@@ -1585,7 +1630,9 @@
             }).join('');
 
             // Update Summary Elements
-            const grandTotal = itemsTotal;
+            const grandTotalText = hasUnknownPrice 
+                ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') 
+                : `₹${itemsTotal.toLocaleString('en-IN')}/-`;
             const itemsTotalEl = document.getElementById('summary-items-total');
             const discountEl = document.getElementById('summary-discount');
             const grandTotalEl = document.getElementById('summary-grand-total');
@@ -1593,9 +1640,9 @@
             const savingsPill = document.getElementById('savings-badge-pill');
             const savingsText = document.getElementById('savings-badge-text');
 
-            if (itemsTotalEl) itemsTotalEl.innerText = `₹${itemsTotal.toLocaleString('en-IN')}`;
+            if (itemsTotalEl) itemsTotalEl.innerText = hasUnknownPrice ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') : `₹${itemsTotal.toLocaleString('en-IN')}`;
             if (discountEl) discountEl.innerText = `₹0`;
-            if (grandTotalEl) grandTotalEl.innerText = `₹${grandTotal.toLocaleString('en-IN')}`;
+            if (grandTotalEl) grandTotalEl.innerText = grandTotalText;
             if (savingsEl) savingsEl.innerText = `₹${totalSavings.toLocaleString('en-IN')}`;
             if (savingsPill && savingsText) {
                 if (totalSavings > 0) {
@@ -1857,12 +1904,69 @@
             document.body.style.overflow = '';
         }
 
+        // Real-time input auto-saving and cross-tab state persistence
+        const customerInputIds = [
+            'order-customer-name',
+            'order-customer-phone',
+            'order-customer-altphone',
+            'order-customer-city',
+            'order-customer-address',
+            'order-customer-pincode',
+            'order-customer-notes',
+            'remember-customer-details'
+        ];
+
+        function attachCustomerInputAutoSave() {
+            customerInputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', () => saveCustomerDetails());
+                    el.addEventListener('change', () => saveCustomerDetails());
+                }
+            });
+        }
+
+        const syncCheckoutTabState = () => {
+            if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
+            renderCartPage();
+            const activeId = document.activeElement ? document.activeElement.id : '';
+            if (!customerInputIds.includes(activeId)) {
+                restoreCustomerDetails();
+            }
+        };
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'ezone_cart') {
+                if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
+                renderCartPage();
+            }
+            if (e.key === 'ezone_checkout_customer') {
+                const activeId = document.activeElement ? document.activeElement.id : '';
+                if (!customerInputIds.includes(activeId)) {
+                    restoreCustomerDetails();
+                }
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                syncCheckoutTabState();
+            } else {
+                saveCustomerDetails();
+            }
+        });
+        window.addEventListener('focus', syncCheckoutTabState);
+        window.addEventListener('blur', () => saveCustomerDetails());
+        window.addEventListener('beforeunload', () => saveCustomerDetails());
+        window.addEventListener('pagehide', () => saveCustomerDetails());
+
         // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
             restoreCustomerDetails();
             renderCartPage();
             renderPopularAccessories();
+            attachCustomerInputAutoSave();
 
             // Backdrop click handler for policy modal
             const policyModal = document.getElementById('policy-modal-container');
@@ -1887,6 +1991,8 @@
         window.openProductDetail = openProductDetail;
         window.openPolicyModal = openPolicyModal;
         window.closePolicyModal = closePolicyModal;
+        window.saveCustomerDetails = saveCustomerDetails;
+        window.restoreCustomerDetails = restoreCustomerDetails;
     </script>
 
     <!-- POLICY & TERMS MODAL DIALOG -->

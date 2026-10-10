@@ -255,6 +255,82 @@ const originalProducts = [
         }
     },
     {
+        "id": "jj-led-driver-strip-lights",
+        "name": "LED Driver for Strip Lights",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": "??",
+        "emoji": "⚡",
+        "spec": "JJ Ultra Heavy Duty Metal SMPS Power Supply LED Driver for 12V LED Strip Lights. High efficiency power output with built-in short circuit, overload, and surge protection.",
+        "image": "product-images/jj-led-driver-strip.webp",
+        "images": [
+            "product-images/jj-led-driver-strip.webp"
+        ],
+        "variantImages": {
+            "2 AMP Driver": "product-images/jj-led-driver-strip.webp",
+            "2 amp driver": "product-images/jj-led-driver-strip.webp",
+            "3 AMP Driver": "product-images/jj-led-driver-strip.webp",
+            "3 amp driver": "product-images/jj-led-driver-strip.webp",
+            "5 AMP Driver": "product-images/jj-led-driver-strip.webp",
+            "5 amp driver": "product-images/jj-led-driver-strip.webp",
+            "10 AMP Driver": "product-images/jj-led-driver-strip.webp",
+            "10 amp driver": "product-images/jj-led-driver-strip.webp",
+            "RGB Driver": "product-images/jj-led-driver-strip.webp",
+            "rgb driver": "product-images/jj-led-driver-strip.webp"
+        },
+        "subVariantPrices": {
+            "2 AMP Driver": "??",
+            "3 AMP Driver": "??",
+            "5 AMP Driver": "??",
+            "10 AMP Driver": "??",
+            "RGB Driver": "??"
+        },
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "LED Driver for Strip Lights",
+            "Type": "SMPS Power Supply Adapter",
+            "Input Voltage": "AC 100-240V 50/60Hz",
+            "Output Voltage": "DC 12V",
+            "Available Variants": "3 AMP Driver, 5 AMP Driver, 10 AMP Driver, RGB Driver",
+            "Body Material": "Perforated Metal Shell for Optimal Heat Dissipation",
+            "Protection": "Short Circuit, Overload, Over Voltage",
+            "Application": "LED Strip Lights & Decorative Lighting"
+        }
+    },
+    {
+        "id": "jj-led-driver-rope-light",
+        "name": "LED Driver for Rope Light",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": "??",
+        "emoji": "⚡",
+        "spec": "JJ Ultra Heavy Duty Controller & Power Supply Driver for LED Rope Lights. Stable power output with high performance surge and overload protection.",
+        "image": "product-images/jj-led-driver-rope.webp",
+        "images": [
+            "product-images/jj-led-driver-rope.webp"
+        ],
+        "variantImages": {
+            "Rope Controller 25 Meter": "product-images/jj-led-driver-rope.webp",
+            "rope controller 25 meter": "product-images/jj-led-driver-rope.webp",
+            "RGB Controller 15 Meter": "product-images/jj-led-driver-rope.webp",
+            "rgb controller 15 meter": "product-images/jj-led-driver-rope.webp"
+        },
+        "subVariantPrices": {
+            "Rope Controller 25 Meter": "??",
+            "RGB Controller 15 Meter": "??"
+        },
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "LED Driver for Rope Light",
+            "Type": "Rope Light Controller & Power Supply",
+            "Input Voltage": "AC 220-240V 50Hz",
+            "Available Variants": "Rope Controller 25 Meter, RGB Controller 15 Meter",
+            "Body Material": "Heavy Duty Industrial Enclosure",
+            "Protection": "Overload, Short Circuit & Surge Protection",
+            "Application": "Single Color & RGB Decorative Rope Lights"
+        }
+    },
+    {
         "id": "moving-rgb-rainbow-tube",
         "name": "Moving RGB Rainbow tube",
         "category": "lights and decoratives light",
@@ -342,7 +418,7 @@ const originalProducts = [
     },
     {
         "id": "jj-rope-60leds-50m",
-        "name": "Rope 60 leds 50 meter",
+        "name": "Rope Light RGB 60 LEDs 50 meter",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
         "price": 4600,

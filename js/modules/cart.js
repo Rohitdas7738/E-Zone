@@ -151,6 +151,7 @@
         function saveCartToStorage() {
             try {
                 localStorage.setItem('ezone_cart', JSON.stringify(cart));
+                if (typeof window !== "undefined") window.cart = cart;
             } catch(e) {}
         }
 
@@ -161,6 +162,7 @@
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
                         cart = parsed;
+                        if (typeof window !== "undefined") window.cart = cart;
                     }
                 }
             } catch(e) {}
@@ -628,6 +630,16 @@
                     loadCartFromStorage();
                     if (typeof renderCartPage === 'function') renderCartPage();
                 }
+            });
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') {
+                    loadCartFromStorage();
+                    if (typeof renderCartPage === 'function') renderCartPage();
+                }
+            });
+            window.addEventListener('focus', function() {
+                loadCartFromStorage();
+                if (typeof renderCartPage === 'function') renderCartPage();
             });
             document.addEventListener('DOMContentLoaded', loadCartFromStorage);
         }

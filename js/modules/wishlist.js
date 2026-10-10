@@ -38,9 +38,45 @@
         });
 
         updateWishlistCount();
+        syncWishlistHeartButtons();
         if (typeof renderWishlistPage === 'function') {
             renderWishlistPage();
         }
+    }
+
+    function syncWishlistHeartButtons() {
+        try {
+            document.querySelectorAll('.product-wishlist-btn[data-wishlist-id], button[data-wishlist-id]').forEach(btn => {
+                const id = btn.getAttribute('data-wishlist-id');
+                const isWish = isWishlisted(id);
+                if (isWish) {
+                    btn.classList.add('wishlisted');
+                    btn.title = 'Remove from Wishlist';
+                    const icon = btn.querySelector('i');
+                    if (icon) icon.className = 'fas fa-heart text-rose-600 text-sm';
+                } else {
+                    btn.classList.remove('wishlisted');
+                    btn.title = 'Add to Wishlist';
+                    const icon = btn.querySelector('i');
+                    if (icon) icon.className = 'far fa-heart text-slate-500 text-sm';
+                }
+            });
+            const detailWishBtn = document.getElementById('detail-wishlist-btn');
+            if (detailWishBtn && typeof currentProduct !== 'undefined' && currentProduct) {
+                const isWish = isWishlisted(currentProduct.id);
+                if (isWish) {
+                    detailWishBtn.classList.add('wishlisted', 'bg-rose-50', 'border-rose-200');
+                    detailWishBtn.title = 'Remove from Wishlist';
+                    const icon = detailWishBtn.querySelector('i');
+                    if (icon) icon.className = 'fas fa-heart text-rose-600 text-base';
+                } else {
+                    detailWishBtn.classList.remove('wishlisted', 'bg-rose-50', 'border-rose-200');
+                    detailWishBtn.title = 'Add to Wishlist';
+                    const icon = detailWishBtn.querySelector('i');
+                    if (icon) icon.className = 'far fa-heart text-slate-500 text-base';
+                }
+            }
+        } catch(e) {}
     }
 
     function saveWishlist() {
@@ -648,5 +684,18 @@
 
     loadWishlist();
     document.addEventListener('DOMContentLoaded', loadWishlist);
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'ezone_wishlist') {
+            loadWishlist();
+        }
+    });
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') {
+            loadWishlist();
+        }
+    });
+    window.addEventListener('focus', function() {
+        loadWishlist();
+    });
     window.loadWishlist = loadWishlist;
 })();

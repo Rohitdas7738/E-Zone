@@ -1,8 +1,19 @@
-        /* Hide scrollbars for Chrome, Safari, Edge, Firefox while maintaining scroll functionality */
-        html,
+        /* Ultra-Smooth Scrolling Engine & Premium Slim Scrollbars */
+        html {
+            scroll-behavior: smooth !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: clip !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
         body {
-            scrollbar-width: none !important; /* Firefox */
-            -ms-overflow-style: none !important; /* IE and Edge */
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
             width: 100% !important;
             max-width: 100% !important;
             overflow-x: clip !important;
@@ -10,18 +21,34 @@
             padding: 0 !important;
         }
 
-        html::-webkit-scrollbar,
-        body::-webkit-scrollbar,
-        *::-webkit-scrollbar {
-            display: none !important;
-            width: 0 !important;
-            height: 0 !important;
-            background: transparent !important;
+        /* Modern, ultra-sleek slim scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(15, 118, 110, 0.35) transparent;
         }
 
-        * {
-            scrollbar-width: none !important;
-            -ms-overflow-style: none !important;
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(15, 118, 110, 0.28);
+            border-radius: 9999px;
+            transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(15, 118, 110, 0.65);
+        }
+        html.dark ::-webkit-scrollbar-thumb,
+        body.dark ::-webkit-scrollbar-thumb {
+            background: rgba(45, 212, 191, 0.25);
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover,
+        body.dark ::-webkit-scrollbar-thumb:hover {
+            background: rgba(45, 212, 191, 0.65);
         }
 
         nav:not([aria-label="Breadcrumb"]),
@@ -124,48 +151,55 @@
 
         @keyframes glowingBadge {
             0% {
-                text-shadow: 0 0 4px rgba(45, 212, 191, 0.4), 0 0 10px rgba(45, 212, 191, 0.3);
-                filter: drop-shadow(0 0 2px rgba(20, 184, 166, 0.5));
+                text-shadow: 0 0 4px rgba(45, 212, 191, 0.4), 0 0 10px rgba(45, 212, 191, 0.2);
+                filter: drop-shadow(0 0 2px rgba(20, 184, 166, 0.4));
+                transform: scale(1);
             }
             50% {
-                text-shadow: 0 0 15px rgba(52, 211, 153, 0.9), 0 0 25px rgba(45, 212, 191, 0.7), 0 0 35px rgba(20, 184, 166, 0.5);
-                filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.8));
+                text-shadow: 0 0 14px rgba(52, 211, 153, 0.8), 0 0 22px rgba(45, 212, 191, 0.6), 0 0 32px rgba(20, 184, 166, 0.4);
+                filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.7));
                 transform: scale(1.02);
             }
             100% {
-                text-shadow: 0 0 4px rgba(45, 212, 191, 0.4), 0 0 10px rgba(45, 212, 191, 0.3);
-                filter: drop-shadow(0 0 2px rgba(20, 184, 166, 0.5));
+                text-shadow: 0 0 4px rgba(45, 212, 191, 0.4), 0 0 10px rgba(45, 212, 191, 0.2);
+                filter: drop-shadow(0 0 2px rgba(20, 184, 166, 0.4));
+                transform: scale(1);
             }
         }
 
         @keyframes jumpEffect {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-3.5px); }
         }
 
         @keyframes glowingButtonEffect {
             0% {
-                box-shadow: 0 0 5px rgba(16, 185, 129, 0.5), 0 0 15px rgba(16, 185, 129, 0.3);
+                box-shadow: 0 0 4px rgba(16, 185, 129, 0.4), 0 0 10px rgba(16, 185, 129, 0.2);
+                transform: scale(1);
             }
             50% {
-                box-shadow: 0 0 20px rgba(52, 211, 153, 0.9), 0 0 35px rgba(16, 185, 129, 0.6);
-                transform: scale(1.03);
+                box-shadow: 0 0 16px rgba(52, 211, 153, 0.7), 0 0 28px rgba(16, 185, 129, 0.45);
+                transform: scale(1.02);
             }
             100% {
-                box-shadow: 0 0 5px rgba(16, 185, 129, 0.5), 0 0 15px rgba(16, 185, 129, 0.3);
+                box-shadow: 0 0 4px rgba(16, 185, 129, 0.4), 0 0 10px rgba(16, 185, 129, 0.2);
+                transform: scale(1);
             }
         }
 
         .glowing-rohit-text {
-            animation: glowingBadge 2.2s infinite ease-in-out;
+            animation: glowingBadge 2.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, text-shadow, filter;
         }
 
         .jump-blink-hotline {
-            animation: jumpEffect 1.2s infinite ease-in-out;
+            animation: jumpEffect 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
         }
 
         .glowing-whatsapp-btn {
-            animation: jumpEffect 1.2s infinite ease-in-out, glowingButtonEffect 2s infinite ease-in-out;
+            animation: jumpEffect 2s infinite cubic-bezier(0.4, 0, 0.2, 1), glowingButtonEffect 2.6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, box-shadow;
         }
 
         /* ================= ROX PRODUCT MARKETING AGENT ================= */

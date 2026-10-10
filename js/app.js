@@ -233,7 +233,7 @@
             const enqButtonLabel = locDict["btn-enquiry"] || "WhatsApp Enquiry";
             const qtyLabel = locDict["qty-lbl"] || "Quantity:";
 
-            const renderOneProduct = (p) => {
+            const renderOneProduct = (p, renderIndex = 0) => {
                 const card = document.createElement('div');
                 card.id = `product-card-${p.id}`;
                 card.dataset.productId = p.id;
@@ -258,8 +258,12 @@
 
                 if(productImage) {
                     const safeImage = String(productImage).replace(/'/g, "\\'");
+                    const isPriority = renderIndex < 8;
+                    const priorityAttrs = isPriority 
+                        ? 'loading="eager" fetchpriority="high" decoding="async"' 
+                        : 'loading="lazy" decoding="async"';
                     imgHtml = `<div class="product-card-img-box w-full aspect-square min-h-[190px] sm:min-h-[220px] md:min-h-[250px] bg-slate-50/90 flex items-center justify-center relative overflow-hidden">
-                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-full object-contain p-2.5 sm:p-3.5 transition-transform duration-300 group-hover:scale-105" loading="lazy" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
+                        <img src="${safeImage}" alt="${displayName}" class="main-prod-img w-full h-full object-contain p-2.5 sm:p-3.5 transition-transform duration-300 group-hover:scale-105" ${priorityAttrs} onload="this.classList.add('loaded')" data-image-base="${imageBase}" data-ext-index="0" data-emoji="${String(p.emoji || '💡').replace(/"/g, '&quot;')}" onerror="tryNextProductImage(this)">
                     </div>`;
                 } else {
                     const placeholderInner = (typeof getComingSoonPlaceholderHtml === 'function')
@@ -337,20 +341,21 @@
                 grid.appendChild(card);
             };
 
+            let renderedIndex = 0;
             if (query && directResults.length) {
                 grid.appendChild(createSearchGroupHeading('Main Search Results', directResults.length, 'main'));
-                directResults.forEach(entry => renderOneProduct(entry.product));
+                directResults.forEach(entry => renderOneProduct(entry.product, renderedIndex++));
             } else if (query && !directResults.length && similarResults.length) {
                 grid.appendChild(createSearchGroupHeading('Closest Matches', similarResults.length, 'similar'));
             }
 
             if (query && similarResults.length) {
                 if (directResults.length) grid.appendChild(createSearchGroupHeading('Similar Products', similarResults.length, 'similar'));
-                similarResults.forEach(entry => renderOneProduct(entry.product));
+                similarResults.forEach(entry => renderOneProduct(entry.product, renderedIndex++));
             }
 
             if (!query) {
-                directResults.forEach(entry => renderOneProduct(entry.product));
+                directResults.forEach(entry => renderOneProduct(entry.product, renderedIndex++));
             }
         }
 
