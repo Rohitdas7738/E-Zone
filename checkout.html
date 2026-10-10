@@ -280,14 +280,14 @@
 
     <!-- TOP NAVBAR (PRESERVED EXACTLY AS IS) -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md select-none">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Left: Brand Logo & Title -->
-            <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
                 <div class="shrink-0">
-                    <span class="font-black text-base sm:text-lg tracking-wider text-amber-300 block leading-tight whitespace-nowrap">E - ZONE</span>
-                    <span class="text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block whitespace-nowrap">Electric Shop</span>
+                    <span class="font-black text-sm sm:text-lg tracking-wider text-amber-300 block leading-tight whitespace-nowrap">E - ZONE</span>
+                    <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block whitespace-nowrap hidden xs:block">Electric Shop</span>
                 </div>
             </a>
 
@@ -295,36 +295,60 @@
             <div class="hidden md:flex items-center gap-2 text-xs font-bold text-slate-300">
                 <a href="cart.html" class="flex items-center gap-1.5 text-teal-400 hover:text-amber-300 transition">
                     <span class="w-5 h-5 rounded-full bg-teal-800 text-teal-200 text-[10px] flex items-center justify-center font-black">1</span>
-                    <span>Cart</span>
+                    <span data-key="checkout-step-1">Cart</span>
                 </a>
                 <i class="fas fa-chevron-right text-[10px] text-slate-600"></i>
                 <div class="flex items-center gap-1.5 text-amber-300 font-black">
                     <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] flex items-center justify-center font-black">2</span>
-                    <span>Checkout & Details</span>
+                    <span data-key="checkout-step-2">Checkout & Details</span>
                 </div>
                 <i class="fas fa-chevron-right text-[10px] text-slate-600"></i>
                 <div class="flex items-center gap-1.5 text-slate-500">
                     <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 text-[10px] flex items-center justify-center font-black">3</span>
-                    <span>WhatsApp Order</span>
+                    <span data-key="checkout-step-3">WhatsApp Order</span>
                 </div>
             </div>
 
-            <!-- Right: Return to Cart, Authenticated User & Helpline -->
-            <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold">
+            <!-- Right: Language Dropdown, Theme Toggle, Return to Cart & Helpline -->
+            <div class="flex items-center gap-1.5 sm:gap-3 text-xs font-bold shrink-0">
+
+                <!-- Language Dropdown -->
+                <div class="relative inline-block text-left shrink-0 lang-dropdown-container" id="checkout-lang-container">
+                    <button type="button" id="checkout-lang-btn" onclick="toggleCheckoutLangMenu(event)" class="bg-[#0b5c54] hover:bg-[#0e746a] text-white px-2 sm:px-2.5 py-1.5 rounded-xl flex items-center gap-1 sm:gap-1.5 transition cursor-pointer text-[10.5px] sm:text-xs font-bold shadow-xs active:scale-95" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
+                        <i class="fas fa-globe text-[11px] text-teal-300"></i>
+                        <span id="current-lang-label" class="current-lang-label">English</span>
+                        <i class="fas fa-chevron-down text-[8px] text-teal-300 ml-0.5 transition-transform duration-200" id="checkout-lang-chevron"></i>
+                    </button>
+                    <div id="checkout-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-40 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[999999] overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                        </button>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>বাংলা</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-700 font-semibold">BN</span>
+                        </button>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>हिंदी</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-700 font-semibold">HI</span>
+                        </button>
+                    </div>
+                </div>
 
                 <!-- Theme Toggle Button (Navbar) -->
-                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[32px] !min-w-[32px] !px-2 !py-1 text-xs shrink-0" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
                     <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
                     <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
                 </button>
 
-                <a href="cart.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-3 rounded-xl hover:bg-slate-800/80">
+                <a href="cart.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-2.5 sm:px-3 rounded-xl hover:bg-slate-800/80 shrink-0">
                     <i class="fas fa-arrow-left text-teal-400"></i>
-                    <span class="hidden sm:inline">Back to</span> Cart
+                    <span class="hidden sm:inline" data-key="checkout-back-cart">Back to Cart</span>
+                    <span class="sm:hidden" data-key="checkout-step-1">Cart</span>
                     <span id="checkout-nav-cart-count" class="bg-amber-500 text-slate-950 font-black text-[10px] px-1.5 py-0.2 rounded-full ml-0.5">0</span>
                 </a>
                 
-                <a href="tel:8276969741" class="hidden md:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition">
+                <a href="tel:8276969741" class="hidden md:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition shrink-0">
                     <i class="fas fa-headset text-amber-400"></i>
                     <span>8276969741</span>
                 </a>
@@ -337,20 +361,20 @@
         <div class="max-w-5xl mx-auto flex items-center justify-between">
             <nav class="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-bold" aria-label="Breadcrumb">
                 <a href="index.html" class="hover:text-emerald-700 dark:hover:text-amber-300 transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <i class="fas fa-home text-emerald-600 dark:text-emerald-400"></i> Home
+                    <i class="fas fa-home text-emerald-600 dark:text-emerald-400"></i> <span data-key="nav-home">Home</span>
                 </a>
                 <span class="text-slate-300 dark:text-slate-600">•</span>
                 <a href="cart.html" class="hover:text-emerald-700 dark:hover:text-amber-300 transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <i class="fas fa-shopping-cart text-emerald-600 dark:text-emerald-400"></i> Shopping Cart
+                    <i class="fas fa-shopping-cart text-emerald-600 dark:text-emerald-400"></i> <span data-key="cart-title">Shopping Cart</span>
                 </a>
                 <span class="text-slate-300 dark:text-slate-600">•</span>
                 <span class="text-emerald-800 dark:text-emerald-300 font-extrabold flex items-center gap-1.5">
-                    <i class="fas fa-clipboard-check text-emerald-600 dark:text-emerald-400"></i> Checkout
+                    <i class="fas fa-clipboard-check text-emerald-600 dark:text-emerald-400"></i> <span data-key="checkout-step-2">Checkout</span>
                 </span>
             </nav>
             <div class="flex items-center gap-1.5 text-[10.5px] font-black text-emerald-800 dark:text-emerald-300">
                 <i class="fas fa-shield-alt text-emerald-600 dark:text-emerald-400"></i>
-                <span class="hidden sm:inline">Secure Checkout</span>
+                <span class="hidden sm:inline" data-key="checkout-secure-badge">Secure Checkout</span>
             </div>
         </div>
     </div>
@@ -370,8 +394,8 @@
                         <i class="fas fa-shopping-cart text-emerald-200"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white leading-tight">Checkout &amp; Order Confirmation</h1>
-                        <p class="text-[11px] sm:text-xs text-emerald-100 font-medium leading-tight mt-0.5">Complete your order with secure and easy payment</p>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white leading-tight" data-key="checkout-title">Checkout &amp; Order Confirmation</h1>
+                        <p class="text-[11px] sm:text-xs text-emerald-100 font-medium leading-tight mt-0.5" data-key="checkout-subtitle">Complete your order with secure and easy payment</p>
                     </div>
                 </div>
 
@@ -382,7 +406,7 @@
                     </div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/50 text-[10.5px] sm:text-xs font-bold text-emerald-200 backdrop-blur-md shadow-xs">
                         <i class="fas fa-lock text-[10px] text-emerald-300"></i>
-                        <span>Secure Checkout</span>
+                        <span data-key="checkout-secure-badge">Secure Checkout</span>
                     </span>
                 </div>
             </div>
@@ -396,18 +420,18 @@
                 <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-xl bg-[#005244] text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">1</span>
                     <div>
-                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Delivery and Customer Details</h2>
-                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Provide recipient contact and delivery location in Kataganj / Kalyani / Nadia</p>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight" data-key="checkout-sec-1-title">Delivery and Customer Details</h2>
+                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium" data-key="checkout-sec-1-sub">Provide recipient contact and delivery location in Kataganj / Kalyani / Nadia</p>
                     </div>
                 </div>
-                <span class="text-[9.5px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full shrink-0">
+                <span class="text-[9.5px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full shrink-0" data-key="checkout-required-badge">
                     Required
                 </span>
             </div>
 
             <!-- Fulfillment Method Selector -->
             <div>
-                <label class="block text-[11px] font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2">
+                <label class="block text-[11px] font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2" data-key="checkout-fulfillment-label">
                     SELECT FULFILLMENT METHOD:
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
@@ -418,8 +442,8 @@
                             <i class="fas fa-truck-fast"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <span class="block text-xs font-black text-emerald-950 dark:text-white leading-tight">Doorstep Delivery</span>
-                            <span class="block text-[10.5px] text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5">Free doorstep delivery</span>
+                            <span class="block text-xs font-black text-emerald-950 dark:text-white leading-tight" data-key="checkout-doorstep-title">Doorstep Delivery</span>
+                            <span class="block text-[10.5px] text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5" data-key="checkout-doorstep-sub">Free doorstep delivery</span>
                         </div>
                         <div class="w-4 h-4 rounded-full border-2 border-emerald-600 flex items-center justify-center ml-2 bg-white">
                             <div class="w-2 h-2 rounded-full bg-emerald-600" id="delivery-radio-dot"></div>
@@ -433,8 +457,8 @@
                             <i class="fas fa-store"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <span class="block text-xs font-black text-slate-900 dark:text-white leading-tight">Self Store Pickup</span>
-                            <span class="block text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5">Kataganj Bedibhawan Store</span>
+                            <span class="block text-xs font-black text-slate-900 dark:text-white leading-tight" data-key="checkout-pickup-title">Self Store Pickup</span>
+                            <span class="block text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5" data-key="checkout-pickup-sub">Kataganj Bedibhawan Store</span>
                         </div>
                         <div class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center ml-2 bg-white dark:bg-slate-900">
                             <div class="w-2 h-2 rounded-full bg-transparent" id="pickup-radio-dot"></div>
@@ -449,7 +473,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="order-customer-name" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            Full Name <span class="text-rose-500">*</span>
+                            <span data-key="checkout-fullname-label">Full Name</span> <span class="text-rose-500">*</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -461,7 +485,7 @@
 
                     <div>
                         <label for="order-customer-phone" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            WhatsApp / Mobile Number <span class="text-rose-500">*</span>
+                            <span data-key="checkout-whatsapp-label">WhatsApp / Mobile Number</span> <span class="text-rose-500">*</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -476,7 +500,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="order-customer-altphone" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            Alternative Phone <span class="text-slate-400 font-normal">(Optional)</span>
+                            <span data-key="checkout-altphone-label">Alternative Phone (Optional)</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -488,7 +512,7 @@
 
                     <div>
                         <label for="order-customer-city" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            City / Area / Town
+                            <span data-key="checkout-city-label">City / Area / Town</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -503,11 +527,11 @@
                 <div id="address-container">
                     <div class="flex items-center justify-between mb-1">
                         <label for="order-customer-address" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                            Complete Street Address &amp; Nearest Landmark <span class="text-rose-500">*</span>
+                            <span data-key="checkout-address-label">Complete Street Address &amp; Nearest Landmark</span> <span class="text-rose-500">*</span>
                         </label>
                         <button type="button" id="detect-location-btn" onclick="detectCurrentLocation()" class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 rounded-xl transition active:scale-95 cursor-pointer shadow-2xs">
                             <i class="fas fa-location-crosshairs text-xs" id="detect-loc-icon"></i>
-                            <span id="detect-loc-text">Use Current Location</span>
+                            <span id="detect-loc-text" data-key="checkout-detect-loc-btn">Use Current Location</span>
                         </button>
                     </div>
                     <textarea id="order-customer-address" rows="2" placeholder="Enter house/flat no., building, street, area, and nearest landmark" class="ez-input-surface w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-slate-800 transition shadow-2xs" oninput="saveCustomerDetails();"></textarea>
@@ -527,8 +551,8 @@
                     <div class="flex items-start gap-2.5">
                         <i class="fas fa-store text-emerald-700 dark:text-emerald-300 text-base mt-0.5"></i>
                         <div>
-                            <h4 class="font-black text-emerald-950 dark:text-white">Store Counter Pickup Location:</h4>
-                            <p class="text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5">E-ZONE Electric Shop, Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250</p>
+                            <h4 class="font-black text-emerald-950 dark:text-white" data-key="checkout-pickup-title">Store Counter Pickup Location:</h4>
+                            <p class="text-emerald-800 dark:text-emerald-300 font-semibold mt-0.5" data-key="checkout-pickup-info">E-ZONE Electric Shop, Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250</p>
                             <p class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">Your items will be kept ready at the counter for instant collection!</p>
                         </div>
                     </div>
@@ -538,7 +562,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label for="order-customer-pincode" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            PIN Code
+                            <span data-key="checkout-pincode-label">PIN Code</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -550,7 +574,7 @@
 
                     <div class="sm:col-span-2">
                         <label for="order-customer-notes" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                            Electrician Project / Delivery Note <span class="text-slate-400 font-normal">(Optional)</span>
+                            <span data-key="checkout-notes-label">Electrician Project / Delivery Note (Optional)</span>
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -564,7 +588,7 @@
                 <!-- Remember Details Checkbox -->
                 <div class="flex items-center gap-2 pt-1">
                     <input type="checkbox" id="remember-customer-details" checked class="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600 border-slate-300">
-                    <label for="remember-customer-details" class="text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+                    <label for="remember-customer-details" class="text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer" data-key="checkout-remember-label">
                         Remember my contact and address details on this device for future orders
                     </label>
                 </div>
@@ -579,8 +603,8 @@
                 <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-xl bg-[#005244] text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">2</span>
                     <div>
-                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Order Summary and Product Details</h2>
-                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Review your selected products, quantity and total amount</p>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight" data-key="checkout-order-summary-title">Order Summary and Product Details</h2>
+                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium" data-key="checkout-subtitle">Review your selected products, quantity and total amount</p>
                     </div>
                 </div>
                 <span id="order-summary-items-count-badge" class="text-[9.5px] sm:text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full shrink-0">
@@ -601,26 +625,26 @@
                     
                     <div class="space-y-2 text-xs font-bold">
                         <div class="flex justify-between text-slate-600 dark:text-slate-300">
-                            <span>Items Total</span>
+                            <span data-key="checkout-items-total-label">Items Total</span>
                             <span class="font-black text-slate-900 dark:text-white" id="summary-items-total">₹847</span>
                         </div>
                         <div class="flex justify-between text-slate-500 dark:text-slate-400">
-                            <span>Discount</span>
+                            <span data-key="cart-discount-savings">Discount</span>
                             <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount">₹0</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-300">
-                            <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> Delivery Charges</span>
-                            <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase">Free</span>
+                            <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> <span data-key="checkout-delivery-fee-label">Delivery Charges</span></span>
+                            <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase" data-key="checkout-free-badge">Free</span>
                         </div>
                         <div class="flex justify-between text-emerald-700 dark:text-emerald-400" id="summary-savings-row">
-                            <span>Total Savings</span>
+                            <span data-key="checkout-total-savings-label">Total Savings</span>
                             <span class="font-black" id="summary-total-savings">₹50</span>
                         </div>
                     </div>
 
                     <!-- Divider -->
                     <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-baseline">
-                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase">Total Amount</span>
+                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase" data-key="checkout-total-payable-label">Total Amount</span>
                         <span class="text-xl sm:text-2xl font-black text-[#005244] dark:text-emerald-400" id="summary-grand-total">₹847</span>
                     </div>
 
@@ -633,7 +657,7 @@
                     <!-- Encrypted Security Notice -->
                     <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5 pt-1">
                         <i class="fas fa-shield-alt text-teal-600"></i>
-                        <span>Secure checkout with encrypted data</span>
+                        <span data-key="checkout-secure-badge">Secure checkout with encrypted data</span>
                     </p>
                 </div>
             </div>
@@ -644,12 +668,12 @@
             <button type="button" id="confirm-order-wa-btn" onclick="confirmOrderOnWhatsApp()" class="confirm-whatsapp-btn w-full bg-gradient-to-r from-[#005244] via-[#006050] to-[#005244] hover:from-[#004237] hover:to-[#004237] text-white rounded-2xl py-3.5 sm:py-4 px-4 text-center shadow-lg shadow-emerald-950/25 active:scale-[0.99] transition cursor-pointer group">
                 <div class="flex items-center justify-center gap-2.5 font-black text-sm sm:text-base tracking-wide uppercase text-white">
                     <i class="fab fa-whatsapp text-xl text-emerald-300 group-hover:scale-110 transition-transform"></i>
-                    <span class="hidden sm:inline">CONFIRM ORDER ON WHATSAPP</span>
-                    <span class="sm:hidden">Confirm Order on WhatsApp</span>
+                    <span class="hidden sm:inline" data-key="checkout-confirm-wa-btn">CONFIRM ORDER ON WHATSAPP</span>
+                    <span class="sm:hidden" data-key="checkout-confirm-wa-btn">Confirm Order on WhatsApp</span>
                 </div>
                 <p class="wa-subtext text-[11px] sm:text-xs font-medium mt-1 leading-snug" style="color: #e6fffa !important;">
-                    <span class="hidden sm:inline">Click above to send your order items and delivery details directly on WhatsApp to Rohit Das for immediate confirmation!</span>
-                    <span class="sm:hidden">Click to send your order details on WhatsApp for fast dispatch.</span>
+                    <span class="hidden sm:inline" data-key="checkout-confirm-wa-sub">Click above to send your order items and delivery details directly on WhatsApp to Rohit Das for immediate confirmation!</span>
+                    <span class="sm:hidden" data-key="checkout-confirm-wa-sub">Click to send your order details on WhatsApp for fast dispatch.</span>
                 </p>
             </button>
         </div>
@@ -663,8 +687,8 @@
                         <i class="fas fa-lightbulb"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">You May Also Need</h3>
-                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium leading-tight">Recommended complementary products for your order</p>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight" data-key="checkout-fbt-title">You May Also Need</h3>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium leading-tight" data-key="checkout-fbt-sub">Recommended complementary products for your order</p>
                     </div>
                 </div>
 
@@ -676,7 +700,7 @@
                     </button>
                     <button type="button" onclick="addAllAccessoriesToCart()" class="inline-flex items-center gap-1.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-xs py-2 px-3.5 rounded-xl shadow-xs transition active:scale-95 cursor-pointer">
                         <i class="fas fa-cart-plus text-xs"></i>
-                        <span>Add All to Cart</span>
+                        <span data-key="checkout-add-all-btn">Add All to Cart</span>
                     </button>
                 </div>
             </div>
@@ -770,7 +794,7 @@
                     <i class="fas fa-sync-alt text-[10px] text-emerald-600 dark:text-emerald-400"></i> Change Products
                 </button>
                 <button type="button" onclick="addAllAccessoriesToCart()" class="text-xs font-black text-emerald-800 dark:text-emerald-300 hover:underline inline-flex items-center gap-1">
-                    <i class="fas fa-plus text-[10px]"></i> Add All to Cart
+                    <i class="fas fa-plus text-[10px]"></i> <span data-key="checkout-add-all-btn">Add All to Cart</span>
                 </button>
             </div>
         </div>
@@ -1578,7 +1602,10 @@
             });
 
             if (navBadge) navBadge.innerText = totalItems;
-            if (summaryBadge) summaryBadge.innerText = `Items: ${totalItems}`;
+            if (summaryBadge) {
+                const countUnit = (window.currentLang === 'bn') ? 'টি আইটেম' : ((window.currentLang === 'hi') ? 'आइटम' : 'Items');
+                summaryBadge.innerText = `${countUnit}: ${totalItems}`;
+            }
 
             container.innerHTML = cart.map((item, idx) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
@@ -1587,19 +1614,24 @@
                 const img = item.image || (item.images && item.images[0]) || 'product-images/cart-strip-light.webp';
                 const variantText = item.selectedVariant || (item.brand ? `${item.brand} • ${item.category || 'Product'}` : '');
 
+                const localizedName = (typeof getLocalizedProductName === 'function') 
+                    ? getLocalizedProductName(item.name) 
+                    : item.name;
+                const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+
                 return `
                     <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
                         
                         <!-- Left: Thumbnail & Info -->
                         <div class="flex items-center gap-3 min-w-0 flex-1">
                             <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-                                <img src="${img}" alt="${item.name}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                <img src="${img}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
                             </div>
 
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-baseline justify-between gap-2">
                                     <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                                        ${item.name} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ${priceDisplay}</span>
+                                        ${safeName} <span class="text-emerald-700 dark:text-emerald-400 font-extrabold sm:hidden">— ${priceDisplay}</span>
                                     </h4>
                                     <span class="hidden sm:inline font-black text-sm text-emerald-800 dark:text-emerald-400 shrink-0">${priceDisplay}</span>
                                 </div>
@@ -1647,7 +1679,8 @@
             if (savingsPill && savingsText) {
                 if (totalSavings > 0) {
                     savingsPill.classList.remove('hidden');
-                    savingsText.innerText = `You Save ₹${totalSavings.toLocaleString('en-IN')}`;
+                    const savePrefix = (window.currentLang === 'bn') ? 'আপনার সাশ্রয়' : ((window.currentLang === 'hi') ? 'आपकी बचत' : 'You Save');
+                    savingsText.innerText = `${savePrefix} ₹${totalSavings.toLocaleString('en-IN')}`;
                 } else {
                     savingsPill.classList.add('hidden');
                 }
@@ -1671,17 +1704,24 @@
                 return;
             }
 
+            const addBtnText = (typeof locales !== 'undefined' && locales[currentLang] && locales[currentLang]['cart-add-to-cart']) 
+                ? locales[currentLang]['cart-add-to-cart'] 
+                : 'Add to Cart';
+
             container.innerHTML = popularAccessories.map(acc => {
+                const localizedAccName = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(acc.name) : acc.name;
+                const safeAccName = String(localizedAccName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+
                 return `
                     <div class="ez-card-box accessory-card bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-3 flex flex-col justify-between group shadow-xs hover:border-emerald-600/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all">
-                        <div onclick="openProductDetail('${acc.id}')" class="cursor-pointer group/item" title="Click to view details of ${acc.name}">
+                        <div onclick="openProductDetail('${acc.id}')" class="cursor-pointer group/item" title="Click to view details of ${safeAccName}">
                             <!-- Accessory Image Box -->
                             <div class="w-full aspect-square rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-2 relative group-hover/item:scale-102 transition-transform">
-                                <img src="${acc.image}" alt="${acc.name}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                <img src="${acc.image}" alt="${safeAccName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
                             </div>
 
-                            <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate group-hover/item:text-emerald-700 dark:group-hover/item:text-emerald-400 transition-colors" title="${acc.name}">
-                                ${acc.name}
+                            <h4 class="font-black text-xs text-slate-900 dark:text-white leading-tight truncate group-hover/item:text-emerald-700 dark:group-hover/item:text-emerald-400 transition-colors" title="${safeAccName}">
+                                ${safeAccName}
                             </h4>
                             <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">${acc.subtitle}</p>
 
@@ -1696,7 +1736,7 @@
                         <!-- Add Button -->
                         <button type="button" onclick="event.stopPropagation(); addAccessoryToCart('${acc.id}')" class="w-full mt-2.5 bg-[#005244] hover:bg-[#004237] text-white font-bold text-[11px] py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-xs">
                             <i class="fas fa-cart-plus text-[10px]"></i>
-                            <span>Add to Cart</span>
+                            <span>${addBtnText}</span>
                         </button>
                     </div>
                 `;
@@ -1935,6 +1975,71 @@
             }
         };
 
+        let currentLang = 'en';
+
+        function toggleCheckoutLangMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('checkout-lang-menu');
+            const btn = document.getElementById('checkout-lang-btn');
+            const chevron = document.getElementById('checkout-lang-chevron');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (chevron) chevron.classList.toggle('rotate-180', isHidden);
+        }
+
+        function changeLanguage(langCode) {
+            currentLang = langCode || 'en';
+            window.currentLang = currentLang;
+            try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
+
+            const menu = document.getElementById('checkout-lang-menu');
+            if (menu) menu.classList.add('hidden');
+            const chevron = document.getElementById('checkout-lang-chevron');
+            if (chevron) chevron.classList.remove('rotate-180');
+
+            let labelText = "English";
+            if (currentLang === "bn") { labelText = "বাংলা"; }
+            else if (currentLang === "hi") { labelText = "हिंदी"; }
+
+            document.querySelectorAll("#current-lang-label, .current-lang-label").forEach(el => {
+                el.innerText = labelText;
+            });
+
+            document.querySelectorAll('#checkout-lang-menu button[data-lang]').forEach(btn => {
+                const isSelected = btn.dataset.lang === currentLang;
+                const checkIcon = btn.querySelector('.lang-check-icon');
+                if (isSelected) {
+                    btn.classList.add('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                const dict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
+                if (dict && dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            renderCartPage();
+            renderPopularAccessories();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#checkout-lang-container')) {
+                const menu = document.getElementById('checkout-lang-menu');
+                if (menu) menu.classList.add('hidden');
+                const chevron = document.getElementById('checkout-lang-chevron');
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        });
+
         window.addEventListener('storage', (e) => {
             if (e.key === 'ezone_cart') {
                 if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
@@ -1945,6 +2050,9 @@
                 if (!customerInputIds.includes(activeId)) {
                     restoreCustomerDetails();
                 }
+            }
+            if (e.key === 'ezone_language' && e.newValue && e.newValue !== currentLang) {
+                changeLanguage(e.newValue);
             }
         });
 
@@ -1962,10 +2070,17 @@
 
         // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = localStorage.getItem('ezone_language');
+                if (saved && ['bn', 'en', 'hi'].includes(saved)) {
+                    currentLang = saved;
+                }
+            } catch(e) {}
+            window.currentLang = currentLang;
+
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
             restoreCustomerDetails();
-            renderCartPage();
-            renderPopularAccessories();
+            changeLanguage(currentLang || 'en');
             attachCustomerInputAutoSave();
 
             // Backdrop click handler for policy modal
@@ -1993,6 +2108,8 @@
         window.closePolicyModal = closePolicyModal;
         window.saveCustomerDetails = saveCustomerDetails;
         window.restoreCustomerDetails = restoreCustomerDetails;
+        window.changeLanguage = changeLanguage;
+        window.toggleCheckoutLangMenu = toggleCheckoutLangMenu;
     </script>
 
     <!-- POLICY & TERMS MODAL DIALOG -->

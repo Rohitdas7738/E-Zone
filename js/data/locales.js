@@ -15,7 +15,95 @@
                 "feat-genuine-1": "100% Genuine", "feat-genuine-2": "Products",
                 "feat-quality-1": "Best Quality", "feat-quality-2": "Guaranteed",
                 "feat-support-1": "Expert Support &", "feat-support-2": "Servicing",
-                "feat-delivery-1": "Fast Delivery", "feat-delivery-2": "Available"
+                "feat-delivery-1": "Fast Delivery", "feat-delivery-2": "Available",
+                "cart-title": "Shopping Cart",
+                "cart-empty-btn": "Empty Cart",
+                "cart-empty-title": "Your Shopping Cart is Empty",
+                "cart-empty-desc": "Explore our product catalog to add lights, switches, or accessories.",
+                "cart-browse-btn": "Browse Store",
+                "cart-item-total": "Item Total",
+                "cart-items-unit": "items",
+                "cart-order-summary": "Order Summary",
+                "cart-subtotal": "Subtotal (MRP)",
+                "cart-discount-savings": "Discount Savings",
+                "cart-estimated-total": "Estimated Total",
+                "cart-checkout-btn": "Proceed to Checkout",
+                "cart-continue-shopping": "Continue Shopping",
+                "cart-store-btn": "Store",
+                "cart-wholesale-title": "Wholesale & Contractor Orders",
+                "cart-wholesale-desc": "Bulk electrician discounts & custom project estimates available on WhatsApp.",
+                "cart-chat-now": "Chat Now",
+                "cart-recently-viewed": "Recently Viewed & Recommended",
+                "cart-add-to-cart": "Add to Cart",
+                "checkout-title": "Checkout & Order Confirmation",
+                "checkout-subtitle": "Complete your order with secure and easy payment",
+                "checkout-step-1": "Cart",
+                "checkout-step-2": "Checkout & Details",
+                "checkout-step-3": "WhatsApp Order",
+                "checkout-secure-badge": "Secure Checkout",
+                "checkout-sec-1-title": "Delivery and Customer Details",
+                "checkout-sec-1-sub": "Provide recipient contact and delivery location in Kataganj / Kalyani / Nadia",
+                "checkout-required-badge": "Required",
+                "checkout-fulfillment-label": "SELECT FULFILLMENT METHOD:",
+                "checkout-doorstep-title": "Doorstep Delivery",
+                "checkout-doorstep-sub": "Free doorstep delivery",
+                "checkout-pickup-title": "Self Store Pickup",
+                "checkout-pickup-sub": "Kataganj Bedibhawan Store",
+                "checkout-pickup-info": "Pickup from: E-ZONE Electric, Kataganj Bedibhawan, Kalyani Main Rd, West Bengal 741251. Open 10:00 AM - 9:30 PM (Mon-Sun).",
+                "checkout-fullname-label": "FULL NAME",
+                "checkout-whatsapp-label": "WHATSAPP NUMBER (FOR ORDER CONFIRMATION)",
+                "checkout-altphone-label": "ALTERNATIVE CONTACT (OPTIONAL)",
+                "checkout-city-label": "CITY / TOWN",
+                "checkout-pincode-label": "POSTAL PIN CODE",
+                "checkout-address-label": "COMPLETE DELIVERY ADDRESS / LANDMARK",
+                "checkout-detect-loc-btn": "Use Current Location",
+                "checkout-notes-label": "ORDER NOTES / ELECTRICIAN REQUIREMENTS (OPTIONAL)",
+                "checkout-remember-label": "Remember my details for faster checkout next time",
+                "checkout-cart-items-title": "Your Cart Items",
+                "checkout-order-summary-title": "Order Summary",
+                "checkout-items-total-label": "Items Total",
+                "checkout-delivery-fee-label": "Delivery Charges",
+                "checkout-free-badge": "FREE",
+                "checkout-total-savings-label": "Total Savings",
+                "checkout-total-payable-label": "Total Payable",
+                "checkout-confirm-wa-btn": "Confirm Order on WhatsApp",
+                "checkout-confirm-wa-sub": "Instant review & dispatch coordination on WhatsApp",
+                "checkout-wa-guarantee": "No pre-payment required. Pay on delivery / pickup via UPI or Cash.",
+                "checkout-fbt-title": "Frequently Bought Together",
+                "checkout-fbt-sub": "Complementary accessories recommended for your selected items.",
+                "checkout-add-all-btn": "Add All Recommended",
+                "checkout-back-cart": "Back to Cart",
+                "wishlist-title": "My Wishlist",
+                "wishlist-items-saved": "items saved",
+                "wishlist-item-saved": "item saved",
+                "wishlist-banner-sub": "❤️ Your favorite products are waiting for you!",
+                "wishlist-save-today": "Save Today",
+                "wishlist-buy-tomorrow": "Buy Tomorrow",
+                "wishlist-pill-trusted-title": "Trusted Brands",
+                "wishlist-pill-trusted-sub": "Original & Genuine",
+                "wishlist-pill-delivery-title": "Fast Delivery",
+                "wishlist-pill-delivery-sub": "Across India",
+                "wishlist-pill-secure-title": "Secure Payment",
+                "wishlist-pill-secure-sub": "100% Safe",
+                "wishlist-pill-easy-title": "Easy to Buy",
+                "wishlist-pill-easy-sub": "From Wishlist",
+                "wishlist-select-all": "Select All",
+                "wishlist-clear-btn": "Clear Wishlist",
+                "wishlist-empty-title": "Your Wishlist is Empty",
+                "wishlist-empty-desc": "Explore our store and tap the heart icon on any modular switch, wire, batten, or distribution box to save it here!",
+                "wishlist-browse-btn": "Browse Products",
+                "wishlist-sample-btn": "Load Sample Items",
+                "wishlist-ask-ai": "Ask Assistant",
+                "wishlist-buy-selected": "Buy Selected",
+                "wishlist-total-label": "Total",
+                "wishlist-view-details": "View Details",
+                "wishlist-copy-link": "Copy Link",
+                "wishlist-remove": "Remove",
+                "wishlist-buy-now": "Buy Now",
+                "wishlist-popular": "Popular",
+                "wishlist-bestseller": "Best Seller",
+                "wishlist-trending": "Trending",
+                "wishlist-reviews": "reviews"
             },
             bn: {
                 "nav-home": "হোম", "nav-products": "প্রোডাক্টসমূহ", "nav-services": "সার্ভিস ও সেবা", "nav-wishlist": "উইশলিস্ট", "nav-cart": "কার্ট / ব্যাগ", "nav-login": "লগইন",
@@ -33,7 +121,95 @@
                 "feat-genuine-1": "১০০% অরিজিনাল ও", "feat-genuine-2": "খাঁটি পণ্য",
                 "feat-quality-1": "সেরা কোয়ালিটি", "feat-quality-2": "গ্যারান্টিযুক্ত",
                 "feat-support-1": "দক্ষ টেকনিক্যাল", "feat-support-2": "সার্ভিসিং",
-                "feat-delivery-1": "দ্রুত ডেলিভারি", "feat-delivery-2": "উপলব্ধ"
+                "feat-delivery-1": "দ্রুত ডেলিভারি", "feat-delivery-2": "উপলব্ধ",
+                "cart-title": "শপিং কার্ট",
+                "cart-empty-btn": "কার্ট খালি করুন",
+                "cart-empty-title": "আপনার শপিং কার্ট খালি",
+                "cart-empty-desc": "লাইট, সুইচ বা অ্যাক্সেসরিজ যোগ করতে আমাদের প্রোডাক্ট ক্যাটালগ দেখুন।",
+                "cart-browse-btn": "দোকান ব্রাউজ করুন",
+                "cart-item-total": "মোট মূল্য",
+                "cart-items-unit": "টি আইটেম",
+                "cart-order-summary": "অর্ডার সারাংশ",
+                "cart-subtotal": "সাবটোটাল (এমআরপি)",
+                "cart-discount-savings": "ডিসকাউন্ট সাশ্রয়",
+                "cart-estimated-total": "সর্বমোট প্রদেয়",
+                "cart-checkout-btn": "অর্ডারে এগিয়ে যান",
+                "cart-continue-shopping": "কেনাকাটা চালিয়ে যান",
+                "cart-store-btn": "দোকান",
+                "cart-wholesale-title": "পাইকারি ও ঠিকাদার অর্ডার",
+                "cart-wholesale-desc": "হোয়াটসঅ্যাপে ইলেকট্রিশিয়ান বাল্ক ডিসকাউন্ট ও কাস্টম প্রজেক্ট এস্টিমেট উপলব্ধ।",
+                "cart-chat-now": "চ্যাট করুন",
+                "cart-recently-viewed": "সম্প্রতি দেখা ও প্রস্তাবিত পণ্য",
+                "cart-add-to-cart": "কার্টে যোগ করুন",
+                "checkout-title": "চেকআউট ও অর্ডার নিশ্চিতকরণ",
+                "checkout-subtitle": "সহজ ও নিরাপদভাবে আপনার অর্ডার সম্পন্ন করুন",
+                "checkout-step-1": "কার্ট",
+                "checkout-step-2": "চেকআউট ও বিবরণ",
+                "checkout-step-3": "হোয়াটসঅ্যাপ অর্ডার",
+                "checkout-secure-badge": "নিরাপদ চেকআউট",
+                "checkout-sec-1-title": "ডেলিভারি এবং গ্রাহকের বিবরণ",
+                "checkout-sec-1-sub": "কাটাগঞ্জ / কল্যাণী / নদিয়ায় ডেলিভারির ঠিকানা ও যোগাযোগের তথ্য দিন",
+                "checkout-required-badge": "প্রয়োজনীয়",
+                "checkout-fulfillment-label": "ডেলিভারি পদ্ধতি বেছে নিন:",
+                "checkout-doorstep-title": "হোম ডেলিভারি",
+                "checkout-doorstep-sub": "ফ্রি হোম ডেলিভারি",
+                "checkout-pickup-title": "দোকান থেকে সংগ্রহ",
+                "checkout-pickup-sub": "কাটাগঞ্জ বেদিভবন দোকান",
+                "checkout-pickup-info": "পিকআপ ঠিকানা: ই-জোন ইলেকট্রিক, কাটাগঞ্জ বেদিভবন, কল্যাণী মেইন রোড, পশ্চিমবঙ্গ ৭৪১২৫১। সময়: সকাল ১০:০০ - রাত ৯:৩০ (সোম-রবি)।",
+                "checkout-fullname-label": "সম্পূর্ণ নাম",
+                "checkout-whatsapp-label": "হোয়াটসঅ্যাপ নম্বর (অর্ডার কনফার্মেশনের জন্য)",
+                "checkout-altphone-label": "বিকল্প ফোন নম্বর (ঐচ্ছিক)",
+                "checkout-city-label": "শহর / এলাকা",
+                "checkout-pincode-label": "পিন কোড",
+                "checkout-address-label": "সম্পূর্ণ ডেলিভারি ঠিকানা / ল্যান্ডমার্ক",
+                "checkout-detect-loc-btn": "বর্তমান অবস্থান ব্যবহার করুন",
+                "checkout-notes-label": "অর্ডার নোট / ইলেকট্রিশিয়ান নির্দেশিকা (ঐচ্ছিক)",
+                "checkout-remember-label": "পরের বারের দ্রুত চেকআউটের জন্য আমার তথ্য সংরক্ষণ করুন",
+                "checkout-cart-items-title": "আপনার কার্টের আইটেমসমূহ",
+                "checkout-order-summary-title": "অর্ডার সারাংশ",
+                "checkout-items-total-label": "আইটেম মূল্য মোট",
+                "checkout-delivery-fee-label": "ডেলিভারি চার্জ",
+                "checkout-free-badge": "ফ্রি",
+                "checkout-total-savings-label": "মোট সাশ্রয়",
+                "checkout-total-payable-label": "সর্বমোট প্রদেয়",
+                "checkout-confirm-wa-btn": "হোয়াটসঅ্যাপে অর্ডার নিশ্চিত করুন",
+                "checkout-confirm-wa-sub": "হোয়াটসঅ্যাপে তাৎক্ষণিক পর্যালোচনা ও অর্ডার বুকিং",
+                "checkout-wa-guarantee": "কোন অগ্রিম পেমেন্টের প্রয়োজন নেই। ডেলিভারিতে বা দোকানে ইউপিআই/ক্যাশ দিয়ে পেমেন্ট করুন।",
+                "checkout-fbt-title": "একসাথে কেনাকাটা করুন",
+                "checkout-fbt-sub": "আপনার নির্বাচিত পণ্যের সাথে প্রয়োজনীয় প্রস্তাবিত অ্যাক্সেসরিজ।",
+                "checkout-add-all-btn": "সব প্রস্তাবিত যোগ করুন",
+                "checkout-back-cart": "কার্টে ফিরুন",
+                "wishlist-title": "আমার পছন্দের তালিকা",
+                "wishlist-items-saved": "টি আইটেম সংরক্ষিত",
+                "wishlist-item-saved": "টি আইটেম সংরক্ষিত",
+                "wishlist-banner-sub": "❤️ আপনার পছন্দের পণ্যগুলি আপনার জন্য অপেক্ষা করছে!",
+                "wishlist-save-today": "আজই সংরক্ষণ করুন",
+                "wishlist-buy-tomorrow": "পরে কিনুন",
+                "wishlist-pill-trusted-title": "বিশ্বস্ত ব্র্যান্ড",
+                "wishlist-pill-trusted-sub": "আসল ও খাঁটি পণ্য",
+                "wishlist-pill-delivery-title": "দ্রুত ডেলিভারি",
+                "wishlist-pill-delivery-sub": "সারা ভারতে সরবরাহ",
+                "wishlist-pill-secure-title": "নিরাপদ পেমেন্ট",
+                "wishlist-pill-secure-sub": "১০০% সুরক্ষিত",
+                "wishlist-pill-easy-title": "সহজে কেনাকাটা",
+                "wishlist-pill-easy-sub": "পছন্দের তালিকা থেকে",
+                "wishlist-select-all": "সব সিলেক্ট করুন",
+                "wishlist-clear-btn": "তালিকা খালি করুন",
+                "wishlist-empty-title": "আপনার পছন্দের তালিকা খালি",
+                "wishlist-empty-desc": "আমাদের পণ্য ক্যাটালগ দেখুন এবং যেকোনো সুইচ, তার বা লাইট এখানে সংরক্ষণ করতে হার্ট আইকনে ট্যাপ করুন!",
+                "wishlist-browse-btn": "পণ্য দেখুন",
+                "wishlist-sample-btn": "নমুনা পণ্য লোড করুন",
+                "wishlist-ask-ai": "সহায়তা নিন",
+                "wishlist-buy-selected": "নির্বাচিত পণ্য কিনুন",
+                "wishlist-total-label": "মোট",
+                "wishlist-view-details": "বিস্তারিত দেখুন",
+                "wishlist-copy-link": "লিঙ্ক কপি করুন",
+                "wishlist-remove": "মুছে ফেলুন",
+                "wishlist-buy-now": "এখনই কিনুন",
+                "wishlist-popular": "জনপ্রিয়",
+                "wishlist-bestseller": "সেরা বিক্রি",
+                "wishlist-trending": "ট্রেন্ডিং",
+                "wishlist-reviews": "রিভিউ"
             },
             hi: {
                 "nav-home": "होम", "nav-products": "उत्पाद", "nav-services": "सेवाएं", "nav-wishlist": "विशलिस्ट", "nav-cart": "कार्ट / बैग", "nav-login": "लॉग इन",
@@ -51,7 +227,95 @@
                 "feat-genuine-1": "100% असली व", "feat-genuine-2": "प्रामाणिक उत्पाद",
                 "feat-quality-1": "सर्वोत्तम गुणवत्ता", "feat-quality-2": "गारंटीड",
                 "feat-support-1": "विशेषज्ञ सहायता व", "feat-support-2": "सर्विसिंग",
-                "feat-delivery-1": "तेज़ डिलीवरी", "feat-delivery-2": "उपलब्ध"
+                "feat-delivery-1": "तेज़ डिलीवरी", "feat-delivery-2": "उपलब्ध",
+                "cart-title": "शॉपिंग कार्ट",
+                "cart-empty-btn": "कार्ट खाली करें",
+                "cart-empty-title": "आपकी शॉपिंग कार्ट खाली है",
+                "cart-empty-desc": "लाइट, स्विच या एक्सेसरीज जोड़ने के लिए हमारे उत्पाद कैटलॉग को देखें।",
+                "cart-browse-btn": "स्टोर देखें",
+                "cart-item-total": "कुल मूल्य",
+                "cart-items-unit": "आइटम",
+                "cart-order-summary": "ऑर्डर सारांश",
+                "cart-subtotal": "उप-योग (एमआरपी)",
+                "cart-discount-savings": "छूट बचत",
+                "cart-estimated-total": "अनुमानित कुल",
+                "cart-checkout-btn": "चेकआउट के लिए आगे बढ़ें",
+                "cart-continue-shopping": "खरीदारी जारी रखें",
+                "cart-store-btn": "स्टोर",
+                "cart-wholesale-title": "थोक और ठेकेदार ऑर्डर",
+                "cart-wholesale-desc": "व्हाट्सएप पर इलेक्ट्रीशियन थोक छूट और कस्टम प्रोजेक्ट अनुमान उपलब्ध हैं।",
+                "cart-chat-now": "बातचीत करें",
+                "cart-recently-viewed": "हाल ही में देखे गए और अनुशंसित उत्पाद",
+                "cart-add-to-cart": "कार्ट में जोड़ें",
+                "checkout-title": "चेकआउट और ऑर्डर पुष्टि",
+                "checkout-subtitle": "सुरक्षित और आसान भुगतान के साथ अपना ऑर्डर पूरा करें",
+                "checkout-step-1": "कार्ट",
+                "checkout-step-2": "चेकआउट व विवरण",
+                "checkout-step-3": "व्हाट्सएप ऑर्डर",
+                "checkout-secure-badge": "सुरक्षित चेकआउट",
+                "checkout-sec-1-title": "डिलीवरी और ग्राहक विवरण",
+                "checkout-sec-1-sub": "काटागंज / कल्याणी / नदिया में डिलीवरी स्थान और संपर्क जानकारी दें",
+                "checkout-required-badge": "आवश्यक",
+                "checkout-fulfillment-label": "डिलीवरी का तरीका चुनें:",
+                "checkout-doorstep-title": "घर पर डिलीवरी",
+                "checkout-doorstep-sub": "निःशुल्क होम डिलीवरी",
+                "checkout-pickup-title": "दुकान से पिकअप",
+                "checkout-pickup-sub": "काटागंज वेदीभवन स्टोर",
+                "checkout-pickup-info": "पिकअप पता: ई-ज़ोन इलेक्ट्रिक, काटागंज वेदीभवन, कल्याणी मेन रोड, पश्चिम बंगाल 741251। समय: सुबह 10:00 - रात 9:30 (सोम-रवि)।",
+                "checkout-fullname-label": "पूरा नाम",
+                "checkout-whatsapp-label": "व्हाट्सएप नंबर (ऑर्डर पुष्टि हेतु)",
+                "checkout-altphone-label": "वैकल्पिक संपर्क नंबर (वैकल्पिक)",
+                "checkout-city-label": "शहर / कस्बा",
+                "checkout-pincode-label": "पिन कोड",
+                "checkout-address-label": "पूरा डिलीवरी पता / लैंडमार्क",
+                "checkout-detect-loc-btn": "वर्तमान स्थान का उपयोग करें",
+                "checkout-notes-label": "ऑर्डर नोट्स / इलेक्ट्रीशियन निर्देश (वैकल्पिक)",
+                "checkout-remember-label": "अगली बार तेज़ चेकआउट के लिए मेरी जानकारी सहेजें",
+                "checkout-cart-items-title": "आपकी कार्ट के आइटम",
+                "checkout-order-summary-title": "ऑर्डर सारांश",
+                "checkout-items-total-label": "आइटम का कुल मूल्य",
+                "checkout-delivery-fee-label": "डिलीवरी शुल्क",
+                "checkout-free-badge": "निःशुल्क",
+                "checkout-total-savings-label": "कुल बचत",
+                "checkout-total-payable-label": "कुल देय राशि",
+                "checkout-confirm-wa-btn": "व्हाट्सएप पर ऑर्डर कन्फर्म करें",
+                "checkout-confirm-wa-sub": "व्हाट्सएप पर तुरंत समीक्षा और डिस्पैच समन्वय",
+                "checkout-wa-guarantee": "किसी अग्रिम भुगतान की आवश्यकता नहीं है। डिलीवरी या पिकअप पर यूपीआई या नकद भुगतान करें।",
+                "checkout-fbt-title": "अक्सर एक साथ खरीदा जाता है",
+                "checkout-fbt-sub": "आपके चयनित उत्पादों के लिए चुने गए उपयोगी एक्सेसरीज।",
+                "checkout-add-all-btn": "सभी अनुशंसित जोड़ें",
+                "checkout-back-cart": "कार्ट पर वापस जाएं",
+                "wishlist-title": "मेरी विशलिस्ट",
+                "wishlist-items-saved": "आइटम सहेजे गए",
+                "wishlist-item-saved": "आइटम सहेजा गया",
+                "wishlist-banner-sub": "❤️ आपके पसंदीदा उत्पाद आपका इंतज़ार कर रहे हैं!",
+                "wishlist-save-today": "आज सहेजें",
+                "wishlist-buy-tomorrow": "कल खरीदें",
+                "wishlist-pill-trusted-title": "विश्वसनीय ब्रांड",
+                "wishlist-pill-trusted-sub": "असली और प्रामाणिक",
+                "wishlist-pill-delivery-title": "तेज़ डिलीवरी",
+                "wishlist-pill-delivery-sub": "पूरे भारत में",
+                "wishlist-pill-secure-title": "सुरक्षित भुगतान",
+                "wishlist-pill-secure-sub": "100% सुरक्षित",
+                "wishlist-pill-easy-title": "आसान खरीद",
+                "wishlist-pill-easy-sub": "विशलिस्ट से तुरंत",
+                "wishlist-select-all": "सभी चुनें",
+                "wishlist-clear-btn": "विशलिस्ट खाली करें",
+                "wishlist-empty-title": "आपकी विशलिस्ट खाली है",
+                "wishlist-empty-desc": "हमारे स्टोर को देखें और किसी भी स्विच, तार या लाइट को सहेजने के लिए दिल के आइकन पर टैप करें!",
+                "wishlist-browse-btn": "उत्पाद देखें",
+                "wishlist-sample-btn": "नमूना उत्पाद लोड करें",
+                "wishlist-ask-ai": "सहायता प्राप्त करें",
+                "wishlist-buy-selected": "चुने हुए खरीदें",
+                "wishlist-total-label": "कुल",
+                "wishlist-view-details": "विवरण देखें",
+                "wishlist-copy-link": "लिंक कॉपी करें",
+                "wishlist-remove": "हटाएं",
+                "wishlist-buy-now": "अभी खरीदें",
+                "wishlist-popular": "लोकप्रिय",
+                "wishlist-bestseller": "बेस्ट सेलर",
+                "wishlist-trending": "ट्रेंडिंग",
+                "wishlist-reviews": "समीक्षाएं"
             }
         };
 
@@ -1127,23 +1391,77 @@
             "Aroma Plus [2824] 10 Way SPN Double Door MCB Distribution Board": "अरोमा प्लस [2824] 10 वे एसपीएन डबल डोर एमसीबी डिस्ट्रीब्यूशन बोर्ड",
             "Aroma Plus [2825] 12 Way SPN Double Door MCB Distribution Board": "अरोमा प्लस [2825] 12 वे एसपीएन डबल डोर एमसीबी डिस्ट्रीब्यूशन बोर्ड",
             "Aroma Plus [2826] 16 Way SPN Double Door MCB Distribution Board": "अरोमा प्लस [2826] 16 वे एसपीएन डबल डोर एमसीबी डिस्ट्रीब्यूशन बोर्ड",
+            "Strip Lights (120 LEDS)": "स्ट्रिप लाइट्स (120 एलईडी)",
+            "Strip Light (120 LEDS)": "स्ट्रिप लाइट्स (120 एलईडी)",
+            "JJ ULTRA Strip Lights (120 LEDS)": "जेजे अल्ट्रा स्ट्रिप लाइट्स (120 एलईडी)",
+            "JJ Ultra Strip Lights (120 LEDS)": "जेजे अल्ट्रा स्ट्रिप लाइट्स (120 एलईडी)",
+            "Rope Light (120 LEDS) 25 METER": "रोप लाइट (120 एलईडी) 25 मीटर",
+            "Rope light (120LEDS) 25 MTR": "रोप लाइट (120 एलईडी) 25 मीटर",
+            "Rope Light (120LEDS) 25 MTR": "रोप लाइट (120 एलईडी) 25 मीटर",
+            "Rope Light (120 LEDS) 50 METER": "रोप लाइट (120 एलईडी) 50 मीटर",
+            "Rope light (120LEDS) 50 MTR": "रोप लाइट (120 एलईडी) 50 मीटर",
+            "Rope Light (120LEDS) 50 MTR": "रोप लाइट (120 एलईडी) 50 मीटर",
+            "Rope 60 LEDs 50 meter": "रोप लाइट आरजीबी 60 एलईडी 50 मीटर",
+            "Rope Light RGB 60 LEDs 50 meter": "रोप लाइट आरजीबी 60 एलईडी 50 मीटर",
+            "LED Driver for Strip Lights": "एलईडी ड्राइवर फॉर स्ट्रिप लाइट्स",
+            "LED Driver for Strip lights": "एलईडी ड्राइवर फॉर स्ट्रिप लाइट्स",
+            "LED Driver for Rope Light": "एलईडी ड्राइवर फॉर रोप लाइट",
+            "LED Driver for Rope Lights": "एलईडी ड्राइवर फॉर रोप लाइट",
+            "LED Driver for Rope lights": "एलईडी ड्राइवर फॉर रोप लाइट"
         };
 
 function getLocalizedProductName(originalName) {
     if (!originalName) return '';
-    const key = String(originalName).trim();
-    const lang = (typeof currentLang !== 'undefined' ? currentLang : (window.currentLang || 'en'));
-    const bnDict = typeof translationsBn !== 'undefined' ? translationsBn : (window.translationsBn || {});
-    const hiDict = typeof translationsHi !== 'undefined' ? translationsHi : (window.translationsHi || {});
+    let raw = String(originalName).trim();
+    const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 
+                 ((typeof window !== 'undefined' && window.currentLang) ? window.currentLang : 
+                 ((typeof localStorage !== 'undefined') ? (localStorage.getItem('ezone_language') || 'en') : 'en'));
+    const bnDict = typeof translationsBn !== 'undefined' ? translationsBn : ((typeof window !== 'undefined') ? window.translationsBn : {});
+    const hiDict = typeof translationsHi !== 'undefined' ? translationsHi : ((typeof window !== 'undefined') ? window.translationsHi : {});
 
     if (lang === 'bn') {
-        if (bnDict[key]) return bnDict[key];
-        if (bnDict[originalName]) return bnDict[originalName];
+        if (bnDict && bnDict[raw]) return bnDict[raw];
+        if (bnDict && bnDict[originalName]) return bnDict[originalName];
     }
     if (lang === 'hi') {
-        if (hiDict[key]) return hiDict[key];
-        if (hiDict[originalName]) return hiDict[originalName];
+        if (hiDict && hiDict[raw]) return hiDict[raw];
+        if (hiDict && hiDict[originalName]) return hiDict[originalName];
     }
+
+    // Check if name has appended "[Option: ...]" or "(Option: ...)"
+    const optionMatch = raw.match(/^(.*?)\s*(\[(?:Option|ভ্যারিয়েন্ট|विकल्प|অপশন):\s*([^\]]+)\]|\((?:Option|ভ্যারিয়েন্ট|विकल्प|অপশন):\s*([^)]+)\))$/i);
+    if (optionMatch) {
+        const baseName = optionMatch[1].trim();
+        const optionVal = (optionMatch[3] || optionMatch[4] || '').trim();
+        
+        let translatedBase = baseName;
+        if (lang === 'bn' && bnDict && (bnDict[baseName] || bnDict[baseName.trim()])) {
+            translatedBase = bnDict[baseName] || bnDict[baseName.trim()];
+        } else if (lang === 'hi' && hiDict && (hiDict[baseName] || hiDict[baseName.trim()])) {
+            translatedBase = hiDict[baseName] || hiDict[baseName.trim()];
+        }
+
+        const colorTranslations = {
+            bn: { 
+                'Pink': 'গোলাপি', 'Green': 'সবুজ', 'Warm White': 'ওয়ার্ম হোয়াইট', 'White': 'সাদা', 
+                'Blue': 'নীল', 'Red': 'লাল', 'Yellow': 'হলুদ', 'Ice Blue': 'আইস ব্লু', 'RGB': 'আরজিবি',
+                '25 Meter': '২৫ মিটার', '50 Meter': '৫০ মিটার', '15 Meter': '১৫ মিটার', '10 Meter': '১০ মিটার'
+            },
+            hi: { 
+                'Pink': 'गुलाबी', 'Green': 'हरा', 'Warm White': 'वार्म व्हाइट', 'White': 'सफेद', 
+                'Blue': 'नीला', 'Red': 'लाल', 'Yellow': 'पीला', 'Ice Blue': 'आइस ब्लू', 'RGB': 'आरजीबी',
+                '25 Meter': '25 मीटर', '50 Meter': '50 मीटर', '15 Meter': '15 मीटर', '10 Meter': '10 मीटर'
+            }
+        };
+        let translatedOpt = optionVal;
+        if (colorTranslations[lang] && colorTranslations[lang][optionVal]) {
+            translatedOpt = colorTranslations[lang][optionVal];
+        }
+
+        const optionWord = (lang === 'bn') ? 'অপশন' : ((lang === 'hi') ? 'विकल्प' : 'Option');
+        return `${translatedBase} [${optionWord}: ${translatedOpt}]`;
+    }
+
     return originalName;
 }
 

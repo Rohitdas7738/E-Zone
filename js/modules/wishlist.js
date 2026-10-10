@@ -103,19 +103,23 @@
             }
         });
 
+        const lang = (typeof window !== 'undefined' && window.currentLang) ? window.currentLang : ((typeof localStorage !== 'undefined') ? (localStorage.getItem('ezone_language') || 'en') : 'en');
+        const countUnit = (lang === 'bn') ? 'টি আইটেম সংরক্ষিত' : ((lang === 'hi') ? 'आइटम सहेजे गए' : (count === 1 ? 'item saved' : 'items saved'));
+        const badgeUnit = (lang === 'bn') ? 'টি আইটেম' : ((lang === 'hi') ? 'আइटम' : (count === 1 ? 'item' : 'items'));
+
         const heroCount = document.getElementById('hero-items-count-text');
         if (heroCount) {
-            heroCount.textContent = `${count} ${count === 1 ? 'item' : 'items'} saved`;
+            heroCount.textContent = `${count} ${countUnit}`;
         }
 
         const countText = document.getElementById('wishlist-items-count-text');
         if (countText) {
-            countText.textContent = `${count} ${count === 1 ? 'item' : 'items'} saved`;
+            countText.textContent = `${count} ${countUnit}`;
         }
 
         const pageBadge = document.getElementById('wishlist-page-count-badge');
         if (pageBadge) {
-            pageBadge.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+            pageBadge.textContent = `${count} ${badgeUnit}`;
         }
     }
 
@@ -292,13 +296,13 @@
 
         // Specific overrides matching the user's reference mockup
         if (p.id === 'aroma-a1105-10a-bell-ind') {
-            return { rating: '4.6', reviews: 120, badgeText: 'Popular', badgeIcon: '<i class="fas fa-fire text-amber-500"></i>', badgeStyle: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50' };
+            return { rating: '4.6', reviews: 120, badgeText: 'Popular', textKey: 'wishlist-popular', badgeIcon: '<i class="fas fa-fire text-amber-500"></i>', badgeStyle: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50' };
         }
         if (p.id === 'gb-6') {
-            return { rating: '4.3', reviews: 86, badgeText: 'Best Seller', badgeIcon: '<i class="fas fa-crown text-emerald-600"></i>', badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50' };
+            return { rating: '4.3', reviews: 86, badgeText: 'Best Seller', textKey: 'wishlist-bestseller', badgeIcon: '<i class="fas fa-crown text-emerald-600"></i>', badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50' };
         }
         if (p.id === 'aroma-surface-modular-gang-box-white' || String(p.name).toLowerCase().includes('modular box')) {
-            return { rating: '4.2', reviews: 64, badgeText: 'Trending', badgeIcon: '<i class="fas fa-arrow-trend-up text-teal-600"></i>', badgeStyle: 'bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700/50' };
+            return { rating: '4.2', reviews: 64, badgeText: 'Trending', textKey: 'wishlist-trending', badgeIcon: '<i class="fas fa-arrow-trend-up text-teal-600"></i>', badgeStyle: 'bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700/50' };
         }
 
         const ratings = ['4.5', '4.6', '4.7', '4.8', '4.4'];
@@ -306,13 +310,13 @@
         const reviews = 40 + (abs % 120);
 
         const badges = [
-            { text: 'Popular', icon: '<i class="fas fa-fire text-amber-500"></i>', style: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50' },
-            { text: 'Best Seller', icon: '<i class="fas fa-crown text-emerald-600"></i>', style: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50' },
-            { text: 'Trending', icon: '<i class="fas fa-arrow-trend-up text-teal-600"></i>', style: 'bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700/50' }
+            { text: 'Popular', textKey: 'wishlist-popular', icon: '<i class="fas fa-fire text-amber-500"></i>', style: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50' },
+            { text: 'Best Seller', textKey: 'wishlist-bestseller', icon: '<i class="fas fa-crown text-emerald-600"></i>', style: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50' },
+            { text: 'Trending', textKey: 'wishlist-trending', icon: '<i class="fas fa-arrow-trend-up text-teal-600"></i>', style: 'bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-700/50' }
         ];
         const b = badges[abs % badges.length];
 
-        return { rating, reviews, badgeText: b.text, badgeIcon: b.icon, badgeStyle: b.style };
+        return { rating, reviews, badgeText: b.text, textKey: b.textKey, badgeIcon: b.icon, badgeStyle: b.style };
     }
 
     // Dynamic calculation of bottom dock values
@@ -325,8 +329,11 @@
         const batchBar = document.getElementById('wishlist-batch-bar');
         const heroCountText = document.getElementById('hero-items-count-text');
 
+        const lang = (typeof window !== 'undefined' && window.currentLang) ? window.currentLang : ((typeof localStorage !== 'undefined') ? (localStorage.getItem('ezone_language') || 'en') : 'en');
+        const countUnit = (lang === 'bn') ? 'টি আইটেম সংরক্ষিত' : ((lang === 'hi') ? 'आइटम सहेजे गए' : (wishlist.length === 1 ? 'item saved' : 'items saved'));
+
         if (heroCountText) {
-            heroCountText.textContent = `${wishlist.length} ${wishlist.length === 1 ? 'item' : 'items'} saved`;
+            heroCountText.textContent = `${wishlist.length} ${countUnit}`;
         }
 
         if (batchBar) {
@@ -361,11 +368,18 @@
 
         const totalSavings = Math.max(0, totalMRP - totalPrice);
 
+        const buySelectedLabel = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-buy-selected']) 
+            ? locales[lang]['wishlist-buy-selected'] 
+            : 'Buy Selected';
+        const totalLabel = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-total-label']) 
+            ? locales[lang]['wishlist-total-label'] 
+            : 'Total';
+
         if (buyTitle) {
-            buyTitle.textContent = `Buy Selected (${selectedCount})`;
+            buyTitle.textContent = `${buySelectedLabel} (${selectedCount})`;
         }
         if (buySub) {
-            buySub.textContent = `Total: ₹${totalPrice.toLocaleString('en-IN')}`;
+            buySub.textContent = `${totalLabel}: ₹${totalPrice.toLocaleString('en-IN')}`;
         }
 
         if (buyBtn) {
@@ -466,6 +480,12 @@
 
         updateWishlistCount();
 
+        const lang = (typeof window !== 'undefined' && window.currentLang) ? window.currentLang : ((typeof localStorage !== 'undefined') ? (localStorage.getItem('ezone_language') || 'en') : 'en');
+        const emptyTitle = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-empty-title']) || 'Your Wishlist is Empty';
+        const emptyDesc = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-empty-desc']) || 'Explore our store and tap the heart icon on any modular switch, wire, batten, or distribution box to save it here!';
+        const browseBtnText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-browse-btn']) || 'Browse Products';
+        const sampleBtnText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-sample-btn']) || 'Load Sample Items';
+
         // 1. Empty State
         if (wishlist.length === 0) {
             container.innerHTML = `
@@ -473,16 +493,16 @@
                     <div class="w-20 h-20 bg-rose-50 dark:bg-rose-950/50 text-rose-500 rounded-3xl flex items-center justify-center mx-auto text-3xl shadow-inner mb-4">
                         <i class="far fa-heart"></i>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">Your Wishlist is Empty</h2>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 dark:text-white">${emptyTitle}</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-2 leading-relaxed">
-                        Explore our store and tap the heart icon on any modular switch, wire, batten, or distribution box to save it here!
+                        ${emptyDesc}
                     </p>
                     <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                         <a href="index.html#categories-section" class="bg-[#005244] hover:bg-[#004237] text-white font-extrabold text-xs sm:text-sm py-2.5 px-6 rounded-2xl shadow-sm transition active:scale-95 flex items-center gap-2">
-                            <i class="fas fa-boxes"></i> <span>Browse Products</span>
+                            <i class="fas fa-boxes"></i> <span>${browseBtnText}</span>
                         </a>
                         <button type="button" onclick="restoreSampleWishlist()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-2xl border border-slate-200 dark:border-slate-700 transition cursor-pointer">
-                            <i class="fas fa-rotate-left"></i> <span>Load Sample Items</span>
+                            <i class="fas fa-rotate-left"></i> <span>${sampleBtnText}</span>
                         </button>
                     </div>
                 </div>
@@ -495,6 +515,25 @@
                       ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
 
         let html = '';
+
+        const addBtnText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['cart-add-to-cart']) 
+            ? locales[lang]['cart-add-to-cart'] 
+            : 'Add to Cart';
+        const buyNowBtnText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-buy-now']) 
+            ? locales[lang]['wishlist-buy-now'] 
+            : 'Buy Now';
+        const viewDetailsText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-view-details']) 
+            ? locales[lang]['wishlist-view-details'] 
+            : 'View Details';
+        const copyLinkText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-copy-link']) 
+            ? locales[lang]['wishlist-copy-link'] 
+            : 'Copy Link';
+        const removeText = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-remove']) 
+            ? locales[lang]['wishlist-remove'] 
+            : 'Remove';
+        const reviewsUnit = (typeof locales !== 'undefined' && locales[lang] && locales[lang]['wishlist-reviews']) 
+            ? locales[lang]['wishlist-reviews'] 
+            : 'reviews';
 
         wishlist.forEach(id => {
             const p = pList.find(x => String(x.id) === String(id));
@@ -537,6 +576,9 @@
 
             // Metadata & Badges
             const meta = getDeterministicProductMeta(p);
+            const localizedBadge = (meta.textKey && locales[lang] && locales[lang][meta.textKey]) 
+                ? locales[lang][meta.textKey] 
+                : meta.badgeText;
             const brandText = String(p.brand || 'E-ZONE').toUpperCase();
             const catText = String(p.category || 'SWITCHES').toUpperCase();
 
@@ -563,17 +605,17 @@
                                 </button>
                                 <div id="card-menu-${strId}" class="card-popover-menu hidden absolute right-0 top-9 z-30 bg-white dark:bg-slate-800 border border-slate-200 dark:border-teal-900 rounded-xl shadow-xl py-1 w-40 text-xs">
                                     <a href="product.html?id=${encodeURIComponent(strId)}" class="flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700">
-                                        <i class="fas fa-eye text-teal-600"></i> View Details
+                                        <i class="fas fa-eye text-teal-600"></i> ${viewDetailsText}
                                     </a>
                                     <button type="button" onclick="copyProductLink('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
-                                        <i class="fas fa-link text-blue-500"></i> Copy Link
+                                        <i class="fas fa-link text-blue-500"></i> ${copyLinkText}
                                     </button>
                                     <button type="button" onclick="shareOnWhatsApp('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
                                         <i class="fab fa-whatsapp text-emerald-500"></i> WhatsApp
                                     </button>
                                     <div class="border-t border-slate-100 dark:border-slate-700 my-1"></div>
                                     <button type="button" onclick="toggleWishlistItem('${strId}', event)" class="w-full text-left flex items-center gap-2 px-3 py-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
-                                        <i class="fas fa-trash-alt"></i> Remove
+                                        <i class="fas fa-trash-alt"></i> ${removeText}
                                     </button>
                                 </div>
                             </div>
@@ -588,7 +630,7 @@
                                     ? `<img src="${imgUrl}" alt="${displayName}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='images/logo.png';">`
                                     : `<div class="prod-placeholder-inner w-full h-full p-1">
                                         <div class="prod-placeholder-icon-wrap w-8 h-8 mb-1">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                         </div>
                                         <span class="prod-coming-soon-badge text-[8px] px-1.5 py-0.2">
                                             <span class="pulse-dot"></span>
@@ -598,7 +640,7 @@
                             </div>
                             <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
                                 <span class="${meta.badgeStyle} text-[8.5px] sm:text-[9px] font-black px-2 py-0.5 rounded-full inline-flex items-center gap-1 shadow-sm leading-none border border-white/20">
-                                    ${meta.badgeIcon} ${meta.badgeText}
+                                    ${meta.badgeIcon} ${localizedBadge}
                                 </span>
                             </div>
                         </div>
@@ -612,7 +654,7 @@
                                 <span class="text-amber-400 font-black flex items-center gap-1">
                                     <i class="fas fa-star text-[11px]"></i> ${meta.rating}
                                 </span>
-                                <span class="text-[11px] text-slate-400">(${meta.reviews} reviews)</span>
+                                <span class="text-[11px] text-slate-400">(${meta.reviews} ${reviewsUnit})</span>
                             </div>
 
                             <div class="flex items-baseline gap-2 mt-2 flex-wrap">
@@ -636,12 +678,12 @@
                         <div class="flex items-center gap-2 grow justify-end">
                             <button type="button" onclick="addWishlistItemToCart('${strId}', event)" class="flex-1 sm:flex-none max-w-[130px] sm:max-w-none bg-[#005244] hover:bg-[#004237] text-white text-xs font-bold py-2 px-3 sm:px-4 rounded-xl shadow-xs hover:shadow transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
                                 <i class="fas fa-shopping-cart text-[11px]"></i>
-                                <span>Add to Cart</span>
+                                <span>${addBtnText}</span>
                             </button>
 
                             <button type="button" onclick="buyWishlistItemNow('${strId}', event)" class="flex-1 sm:flex-none max-w-[110px] sm:max-w-none bg-[#d7f5ea] hover:bg-[#c3eedd] text-[#005244] text-xs font-bold py-2 px-3 sm:px-4 rounded-xl transition flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-98 cursor-pointer">
                                 <i class="fas fa-bolt text-[11px] text-[#005244]"></i>
-                                <span>Buy Now</span>
+                                <span>${buyNowBtnText}</span>
                             </button>
                         </div>
                     </div>
@@ -687,6 +729,9 @@
     window.addEventListener('storage', function(e) {
         if (e.key === 'ezone_wishlist') {
             loadWishlist();
+        } else if (e.key === 'ezone_language') {
+            if (typeof renderWishlistPage === 'function') renderWishlistPage();
+            if (typeof updateWishlistCount === 'function') updateWishlistCount();
         }
     });
     document.addEventListener('visibilitychange', function() {

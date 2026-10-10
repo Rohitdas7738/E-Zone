@@ -37,37 +37,63 @@
 
     <!-- DESKTOP / MOBILE TOP NAVBAR -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Left: Brand Logo & Title -->
-            <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                <img src="images/logo.webp" alt="E-ZONE Logo" class="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" onerror="this.src='images/logo.png'">
                 <div class="shrink-0">
-                    <span class="font-black text-base sm:text-lg tracking-wider text-amber-300 block leading-tight whitespace-nowrap">E - ZONE</span>
-                    <span class="text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block whitespace-nowrap">Electric Shop</span>
+                    <span class="font-black text-sm sm:text-lg tracking-wider text-amber-300 block leading-tight whitespace-nowrap">E - ZONE</span>
+                    <span class="text-[8.5px] sm:text-[9.5px] uppercase tracking-widest text-teal-400 font-bold block whitespace-nowrap hidden xs:block">Electric Shop</span>
                 </div>
             </a>
 
-            <!-- Center/Right: Quick Nav Links -->
-            <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
+            <!-- Right: Quick Nav Actions (Language Dropdown, Theme, Continue Shopping, Wishlist) -->
+            <div class="flex items-center gap-1.5 sm:gap-3 text-xs font-bold shrink-0">
+                <!-- Language Dropdown -->
+                <div class="relative inline-block text-left shrink-0 lang-dropdown-container" id="cart-lang-container">
+                    <button type="button" id="cart-lang-btn" onclick="toggleCartLangMenu(event)" class="bg-[#0b5c54] hover:bg-[#0e746a] text-white px-2 sm:px-2.5 py-1.5 rounded-xl flex items-center gap-1 sm:gap-1.5 transition cursor-pointer text-[10.5px] sm:text-xs font-bold shadow-xs active:scale-95" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
+                        <i class="fas fa-globe text-[11px] text-teal-300"></i>
+                        <span id="current-lang-label" class="current-lang-label">English</span>
+                        <i class="fas fa-chevron-down text-[8px] text-teal-300 ml-0.5 transition-transform duration-200" id="cart-lang-chevron"></i>
+                    </button>
+                    <div id="cart-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-40 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-[999999] overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                        </button>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>বাংলা</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-700 font-semibold">BN</span>
+                        </button>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800 transition-colors">
+                            <span class="flex items-center gap-1.5"><span>हिंदी</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden"></i></span>
+                            <span class="text-[10px] text-teal-700 font-semibold">HI</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Theme Toggle Button (Navbar) -->
-                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+                <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[32px] !min-w-[32px] !px-2 !py-1 text-xs shrink-0" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
                     <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
                     <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
                 </button>
 
-                <a href="index.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-3 rounded-xl hover:bg-slate-800/80">
+                <!-- Continue Shopping Button (Responsive: compact on mobile, full text on desktop) -->
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-amber-300 transition py-1.5 px-2.5 sm:px-3 rounded-xl hover:bg-slate-800/80 shrink-0" title="Continue Shopping">
                     <i class="fas fa-arrow-left text-teal-400"></i>
-                    <span class="hidden sm:inline">Continue</span> Shopping
+                    <span class="hidden sm:inline" data-key="cart-continue-shopping">Continue Shopping</span>
+                    <span class="sm:hidden" data-key="cart-store-btn">Store</span>
                 </a>
                 
-                <a href="wishlist.html" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-rose-400 transition py-1.5 px-2.5 rounded-xl hover:bg-slate-800/80 cursor-pointer relative" title="Wishlist">
+                <!-- Wishlist Icon Button (PROMINENT, UNCLIPPED ON SMARTPHONES) -->
+                <a href="wishlist.html" id="top-wishlist-nav-btn" class="shrink-0 inline-flex items-center gap-1.5 text-rose-300 hover:text-rose-200 transition py-1.5 px-2.5 rounded-xl bg-rose-950/50 border border-rose-700/60 hover:bg-slate-800/80 cursor-pointer relative shadow-xs" title="Wishlist" aria-label="Wishlist">
                     <i class="fas fa-heart text-rose-500 text-sm"></i>
-                    <span class="hidden md:inline">Wishlist</span>
-                    <span id="nav-wishlist-count" class="bg-rose-600 text-white font-black text-[9.5px] min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center border border-black shadow" style="display:none;">0</span>
+                    <span class="hidden md:inline" data-key="nav-wishlist">Wishlist</span>
+                    <span id="nav-wishlist-count" class="bg-rose-600 text-white font-black text-[9.5px] min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center border border-black shadow">0</span>
                 </a>
 
-                <a href="tel:8276969741" class="hidden lg:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition">
+                <a href="tel:8276969741" class="hidden lg:inline-flex items-center gap-1.5 text-teal-300 bg-teal-950/80 border border-teal-700/60 px-3 py-1.5 rounded-xl hover:bg-teal-900 transition shrink-0">
                     <i class="fas fa-headset text-amber-400"></i>
                     <span>8276969741</span>
                 </a>
@@ -82,12 +108,12 @@
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
                 <nav class="flex items-center text-xs font-semibold text-slate-500 mb-1.5 gap-2" aria-label="Breadcrumb">
-                    <a href="index.html" class="hover:text-teal-700 flex items-center gap-1"><i class="fas fa-home"></i> Home</a>
+                    <a href="index.html" class="hover:text-teal-700 flex items-center gap-1"><i class="fas fa-home"></i> <span data-key="nav-home">Home</span></a>
                     <span class="text-slate-300">/</span>
-                    <span class="text-slate-900 font-bold">Shopping Cart</span>
+                    <span class="text-slate-900 font-bold" data-key="cart-title">Shopping Cart</span>
                 </nav>
                 <div class="flex items-baseline gap-2.5">
-                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Shopping Cart</h1>
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight" data-key="cart-title">Shopping Cart</h1>
                     <span id="cart-header-count-badge" class="bg-teal-100 text-teal-900 font-black text-xs px-2.5 py-0.5 rounded-full border border-teal-200">0 items</span>
                 </div>
             </div>
@@ -96,7 +122,7 @@
             <div id="cart-header-actions" class="hidden">
                 <button type="button" onclick="clearCart()" class="text-xs font-bold text-red-600 hover:text-red-800 hover:bg-red-50 px-3 py-1.5 rounded-xl border border-red-200 transition cursor-pointer flex items-center gap-1.5">
                     <i class="fas fa-trash-alt"></i>
-                    <span>Empty Cart</span>
+                    <span data-key="cart-empty-btn">Empty Cart</span>
                 </button>
             </div>
         </div>
@@ -117,13 +143,13 @@
                     <div class="w-20 h-20 mx-auto rounded-3xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center text-3xl mb-4 shadow-sm">
                         <i class="fas fa-shopping-cart"></i>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">Your Shopping Cart is Empty</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed">
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2" data-key="cart-empty-title">Your Shopping Cart is Empty</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed" data-key="cart-empty-desc">
                         Looks like you haven't added any electrical components or products to your cart yet.
                     </p>
                     <a href="index.html#categories-section" class="inline-flex items-center gap-2 bg-gradient-to-r from-teal-800 to-teal-950 text-white font-black text-sm px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg hover:from-teal-700 hover:to-teal-900 transition active:scale-95 cursor-pointer">
                         <i class="fas fa-boxes text-amber-400"></i>
-                        <span>Browse Products</span>
+                        <span data-key="cart-browse-btn">Browse Products</span>
                     </a>
                 </div>
             </div>
@@ -134,18 +160,18 @@
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-5">
                     
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <h2 class="text-base sm:text-lg font-black text-slate-900">Cart Summary</h2>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900" data-key="cart-order-summary">Cart Summary</h2>
                         <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/60">Verified Pricing</span>
                     </div>
 
                     <!-- Price Calculations Breakdown -->
                     <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-xs font-bold">
                         <div class="flex justify-between text-slate-500">
-                            <span>Total MRP Value</span>
+                            <span data-key="cart-subtotal">Total MRP Value</span>
                             <span class="line-through font-bold" id="cart-total-mrp">₹0</span>
                         </div>
                         <div class="flex justify-between text-amber-700">
-                            <span>Product Discount</span>
+                            <span data-key="cart-discount-savings">Product Discount</span>
                             <span class="font-black" id="cart-total-discount">− ₹0</span>
                         </div>
                         <div class="flex justify-between text-slate-600">
@@ -153,7 +179,7 @@
                             <span class="text-emerald-700 font-black uppercase">FREE</span>
                         </div>
                         <div class="pt-2.5 border-t border-slate-200 flex justify-between items-baseline">
-                            <span class="text-sm font-black text-slate-900 uppercase">Payable Total</span>
+                            <span class="text-sm font-black text-slate-900 uppercase" data-key="cart-estimated-total">Payable Total</span>
                             <span class="text-2xl font-black text-teal-800" id="cart-grand-total">₹0/-</span>
                         </div>
                     </div>
@@ -162,13 +188,13 @@
                     <div class="space-y-2.5 pt-1">
                         <a href="checkout.html" id="cart-proceed-checkout-btn" onclick="proceedToCheckout(event)" class="w-full bg-gradient-to-r from-teal-700 via-teal-800 to-teal-900 hover:from-teal-600 hover:to-teal-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-teal-900/25 hover:shadow-xl transition active:scale-[0.98] cursor-pointer">
                             <i class="fas fa-lock text-amber-300 text-xs"></i>
-                            <span>PROCEED TO CHECKOUT</span>
+                            <span data-key="cart-checkout-btn">PROCEED TO CHECKOUT</span>
                             <i class="fas fa-arrow-right text-amber-400"></i>
                         </a>
 
                         <a href="index.html#categories-section" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
                             <i class="fas fa-arrow-left text-slate-400"></i>
-                            <span>Continue Shopping</span>
+                            <span data-key="cart-continue-shopping">Continue Shopping</span>
                         </a>
                     </div>
 
@@ -210,7 +236,7 @@
                         <i class="fas fa-clock-rotate-left"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">Recently Viewed Items</h2>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight" data-key="cart-recently-viewed">Recently Viewed Items</h2>
                         <p class="text-[11px] text-slate-500 font-medium">Quick preview of products you explored or popular recommendations</p>
                     </div>
                 </div>
@@ -232,12 +258,12 @@
                     <i class="fas fa-bolt"></i>
                 </div>
                 <div>
-                    <h3 class="text-xs sm:text-sm font-black text-amber-300">Wholesale & Contractor Orders</h3>
-                    <p class="text-[11px] text-teal-200 font-medium">Bulk electrician discounts & custom project estimates available on WhatsApp.</p>
+                    <h3 class="text-xs sm:text-sm font-black text-amber-300" data-key="cart-wholesale-title">Wholesale & Contractor Orders</h3>
+                    <p class="text-[11px] text-teal-200 font-medium" data-key="cart-wholesale-desc">Bulk electrician discounts & custom project estimates available on WhatsApp.</p>
                 </div>
             </div>
             <a href="https://wa.me/919330507738?text=Hi%20E-ZONE,%20I%20need%20a%20wholesale%20estimate" target="_blank" class="shrink-0 self-end sm:self-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3.5 py-2 rounded-xl transition shadow flex items-center gap-1.5 active:scale-95 cursor-pointer">
-                <i class="fab fa-whatsapp text-sm"></i> Chat Now
+                <i class="fab fa-whatsapp text-sm"></i> <span data-key="cart-chat-now">Chat Now</span>
             </a>
         </div>
     </main>
@@ -324,6 +350,77 @@
             img.src = fallbackSvg;
         };
 
+        let currentLang = 'en';
+
+        function toggleCartLangMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('cart-lang-menu');
+            const btn = document.getElementById('cart-lang-btn');
+            const chevron = document.getElementById('cart-lang-chevron');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (chevron) chevron.classList.toggle('rotate-180', isHidden);
+        }
+
+        function changeLanguage(langCode) {
+            currentLang = langCode || 'en';
+            window.currentLang = currentLang;
+            try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
+
+            const menu = document.getElementById('cart-lang-menu');
+            if (menu) menu.classList.add('hidden');
+            const chevron = document.getElementById('cart-lang-chevron');
+            if (chevron) chevron.classList.remove('rotate-180');
+
+            let labelText = "English";
+            if (currentLang === "bn") { labelText = "বাংলা"; }
+            else if (currentLang === "hi") { labelText = "हिंदी"; }
+
+            document.querySelectorAll("#current-lang-label, .current-lang-label").forEach(el => {
+                el.innerText = labelText;
+            });
+
+            document.querySelectorAll('#cart-lang-menu button[data-lang]').forEach(btn => {
+                const isSelected = btn.dataset.lang === currentLang;
+                const checkIcon = btn.querySelector('.lang-check-icon');
+                if (isSelected) {
+                    btn.classList.add('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) checkIcon.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                const dict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
+                if (dict && dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            renderCartPage();
+            renderRecentlyViewed();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#cart-lang-container')) {
+                const menu = document.getElementById('cart-lang-menu');
+                if (menu) menu.classList.add('hidden');
+                const chevron = document.getElementById('cart-lang-chevron');
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        });
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'ezone_language' && e.newValue && e.newValue !== currentLang) {
+                changeLanguage(e.newValue);
+            }
+        });
+
         function renderCartPage() {
             const listEl = document.getElementById('cart-page-items-list');
             const emptyEl = document.getElementById('cart-page-empty');
@@ -337,7 +434,8 @@
             cart.forEach(item => totalItems += (Number(item.qty) || 1));
 
             if (headerBadge) {
-                headerBadge.innerText = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+                const countUnit = (window.currentLang === 'bn') ? 'টি আইটেম' : ((window.currentLang === 'hi') ? 'आइटम' : (totalItems === 1 ? 'item' : 'items'));
+                headerBadge.innerText = `${totalItems} ${countUnit}`;
             }
 
             if (cart.length === 0) {
@@ -362,6 +460,10 @@
             let grandTotal = 0;
             let totalSavings = 0;
 
+            const itemTotalLabel = (typeof locales !== 'undefined' && locales[currentLang] && locales[currentLang]['cart-item-total']) 
+                ? locales[currentLang]['cart-item-total'] 
+                : 'Item Total';
+
             listEl.innerHTML = cart.map((item, index) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
                 const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(item) : { salePrice: Number(item.price) || 0, mrp: Number(item.price) || 0, savings: 0, discountPercent: 0 };
@@ -373,7 +475,8 @@
                 grandTotal += itemTotal;
                 totalSavings += itemSavings;
 
-                const safeName = String(item.name || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+                const localizedName = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(item.name) : item.name;
+                const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
                 const safeBrand = String(item.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
                 const safeVariant = item.selectedVariant 
                     ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md mt-1"><i class="fas fa-layer-group text-[9px]"></i> ${String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]))}</span>` 
@@ -424,7 +527,7 @@
 
                             <!-- Subtotal for this item -->
                             <div class="text-right sm:w-24">
-                                <span class="text-[10px] text-slate-400 font-bold block">Item Total</span>
+                                <span class="text-[10px] text-slate-400 font-bold block">${itemTotalLabel}</span>
                                 <span class="text-xs sm:text-sm font-black text-teal-800 block">₹${Math.round(itemTotal).toLocaleString('en-IN')}</span>
                             </div>
 
@@ -492,6 +595,9 @@
             }
 
             const displayItems = items.slice(0, 8);
+            const addBtnText = (typeof locales !== 'undefined' && locales[currentLang] && locales[currentLang]['cart-add-to-cart']) 
+                ? locales[currentLang]['cart-add-to-cart'] 
+                : 'Add to Cart';
 
             container.innerHTML = displayItems.map(p => {
                 const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(p) : {
@@ -501,7 +607,8 @@
                 };
 
                 const resolvedImg = resolveCartItemImage(p);
-                const safeName = String(p.name || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+                const localizedName = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(p.name) : p.name;
+                const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
                 const safeBrand = String(p.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
                 const isUnknownPrice = (p.price === '??' || isNaN(Number(p.price)));
                 const priceDisplay = isUnknownPrice ? '??' : `₹${Number(p.price).toLocaleString('en-IN')}/-`;
@@ -546,7 +653,7 @@
 
                             <button type="button" onclick="quickAddFromRecent('${p.id}', event)" class="w-full mt-2 bg-teal-50 hover:bg-teal-700 hover:text-white text-teal-800 border border-teal-200 hover:border-teal-700 font-bold text-[11px] py-1.5 px-2 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer active:scale-95 shadow-2xs" title="Add to Cart">
                                 <i class="fas fa-cart-plus text-xs"></i>
-                                <span>Add to Cart</span>
+                                <span>${addBtnText}</span>
                             </button>
                         </div>
                     </div>
@@ -577,15 +684,25 @@
 
         // Initialize Page
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = localStorage.getItem('ezone_language');
+                if (saved && ['bn', 'en', 'hi'].includes(saved)) {
+                    currentLang = saved;
+                }
+            } catch(e) {}
+            window.currentLang = currentLang;
+
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
-            renderCartPage();
-            renderRecentlyViewed();
+            if (typeof loadWishlist === 'function') loadWishlist();
+            changeLanguage(currentLang || 'en');
         });
 
         window.renderCartPage = renderCartPage;
         window.renderRecentlyViewed = renderRecentlyViewed;
         window.quickAddFromRecent = quickAddFromRecent;
         window.proceedToCheckout = proceedToCheckout;
+        window.changeLanguage = changeLanguage;
+        window.toggleCartLangMenu = toggleCartLangMenu;
     </script>
 
     <!-- BOTTOM NAVIGATION DOCK (FIXED/CONSTANT FOR SMARTPHONES & TABLETS: HOME, PRODUCTS, SERVICES, WISHLIST, CART) -->
