@@ -225,13 +225,81 @@ const originalProducts = [
         }
     },
     {
-        "id": "jj-2in1-strip-light-10m",
-        "name": "2in1 Strip Light (10MTR)",
+        "id": "jj-heavy-rgb-controller",
+        "name": "Heavy RGB Controller",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": "??",
+        "price": 449,
+        "originalPrice": 699,
+        "discountPercent": 36,
+        "emoji": "🎛️",
+        "spec": "JJ Ultra ARGB-3100 Heavy Duty 5V-24V DC 3×6A Dual Output IR Remote & Music/Sound Sensor RGB LED Controller (Heavy RBG Controller) with Wireless Remote. 16+ vibrant color modes, adjustable brightness dimming, flash, jump, fade, auto effects, and dual plug-and-play strip connector cables.",
+        "image": "product-images/jj-heavy-rgb-controller.webp",
+        "images": [
+            "product-images/jj-heavy-rgb-controller.webp",
+            "product-images/jj-heavy-rgb-controller-installation.webp",
+            "product-images/jj-heavy-rgb-controller-wiring.webp",
+            "product-images/jj-heavy-rgb-controller-dimensions.webp"
+        ],
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "Heavy RGB Controller",
+            "Model": "ARGB-3100 Heavy Duty Series",
+            "Input Voltage": "DC 5V - 24V Wide Voltage",
+            "Output Current": "3 × 6A (Max 18A High Load Capacity)",
+            "Control Mode": "24-Key IR Wireless Remote Control & Sound Sensor",
+            "Color Modes": "16+ Preset Color Modes, Dynamic Modes (Jump, Fade, Flash, Auto)",
+            "Brightness Control": "Adjustable Brightness Dimming (Dim to Bright)",
+            "Outputs": "Dual 4-Pin RGB Output Connectors (Runs 2 Strips Simultaneously)",
+            "Power Input": "DC 5.5mm Barrel Power Plug",
+            "Dimensions": "Controller: 56 mm × 34 mm × 12.5 mm | Remote: 124 mm × 56 mm",
+            "What's Included": "Remote Control, LED Controller Box, Connector Cables",
+            "Certification": "RoHS, CE, FCC Compliant",
+            "Application": "5V / 12V / 24V RGB LED Strip Lights & Decorative Installations"
+        }
+    },
+    {
+        "id": "jj-connector-plus-50m",
+        "name": "Connector Plus (50 M)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 129,
+        "originalPrice": 199,
+        "discountPercent": 35,
+        "emoji": "🔌",
+        "spec": "JJ Ultra Plug to Socket LED Strip & Rope Light Power Connector Cord with Integrated Voltage Adapter (10mm Lock Fit Socket). Safe, durable, heat-resistant body with waterproof & dustproof snap lock for 50 Meter decorative lighting installations without tape.",
+        "image": "product-images/jj-connector-plus-50m.webp",
+        "images": [
+            "product-images/jj-connector-plus-50m.webp",
+            "product-images/jj-connector-plus-50m-socket.webp",
+            "product-images/jj-connector-plus-50m-coil.webp",
+            "product-images/jj-connector-plus-50m-strip.webp"
+        ],
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "Connector Plus (50 M)",
+            "Type": "Plug to Socket LED Power Connector with Voltage Adapter",
+            "Input Plug": "Standard 2-Pin Male Plug (220V - 240V AC)",
+            "Output Socket": "10 mm Snap Lock Female Socket (Lock Fit - No Tape Needed)",
+            "Integrated Component": "Built-in Rectifier & Voltage Adapter Module",
+            "Body Material": "High-Grade Fire Retardant & Heat Resistant Polymer",
+            "Ingress Protection": "Waterproof & Dustproof Protective Enclosure",
+            "Installation Type": "Easy 3-Step Plug & Play (Open Lock → Insert Strip → Snap Close)",
+            "Compatibility": "Up to 50 Meter LED Strip Lights & Decorative Rope Lights",
+            "Application": "Indoor & Outdoor False Ceiling, Festival & Architectural Decorative Lighting"
+        }
+    },
+    {
+        "id": "jj-2in1-strip-light-25m",
+        "aliasId": "jj-2in1-strip-light-10m",
+        "name": "2in1 Strip Light (25 MTR)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 699,
+        "originalPrice": 1099,
+        "discountPercent": 36,
         "emoji": "✨",
-        "spec": "10 Meter 2 in 1 flexible waterproof IP65 plug & play 100% copper wire decorative strip light (50,000 working hours, 80% energy saving, eco friendly, Model W1601).",
+        "spec": "25 Meter 2 in 1 flexible waterproof IP65 plug & play 100% copper wire decorative strip light (50,000 working hours, 80% energy saving, eco friendly, Model W1601).",
         "isColorBulb": true,
         "image": "product-images/jj-2in1-strip-light-10m-warm-white.webp",
         "images": [
@@ -262,24 +330,144 @@ const originalProducts = [
             "ice blue": "product-images/jj-2in1-strip-light-10m-ice-blue.webp"
         },
         "subVariantPrices": {
-            "Warm white": "??",
-            "White": "??",
-            "Green": "??",
-            "Blue": "??",
-            "Pink": "??",
-            "Amber": "??",
-            "Ice blue": "??"
+            "Warm white": 699,
+            "White": 699,
+            "Green": 699,
+            "Blue": 699,
+            "Pink": 699,
+            "Amber": 699,
+            "Ice blue": 699
         },
         "specifications": {
             "Brand": "JJ Ultra",
             "Series": "JJ Ultra Gold 2 in 1 Strip Light",
-            "Length": "10 Metre (10MTR)",
+            "Length": "25 Metre (25MTR)",
             "Waterproof": "IP65 Waterproof",
             "Wire": "100% Copper Wire",
             "Life": "50,000 Working Hours",
             "Efficiency": "80% Energy Saving, Eco Friendly",
             "Model": "W1601",
             "Category": "Decoratives & Lights"
+        }
+    },
+    {
+        "id": "jj-joint-clip",
+        "name": "Joint Clip",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 39,
+        "originalPrice": 69,
+        "discountPercent": 43,
+        "emoji": "🔗",
+        "spec": "JJ Ultra 10mm Solderless Joint Clip & 90° Corner Connector for LED Strip Lights (Straight & L-Shape). Fast, solder-free snap lock fit — features high-conductivity copper pins, slide-in wire connections, and durable transparent heat-resistant polycarbonate body.",
+        "image": "product-images/jj-joint-clip.webp",
+        "images": [
+            "product-images/jj-joint-clip.webp",
+            "product-images/jj-joint-clip-straight.webp",
+            "product-images/jj-joint-clip-installation.webp",
+            "product-images/jj-joint-clip-wire.webp",
+            "product-images/jj-joint-clip-l-shape.webp",
+            "product-images/jj-joint-clip-l-shape-installation.webp"
+        ],
+        "variantImages": {
+            "Straight (10mm)": "product-images/jj-joint-clip-straight.webp",
+            "L-Shape 90° Corner": "product-images/jj-joint-clip-l-shape.webp"
+        },
+        "subVariantPrices": {
+            "Straight (10mm)": 39,
+            "L-Shape 90° Corner": 39
+        },
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "Joint Clip",
+            "Type": "Solderless LED Strip Joint Clip & Corner Connector",
+            "Compatibility": "10mm (and 8mm) LED Strip Lights & COB Strips",
+            "Connection Style": "Snap-Lock Solderless Pins (No Soldering, No Tape Needed)",
+            "Available Types": "Straight Joint Connector & L-Shape 90° Corner Connector",
+            "Material": "High-Grade Transparent Polycarbonate & High-Conductivity Copper Pins",
+            "Wire Connection": "Slide-In Positive (+) and Negative (-) Wire Terminals",
+            "Installation": "Easy 4-Step: Cut at copper dots → Lift clip → Insert strip → Press to lock",
+            "Safety": "Strong Locking Clip, Heat-Resistant & Safe Connection",
+            "Application": "False Ceiling Corners, Cove Lighting, Architectural & Festival LED Strip Connections"
+        }
+    },
+    {
+        "id": "jj-strip-connector-wire",
+        "name": "Strip Connector",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 39,
+        "originalPrice": 69,
+        "discountPercent": 43,
+        "emoji": "⚡",
+        "spec": "JJ Ultra Solderless LED Strip Connector with Pre-Wired Red & Black Terminal Leads (8mm / 10mm Compatibility). Fast, solder-free snap lock fit — features strong copper contact pins, high-conductivity flexible wire leads, and compact transparent heat-resistant polycarbonate housing (15mm × 8mm) for easy DC 12V strip light installations without tape.",
+        "image": "product-images/jj-strip-connector-wire.webp",
+        "images": [
+            "product-images/jj-strip-connector-wire.webp",
+            "product-images/jj-strip-connector-wire-strip.webp",
+            "product-images/jj-strip-connector-wire-pack.webp"
+        ],
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "Strip Connector with Wire",
+            "Type": "Solderless LED Strip Connector with Wire Leads",
+            "Connector Dimensions": "15 mm (Length) × 8 mm (Width)",
+            "Strip Compatibility": "8mm & 10mm Single Color / 2-Pin LED Strips & COB Lights",
+            "Wire Leads": "High-Quality Red (+) and Black (-) Flexible Copper Wires",
+            "Operating Voltage": "DC 5V / 12V / 24V Safe Operation",
+            "Connection Style": "Solder-Free Snap Lock (Piercing Metal Contact Pins)",
+            "Housing Material": "High-Grade Transparent Heat-Resistant Polycarbonate",
+            "Features": "Strong Connection, No Loose Contact, No Soldering, No Tape Needed",
+            "Application": "Power Supply Connection, Jumper Extension, False Ceiling Coves & Shelf Lighting"
+        }
+    },
+    {
+        "id": "jj-metal-concealed-profile-17mm-2m",
+        "name": "Metal Concealed Profile 17MM (With End Cap and Clip) 2 Meter",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 149,
+        "originalPrice": 249,
+        "discountPercent": 40,
+        "emoji": "💡",
+        "spec": "JJ Ultra 17MM Metal Concealed Profile Light (2 Meter Length) with Frosted Polycarbonate Diffuser, End Caps & Mounting Clips. High-grade extruded aluminium channel (17.66mm × 15.53mm × 6.52mm) for flush false ceiling, cove, wall, corridor, office and cabinet recessed LED strip lighting. Available in Concealed (₹149) and Surface (₹179) variants.",
+        "image": "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+        "images": [
+            "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+            "product-images/jj-metal-concealed-profile-17mm-2m-app.webp",
+            "product-images/jj-metal-concealed-profile-17mm-2m-dims.webp",
+            "product-images/jj-metal-concealed-profile-17mm-2m-cross.webp",
+            "product-images/jj-metal-concealed-profile-17mm-2m-pack.webp"
+        ],
+        "variantImages": {
+            "Concealed": "product-images/jj-metal-concealed-profile-17mm-2m.webp"
+        },
+        "variantGalleries": {
+            "Concealed": [
+                "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-app.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-dims.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-cross.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-pack.webp"
+            ]
+        },
+        "subVariantPrices": {
+            "Concealed": 149,
+            "Surface": 179
+        },
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "Metal Concealed Profile 17MM (With End Cap and Clip) 2 Meter",
+            "Available Variants": "Concealed (Recessed / Concil) & Surface Mount",
+            "Length": "2 Meter (2000 mm)",
+            "Total Width": "17.66 mm (Nominal 18 mm)",
+            "Inner Width": "15.53 mm (Fits standard 8mm, 10mm & 12mm LED / COB Strips)",
+            "Height / Depth": "6.52 mm (Slim 6mm profile design)",
+            "Material": "Heavy-Duty Extruded Aircraft Aluminium Channel",
+            "Diffuser Cover": "Milky White Curved Polycarbonate (PC) Frosted Diffuser",
+            "Included Accessories": "2 × End Caps, 2 × End Caps with Wire Hole, 2 × Metal Mounting Clips",
+            "Heat Dissipation": "High-Efficiency Passive Aluminium Heat Sink Protection",
+            "Application": "False Ceiling Concealed Grooves, Cove Lighting, Office Corridors, Under-Cabinet, Wardrobes & Architectural Accent Lighting"
         }
     },
     {

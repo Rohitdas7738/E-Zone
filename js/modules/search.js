@@ -267,6 +267,14 @@
             'ceiling': ['ceiling fan', 'fans', 'ceiling plates'],
 
             // Wires & Cables
+            'metal concealed profile': ['metal concealed profile', 'concealed profile', 'profile light', '17mm profile', 'surface profile', 'led profile'],
+            'profile': ['metal concealed profile', 'concealed profile', 'profile light', 'aluminum profile', 'surface profile', '17mm profile'],
+            'profile light': ['metal concealed profile', 'concealed profile', 'profile light', 'aluminum profile', 'surface profile'],
+            'strip connector': ['strip connector', 'strip connector with wire', 'wire connector', 'strip clip'],
+            'joint clip': ['joint clip', 'strip connector', 'corner connector', 'l-shape connector', '10mm connector', 'clip'],
+            'clip': ['joint clip', 'connector', 'strip clip'],
+            'connector': ['connector plus', 'plug to socket', 'power connector', 'strip connector', 'rope connector', 'adapter'],
+            'connectors': ['connector plus', 'plug to socket', 'connector'],
             'wire': ['wires', 'cable', 'cables', 'copper', 'fr', 'fhr', 'multicore', 'wires and cabiles', 'wiring items'],
             'wires': ['wire', 'cable', 'cables', 'wires and cabiles'],
             'cable': ['cables', 'wire', 'wires', 'wires and cabiles'],
@@ -294,13 +302,15 @@
             'taar': 'wire',
             'tar': 'wire',
             'swich': 'switch',
+            'rbg': 'rgb',
             'chabi': 'switch',
             'alo': 'light',
             'batti': 'light',
             'bijli': 'electric',
             'bijlee': 'electric',
             'panka': 'fan',
-            'pankha': 'fan'
+            'pankha': 'fan',
+            'rbg': 'rgb'
         };
 
         const POPULAR_SEARCH_CHIPS = [

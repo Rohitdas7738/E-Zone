@@ -2075,14 +2075,35 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
         function renderTechSpecs() {
             const table = document.getElementById('tech-specs-table');
-            table.innerHTML = `
+            if (!table || !currentProduct) return;
+            
+            let html = `
                 <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Product Name:</span><span class="font-black text-slate-900 text-right">${currentProduct.name}</span></div>
                 <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Brand / Manufacturer:</span><span class="font-black text-slate-900 text-right">${currentProduct.brand}</span></div>
                 <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Category:</span><span class="font-black text-slate-900 text-right capitalize">${currentProduct.category}</span></div>
-                <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Operating Voltage:</span><span class="font-black text-slate-900 text-right">220V - 240V AC, 50Hz</span></div>
+            `;
+
+            if (currentProduct.specifications && typeof currentProduct.specifications === 'object') {
+                for (const [key, val] of Object.entries(currentProduct.specifications)) {
+                    if (key.toLowerCase() === 'brand' || key.toLowerCase() === 'product') continue;
+                    html += `
+                        <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <span class="font-bold text-slate-500">${key}:</span>
+                            <span class="font-black text-slate-900 text-right">${val}</span>
+                        </div>
+                    `;
+                }
+            } else {
+                html += `
+                    <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Operating Voltage:</span><span class="font-black text-slate-900 text-right">220V - 240V AC, 50Hz</span></div>
+                `;
+            }
+
+            html += `
                 <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Condition & Quality:</span><span class="font-black text-emerald-700 text-right">100% Brand New Original</span></div>
                 <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100"><span class="font-bold text-slate-500">Store Support:</span><span class="font-black text-slate-900 text-right">E-ZONE Kataganj Hotline (8276969741)</span></div>
             `;
+            table.innerHTML = html;
         }
 
         function renderRelatedProducts() {
