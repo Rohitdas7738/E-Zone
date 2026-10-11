@@ -34,8 +34,9 @@ console.log('PASS: jj-rope-60leds-50m (4999)');
 // 4. Verify jj-rgb-controller-rope-light-25m
 const ctrl = products.find(p => p.id === 'jj-rgb-controller-rope-light-25m');
 if (!ctrl) throw new Error('jj-rgb-controller-rope-light-25m not found');
-console.log('New product:', ctrl.name, 'Price:', ctrl.price);
-console.assert(ctrl.price === 59, 'Price must be 59');
+console.log('Product:', ctrl.name, 'Price:', ctrl.price);
+console.assert(ctrl.name === 'RGB Rope Light Controller (15 Meter)', 'Name must match');
+console.assert(ctrl.price === 299, 'Price must be 299');
 console.assert(ctrl.images && ctrl.images.length === 2, 'Must have 2 images');
 ctrl.images.forEach(img => {
     if (!fs.existsSync(img)) throw new Error('Image missing: ' + img);

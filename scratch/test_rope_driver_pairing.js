@@ -26,9 +26,8 @@ const productHtml = fs.readFileSync('product.html', 'utf8');
 const scriptMatch = productHtml.match(/<script>([\s\S]*?)<\/script>/g);
 console.log(`Found ${scriptMatch ? scriptMatch.length : 0} script tags in product.html`);
 
-// Extract our engine code from product.html
-const engineStart = productHtml.indexOf('/* -------------------------------------------------------------\n           STRIP & ROPE LIGHT DRIVER');
-const engineEnd = productHtml.indexOf('/* -------------------------------------------------------------\n           ROX AI SPONSORED PRODUCTS');
+const engineStart = productHtml.lastIndexOf('/*', productHtml.indexOf('STRIP & ROPE LIGHT DRIVER'));
+const engineEnd = productHtml.lastIndexOf('/*', productHtml.indexOf('ROX AI SPONSORED PRODUCTS'));
 
 if (engineStart === -1 || engineEnd === -1) {
     console.error('FAIL: Could not locate engine section in product.html');

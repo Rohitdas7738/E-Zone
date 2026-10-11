@@ -366,7 +366,7 @@ const originalProducts = [
         },
         "subVariantPrices": {
             "Rope Controller 25 Meter": "??",
-            "RGB Controller 15 Meter": "??"
+            "RGB Controller 15 Meter": 299
         },
         "specifications": {
             "Brand": "JJ Ultra",
@@ -381,14 +381,14 @@ const originalProducts = [
     },
     {
         "id": "jj-rgb-controller-rope-light-25m",
-        "name": "RGB Controller For Rope Lights (25 METER)",
+        "name": "RGB Rope Light Controller (15 Meter)",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 59,
-        "originalPrice": 99,
+        "price": 299,
+        "originalPrice": 499,
         "discountPercent": 40,
         "emoji": "🎛️",
-        "spec": "JJ Ultra 220V AC Power Supply & 24-Key Wireless IR Remote Controller for 25 Meter RGB LED Rope Lights. 16+ vibrant color modes, speed & brightness dimming, flash, strobe, fade, and smooth effects with easy plug-and-play connector.",
+        "spec": "JJ Ultra 220V AC Power Supply & 24-Key Wireless IR Remote Controller for 15 Meter RGB LED Rope Lights. 16+ vibrant color modes, speed & brightness dimming, flash, strobe, fade, and smooth effects with easy plug-and-play connector.",
         "image": "product-images/jj-rgb-controller-rope-25m.webp",
         "images": [
             "product-images/jj-rgb-controller-rope-25m.webp",
@@ -396,8 +396,8 @@ const originalProducts = [
         ],
         "specifications": {
             "Brand": "JJ Ultra",
-            "Product": "RGB Controller For Rope Lights (25 METER)",
-            "Compatibility": "25 Meter 60 LEDs/M & RGB Decorative Rope Lights",
+            "Product": "RGB Rope Light Controller (15 Meter)",
+            "Compatibility": "15 Meter 60 LEDs/M & RGB Decorative Rope Lights",
             "Input Voltage": "AC 220V - 240V 50Hz",
             "Control Mode": "24-Key IR Wireless Remote Control",
             "Modes & Features": "16+ Preset Color Modes, Brightness Dimming, 4 Dynamic Modes (Flash, Strobe, Fade, Smooth)",
