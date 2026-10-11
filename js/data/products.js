@@ -4,7 +4,7 @@ const originalProducts = [
         "name": "Rope Light (120 LEDS) 25 METER",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 800,
+        "price": 1299,
         "emoji": "✨",
         "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative rope light.",
         "isColorBulb": true,
@@ -36,13 +36,13 @@ const originalProducts = [
             "Ice Blue": "product-images/jj-rope-light-ice-blue.webp"
         },
         "subVariantPrices": {
-            "Green": 800,
-            "Warm white": 800,
-            "White": 800,
-            "Blue": 800,
-            "Pink": 800,
-            "Amber": 800,
-            "Ice blue": 800
+            "Green": 1299,
+            "Warm white": 1299,
+            "White": 1299,
+            "Blue": 1299,
+            "Pink": 1299,
+            "Amber": 1299,
+            "Ice blue": 1299
         }
     },
     {
@@ -50,7 +50,7 @@ const originalProducts = [
         "name": "Rope Light (120 LEDS) 50 METER",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 2800,
+        "price": 2999,
         "emoji": "✨",
         "spec": "50 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative rope light.",
         "isColorBulb": true,
@@ -82,13 +82,13 @@ const originalProducts = [
             "Ice Blue": "product-images/jj-rope-light-50m-ice-blue.webp"
         },
         "subVariantPrices": {
-            "Warm white": 2800,
-            "White": 2800,
-            "Blue": 2800,
-            "Green": 2800,
-            "Pink": 2800,
-            "Amber": 2800,
-            "Ice blue": 2800
+            "Warm white": 2999,
+            "White": 2999,
+            "Blue": 2999,
+            "Green": 2999,
+            "Pink": 2999,
+            "Amber": 2999,
+            "Ice blue": 2999
         }
     },
     {
@@ -96,7 +96,7 @@ const originalProducts = [
         "name": "Strip Lights (120 LEDS)",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 240,
+        "price": 299,
         "emoji": "✨",
         "spec": "25 Meter 120 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
         "isColorBulb": true,
@@ -128,13 +128,13 @@ const originalProducts = [
             "Ice Blue": "product-images/jj-strip-light-ice-blue.webp"
         },
         "subVariantPrices": {
-            "Pink": 240,
-            "Warm white": 240,
-            "White": 240,
-            "Blue": 240,
-            "Green": 240,
-            "Amber": 240,
-            "Ice blue": 240
+            "Pink": 299,
+            "Warm white": 299,
+            "White": 299,
+            "Blue": 299,
+            "Green": 299,
+            "Amber": 299,
+            "Ice blue": 299
         }
     },
     {
@@ -142,7 +142,7 @@ const originalProducts = [
         "name": "Strip Lights (240 LEDS)",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 240,
+        "price": 389,
         "emoji": "✨",
         "spec": "25 Meter 240 LEDs/m flexible waterproof plug & play copper wire decorative strip light.",
         "isColorBulb": true,
@@ -174,13 +174,13 @@ const originalProducts = [
             "Amber": "product-images/jj-strip-light-amber.webp"
         },
         "subVariantPrices": {
-            "Ice blue": 240,
-            "Warm white": 240,
-            "White": 240,
-            "Blue": 240,
-            "Green": 240,
-            "Pink": 240,
-            "Amber": 240
+            "Ice blue": 389,
+            "Warm white": 389,
+            "White": 389,
+            "Blue": 389,
+            "Green": 389,
+            "Pink": 389,
+            "Amber": 389
         }
     },
     {
@@ -188,13 +188,41 @@ const originalProducts = [
         "name": "Strip Lights RGB 25 MTR",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": "??",
+        "price": 529,
         "emoji": "✨",
         "spec": "25 Meter flexible waterproof Plug N Light decorative RGB multi-color strip light (50,000 working hours, 80% energy saving, eco-friendly, Model W1601).",
         "image": "product-images/jj-strip-light-rgb-25m.webp",
         "images": [
             "product-images/jj-strip-light-rgb-25m.webp"
         ]
+    },
+    {
+        "id": "jj-rgb-controller",
+        "name": "RGB Controller for RGB Strip Lights",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 149,
+        "originalPrice": 249,
+        "discountPercent": 40,
+        "emoji": "🎛️",
+        "spec": "JJ Ultra 12V DC 6A IR Remote RGB Control Box with 24-Key Wireless Remote Controller for RGB LED Strip Lights. Multi-color selection, speed & brightness control, flash, strobe, fade, and smooth lighting modes.",
+        "image": "product-images/jj-rgb-controller.webp",
+        "images": [
+            "product-images/jj-rgb-controller.webp",
+            "product-images/jj-rgb-controller-ports.webp",
+            "product-images/jj-rgb-controller-strip.webp"
+        ],
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "RGB Controller for Strip Lights",
+            "Input Voltage": "DC 12V",
+            "Output Current": "6A (Max)",
+            "Control Mode": "24-Key IR Wireless Remote Control",
+            "Features": "Brightness Control, 16 Preset Colors, 4 Dynamic Modes (Flash, Strobe, Fade, Smooth)",
+            "Output Channels": "3 Channels (RGB)",
+            "Connection Type": "Common Anode (+), 4-Pin Output Header, DC 5.5mm Barrel Power Input",
+            "Application": "12V 5050 / 3528 RGB LED Strip Lights"
+        }
     },
     {
         "id": "jj-2in1-strip-light-10m",
@@ -259,31 +287,52 @@ const originalProducts = [
         "name": "LED Driver for Strip Lights",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": "??",
+        "price": 249,
         "emoji": "⚡",
         "spec": "JJ Ultra Heavy Duty Metal SMPS Power Supply LED Driver for 12V LED Strip Lights. High efficiency power output with built-in short circuit, overload, and surge protection.",
         "image": "product-images/jj-led-driver-strip.webp",
         "images": [
-            "product-images/jj-led-driver-strip.webp"
+            "product-images/jj-led-driver-strip.webp",
+            "product-images/jj-led-driver-specs-3a.webp",
+            "product-images/jj-led-driver-application.webp",
+            "product-images/jj-led-driver-internal.webp",
+            "product-images/jj-led-driver-wiring.webp"
         ],
         "variantImages": {
-            "2 AMP Driver": "product-images/jj-led-driver-strip.webp",
-            "2 amp driver": "product-images/jj-led-driver-strip.webp",
-            "3 AMP Driver": "product-images/jj-led-driver-strip.webp",
-            "3 amp driver": "product-images/jj-led-driver-strip.webp",
-            "5 AMP Driver": "product-images/jj-led-driver-strip.webp",
-            "5 amp driver": "product-images/jj-led-driver-strip.webp",
-            "10 AMP Driver": "product-images/jj-led-driver-strip.webp",
-            "10 amp driver": "product-images/jj-led-driver-strip.webp",
-            "RGB Driver": "product-images/jj-led-driver-strip.webp",
-            "rgb driver": "product-images/jj-led-driver-strip.webp"
+            "3 AMP Driver": "product-images/jj-led-driver-specs-3a.webp",
+            "3 amp driver": "product-images/jj-led-driver-specs-3a.webp",
+            "5 AMP Driver": "product-images/jj-led-driver-specs-5a.webp",
+            "5 amp driver": "product-images/jj-led-driver-specs-5a.webp",
+            "10 AMP Driver": "product-images/jj-led-driver-specs-10a.webp",
+            "10 amp driver": "product-images/jj-led-driver-specs-10a.webp"
+        },
+        "variantGalleries": {
+            "3 AMP Driver": [
+                "product-images/jj-led-driver-strip.webp",
+                "product-images/jj-led-driver-specs-3a.webp",
+                "product-images/jj-led-driver-application.webp",
+                "product-images/jj-led-driver-internal.webp",
+                "product-images/jj-led-driver-wiring.webp"
+            ],
+            "5 AMP Driver": [
+                "product-images/jj-led-driver-strip.webp",
+                "product-images/jj-led-driver-specs-5a.webp",
+                "product-images/jj-led-driver-application.webp",
+                "product-images/jj-led-driver-internal.webp",
+                "product-images/jj-led-driver-wiring.webp"
+            ],
+            "10 AMP Driver": [
+                "product-images/jj-led-driver-strip.webp",
+                "product-images/jj-led-driver-specs-10a.webp",
+                "product-images/jj-led-driver-application.webp",
+                "product-images/jj-led-driver-internal.webp",
+                "product-images/jj-led-driver-wiring.webp"
+            ]
         },
         "subVariantPrices": {
-            "2 AMP Driver": "??",
-            "3 AMP Driver": "??",
-            "5 AMP Driver": "??",
-            "10 AMP Driver": "??",
-            "RGB Driver": "??"
+            "3 AMP Driver": 249,
+            "5 AMP Driver": 399,
+            "10 AMP Driver": 529
         },
         "specifications": {
             "Brand": "JJ Ultra",
@@ -291,7 +340,7 @@ const originalProducts = [
             "Type": "SMPS Power Supply Adapter",
             "Input Voltage": "AC 100-240V 50/60Hz",
             "Output Voltage": "DC 12V",
-            "Available Variants": "3 AMP Driver, 5 AMP Driver, 10 AMP Driver, RGB Driver",
+            "Available Variants": "3 AMP Driver, 5 AMP Driver, 10 AMP Driver",
             "Body Material": "Perforated Metal Shell for Optimal Heat Dissipation",
             "Protection": "Short Circuit, Overload, Over Voltage",
             "Application": "LED Strip Lights & Decorative Lighting"
@@ -328,6 +377,33 @@ const originalProducts = [
             "Body Material": "Heavy Duty Industrial Enclosure",
             "Protection": "Overload, Short Circuit & Surge Protection",
             "Application": "Single Color & RGB Decorative Rope Lights"
+        }
+    },
+    {
+        "id": "jj-rgb-controller-rope-light-25m",
+        "name": "RGB Controller For Rope Lights (25 METER)",
+        "category": "lights and decoratives light",
+        "brand": "JJ Ultra",
+        "price": 59,
+        "originalPrice": 99,
+        "discountPercent": 40,
+        "emoji": "🎛️",
+        "spec": "JJ Ultra 220V AC Power Supply & 24-Key Wireless IR Remote Controller for 25 Meter RGB LED Rope Lights. 16+ vibrant color modes, speed & brightness dimming, flash, strobe, fade, and smooth effects with easy plug-and-play connector.",
+        "image": "product-images/jj-rgb-controller-rope-25m.webp",
+        "images": [
+            "product-images/jj-rgb-controller-rope-25m.webp",
+            "product-images/jj-rgb-controller-rope-features.webp"
+        ],
+        "specifications": {
+            "Brand": "JJ Ultra",
+            "Product": "RGB Controller For Rope Lights (25 METER)",
+            "Compatibility": "25 Meter 60 LEDs/M & RGB Decorative Rope Lights",
+            "Input Voltage": "AC 220V - 240V 50Hz",
+            "Control Mode": "24-Key IR Wireless Remote Control",
+            "Modes & Features": "16+ Preset Color Modes, Brightness Dimming, 4 Dynamic Modes (Flash, Strobe, Fade, Smooth)",
+            "Connector Type": "Standard 4-Pin RGB Needle Header with 2-Pin AC Mains Plug",
+            "Working Temperature": "-20°C to +60°C",
+            "Application": "Indoor & Outdoor RGB Decorative Rope Light Installations"
         }
     },
     {
@@ -421,7 +497,7 @@ const originalProducts = [
         "name": "Rope Light RGB 60 LEDs 50 meter",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": 4600,
+        "price": 4999,
         "emoji": "✨",
         "spec": "50 Meter 60 LEDs/m flexible waterproof plug & play copper wire decorative RGB multi-color rope light.",
         "image": "product-images/jj-rope-60leds-50m.webp",

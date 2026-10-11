@@ -131,37 +131,33 @@ const document = {
                 };
             }
 
-            // 3. RGB Strip Light (25 MTR) -> Recommends RGB Driver
+            // 3. RGB Strip Light (25 MTR) -> Recommends RGB Controller
             if (isRgbStripLightProduct(prod)) {
                 return {
                     type: 'strip-rgb',
-                    driverId: 'jj-led-driver-strip-lights',
-                    driverName: 'LED Driver for Strip Lights',
-                    driverImage: 'product-images/jj-led-driver-strip.webp',
-                    defaultVariant: 'RGB Driver',
+                    driverId: 'jj-rgb-controller',
+                    driverName: 'RGB Controller for RGB Strip Lights',
+                    driverImage: 'product-images/jj-rgb-controller.webp',
+                    defaultVariant: 'RGB Controller',
                     variants: [
-                        { name: 'RGB Driver', title: 'RGB Driver', sub: '★ Multi-Color', isRecommended: true, isRgb: true },
-                        { name: '10 AMP Driver', title: '10 AMP', sub: '10M+ Heavy', isRecommended: false, isRgb: false },
-                        { name: '5 AMP Driver', title: '5 AMP', sub: 'Standard 12V', isRecommended: false, isRgb: false }
+                        { name: 'RGB Controller', title: 'RGB Controller', sub: '★ 24-Key Remote (₹149)', isRecommended: true, isRgb: true }
                     ],
                     badgeHtml: '<i class="fas fa-palette text-xs"></i> RGB Controller Pairing',
                     badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 text-white shadow-xs',
                     safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-xs"></i> Color Changing Control',
-                    cardTitle: 'Recommended: Buy RGB Driver with this Strip Light',
-                    cardDesc: 'Strip Lights RGB (25 Meter) require an RGB Driver / Controller to change colors, sync lighting effects, and operate safely.',
+                    cardTitle: 'Recommended: Buy RGB Controller with this Strip Light',
+                    cardDesc: 'Strip Lights RGB (25 Meter) require an RGB Controller to change colors, sync lighting effects, and operate safely.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-1.5">
                             <i class="fas fa-sparkles text-purple-600 dark:text-purple-400 mt-0.5 shrink-0 text-xs"></i>
                             <div class="space-y-0.5 leading-snug">
-                                <p><strong class="text-slate-900 dark:text-white">RGB Driver:</strong> Specially built for 25M RGB Strip Light with multi-color cycling, fade & flash modes (★ Recommended).</p>
-                                <p><strong class="text-slate-900 dark:text-white">10 AMP Driver:</strong> High-capacity heavy-duty continuous 12V DC power supply.</p>
-                                <p><strong class="text-slate-900 dark:text-white">5 AMP Driver:</strong> Standard 12V DC power supply.</p>
+                                <p><strong class="text-slate-900 dark:text-white">RGB Controller:</strong> Specially built for 25M RGB Strip Light with 24-key wireless remote, multi-color cycling, fade & flash modes (★ Recommended • ₹149).</p>
                             </div>
                         </div>
                     `,
-                    modalTitle: 'Add Strip Light RGB Driver?',
-                    modalSubtitle: 'Recommended controller & driver for Strip Lights RGB 25 MTR',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-purple-600 dark:text-purple-400 mr-1"></i> RGB Strip lights require an RGB controller/driver to operate colors. If you already have one, tap <strong>Skip</strong> below.'
+                    modalTitle: 'Add Strip Light RGB Controller?',
+                    modalSubtitle: 'Recommended wireless remote controller for Strip Lights RGB 25 MTR',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-purple-600 dark:text-purple-400 mr-1"></i> RGB Strip lights require an RGB controller to operate colors. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -174,9 +170,9 @@ const document = {
                     driverImage: 'product-images/jj-led-driver-strip.webp',
                     defaultVariant: '5 AMP Driver',
                     variants: [
-                        { name: '2 AMP Driver', title: '2 AMP', sub: '1–5 Meter', isRecommended: false, isRgb: false },
-                        { name: '5 AMP Driver', title: '5 AMP', sub: '5–10M Popular', isRecommended: true, isRgb: false },
-                        { name: '10 AMP Driver', title: '10 AMP', sub: '10M+ Heavy', isRecommended: false, isRgb: false }
+                        { name: '3 AMP Driver', title: '3 AMP', sub: '1–5M (₹249)', isRecommended: false, isRgb: false },
+                        { name: '5 AMP Driver', title: '5 AMP', sub: '5–10M (₹399)', isRecommended: true, isRgb: false },
+                        { name: '10 AMP Driver', title: '10 AMP', sub: '10M+ Heavy (₹529)', isRecommended: false, isRgb: false }
                     ],
                     badgeHtml: '<i class="fas fa-plug text-xs"></i> Essential Pairing',
                     badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs',
@@ -187,9 +183,9 @@ const document = {
                         <div class="flex items-start gap-1.5">
                             <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
                             <div class="space-y-0.5 leading-snug">
-                                <p><strong class="text-slate-900 dark:text-white">2 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m).</p>
-                                <p><strong class="text-slate-900 dark:text-white">5 AMP Driver:</strong> Standard driver for 5m to 10m false ceiling runs (★ Recommended).</p>
-                                <p><strong class="text-slate-900 dark:text-white">10 AMP Driver:</strong> Heavy duty high-amp driver for continuous 10m–20m+ runs.</p>
+                                <p><strong class="text-slate-900 dark:text-white">3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) • ₹249.</p>
+                                <p><strong class="text-slate-900 dark:text-white">5 AMP Driver:</strong> Standard driver for 5m to 10m false ceiling runs (★ Recommended • ₹399).</p>
+                                <p><strong class="text-slate-900 dark:text-white">10 AMP Driver:</strong> Heavy duty high-amp driver for continuous 10m–20m+ runs • ₹529.</p>
                             </div>
                         </div>
                     `,
@@ -210,16 +206,16 @@ const document = {
             if (variantName === 'RGB Controller 15 Meter') {
                 return '<strong>RGB Controller 15 Meter:</strong> Multi-color RGB controller with lighting effect modes for decorative RGB rope lights (★ Recommended for RGB).';
             }
-            if (variantName === 'RGB Driver') {
-                return '<strong>RGB Driver:</strong> Specially built for RGB multi-color strip lights with color cycling, fade/flash modes, and safe 12V DC power output (★ Recommended for 25M RGB).';
+            if (variantName === 'RGB Controller' || variantName === 'RGB Driver') {
+                return '<strong>RGB Controller:</strong> Specially built for RGB multi-color strip lights with 24-key wireless remote, color cycling, fade/flash modes, and safe 12V DC power output (★ Recommended for 25M RGB • ₹149).';
             }
-            if (variantName.includes('2 AMP')) {
-                return '<strong>2 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) or small decorative shelves.';
+            if (variantName.includes('3 AMP')) {
+                return '<strong>3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) or small decorative shelves (₹249).';
             }
             if (variantName.includes('10 AMP')) {
-                return '<strong>10 AMP Driver:</strong> High-capacity heavy-duty driver for long 10m–20m+ runs, whole-room coves, and commercial setups.';
+                return '<strong>10 AMP Driver:</strong> High-capacity heavy-duty driver for long 10m–20m+ runs, whole-room coves, and commercial setups (₹529).';
             }
-            return '<strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended for Single Color).';
+            return '<strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended for Single Color • ₹399).';
         }
 
         function setupStripDriverSuggestion() {
@@ -284,7 +280,7 @@ const document = {
             const suggGrid = document.getElementById('suggestion-driver-buttons-grid');
             const modalGrid = document.getElementById('modal-driver-buttons-grid');
 
-            const gridColClass = variants.length === 2 ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-3 gap-2';
+            const gridColClass = variants.length === 1 ? 'grid grid-cols-1 gap-2' : (variants.length === 2 ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-3 gap-2');
 
             if (suggGrid) {
                 suggGrid.className = gridColClass;
@@ -395,8 +391,11 @@ const document = {
             const driverProd = (typeof products !== 'undefined' ? products : (typeof originalProducts !== 'undefined' ? originalProducts : [])).find(x => x.id === cfg.driverId);
             if (driverProd) driverProd.qty = 1;
             const btnEl = event ? (event.currentTarget || event.target) : null;
+            const variantPrice = (driverProd && driverProd.subVariantPrices && driverProd.subVariantPrices[selectedSuggestedDriverVariant]) 
+                ? driverProd.subVariantPrices[selectedSuggestedDriverVariant] 
+                : (driverProd ? driverProd.price : '??');
             if (typeof addToCartWithVariant === 'function') {
-                addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, '??', btnEl, cfg.driverImage);
+                addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, variantPrice, btnEl, cfg.driverImage);
             }
             if (typeof showToastMessage === 'function') {
                 showToastMessage(`🛒 Added 1x "${selectedSuggestedDriverVariant}" to cart!`);
@@ -504,8 +503,11 @@ const document = {
             if (cfg) {
                 const driverProd = (typeof products !== 'undefined' ? products : (typeof originalProducts !== 'undefined' ? originalProducts : [])).find(x => x.id === cfg.driverId);
                 if (driverProd) driverProd.qty = 1;
+                const variantPrice = (driverProd && driverProd.subVariantPrices && driverProd.subVariantPrices[selectedSuggestedDriverVariant]) 
+                    ? driverProd.subVariantPrices[selectedSuggestedDriverVariant] 
+                    : (driverProd ? driverProd.price : '??');
                 if (typeof addToCartWithVariant === 'function') {
-                    addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, '??', null, cfg.driverImage);
+                    addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, variantPrice, null, cfg.driverImage);
                 }
             }
 

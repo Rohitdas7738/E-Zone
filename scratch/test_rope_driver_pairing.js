@@ -78,8 +78,8 @@ const testCases = [
     },
     {
         prod: { id: 'jj-strip-light-rgb-25m', name: 'JJ Ultra Strip Light RGB (25 MTR)' },
-        expectedDriver: 'jj-led-driver-strip-lights',
-        expectedVariant: 'RGB Driver'
+        expectedDriver: 'jj-rgb-controller',
+        expectedVariant: 'RGB Controller'
     },
     {
         prod: { id: 'jj-rope-light-25m', name: 'Rope Light (120 LEDS) 25 METER' },

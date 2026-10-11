@@ -38,6 +38,8 @@ const PRODUCT_IMAGES = {
     "jj-ultra-strip-lights-120-leds": "jj-strip-light-pink",
     "jj-ultra-strips-240-leds": "jj-strip-light-ice-blue",
     "jj-strip-light-rgb-25m": "jj-strip-light-rgb-25m",
+    "jj-rgb-controller": "jj-rgb-controller",
+    "jj-rgb-controller-rope-light-25m": "jj-rgb-controller-rope-light-25m",
     "jj-2in1-strip-light-10m": "jj-2in1-strip-light-10m-warm-white",
     "jj-led-driver-strip-lights": "jj-led-driver-strip",
     "jj-led-driver-rope-light": "jj-led-driver-rope",
