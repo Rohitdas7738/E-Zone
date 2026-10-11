@@ -103,20 +103,13 @@
                     addToCartWithVariant(id, k, price, event);
                     closeSubItemModal();
                     if (isBuyNow) {
+                        try {
+                            sessionStorage.removeItem('ezone_user_emptied_cart');
+                        } catch(e) {}
+                        saveCartToStorage();
                         setTimeout(() => {
-                            try {
-                                const rawU = localStorage.getItem('ezone_auth_user');
-                                const u = rawU ? JSON.parse(rawU) : null;
-                                if (!u || (!u.uid && !u.email && !u.name)) {
-                                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                                    return;
-                                }
-                            } catch(err) {
-                                window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                                return;
-                            }
                             window.location.href = 'checkout.html';
-                        }, 150);
+                        }, 50);
                     }
                 };
                 listEl.appendChild(btn);
@@ -132,20 +125,13 @@
 
         function buyNow(id, event) {
             addToCart(id, event);
+            try {
+                sessionStorage.removeItem('ezone_user_emptied_cart');
+            } catch(e) {}
+            saveCartToStorage();
             setTimeout(() => {
-                try {
-                    const rawU = localStorage.getItem('ezone_auth_user');
-                    const u = rawU ? JSON.parse(rawU) : null;
-                    if (!u || (!u.uid && !u.email && !u.name)) {
-                        window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                        return;
-                    }
-                } catch(err) {
-                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                    return;
-                }
                 window.location.href = 'checkout.html';
-            }, 150);
+            }, 50);
         }
 
         function saveCartToStorage() {
@@ -163,9 +149,18 @@
                     if (Array.isArray(parsed)) {
                         cart = parsed;
                         if (typeof window !== "undefined") window.cart = cart;
+                    } else {
+                        cart = [];
+                        if (typeof window !== "undefined") window.cart = cart;
                     }
+                } else {
+                    cart = [];
+                    if (typeof window !== "undefined") window.cart = cart;
                 }
-            } catch(e) {}
+            } catch(e) {
+                cart = [];
+                if (typeof window !== "undefined") window.cart = cart;
+            }
             updateCartCount();
         }
 
@@ -215,6 +210,7 @@
         }
 
         function addToCart(id, event, activeImage) {
+            loadCartFromStorage();
             const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
                       (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;
@@ -235,6 +231,7 @@
         }
 
         function addToCartWithVariant(id, variantName, variantPrice, event, activeImage) {
+            loadCartFromStorage();
             const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
                       (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;

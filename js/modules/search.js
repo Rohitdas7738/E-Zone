@@ -271,6 +271,8 @@
             'profile': ['metal concealed profile', 'concealed profile', 'profile light', 'aluminum profile', 'surface profile', '17mm profile'],
             'profile light': ['metal concealed profile', 'concealed profile', 'profile light', 'aluminum profile', 'surface profile'],
             'strip connector': ['strip connector', 'strip connector with wire', 'wire connector', 'strip clip'],
+            'rope controller': ['rope controller', 'rope controller 25 meter', 'led driver for rope light', 'rope driver', 'rope light driver'],
+            'rope driver': ['rope controller', 'rope controller 25 meter', 'led driver for rope light'],
             'joint clip': ['joint clip', 'strip connector', 'corner connector', 'l-shape connector', '10mm connector', 'clip'],
             'clip': ['joint clip', 'connector', 'strip clip'],
             'connector': ['connector plus', 'plug to socket', 'power connector', 'strip connector', 'rope connector', 'adapter'],

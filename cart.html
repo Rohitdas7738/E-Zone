@@ -329,7 +329,7 @@
             img.src = fallbackSvg;
         };
 
-        let currentLang = 'en';
+        var currentLang = (typeof currentLang !== 'undefined' ? currentLang : 'en');
 
         function changeLanguage(langCode) {
             currentLang = langCode || 'en';
@@ -354,6 +354,10 @@
         });
 
         function renderCartPage() {
+            if (typeof loadCartFromStorage === 'function') {
+                loadCartFromStorage();
+            }
+
             const listEl = document.getElementById('cart-page-items-list');
             const emptyEl = document.getElementById('cart-page-empty');
             const actionsEl = document.getElementById('cart-header-actions');
@@ -362,15 +366,17 @@
 
             if (!listEl || !emptyEl) return;
 
+            const currentCart = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : [];
+
             let totalItems = 0;
-            cart.forEach(item => totalItems += (Number(item.qty) || 1));
+            currentCart.forEach(item => totalItems += (Number(item.qty) || 1));
 
             if (headerBadge) {
                 const countUnit = (window.currentLang === 'bn') ? 'টি আইটেম' : ((window.currentLang === 'hi') ? 'आइटम' : (totalItems === 1 ? 'item' : 'items'));
                 headerBadge.innerText = `${totalItems} ${countUnit}`;
             }
 
-            if (cart.length === 0) {
+            if (currentCart.length === 0) {
                 listEl.innerHTML = '';
                 emptyEl.classList.remove('hidden');
                 if (actionsEl) actionsEl.classList.add('hidden');
@@ -396,7 +402,7 @@
                 ? locales[currentLang]['cart-item-total'] 
                 : 'Item Total';
 
-            listEl.innerHTML = cart.map((item, index) => {
+            listEl.innerHTML = currentCart.map((item, index) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
                 const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(item) : { salePrice: Number(item.price) || 0, mrp: Number(item.price) || 0, savings: 0, discountPercent: 0 };
                 const itemTotal = info.salePrice * qty;

@@ -239,6 +239,9 @@
             addProductToCartStorage(p, qty);
         }
 
+        try {
+            sessionStorage.removeItem('ezone_user_emptied_cart');
+        } catch(e) {}
         if (typeof saveCartToStorage === 'function') {
             saveCartToStorage();
         }
@@ -270,6 +273,9 @@
             }
         });
 
+        try {
+            sessionStorage.removeItem('ezone_user_emptied_cart');
+        } catch(e) {}
         if (typeof saveCartToStorage === 'function') {
             saveCartToStorage();
         }

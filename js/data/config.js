@@ -48,7 +48,7 @@ const PRODUCT_IMAGES = {
     "jj-rgb-controller-rope-light-25m": "jj-rgb-controller-rope-light-25m",
     "jj-2in1-strip-light-10m": "jj-2in1-strip-light-10m-warm-white",
     "jj-led-driver-strip-lights": "jj-led-driver-strip",
-    "jj-led-driver-rope-light": "jj-led-driver-rope",
+    "jj-led-driver-rope-light": "jj-rope-controller-25m",
     "jj-rope-60leds-50m": "jj-rope-60leds-50m",
     "moving-rgb-rainbow-tube": "moving-rgb-rainbow-tube",
     "rgb-tube-light": "rgb-tube-light",

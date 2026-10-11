@@ -47,26 +47,26 @@
     <style>
         /* Strip Light Driver Suggestion & Upsell Modal Theme Support */
         html.dark #strip-driver-suggestion-card .suggestion-card-box {
-            background: linear-gradient(135deg, rgba(7, 35, 42, 0.95), rgba(4, 26, 32, 0.95)) !important;
-            border-color: rgba(245, 158, 11, 0.45) !important;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(245, 158, 11, 0.1) !important;
+            background: rgba(15, 23, 42, 0.75) !important;
+            border-color: rgba(51, 65, 85, 0.8) !important;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
         }
         html.dark #strip-driver-suggestion-card .driver-mini-card {
-            background: rgba(14, 63, 74, 0.5) !important;
-            border-color: rgba(20, 184, 166, 0.25) !important;
+            background: rgba(30, 41, 59, 0.7) !important;
+            border-color: rgba(51, 65, 85, 0.8) !important;
         }
         html.dark #strip-driver-buynow-modal .modal-card-box {
-            background: #07232a !important;
-            border-color: rgba(245, 158, 11, 0.5) !important;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(245, 158, 11, 0.2) !important;
+            background: #0f172a !important;
+            border-color: rgba(51, 65, 85, 0.9) !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85) !important;
         }
         html.dark #strip-driver-buynow-modal .modal-item-box {
-            background: rgba(14, 63, 74, 0.4) !important;
-            border-color: rgba(20, 184, 166, 0.25) !important;
+            background: rgba(30, 41, 59, 0.6) !important;
+            border-color: rgba(51, 65, 85, 0.7) !important;
         }
         html.dark #strip-driver-buynow-modal .modal-driver-offer {
-            background: rgba(245, 158, 11, 0.08) !important;
-            border-color: rgba(245, 158, 11, 0.35) !important;
+            background: rgba(30, 41, 59, 0.5) !important;
+            border-color: rgba(51, 65, 85, 0.7) !important;
         }
     </style>
 </head>
@@ -372,51 +372,51 @@
                     </div>
 
                     <!-- STRIP LIGHT DRIVER SUGGESTION SECTION (FOR STRIP LIGHTS) -->
-                    <div id="strip-driver-suggestion-card" class="hidden mt-4 pt-4 border-t border-amber-200/70 dark:border-amber-500/20">
-                        <div class="suggestion-card-box rounded-2xl p-4 bg-gradient-to-br from-amber-50/90 via-orange-50/40 to-amber-100/60 dark:from-slate-900 dark:to-slate-800 border-2 border-amber-300/90 dark:border-amber-500/40 shadow-md shadow-amber-500/10 transition-all duration-200">
+                    <div id="strip-driver-suggestion-card" class="hidden mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                        <div class="suggestion-card-box rounded-2xl p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-xs transition-all duration-200">
                             <!-- Header Badge & Title -->
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span id="strip-driver-badge-text" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs">
-                                    <i class="fas fa-plug text-xs"></i> Essential Pairing
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span id="strip-driver-badge-text" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs">
+                                    <i class="fas fa-plug text-[10px]"></i> Essential Pairing
                                 </span>
-                                <span id="strip-driver-safe-tag" class="text-[11px] font-bold text-amber-800 dark:text-amber-400 flex items-center gap-1">
-                                    <i class="fas fa-shield-alt text-xs"></i> 12V DC Safe Operation
+                                <span id="strip-driver-safe-tag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i class="fas fa-shield-alt text-teal-600 dark:text-teal-400 text-xs"></i> 12V DC Safe Operation
                                 </span>
                             </div>
 
-                            <h3 id="strip-driver-suggestion-title" class="text-sm font-black text-slate-900 dark:text-white leading-tight">
+                            <h3 id="strip-driver-suggestion-title" class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
                                 Recommended: Buy Strip Light Driver with this Strip Light
                             </h3>
-                            <p id="strip-driver-suggestion-desc" class="text-[11.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                            <p id="strip-driver-suggestion-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                                 Strip lights require a compatible 12V DC LED power driver to illuminate safely without flickering or burning out.
                             </p>
 
                             <!-- Driver Product Preview Mini-Box -->
-                            <div class="driver-mini-card mt-3 p-2.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-amber-200 dark:border-slate-700 flex items-center gap-3">
-                                <div class="w-14 h-14 rounded-lg bg-slate-50 dark:bg-slate-700/50 p-1 shrink-0 border border-slate-200 dark:border-slate-600 flex items-center justify-center overflow-hidden">
+                            <div class="driver-mini-card mt-3 p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 shadow-xs flex items-center gap-3 hover:border-slate-300 dark:hover:border-slate-600 transition">
+                                <div class="w-13 h-13 rounded-lg bg-slate-50 dark:bg-slate-700/40 p-1 shrink-0 border border-slate-100 dark:border-slate-700 flex items-center justify-center overflow-hidden">
                                     <img id="suggestion-driver-preview-img" src="product-images/jj-led-driver-strip.webp" alt="LED Driver" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-[10px] font-black uppercase text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 px-1.5 py-0.5 rounded">JJ Ultra</span>
-                                        <span id="suggestion-driver-preview-tag" class="text-[10px] font-bold text-amber-600 dark:text-amber-400">Best Match</span>
+                                        <span class="text-[9.5px] font-bold uppercase text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/60 px-1.5 py-0.5 rounded">JJ Ultra</span>
+                                        <span id="suggestion-driver-preview-tag" class="text-[9.5px] font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 px-1.5 py-0.5 rounded">Essential Pair</span>
                                     </div>
-                                    <h4 id="suggestion-driver-preview-title" class="text-xs font-black text-slate-900 dark:text-white truncate mt-0.5">LED Driver for Strip Lights</h4>
+                                    <h4 id="suggestion-driver-preview-title" class="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">LED Driver for Strip Lights</h4>
                                     <div class="flex items-center gap-2 mt-0.5">
-                                        <span class="text-xs font-black text-amber-600 dark:text-amber-400">??</span>
-                                        <span class="text-[10px] font-semibold text-slate-400">(Best Wholesale Price)</span>
+                                        <span id="suggestion-driver-preview-price" class="text-xs font-bold text-slate-900 dark:text-white">₹399</span>
+                                        <span class="text-[10px] font-normal text-slate-400">(Wholesale Price)</span>
                                     </div>
                                 </div>
-                                <a id="suggestion-driver-preview-link" href="product.html?id=jj-led-driver-strip-lights" class="text-[11px] font-bold text-teal-700 dark:text-teal-400 hover:underline shrink-0 flex items-center gap-1" title="View details">
+                                <a id="suggestion-driver-preview-link" href="product.html?id=jj-led-driver-strip-lights" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800 hover:underline shrink-0 flex items-center gap-1" title="View details">
                                     View <i class="fas fa-external-link-alt text-[9px]"></i>
                                 </a>
                             </div>
 
                             <!-- Driver Variants Selector -->
-                            <div class="mt-3 space-y-1.5">
-                                <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                    <span id="suggestion-driver-variant-heading">Select Driver Variant:</span>
-                                    <span id="suggestion-driver-variant-label" class="text-amber-600 dark:text-amber-400 font-black normal-case">5 AMP Driver</span>
+                            <div class="mt-3.5 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span id="suggestion-driver-variant-heading">Select Essential Pair:</span>
+                                    <span id="suggestion-driver-variant-label" class="text-teal-800 dark:text-teal-300 font-bold normal-case text-xs">5 AMP Driver</span>
                                 </div>
                                 <div id="suggestion-driver-buttons-grid" class="grid grid-cols-3 gap-2">
                                     <!-- Injected variant buttons (2A/5A/10A or RGB) -->
@@ -424,13 +424,13 @@
                             </div>
 
                             <!-- Driver Guide Details -->
-                            <div id="strip-driver-guide-box" class="mt-2.5 p-2 rounded-xl bg-amber-100/70 dark:bg-slate-800/70 border border-amber-200/80 dark:border-slate-700 text-[10.5px] text-slate-700 dark:text-slate-300 space-y-1">
+                            <div id="strip-driver-guide-box" class="mt-2.5 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
                                 <!-- Injected guide info -->
                             </div>
 
                             <!-- Add Driver Button -->
-                            <div class="mt-3">
-                                <button type="button" onclick="addSuggestedDriverToCart(event)" class="w-full bg-teal-800 hover:bg-teal-900 text-white font-black text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition active:scale-95 cursor-pointer">
+                            <div class="mt-3.5">
+                                <button type="button" onclick="addSuggestedDriverToCart(event)" class="w-full bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition active:scale-98 cursor-pointer">
                                     <i class="fas fa-cart-plus text-xs"></i>
                                     <span id="suggest-btn-text">Add Driver to Cart</span>
                                 </button>
@@ -509,85 +509,85 @@
     </div>
 
     <!-- STRIP LIGHT DRIVER UPSELL MODAL (BUY NOW INTERCEPT DIALOG) -->
-    <div id="strip-driver-buynow-modal" class="fixed inset-0 bg-black/85 z-[10000000] hidden items-center justify-center p-3 md:p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="strip-driver-modal-title" onclick="closeStripDriverModal()">
-        <div class="modal-card-box w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border-2 border-amber-400 dark:border-amber-500/50 overflow-hidden max-h-[95vh] flex flex-col" onclick="event.stopPropagation()">
+    <div id="strip-driver-buynow-modal" class="fixed inset-0 bg-black/60 z-[10000000] hidden items-center justify-center p-3 md:p-6 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="strip-driver-modal-title" onclick="closeStripDriverModal()">
+        <div class="modal-card-box w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[95vh] flex flex-col" onclick="event.stopPropagation()">
             
             <!-- Modal Header -->
-            <div class="relative bg-gradient-to-r from-amber-600 via-amber-500 to-teal-700 text-white px-5 py-4 flex items-center justify-between shrink-0 shadow-md">
+            <div class="relative bg-slate-900 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-amber-200 text-lg shadow-inner">
+                    <span class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-sm shadow-inner">
                         <i class="fas fa-bolt"></i>
                     </span>
                     <div>
-                        <h2 id="strip-driver-modal-title" class="text-base sm:text-lg font-black tracking-tight leading-tight">
+                        <h2 id="strip-driver-modal-title" class="text-sm sm:text-base font-bold tracking-tight leading-tight">
                             Add Strip Light Driver?
                         </h2>
-                        <p id="strip-driver-modal-subtitle" class="text-[11px] text-amber-100 font-medium">Recommended accessory for Strip Lights</p>
+                        <p id="strip-driver-modal-subtitle" class="text-[11px] text-slate-400 font-normal">Recommended accessory for Strip Lights</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeStripDriverModal()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 text-white flex items-center justify-center text-sm transition cursor-pointer" aria-label="Close dialog">
+                <button type="button" onclick="closeStripDriverModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" aria-label="Close dialog">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
             <!-- Modal Content (Scrollable on small screens) -->
-            <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
                 
-                <!-- Current Strip Light Details Box -->
-                <div class="modal-item-box p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                <!-- Current Selected Item Box -->
+                <div class="modal-item-box p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3">
                     <div class="w-12 h-12 rounded-xl bg-white dark:bg-slate-700 p-1 shrink-0 border border-slate-200 dark:border-slate-600 flex items-center justify-center overflow-hidden">
-                        <img id="modal-striplight-img" src="" alt="Selected Strip Light" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
+                        <img id="modal-striplight-img" src="" alt="Selected Item" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
                     </div>
                     <div class="flex-1 min-w-0">
-                        <span class="text-[10px] font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Your Selected Item</span>
-                        <h4 id="modal-striplight-title" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate">Strip Lights</h4>
+                        <span class="text-[9.5px] font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Your Selected Item</span>
+                        <h4 id="modal-striplight-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Strip Lights</h4>
                         <p id="modal-striplight-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Qty: 1</p>
                     </div>
-                    <div class="text-emerald-600 dark:text-emerald-400 text-lg font-black shrink-0">
+                    <div class="text-teal-700 dark:text-teal-400 text-base font-bold shrink-0">
                         <i class="fas fa-check-circle"></i>
                     </div>
                 </div>
 
                 <!-- Plus Indicator Divider -->
                 <div class="flex items-center justify-center -my-1">
-                    <span class="w-7 h-7 rounded-full bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-md">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 font-bold text-[10px] flex items-center justify-center shadow-xs">
                         <i class="fas fa-plus"></i>
                     </span>
                 </div>
 
                 <!-- Driver Pairing Offer Card -->
-                <div class="modal-driver-offer p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/20 border-2 border-amber-300 dark:border-amber-500/40 space-y-3">
+                <div class="modal-driver-offer p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/70 space-y-3">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-16 h-16 rounded-xl bg-white dark:bg-slate-800 p-1.5 shrink-0 border border-amber-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                        <div class="w-14 h-14 rounded-xl bg-white dark:bg-slate-800 p-1.5 shrink-0 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
                             <img id="modal-driver-offer-img" src="product-images/jj-led-driver-strip.webp" alt="LED Driver" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-[10px] font-black uppercase text-amber-900 dark:text-amber-300 bg-amber-200 dark:bg-amber-900/60 px-1.5 py-0.5 rounded">JJ Ultra</span>
-                                <span id="modal-driver-feature-tag" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                                    <i class="fas fa-bolt text-[9px]"></i> 12V Power Ready
+                                <span class="text-[9.5px] font-bold uppercase text-slate-600 dark:text-slate-300 bg-slate-200/80 dark:bg-slate-700 px-1.5 py-0.5 rounded">JJ Ultra</span>
+                                <span id="modal-driver-feature-tag" class="text-[9.5px] font-semibold text-teal-700 dark:text-teal-400 flex items-center gap-0.5">
+                                    <i class="fas fa-bolt text-[8px]"></i> 12V Power Ready
                                 </span>
                             </div>
-                            <h4 id="modal-driver-title" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate mt-0.5">
+                            <h4 id="modal-driver-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5">
                                 LED Driver for Strip Lights
                             </h4>
                             <div class="flex items-center gap-1.5 mt-0.5">
-                                <span class="text-xs sm:text-sm font-black text-amber-600 dark:text-amber-400">??</span>
-                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">(Best Wholesale Price)</span>
+                                <span id="modal-driver-preview-price" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">₹399</span>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">(Wholesale Price)</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="border-t border-amber-200 dark:border-slate-700 pt-3">
-                        <label id="modal-driver-select-label" class="text-[11px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 block mb-2">
-                            Select Driver Variant:
+                    <div class="border-t border-slate-200 dark:border-slate-700/80 pt-3">
+                        <label id="modal-driver-select-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
+                            Select Essential Pair:
                         </label>
                         <div id="modal-driver-buttons-grid" class="grid grid-cols-3 gap-2">
                             <!-- Injected or synchronized buttons -->
                         </div>
 
                         <!-- Driver capacity description -->
-                        <div class="mt-2.5 p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-amber-200/80 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
+                        <div class="mt-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
                             <span id="modal-driver-desc-text">
                                 <strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended).
                             </span>
@@ -597,19 +597,19 @@
 
                 <!-- Info note -->
                 <p id="modal-driver-info-note" class="text-[11px] text-slate-500 dark:text-slate-400 text-center">
-                    <i class="fas fa-info-circle text-teal-600 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.
+                    <i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.
                 </p>
             </div>
 
             <!-- Modal Action Buttons: Exactly "Skip" and "Add and buy now" -->
             <div class="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex flex-col-reverse sm:flex-row items-center gap-2.5 shrink-0">
                 <!-- Option 1: Skip -->
-                <button type="button" onclick="skipDriverAndBuyNow()" class="w-full sm:w-1/3 py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-xs uppercase tracking-wider transition cursor-pointer active:scale-95 text-center">
+                <button type="button" onclick="skipDriverAndBuyNow()" class="w-full sm:w-1/3 py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider transition cursor-pointer active:scale-98 text-center">
                     Skip
                 </button>
                 <!-- Option 2: Add and buy now -->
-                <button type="button" onclick="addDriverAndBuyNow()" class="w-full sm:w-2/3 py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition cursor-pointer active:scale-95 flex items-center justify-center gap-2 text-center">
-                    <i class="fas fa-bolt text-base"></i>
+                <button type="button" onclick="addDriverAndBuyNow()" class="w-full sm:w-2/3 py-2.5 px-5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer active:scale-98 flex items-center justify-center gap-2 text-center">
+                    <i class="fas fa-bolt text-xs"></i>
                     <span id="modal-add-buynow-btn-label">Add and buy now</span>
                 </button>
             </div>
@@ -1334,16 +1334,31 @@
             
             const btnEl = event ? (event.currentTarget || event.target) : document.querySelector('button[onclick*="addProductToBag"]');
 
+            const pInList = (typeof products !== 'undefined' && Array.isArray(products) && products.find(item => item.id === currentProduct.id)) || 
+                            (typeof originalProducts !== 'undefined' && Array.isArray(originalProducts) && originalProducts.find(item => item.id === currentProduct.id));
+            if (pInList) {
+                pInList.qty = currentQuantity;
+            }
+            currentProduct.qty = currentQuantity;
+
             if (selectedVariantName) {
                 if (typeof addToCartWithVariant === 'function') {
-                    currentProduct.qty = currentQuantity;
                     addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice, event || btnEl, activeImage);
+                } else if (typeof window !== 'undefined' && typeof window.addToCartWithVariant === 'function') {
+                    window.addToCartWithVariant(currentProduct.id, selectedVariantName, unitPrice, event || btnEl, activeImage);
                 }
             } else {
                 if (typeof addToCart === 'function') {
-                    currentProduct.qty = currentQuantity;
                     addToCart(currentProduct.id, event || btnEl, activeImage);
+                } else if (typeof window !== 'undefined' && typeof window.addToCart === 'function') {
+                    window.addToCart(currentProduct.id, event || btnEl, activeImage);
                 }
+            }
+
+            if (typeof saveCartToStorage === 'function') {
+                saveCartToStorage();
+            } else if (typeof window !== 'undefined' && typeof window.saveCartToStorage === 'function') {
+                window.saveCartToStorage();
             }
 
             // Visual Notification (smooth toast instead of blocking native alert)
@@ -1355,41 +1370,48 @@
         }
 
         /* -------------------------------------------------------------
-           STRIP & ROPE LIGHT DRIVER / CONTROLLER SUGGESTION & BUY NOW UPSELL ENGINE
+           STRIP & ROPE LIGHT ESSENTIAL PAIR & BUY NOW UPSELL ENGINE
            ------------------------------------------------------------- */
-        let selectedSuggestedDriverVariant = '5 AMP Driver';
+        let selectedSuggestedDriverVariant = '';
 
         function isRgbStripLightProduct(prod) {
             if (!prod) return false;
             const id = (prod.id || '').toLowerCase();
             const name = (prod.name || '').toLowerCase();
+            if (id.includes('controller') || id.includes('driver') || name.includes('controller') || name.includes('driver')) return false;
             return id === 'jj-strip-light-rgb-25m' || 
-                   (id.includes('strip') && id.includes('rgb')) ||
-                   (name.includes('strip') && name.includes('rgb'));
+                   (name.includes('strip light') && name.includes('rgb') && name.includes('25'));
+        }
+
+        function is2in1StripLightProduct(prod) {
+            if (!prod) return false;
+            const id = (prod.id || '').toLowerCase();
+            const name = (prod.name || '').toLowerCase();
+            if (id.includes('clip') || id.includes('connector') || name.includes('clip') || name.includes('connector')) return false;
+            if (name.includes('switch') || name.includes('socket') || id.includes('aroma')) return false;
+            return id === 'jj-2in1-strip-light-25m' || 
+                   ((name.includes('2in1') || name.includes('2 in 1')) && name.includes('strip light') && name.includes('25'));
         }
 
         function isStandardStripLightProduct(prod) {
             if (!prod) return false;
             if (isRgbStripLightProduct(prod)) return false;
+            if (is2in1StripLightProduct(prod)) return false;
             const id = (prod.id || '').toLowerCase();
             const name = (prod.name || '').toLowerCase();
+            if (id.includes('driver') || id.includes('controller') || name.includes('driver') || name.includes('controller')) return false;
             return id === 'jj-ultra-strip-lights-120-leds' || 
                    id === 'jj-ultra-strips-240-leds' || 
-                   (id.includes('strip') && (id.includes('120') || id.includes('240'))) ||
-                   (name.includes('strip') && (name.includes('120') || name.includes('240')));
-        }
-
-        function isStripLightProduct(prod) {
-            return isStandardStripLightProduct(prod) || isRgbStripLightProduct(prod);
+                   (name.includes('strip light') && (name.includes('120') || name.includes('240')));
         }
 
         function isRgbRopeLightProduct(prod) {
             if (!prod) return false;
             const id = (prod.id || '').toLowerCase();
             const name = (prod.name || '').toLowerCase();
+            if (id.includes('controller') || id.includes('driver') || name.includes('controller') || name.includes('driver')) return false;
             return id === 'jj-rope-60leds-50m' ||
-                   (id.includes('rope') && (id.includes('60leds') || (id.includes('60') && id.includes('rgb')))) ||
-                   (name.includes('rope') && (name.includes('60 leds') || name.includes('60leds') || name.includes('rgb')));
+                   (name.includes('rope light') && name.includes('rgb') && (name.includes('60') || name.includes('60 leds')) && name.includes('50 meter'));
         }
 
         function isStandardRopeLightProduct(prod) {
@@ -1397,118 +1419,130 @@
             if (isRgbRopeLightProduct(prod)) return false;
             const id = (prod.id || '').toLowerCase();
             const name = (prod.name || '').toLowerCase();
-            return id === 'jj-rope-light-25m' ||
-                   id === 'jj-rope-light-50m' ||
-                   (id.includes('rope') && (id.includes('120') || id.includes('25m') || id.includes('50m'))) ||
-                   (name.includes('rope') && (name.includes('120') || name.includes('25 meter') || name.includes('50 meter')));
-        }
-
-        function isRopeLightProduct(prod) {
-            return isStandardRopeLightProduct(prod) || isRgbRopeLightProduct(prod);
+            if (id.includes('controller') || id.includes('driver') || id.includes('plug') || name.includes('controller') || name.includes('driver') || name.includes('plug')) return false;
+            return id === 'jj-rope-light-25m' || 
+                   id === 'jj-rope-light-50m' || 
+                   (name.includes('rope light') && name.includes('120') && (name.includes('25 meter') || name.includes('50 meter')));
         }
 
         function isLightRequiringDriver(prod) {
-            return isStripLightProduct(prod) || isRopeLightProduct(prod);
+            return isStandardRopeLightProduct(prod) || 
+                   isRgbRopeLightProduct(prod) || 
+                   isStandardStripLightProduct(prod) || 
+                   isRgbStripLightProduct(prod) || 
+                   is2in1StripLightProduct(prod);
         }
 
         function getPairedDriverConfig(prod) {
             if (!prod) return null;
 
-            // 1. RGB Rope Light (Rope Light RGB 60 LEDs 50 meter) -> Recommends RGB Controller 15 Meter
-            if (isRgbRopeLightProduct(prod)) {
-                return {
-                    type: 'rope-rgb',
-                    driverId: 'jj-led-driver-rope-light',
-                    driverName: 'LED Driver for Rope Light',
-                    driverImage: 'product-images/jj-led-driver-rope.webp',
-                    defaultVariant: 'RGB Controller 15 Meter',
-                    variants: [
-                        { name: 'RGB Controller 15 Meter', title: 'RGB Controller', sub: '15M Multi-Color (₹299)', isRecommended: true, isRgb: true },
-                        { name: 'Rope Controller 25 Meter', title: 'Rope Controller', sub: '25–50M Standard', isRecommended: false, isRgb: false }
-                    ],
-                    badgeHtml: '<i class="fas fa-palette text-xs"></i> RGB Controller Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 text-white shadow-xs',
-                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-xs"></i> Multi-Color Control',
-                    cardTitle: 'Recommended: Buy RGB Controller with this Rope Light',
-                    cardDesc: 'Rope Light RGB (60 LEDs 50 meter) requires an RGB Controller to operate dynamic color patterns, smooth transitions, and safe power supply.',
-                    guideBoxHtml: `
-                        <div class="flex items-start gap-1.5">
-                            <i class="fas fa-sparkles text-purple-600 dark:text-purple-400 mt-0.5 shrink-0 text-xs"></i>
-                            <div class="space-y-0.5 leading-snug">
-                                <p><strong class="text-slate-900 dark:text-white">RGB Controller 15 Meter:</strong> Specially built for RGB multi-color rope lights with color cycling & safe power delivery (★ Recommended).</p>
-                                <p><strong class="text-slate-900 dark:text-white">Rope Controller 25 Meter:</strong> Standard single-channel controller cord for standard monochrome rope lights.</p>
-                            </div>
-                        </div>
-                    `,
-                    modalTitle: 'Add Rope Light RGB Controller?',
-                    modalSubtitle: 'Recommended RGB controller for Rope Light RGB 60 LEDs 50 meter',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-purple-600 dark:text-purple-400 mr-1"></i> RGB Rope lights require an RGB controller to operate color effects and power on safely. If you already have one, tap <strong>Skip</strong> below.'
-                };
-            }
-
-            // 2. Standard Rope Lights (120 LEDs 25M & 50M) -> Recommends Rope Controller 25 Meter
+            // 1. For JJ ultra Rope Light (120 LEDS) 25 METER ,JJ ultra Rope Light (120 LEDS) 50 METER -> Rope Controller 25 Meter and Connector Plug (50 M)
             if (isStandardRopeLightProduct(prod)) {
                 return {
                     type: 'rope-standard',
                     driverId: 'jj-led-driver-rope-light',
-                    driverName: 'LED Driver for Rope Light',
-                    driverImage: 'product-images/jj-led-driver-rope.webp',
+                    driverName: 'Rope Controller 25 Meter',
+                    driverImage: 'product-images/jj-rope-controller-25m.webp',
                     defaultVariant: 'Rope Controller 25 Meter',
+                    variantHeading: 'Select Essential Pair:',
                     variants: [
-                        { name: 'Rope Controller 25 Meter', title: 'Rope Controller', sub: '25–50M Standard', isRecommended: true, isRgb: false },
-                        { name: 'RGB Controller 15 Meter', title: 'RGB Controller', sub: '15M Multi-Color', isRecommended: false, isRgb: true }
+                        { 
+                            name: 'Rope Controller 25 Meter', 
+                            title: 'Rope Controller', 
+                            sub: '25 Meter Cord (₹59)', 
+                            productId: 'jj-led-driver-rope-light', 
+                            productName: 'Rope Controller 25 Meter',
+                            price: 59, 
+                            image: 'product-images/jj-rope-controller-25m.webp', 
+                            isRecommended: true, 
+                            isRgb: false 
+                        },
+                        { 
+                            name: 'Connector Plug (50 M)', 
+                            title: 'Connector Plug (50 M)', 
+                            sub: '50M Plug to Socket (₹129)', 
+                            productId: 'jj-connector-plus-50m', 
+                            productName: 'Connector Plus (50 M)',
+                            price: 129, 
+                            image: 'product-images/jj-connector-plus-50m.webp', 
+                            isRecommended: false, 
+                            isRgb: false 
+                        }
                     ],
-                    badgeHtml: '<i class="fas fa-plug text-xs"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-shield-alt text-xs"></i> Safe Power Connection',
-                    cardTitle: 'Recommended: Buy Rope Controller with this Rope Light',
-                    cardDesc: 'Rope lights (120 LEDs) require a heavy-duty rope controller & rectifier power cord to plug into power and run safely without overheating.',
+                    badgeHtml: '<i class="fas fa-plug text-[10px]"></i> Essential Pairing',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    safeTagHtml: '<i class="fas fa-shield-alt text-teal-700 dark:text-teal-400 text-xs"></i> Heavy Duty Safe Connection',
+                    cardTitle: 'Recommended Essential Pair: Rope Controller or Connector Plug',
+                    cardDesc: 'JJ ultra Rope Lights (120 LEDs) require a rope controller or connector plug to connect to power safely without loose contact.',
                     guideBoxHtml: `
-                        <div class="flex items-start gap-1.5">
-                            <i class="fas fa-plug text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
-                            <div class="space-y-0.5 leading-snug">
-                                <p><strong class="text-slate-900 dark:text-white">Rope Controller 25 Meter:</strong> Standard heavy-duty controller cord for single or continuous rope light runs (★ Recommended for 120 LEDs 25M & 50M).</p>
-                                <p><strong class="text-slate-900 dark:text-white">RGB Controller 15 Meter:</strong> Multi-color controller cord designed for RGB rope lights.</p>
+                        <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                            <i class="fas fa-plug text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <div class="space-y-1 leading-snug">
+                                <p><strong class="text-slate-900 dark:text-white">Rope Controller 25 Meter:</strong> Heavy-duty controller cord for continuous rope light runs (★ Recommended • ₹59).</p>
+                                <p><strong class="text-slate-900 dark:text-white">Connector Plug (50 M):</strong> Heavy-duty plug to socket connector cord with voltage adapter (₹129).</p>
                             </div>
                         </div>
                     `,
-                    modalTitle: 'Add Rope Light Controller?',
-                    modalSubtitle: 'Recommended accessory for Rope Lights (120 LEDs 25M & 50M)',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-600 dark:text-teal-400 mr-1"></i> Rope lights require a rope controller/driver to connect to power safely. If you already have one, tap <strong>Skip</strong> below.'
+                    modalTitle: 'Add Essential Pairing for Rope Light?',
+                    modalSubtitle: 'Essential accessory for Rope Lights (120 LEDs 25M & 50M)',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Rope lights require a controller or connector plug to connect to power safely. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
-            // 3. RGB Strip Light (25 MTR) -> Recommends RGB Controller
-            if (isRgbStripLightProduct(prod)) {
+            // 2. For jj ultra Rope Light RGB 60 LEDs 50 meter -> Rope Controller 25 Meter and Heavy RGB Controller
+            if (isRgbRopeLightProduct(prod)) {
                 return {
-                    type: 'strip-rgb',
-                    driverId: 'jj-rgb-controller',
-                    driverName: 'RGB Controller for RGB Strip Lights',
-                    driverImage: 'product-images/jj-rgb-controller.webp',
-                    defaultVariant: 'RGB Controller',
+                    type: 'rope-rgb',
+                    driverId: 'jj-heavy-rgb-controller',
+                    driverName: 'Heavy RGB Controller',
+                    driverImage: 'product-images/jj-heavy-rgb-controller.webp',
+                    defaultVariant: 'Heavy RGB Controller',
+                    variantHeading: 'Select Essential Pair:',
                     variants: [
-                        { name: 'RGB Controller', title: 'RGB Controller', sub: '★ 24-Key Remote (₹149)', isRecommended: true, isRgb: true }
+                        { 
+                            name: 'Heavy RGB Controller', 
+                            title: 'Heavy RGB Controller', 
+                            sub: 'Dual Output IR Remote (₹449)', 
+                            productId: 'jj-heavy-rgb-controller', 
+                            productName: 'Heavy RGB Controller',
+                            price: 449, 
+                            image: 'product-images/jj-heavy-rgb-controller.webp', 
+                            isRecommended: true, 
+                            isRgb: true 
+                        },
+                        { 
+                            name: 'Rope Controller 25 Meter', 
+                            title: 'Rope Controller', 
+                            sub: '25–50M Standard (₹59)', 
+                            productId: 'jj-led-driver-rope-light', 
+                            productName: 'Rope Controller 25 Meter',
+                            price: 59, 
+                            image: 'product-images/jj-rope-controller-25m.webp', 
+                            isRecommended: false, 
+                            isRgb: false 
+                        }
                     ],
-                    badgeHtml: '<i class="fas fa-palette text-xs"></i> RGB Controller Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 text-white shadow-xs',
-                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-xs"></i> Color Changing Control',
-                    cardTitle: 'Recommended: Buy RGB Controller with this Strip Light',
-                    cardDesc: 'Strip Lights RGB (25 Meter) require an RGB Controller to change colors, sync lighting effects, and operate safely.',
+                    badgeHtml: '<i class="fas fa-palette text-[10px]"></i> Essential Pairing',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-indigo-600 dark:text-indigo-400 text-xs"></i> RGB Dynamic Sync',
+                    cardTitle: 'Recommended Essential Pair: Heavy RGB Controller or Rope Controller',
+                    cardDesc: 'JJ ultra Rope Light RGB 60 LEDs (50 meter) requires a controller to operate dynamic color patterns and safe power supply.',
                     guideBoxHtml: `
-                        <div class="flex items-start gap-1.5">
-                            <i class="fas fa-sparkles text-purple-600 dark:text-purple-400 mt-0.5 shrink-0 text-xs"></i>
-                            <div class="space-y-0.5 leading-snug">
-                                <p><strong class="text-slate-900 dark:text-white">RGB Controller:</strong> Specially built for 25M RGB Strip Light with 24-key wireless remote, multi-color cycling, fade & flash modes (★ Recommended • ₹149).</p>
+                        <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                            <i class="fas fa-sparkles text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0 text-xs"></i>
+                            <div class="space-y-1 leading-snug">
+                                <p><strong class="text-slate-900 dark:text-white">Heavy RGB Controller:</strong> ARGB-3100 18A high load dual output controller with wireless IR remote & sound sensor (★ Recommended for RGB • ₹449).</p>
+                                <p><strong class="text-slate-900 dark:text-white">Rope Controller 25 Meter:</strong> Standard heavy-duty controller cord for continuous runs (₹59).</p>
                             </div>
                         </div>
                     `,
-                    modalTitle: 'Add Strip Light RGB Controller?',
-                    modalSubtitle: 'Recommended wireless remote controller for Strip Lights RGB 25 MTR',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-purple-600 dark:text-purple-400 mr-1"></i> RGB Strip lights require an RGB controller to operate colors. If you already have one, tap <strong>Skip</strong> below.'
+                    modalTitle: 'Add Essential Pairing for RGB Rope Light?',
+                    modalSubtitle: 'Essential accessory for Rope Light RGB 60 LEDs 50 meter',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> RGB Rope lights require a controller to operate color effects and power on safely. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
-            // 4. Standard Strip Lights (120 & 240 LEDs) -> Recommends 5 AMP Driver
+            // 3. For JJ ultra Strip Lights (120 LEDS) and JJ ultra Strip Lights (240 LEDS) -> 3 AMP Driver , 5 AMP Driver , 10 AMP Driver
             if (isStandardStripLightProduct(prod)) {
                 return {
                     type: 'strip-standard',
@@ -1516,29 +1550,160 @@
                     driverName: 'LED Driver for Strip Lights',
                     driverImage: 'product-images/jj-led-driver-strip.webp',
                     defaultVariant: '5 AMP Driver',
+                    variantHeading: 'Select Driver Variant:',
                     variants: [
-                        { name: '3 AMP Driver', title: '3 AMP', sub: '1–5M (₹249)', isRecommended: false, isRgb: false },
-                        { name: '5 AMP Driver', title: '5 AMP', sub: '5–10M (₹399)', isRecommended: true, isRgb: false },
-                        { name: '10 AMP Driver', title: '10 AMP', sub: '10M+ Heavy (₹529)', isRecommended: false, isRgb: false }
+                        { 
+                            name: '3 AMP Driver', 
+                            title: '3 AMP Driver', 
+                            sub: '1–5M Runs (₹249)', 
+                            productId: 'jj-led-driver-strip-lights', 
+                            productName: 'LED Driver for Strip Lights (3 AMP)',
+                            variantName: '3 AMP Driver',
+                            isSubVariant: true,
+                            price: 249, 
+                            image: 'product-images/jj-led-driver-specs-3a.webp', 
+                            isRecommended: false, 
+                            isRgb: false 
+                        },
+                        { 
+                            name: '5 AMP Driver', 
+                            title: '5 AMP Driver', 
+                            sub: '5–10M Runs (₹399)', 
+                            productId: 'jj-led-driver-strip-lights', 
+                            productName: 'LED Driver for Strip Lights (5 AMP)',
+                            variantName: '5 AMP Driver',
+                            isSubVariant: true,
+                            price: 399, 
+                            image: 'product-images/jj-led-driver-specs-5a.webp', 
+                            isRecommended: true, 
+                            isRgb: false 
+                        },
+                        { 
+                            name: '10 AMP Driver', 
+                            title: '10 AMP Driver', 
+                            sub: '10M+ Heavy (₹529)', 
+                            productId: 'jj-led-driver-strip-lights', 
+                            productName: 'LED Driver for Strip Lights (10 AMP)',
+                            variantName: '10 AMP Driver',
+                            isSubVariant: true,
+                            price: 529, 
+                            image: 'product-images/jj-led-driver-specs-10a.webp', 
+                            isRecommended: false, 
+                            isRgb: false 
+                        }
                     ],
-                    badgeHtml: '<i class="fas fa-plug text-xs"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-shield-alt text-xs"></i> 12V DC Safe Operation',
-                    cardTitle: 'Recommended: Buy Strip Light Driver with this Strip Light',
-                    cardDesc: 'Strip lights (120 & 240 LEDs) require a 12V DC LED power driver to illuminate safely without flickering or burning out.',
+                    badgeHtml: '<i class="fas fa-plug text-[10px]"></i> Essential Pairing',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    safeTagHtml: '<i class="fas fa-shield-alt text-teal-700 dark:text-teal-400 text-xs"></i> 12V DC Safe Operation',
+                    cardTitle: 'Recommended Essential Pair: LED Power Driver',
+                    cardDesc: 'JJ ultra Strip lights (120 & 240 LEDs) require a 12V DC LED power driver to illuminate safely without flickering or burning out.',
                     guideBoxHtml: `
-                        <div class="flex items-start gap-1.5">
-                            <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
-                            <div class="space-y-0.5 leading-snug">
+                        <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                            <i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <div class="space-y-1 leading-snug">
                                 <p><strong class="text-slate-900 dark:text-white">3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) • ₹249.</p>
                                 <p><strong class="text-slate-900 dark:text-white">5 AMP Driver:</strong> Standard driver for 5m to 10m false ceiling runs (★ Recommended • ₹399).</p>
                                 <p><strong class="text-slate-900 dark:text-white">10 AMP Driver:</strong> Heavy duty high-amp driver for continuous 10m–20m+ runs • ₹529.</p>
                             </div>
                         </div>
                     `,
-                    modalTitle: 'Add Strip Light Driver?',
-                    modalSubtitle: 'Recommended accessory for Strip Lights (120 & 240 LEDs)',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-600 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.'
+                    modalTitle: 'Add Essential Pairing: Strip Light Driver?',
+                    modalSubtitle: 'Essential accessory for Strip Lights (120 & 240 LEDs)',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.'
+                };
+            }
+
+            // 4. For jj ultra strip lights RGB 25 MTR -> RGB controller for RGB Strip Lights
+            if (isRgbStripLightProduct(prod)) {
+                return {
+                    type: 'strip-rgb',
+                    driverId: 'jj-rgb-controller',
+                    driverName: 'RGB Controller for RGB Strip Lights',
+                    driverImage: 'product-images/jj-rgb-controller.webp',
+                    defaultVariant: 'RGB Controller for RGB Strip Lights',
+                    variantHeading: 'Select Essential Pair:',
+                    variants: [
+                        { 
+                            name: 'RGB Controller for RGB Strip Lights', 
+                            title: 'RGB Controller', 
+                            sub: '24-Key Remote (₹149)', 
+                            productId: 'jj-rgb-controller', 
+                            productName: 'RGB Controller for RGB Strip Lights',
+                            price: 149, 
+                            image: 'product-images/jj-rgb-controller.webp', 
+                            isRecommended: true, 
+                            isRgb: true 
+                        }
+                    ],
+                    badgeHtml: '<i class="fas fa-palette text-[10px]"></i> Essential Pairing',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-indigo-600 dark:text-indigo-400 text-xs"></i> Wireless Remote Color Control',
+                    cardTitle: 'Recommended Essential Pair: RGB Controller',
+                    cardDesc: 'JJ ultra Strip Lights RGB (25 Meter) require an RGB Controller to change colors, sync lighting effects, and operate safely.',
+                    guideBoxHtml: `
+                        <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                            <i class="fas fa-sparkles text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0 text-xs"></i>
+                            <div class="space-y-1 leading-snug">
+                                <p><strong class="text-slate-900 dark:text-white">RGB Controller for RGB Strip Lights:</strong> Wireless remote controller with 24 keys, color cycling, fade & flash modes (★ Recommended • ₹149).</p>
+                            </div>
+                        </div>
+                    `,
+                    modalTitle: 'Add Essential Pairing: RGB Controller?',
+                    modalSubtitle: 'Essential accessory for Strip Lights RGB 25 MTR',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> RGB Strip lights require an RGB controller to operate colors. If you already have one, tap <strong>Skip</strong> below.'
+                };
+            }
+
+            // 5. For jj ultra 2 in 1 Strip Light (25 MTR) -> Joint Clip and Strip Connector
+            if (is2in1StripLightProduct(prod)) {
+                return {
+                    type: 'strip-2in1',
+                    driverId: 'jj-joint-clip',
+                    driverName: 'Joint Clip',
+                    driverImage: 'product-images/jj-joint-clip.webp',
+                    defaultVariant: 'Joint Clip',
+                    variantHeading: 'Select Essential Pair:',
+                    variants: [
+                        { 
+                            name: 'Joint Clip', 
+                            title: 'Joint Clip', 
+                            sub: 'Snap-Lock Solderless (₹39)', 
+                            productId: 'jj-joint-clip', 
+                            productName: 'Joint Clip',
+                            price: 39, 
+                            image: 'product-images/jj-joint-clip.webp', 
+                            isRecommended: true, 
+                            isRgb: false 
+                        },
+                        { 
+                            name: 'Strip Connector', 
+                            title: 'Strip Connector', 
+                            sub: 'Pre-Wired Leads (₹39)', 
+                            productId: 'jj-strip-connector-wire', 
+                            productName: 'Strip Connector',
+                            price: 39, 
+                            image: 'product-images/jj-strip-connector-wire.webp', 
+                            isRecommended: false, 
+                            isRgb: false 
+                        }
+                    ],
+                    badgeHtml: '<i class="fas fa-link text-[10px]"></i> Essential Pairing',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    safeTagHtml: '<i class="fas fa-tools text-teal-700 dark:text-teal-400 text-xs"></i> Solderless Plug & Play Connection',
+                    cardTitle: 'Recommended Essential Pair: Joint Clip or Strip Connector',
+                    cardDesc: 'JJ ultra 2in1 Strip Light (25 MTR) installations require solderless joint clips or wired strip connectors for seamless corner bends and cut-strip connections.',
+                    guideBoxHtml: `
+                        <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                            <i class="fas fa-link text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <div class="space-y-1 leading-snug">
+                                <p><strong class="text-slate-900 dark:text-white">Joint Clip:</strong> Solderless snap-lock joint clip & 90° corner connector for seamless strip joins (★ Recommended • ₹39).</p>
+                                <p><strong class="text-slate-900 dark:text-white">Strip Connector:</strong> Pre-wired red & black lead connector for power supply attachment without soldering (₹39).</p>
+                            </div>
+                        </div>
+                    `,
+                    modalTitle: 'Add Essential Pairing for 2in1 Strip Light?',
+                    modalSubtitle: 'Essential accessory for 2in1 Strip Light (25 MTR)',
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Joint clips and strip connectors make installation fast and solder-free. If you already have accessories, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1548,21 +1713,33 @@
         function getDriverVariantDescription(variantName, cfg) {
             if (!cfg) return '';
             if (variantName === 'Rope Controller 25 Meter') {
-                return '<strong>Rope Controller 25 Meter:</strong> Heavy-duty rectifier power cord & controller for 25m–50m standard rope lights (★ Recommended).';
+                return '<strong>Rope Controller 25 Meter:</strong> Heavy-duty rectifier power cord & controller for continuous rope light runs (★ Recommended • ₹59).';
             }
-            if (variantName === 'RGB Controller 15 Meter') {
-                return '<strong>RGB Controller 15 Meter:</strong> Multi-color RGB controller with lighting effect modes for decorative RGB rope lights (★ Recommended for RGB • ₹299).';
+            if (variantName === 'Connector Plug (50 M)') {
+                return '<strong>Connector Plug (50 M):</strong> Heavy-duty plug to socket power connector cord with voltage adapter for up to 50M (₹129).';
             }
-            if (variantName === 'RGB Controller' || variantName === 'RGB Driver') {
-                return '<strong>RGB Controller:</strong> Specially built for RGB multi-color strip lights with 24-key wireless remote, color cycling, fade/flash modes, and safe 12V DC power output (★ Recommended for 25M RGB • ₹149).';
+            if (variantName === 'Heavy RGB Controller') {
+                return '<strong>Heavy RGB Controller:</strong> ARGB-3100 18A high load dual output controller with wireless IR remote & sound sensor (★ Recommended for RGB • ₹449).';
+            }
+            if (variantName === 'RGB Controller for RGB Strip Lights') {
+                return '<strong>RGB Controller for RGB Strip Lights:</strong> Wireless remote controller with 24 keys, color cycling, fade & flash modes (★ Recommended • ₹149).';
             }
             if (variantName.includes('3 AMP')) {
-                return '<strong>3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) or small decorative shelves (₹249).';
+                return '<strong>3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) • ₹249.';
             }
             if (variantName.includes('10 AMP')) {
-                return '<strong>10 AMP Driver:</strong> High-capacity heavy-duty driver for long 10m–20m+ runs, whole-room coves, and commercial setups (₹529).';
+                return '<strong>10 AMP Driver:</strong> High-capacity heavy-duty driver for long 10m–20m+ runs • ₹529.';
             }
-            return '<strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended for Single Color • ₹399).';
+            if (variantName.includes('5 AMP')) {
+                return '<strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended • ₹399).';
+            }
+            if (variantName === 'Joint Clip') {
+                return '<strong>Joint Clip:</strong> Solderless snap-lock joint clip & 90° corner connector for seamless strip joins (★ Recommended • ₹39).';
+            }
+            if (variantName === 'Strip Connector') {
+                return '<strong>Strip Connector:</strong> Solderless pre-wired terminal leads for DC power supply attachment without soldering (₹39).';
+            }
+            return '';
         }
 
         function setupStripDriverSuggestion() {
@@ -1575,16 +1752,6 @@
             }
 
             selectedSuggestedDriverVariant = cfg.defaultVariant;
-
-            // Update preview mini-card
-            const previewImg = document.getElementById('suggestion-driver-preview-img');
-            if (previewImg) previewImg.src = cfg.driverImage;
-
-            const previewTitle = document.getElementById('suggestion-driver-preview-title');
-            if (previewTitle) previewTitle.textContent = cfg.driverName;
-
-            const previewLink = document.getElementById('suggestion-driver-preview-link');
-            if (previewLink) previewLink.href = `product.html?id=${cfg.driverId}`;
 
             // Update badge & tags
             const badge = document.getElementById('strip-driver-badge-text');
@@ -1609,6 +1776,17 @@
                 descEl.textContent = cfg.cardDesc;
             }
 
+            // Heading label for selection
+            const headingEl = document.getElementById('suggestion-driver-variant-heading');
+            if (headingEl) {
+                headingEl.textContent = cfg.variantHeading || 'Select Essential Pair:';
+            }
+
+            const modalHeadingEl = document.getElementById('modal-driver-select-label');
+            if (modalHeadingEl) {
+                modalHeadingEl.textContent = cfg.variantHeading || 'Select Essential Pair:';
+            }
+
             // Update guide box
             const guideBox = document.getElementById('strip-driver-guide-box');
             if (guideBox) {
@@ -1623,7 +1801,7 @@
         function renderDriverVariantButtons(cfg) {
             if (!cfg) cfg = getPairedDriverConfig(currentProduct);
             if (!cfg) return;
-            const variants = cfg.variants;
+            const variants = cfg.variants || [];
             const suggGrid = document.getElementById('suggestion-driver-buttons-grid');
             const modalGrid = document.getElementById('modal-driver-buttons-grid');
 
@@ -1638,9 +1816,9 @@
                     btn.id = `btn-suggest-driver-${v.name.replace(/\s+/g, '-').toLowerCase()}`;
                     btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border text-center transition cursor-pointer';
                     btn.onclick = () => selectSuggestionDriverVariant(v.name);
-                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-amber-500"></i>' : '<i class="fas fa-star text-[9px] text-amber-500"></i>') : '';
+                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[9px] text-teal-600 dark:text-teal-400"></i>') : '';
                     btn.innerHTML = `
-                        <span class="block text-xs font-black text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
+                        <span class="block text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
                         <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">${v.sub}</span>
                     `;
                     suggGrid.appendChild(btn);
@@ -1656,9 +1834,9 @@
                     btn.id = `modal-btn-driver-${v.name.replace(/\s+/g, '-').toLowerCase()}`;
                     btn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border text-center transition cursor-pointer';
                     btn.onclick = () => selectModalDriverVariant(v.name);
-                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-amber-500"></i>' : '<i class="fas fa-star text-[9px] text-amber-500"></i>') : '';
+                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[9px] text-teal-600 dark:text-teal-400"></i>') : '';
                     btn.innerHTML = `
-                        <span class="block text-xs font-black text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
+                        <span class="block text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
                         <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">${v.sub}</span>
                     `;
                     modalGrid.appendChild(btn);
@@ -1678,39 +1856,72 @@
 
         function syncDriverVariantSelection() {
             const cfg = getPairedDriverConfig(currentProduct);
+            if (!cfg) return;
+
+            const selectedVarObj = (cfg.variants && cfg.variants.find(v => v.name === selectedSuggestedDriverVariant)) || (cfg.variants && cfg.variants[0]);
+            if (!selectedVarObj) return;
+
+            const targetProdId = selectedVarObj.productId || cfg.driverId;
+            const targetName = selectedVarObj.productName || selectedVarObj.name || cfg.driverName;
+            const targetImg = selectedVarObj.image || cfg.driverImage;
+            const targetPrice = selectedVarObj.price !== undefined ? selectedVarObj.price : 0;
+
             // Update suggestion label
             const suggLabel = document.getElementById('suggestion-driver-variant-label');
-            if (suggLabel) suggLabel.textContent = selectedSuggestedDriverVariant;
+            if (suggLabel) suggLabel.textContent = selectedVarObj.name;
 
             // Update suggestion button text
             const suggBtnText = document.getElementById('suggest-btn-text');
-            if (suggBtnText) suggBtnText.textContent = `Add ${selectedSuggestedDriverVariant} to Cart`;
+            if (suggBtnText) suggBtnText.textContent = `Add ${selectedVarObj.name} to Cart`;
+
+            // Update mini-card preview
+            const previewImg = document.getElementById('suggestion-driver-preview-img');
+            if (previewImg && targetImg) previewImg.src = targetImg;
+
+            const previewTitle = document.getElementById('suggestion-driver-preview-title');
+            if (previewTitle) previewTitle.textContent = targetName;
+
+            const previewLink = document.getElementById('suggestion-driver-preview-link');
+            if (previewLink) previewLink.href = `product.html?id=${encodeURIComponent(targetProdId)}`;
+
+            const previewPriceEl = document.getElementById('suggestion-driver-preview-price');
+            if (previewPriceEl) previewPriceEl.textContent = `₹${targetPrice}`;
 
             // Update modal 'Add and buy now' button text
             const modalAddBtnLabel = document.getElementById('modal-add-buynow-btn-label');
-            if (modalAddBtnLabel) modalAddBtnLabel.textContent = `Add and buy now (${selectedSuggestedDriverVariant})`;
+            if (modalAddBtnLabel) modalAddBtnLabel.textContent = `Add and buy now (${selectedVarObj.name})`;
+
+            // Update modal preview
+            const offerImg = document.getElementById('modal-driver-offer-img');
+            if (offerImg && targetImg) offerImg.src = targetImg;
+
+            const offerTitle = document.getElementById('modal-driver-title');
+            if (offerTitle) offerTitle.textContent = targetName;
+
+            const modalPriceEl = document.getElementById('modal-driver-preview-price');
+            if (modalPriceEl) modalPriceEl.textContent = `₹${targetPrice}`;
 
             // Update modal description text
             const descEl = document.getElementById('modal-driver-desc-text');
-            if (descEl && cfg) {
-                descEl.innerHTML = getDriverVariantDescription(selectedSuggestedDriverVariant, cfg);
+            if (descEl) {
+                descEl.innerHTML = getDriverVariantDescription(selectedVarObj.name, cfg);
             }
 
             // Sync suggestion card & modal buttons styling
-            const variants = cfg ? cfg.variants : [];
+            const variants = cfg.variants || [];
             variants.forEach(v => {
-                const isSelected = (v.name === selectedSuggestedDriverVariant);
+                const isSelected = (v.name === selectedVarObj.name);
                 const btnId = `btn-suggest-driver-${v.name.replace(/\s+/g, '-').toLowerCase()}`;
                 const btn = document.getElementById(btnId);
                 if (btn) {
                     if (isSelected) {
                         if (v.isRgb) {
-                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-purple-500 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-blue-500/15 ring-2 ring-purple-500/40 text-center transition cursor-pointer shadow-xs';
+                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 text-center transition cursor-pointer shadow-xs';
                         } else {
-                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-amber-500 bg-amber-500/15 dark:bg-amber-500/25 ring-2 ring-amber-500/30 text-center transition cursor-pointer shadow-xs';
+                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-teal-700 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/30 text-center transition cursor-pointer shadow-xs';
                         }
                     } else {
-                        btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-center transition cursor-pointer';
+                        btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-center transition cursor-pointer';
                     }
                 }
 
@@ -1719,12 +1930,12 @@
                 if (modalBtn) {
                     if (isSelected) {
                         if (v.isRgb) {
-                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-purple-500 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-blue-500/15 ring-2 ring-purple-500/40 text-center transition cursor-pointer shadow-xs';
+                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 text-center transition cursor-pointer shadow-xs';
                         } else {
-                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/15 dark:bg-amber-500/25 ring-2 ring-amber-500/30 text-center transition cursor-pointer shadow-xs';
+                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-teal-700 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/30 text-center transition cursor-pointer shadow-xs';
                         }
                     } else {
-                        modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-center transition cursor-pointer';
+                        modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-center transition cursor-pointer';
                     }
                 }
             });
@@ -1735,17 +1946,36 @@
             const cfg = getPairedDriverConfig(currentProduct);
             if (!cfg) return;
 
-            const driverProd = (typeof products !== 'undefined' ? products : (typeof originalProducts !== 'undefined' ? originalProducts : [])).find(x => x.id === cfg.driverId);
-            if (driverProd) driverProd.qty = 1;
+            const selectedVarObj = (cfg.variants && cfg.variants.find(v => v.name === selectedSuggestedDriverVariant)) || (cfg.variants && cfg.variants[0]);
+            if (!selectedVarObj) return;
+
+            const targetProdId = selectedVarObj.productId || cfg.driverId;
+            const targetPrice = selectedVarObj.price;
+            const targetImg = selectedVarObj.image || cfg.driverImage;
             const btnEl = event ? (event.currentTarget || event.target) : null;
-            const variantPrice = (driverProd && driverProd.subVariantPrices && driverProd.subVariantPrices[selectedSuggestedDriverVariant]) 
-                ? driverProd.subVariantPrices[selectedSuggestedDriverVariant] 
-                : (driverProd ? driverProd.price : '??');
-            if (typeof addToCartWithVariant === 'function') {
-                addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, variantPrice, btnEl, cfg.driverImage);
+
+            if (selectedVarObj.isSubVariant && selectedVarObj.variantName) {
+                if (typeof addToCartWithVariant === 'function') {
+                    addToCartWithVariant(targetProdId, selectedVarObj.variantName, targetPrice, btnEl, targetImg);
+                } else if (typeof window !== 'undefined' && typeof window.addToCartWithVariant === 'function') {
+                    window.addToCartWithVariant(targetProdId, selectedVarObj.variantName, targetPrice, btnEl, targetImg);
+                }
+            } else {
+                if (typeof addToCart === 'function') {
+                    addToCart(targetProdId, btnEl, targetImg);
+                } else if (typeof window !== 'undefined' && typeof window.addToCart === 'function') {
+                    window.addToCart(targetProdId, btnEl, targetImg);
+                }
             }
+
+            if (typeof saveCartToStorage === 'function') {
+                saveCartToStorage();
+            } else if (typeof window !== 'undefined' && typeof window.saveCartToStorage === 'function') {
+                window.saveCartToStorage();
+            }
+
             if (typeof showToastMessage === 'function') {
-                showToastMessage(`🛒 Added 1x "${selectedSuggestedDriverVariant}" to cart!`);
+                showToastMessage(`🛒 Added 1x "${selectedVarObj.name}" to cart!`);
             }
         }
 
@@ -1765,13 +1995,6 @@
 
             const modalInfoNote = document.getElementById('modal-driver-info-note');
             if (modalInfoNote) modalInfoNote.innerHTML = cfg.modalInfoNoteHtml;
-
-            // Driver card preview in modal
-            const offerImg = document.getElementById('modal-driver-offer-img');
-            if (offerImg) offerImg.src = cfg.driverImage;
-
-            const offerTitle = document.getElementById('modal-driver-title');
-            if (offerTitle) offerTitle.textContent = cfg.driverName;
 
             // Sync selected light details in modal
             const imgEl = document.getElementById('modal-striplight-img');
@@ -1809,23 +2032,29 @@
         }
 
         function proceedToCheckoutDirectly() {
+            try {
+                sessionStorage.removeItem('ezone_user_emptied_cart');
+            } catch (e) {}
+            if (typeof saveCartToStorage === 'function') {
+                saveCartToStorage();
+            } else if (typeof window.saveCartToStorage === 'function') {
+                window.saveCartToStorage();
+            }
             setTimeout(() => {
-                try {
-                    const rawUser = localStorage.getItem('ezone_auth_user');
-                    const user = rawUser ? JSON.parse(rawUser) : null;
-                    if (!user || (!user.uid && !user.email && !user.name)) {
-                        window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                        return;
-                    }
-                } catch (e) {
-                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html');
-                    return;
-                }
                 window.location.href = 'checkout.html';
-            }, 120);
+            }, 60);
         }
 
         function buyProductNow(event) {
+            if (!currentProduct) {
+                const productId = getQueryProductId();
+                const list = (typeof products !== 'undefined' && Array.isArray(products)) 
+                    ? products 
+                    : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+                currentProduct = list.find(p => p.id === productId) || list[0];
+            }
+            if (!currentProduct) return;
+
             if (getPairedDriverConfig(currentProduct)) {
                 openStripDriverModal();
                 return;
@@ -1845,22 +2074,40 @@
             // 1. Add current light product silently
             addProductToBag(null, true);
 
-            // 2. Add driver with selected variant silently
+            // 2. Add selected essential pair product silently
             const cfg = getPairedDriverConfig(currentProduct);
             if (cfg) {
-                const driverProd = (typeof products !== 'undefined' ? products : (typeof originalProducts !== 'undefined' ? originalProducts : [])).find(x => x.id === cfg.driverId);
-                if (driverProd) driverProd.qty = 1;
-                const variantPrice = (driverProd && driverProd.subVariantPrices && driverProd.subVariantPrices[selectedSuggestedDriverVariant]) 
-                    ? driverProd.subVariantPrices[selectedSuggestedDriverVariant] 
-                    : (driverProd ? driverProd.price : '??');
-                if (typeof addToCartWithVariant === 'function') {
-                    addToCartWithVariant(cfg.driverId, selectedSuggestedDriverVariant, variantPrice, null, cfg.driverImage);
-                }
-            }
+                const selectedVarObj = (cfg.variants && cfg.variants.find(v => v.name === selectedSuggestedDriverVariant)) || (cfg.variants && cfg.variants[0]);
+                if (selectedVarObj) {
+                    const targetProdId = selectedVarObj.productId || cfg.driverId;
+                    const targetPrice = selectedVarObj.price;
+                    const targetImg = selectedVarObj.image || cfg.driverImage;
 
-            // 3. Toast notification
-            if (typeof showToastMessage === 'function') {
-                showToastMessage(`🛒 Added ${currentProduct.name} + ${selectedSuggestedDriverVariant} to cart!`);
+                    if (selectedVarObj.isSubVariant && selectedVarObj.variantName) {
+                        if (typeof addToCartWithVariant === 'function') {
+                            addToCartWithVariant(targetProdId, selectedVarObj.variantName, targetPrice, null, targetImg);
+                        } else if (typeof window !== 'undefined' && typeof window.addToCartWithVariant === 'function') {
+                            window.addToCartWithVariant(targetProdId, selectedVarObj.variantName, targetPrice, null, targetImg);
+                        }
+                    } else {
+                        if (typeof addToCart === 'function') {
+                            addToCart(targetProdId, null, targetImg);
+                        } else if (typeof window !== 'undefined' && typeof window.addToCart === 'function') {
+                            window.addToCart(targetProdId, null, targetImg);
+                        }
+                    }
+
+                    if (typeof saveCartToStorage === 'function') {
+                        saveCartToStorage();
+                    } else if (typeof window !== 'undefined' && typeof window.saveCartToStorage === 'function') {
+                        window.saveCartToStorage();
+                    }
+
+                    // 3. Toast notification
+                    if (typeof showToastMessage === 'function') {
+                        showToastMessage(`🛒 Added ${currentProduct.name} + ${selectedVarObj.name} to cart!`);
+                    }
+                }
             }
 
             // 4. Proceed to checkout

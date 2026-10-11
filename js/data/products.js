@@ -440,7 +440,10 @@ const originalProducts = [
             "product-images/jj-metal-concealed-profile-17mm-2m-pack.webp"
         ],
         "variantImages": {
-            "Concealed": "product-images/jj-metal-concealed-profile-17mm-2m.webp"
+            "Concealed": "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+            "concealed": "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+            "Surface": "product-images/jj-metal-surface-profile-17mm-2m.webp",
+            "surface": "product-images/jj-metal-surface-profile-17mm-2m.webp"
         },
         "variantGalleries": {
             "Concealed": [
@@ -449,6 +452,27 @@ const originalProducts = [
                 "product-images/jj-metal-concealed-profile-17mm-2m-dims.webp",
                 "product-images/jj-metal-concealed-profile-17mm-2m-cross.webp",
                 "product-images/jj-metal-concealed-profile-17mm-2m-pack.webp"
+            ],
+            "concealed": [
+                "product-images/jj-metal-concealed-profile-17mm-2m.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-app.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-dims.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-cross.webp",
+                "product-images/jj-metal-concealed-profile-17mm-2m-pack.webp"
+            ],
+            "Surface": [
+                "product-images/jj-metal-surface-profile-17mm-2m.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-interior.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-app.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-pack.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-steps.webp"
+            ],
+            "surface": [
+                "product-images/jj-metal-surface-profile-17mm-2m.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-interior.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-app.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-pack.webp",
+                "product-images/jj-metal-surface-profile-17mm-2m-steps.webp"
             ]
         },
         "subVariantPrices": {
@@ -536,35 +560,39 @@ const originalProducts = [
     },
     {
         "id": "jj-led-driver-rope-light",
-        "name": "LED Driver for Rope Light",
+        "name": "Rope Controller 25 Meter",
         "category": "lights and decoratives light",
         "brand": "JJ Ultra",
-        "price": "??",
+        "price": 59,
+        "originalPrice": 99,
+        "discountPercent": 40,
         "emoji": "⚡",
-        "spec": "JJ Ultra Heavy Duty Controller & Power Supply Driver for LED Rope Lights. Stable power output with high performance surge and overload protection.",
-        "image": "product-images/jj-led-driver-rope.webp",
+        "spec": "JJ Ultra Heavy Duty 25 Meter Rope Light Controller & AC Power Supply Rectifier Cord. High quality pre-wired leads with stable performance, wide compatibility, and durable & safe construction for standard LED rope lights.",
+        "image": "product-images/jj-rope-controller-25m.webp",
         "images": [
-            "product-images/jj-led-driver-rope.webp"
+            "product-images/jj-rope-controller-25m.webp",
+            "product-images/jj-rope-controller-25m-unit.webp",
+            "product-images/jj-rope-controller-25m-label.webp",
+            "product-images/jj-rope-controller-25m-dims.webp"
         ],
         "variantImages": {
-            "Rope Controller 25 Meter": "product-images/jj-led-driver-rope.webp",
-            "rope controller 25 meter": "product-images/jj-led-driver-rope.webp",
-            "RGB Controller 15 Meter": "product-images/jj-led-driver-rope.webp",
-            "rgb controller 15 meter": "product-images/jj-led-driver-rope.webp"
+            "Rope Controller 25 Meter": "product-images/jj-rope-controller-25m.webp",
+            "rope controller 25 meter": "product-images/jj-rope-controller-25m.webp"
         },
         "subVariantPrices": {
-            "Rope Controller 25 Meter": "??",
-            "RGB Controller 15 Meter": 299
+            "Rope Controller 25 Meter": 59
         },
         "specifications": {
             "Brand": "JJ Ultra",
-            "Product": "LED Driver for Rope Light",
-            "Type": "Rope Light Controller & Power Supply",
-            "Input Voltage": "AC 220-240V 50Hz",
-            "Available Variants": "Rope Controller 25 Meter, RGB Controller 15 Meter",
-            "Body Material": "Heavy Duty Industrial Enclosure",
+            "Product": "Rope Controller 25 Meter",
+            "Type": "Rope Light Controller & AC Power Supply Cord",
+            "Input Voltage": "AC 220-250V, 50-60Hz",
+            "Output": "DC 12V / 24-72V Compatible (Up to 25 Meter Continuous Run)",
+            "Dimensions": "2.4 inches × 0.36 inches",
+            "Body Material": "Heavy Duty Insulated Plastic Enclosure",
+            "Features": "Pre-Wired Leads, Stable Performance, Wide Compatibility, Durable & Safe",
             "Protection": "Overload, Short Circuit & Surge Protection",
-            "Application": "Single Color & RGB Decorative Rope Lights"
+            "Application": "Ideal for 120 LEDs Standard Decorative Rope Lights (25M / 50M)"
         }
     },
     {
