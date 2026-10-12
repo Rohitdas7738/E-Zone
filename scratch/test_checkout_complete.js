@@ -18,7 +18,7 @@ class MockElement {
         this.tagName = tagName;
         this.value = '';
         this.innerText = '';
-        this.innerHTML = '';
+        this._html = '';
         this._classes = new Set();
         this.classList = {
             add: (...args) => args.forEach(c => this._classes.add(c)),
@@ -40,6 +40,12 @@ class MockElement {
         this.focused = false;
         this.scrolledIntoView = false;
         this.scrollOptions = null;
+    }
+
+    get innerHTML() { return this._html || ''; }
+    set innerHTML(val) {
+        this._html = val || '';
+        this.innerText = this._html.replace(/<[^>]*>/g, '').trim();
     }
 
     setAttribute(k, v) { this.attributes[k] = v; }

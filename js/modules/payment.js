@@ -292,13 +292,22 @@
             if (customerPin) msg += `• PIN Code: ${customerPin}\n`;
             const activeGps = window.userGpsCoordinates || (function(){
                 try {
-                    const raw = localStorage.getItem('ezone_customer_details');
+                    const raw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
                     if (raw) return JSON.parse(raw).gps;
                 } catch(e) {}
                 return null;
             })();
-            if (activeGps && activeGps.lat && activeGps.lon) {
-                msg += `• 📍 Live GPS Map Pin: https://maps.google.com/?q=${activeGps.lat.toFixed(5)},${activeGps.lon.toFixed(5)}\n`;
+            let mapPinUrl = '';
+            if (deliveryType === 'pickup') {
+                mapPinUrl = 'https://maps.google.com/?q=22.95540,88.43440';
+            } else if (activeGps && activeGps.lat && activeGps.lon) {
+                mapPinUrl = `https://maps.google.com/?q=${activeGps.lat.toFixed(5)},${activeGps.lon.toFixed(5)}`;
+            } else if (customerAddress) {
+                const locQuery = [customerAddress, customerCity, customerPin].filter(Boolean).join(', ');
+                mapPinUrl = `https://maps.google.com/?q=${encodeURIComponent(locQuery)}`;
+            }
+            if (mapPinUrl) {
+                msg += `• 📍 Live GPS Map Pin: ${mapPinUrl}\n`;
             }
             if (orderNotes) msg += `• Special Notes: ${orderNotes}\n`;
             msg += "\n🛒 ORDER SUMMARY WITH DISCOUNT:\n";

@@ -1580,6 +1580,7 @@
                     remember: remember
                 };
                 localStorage.setItem('ezone_checkout_customer', JSON.stringify(details));
+                localStorage.setItem('ezone_customer_details', JSON.stringify(details));
             } catch(e) {}
         }
 
@@ -1611,7 +1612,7 @@
                 }
 
                 // Restore saved details from previous order or in-progress session
-                const raw = localStorage.getItem('ezone_checkout_customer');
+                const raw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
                 if (raw) {
                     const d = JSON.parse(raw);
                     const setVal = (id, val) => {
@@ -1634,6 +1635,7 @@
                     }
                     if (d.gps && d.gps.lat) {
                         userGpsCoordinates = d.gps;
+                        window.userGpsCoordinates = d.gps;
                         const badge = document.getElementById('location-detect-badge');
                         const summary = document.getElementById('location-detect-summary');
                         const mapLink = document.getElementById('location-maps-link');
@@ -1668,6 +1670,7 @@
                     const lat = pos.coords.latitude;
                     const lon = pos.coords.longitude;
                     userGpsCoordinates = { lat, lon, accuracy: Math.round(pos.coords.accuracy || 0) };
+                    window.userGpsCoordinates = userGpsCoordinates;
 
                     let resolvedAddress = '';
                     let resolvedCity = '';
@@ -2252,23 +2255,51 @@
             const totalSavings = Math.max(0, mrpTotal - itemsTotal);
             const savingsPercent = (mrpTotal > 0 && totalSavings > 0) ? Math.round((totalSavings / mrpTotal) * 100) : 0;
 
-            let fulfillmentText = currentFulfillmentType === 'pickup' 
-                ? '🏬 *Self Store Pickup* (Kataganj Bedibhawan Store)' 
-                : '🚚 *Doorstep Delivery* (Free)';
+            // Active GPS or fallback address-based maps link
+            const activeGps = userGpsCoordinates || window.userGpsCoordinates || (function(){
+                try {
+                    const rawA = localStorage.getItem('ezone_checkout_customer');
+                    if (rawA) {
+                        const parsed = JSON.parse(rawA);
+                        if (parsed.gps && parsed.gps.lat) return parsed.gps;
+                    }
+                } catch(e) {}
+                try {
+                    const rawB = localStorage.getItem('ezone_customer_details');
+                    if (rawB) {
+                        const parsed = JSON.parse(rawB);
+                        if (parsed.gps && parsed.gps.lat) return parsed.gps;
+                    }
+                } catch(e) {}
+                return null;
+            })();
 
-            let msg = `⚡ *NEW ORDER CONFIRMATION - E-ZONE ELECTRIC* ⚡\n\n`;
-            msg += `👤 *Customer:* ${name}\n`;
-            msg += `📞 *WhatsApp:* +91 ${cleanPhone}\n`;
-            if (altPhone) msg += `📱 *Alt Phone:* +91 ${altPhone}\n`;
-            msg += `📍 *Fulfillment:* ${fulfillmentText}\n`;
-            if (currentFulfillmentType === 'delivery') {
-                msg += `🏠 *Address:* ${address || 'Near Kataganj / Kalyani'}\n`;
-                msg += `🏙️ *City:* ${city} | PIN: ${pincode}\n`;
-                if (userGpsCoordinates && userGpsCoordinates.lat) {
-                    msg += `🗺️ *GPS Location:* https://maps.google.com/?q=${userGpsCoordinates.lat},${userGpsCoordinates.lon}\n`;
-                }
+            let mapPinUrl = '';
+            if (currentFulfillmentType === 'pickup') {
+                mapPinUrl = 'https://maps.google.com/?q=22.95540,88.43440';
+            } else if (activeGps && activeGps.lat && activeGps.lon) {
+                mapPinUrl = `https://maps.google.com/?q=${Number(activeGps.lat).toFixed(5)},${Number(activeGps.lon).toFixed(5)}`;
+            } else {
+                const locParts = [address, city, pincode].filter(Boolean);
+                const locQuery = locParts.length > 0 ? locParts.join(', ') : 'Kataganj, Nadia';
+                mapPinUrl = `https://maps.google.com/?q=${encodeURIComponent(locQuery)}`;
             }
-            if (notes) msg += `📝 *Notes:* ${notes}\n`;
+
+            let msg = `Hi E-ZONE Electric, I want to place an order.\n\n`;
+            msg += `👤 CUSTOMER & DELIVERY DETAILS:\n`;
+            msg += `• Name: ${name}\n`;
+            msg += `• Phone: ${cleanPhone}\n`;
+            if (altPhone) msg += `• Alt Contact: ${altPhone}\n`;
+            msg += `• Delivery Option: ${currentFulfillmentType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
+            if (currentFulfillmentType === 'pickup') {
+                msg += `• Address / Location: Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)\n`;
+            } else {
+                msg += `• Address / Location: ${address || 'Near Kataganj / Kalyani'}\n`;
+                if (city) msg += `• City / Town: ${city}\n`;
+                if (pincode) msg += `• PIN Code: ${pincode}\n`;
+            }
+            msg += `• 📍 Live GPS Map Pin: ${mapPinUrl}\n`;
+            if (notes) msg += `• Special Notes: ${notes}\n`;
 
             msg += `\n📦 *ORDERED ITEMS (${cart.length}):*\n`;
             msg += itemsTextList.join('\n') + '\n\n';
