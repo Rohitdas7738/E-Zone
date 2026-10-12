@@ -9,6 +9,10 @@
     <link rel="shortcut icon" href="images/favicon.webp">
     <link rel="apple-touch-icon" href="images/favicon-192.png">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Enforce Tailwind v4 Class-based Dark Variant -->
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Modular Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
@@ -371,52 +375,65 @@
                         </div>
                     </div>
 
-                    <!-- STRIP LIGHT DRIVER SUGGESTION SECTION (FOR STRIP LIGHTS) -->
-                    <div id="strip-driver-suggestion-card" class="hidden mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
-                        <div class="suggestion-card-box rounded-2xl p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-xs transition-all duration-200">
-                            <!-- Header Badge & Title -->
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span id="strip-driver-badge-text" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs">
-                                    <i class="fas fa-plug text-[10px]"></i> Essential Pairing
+                    <!-- STRIP LIGHT DRIVER SUGGESTION SECTION (FOR STRIP LIGHTS & ROPE LIGHTS) -->
+                    <div id="strip-driver-suggestion-card" class="hidden mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800">
+                        <div class="suggestion-card-box essential-pairing-card relative p-4 sm:p-5">
+                            <!-- Top glowing animated shimmer bar -->
+                            <div class="essential-accent-bar absolute top-0 left-0 right-0"></div>
+
+                            <!-- Header Badge & Safe Tag -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span id="strip-driver-badge-text" class="essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70">
+                                    <i class="fas fa-plug text-[10px]"></i> Essential Pairing • Required
                                 </span>
-                                <span id="strip-driver-safe-tag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                    <i class="fas fa-shield-alt text-teal-600 dark:text-teal-400 text-xs"></i> 12V DC Safe Operation
+                                <span id="strip-driver-safe-tag" class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-950/80 border border-emerald-300/80 dark:border-emerald-700/70 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-2xs">
+                                    <i class="fas fa-shield-alt text-emerald-600 dark:text-emerald-400 text-xs"></i> 12V DC Safe Operation
                                 </span>
                             </div>
 
-                            <h3 id="strip-driver-suggestion-title" class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-                                Recommended: Buy Strip Light Driver with this Strip Light
-                            </h3>
-                            <p id="strip-driver-suggestion-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                                Strip lights require a compatible 12V DC LED power driver to illuminate safely without flickering or burning out.
-                            </p>
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 border border-amber-400/40 shadow-2xs">
+                                    <i class="fas fa-bolt text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 id="strip-driver-suggestion-title" class="text-sm sm:text-base font-black text-slate-950 dark:text-white leading-snug">
+                                        Recommended: Buy Strip Light Driver with this Strip Light
+                                    </h3>
+                                    <p id="strip-driver-suggestion-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed font-medium">
+                                        Strip lights require a compatible 12V DC LED power driver to illuminate safely without flickering or burning out.
+                                    </p>
+                                </div>
+                            </div>
 
                             <!-- Driver Product Preview Mini-Box -->
-                            <div class="driver-mini-card mt-3 p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 shadow-xs flex items-center gap-3 hover:border-slate-300 dark:hover:border-slate-600 transition">
-                                <div class="w-13 h-13 rounded-lg bg-slate-50 dark:bg-slate-700/40 p-1 shrink-0 border border-slate-100 dark:border-slate-700 flex items-center justify-center overflow-hidden">
+                            <div class="driver-mini-card mt-3.5 p-3 sm:p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border-2 border-amber-400/50 dark:border-amber-500/40 shadow-sm hover:shadow-md transition-all flex items-center gap-3.5 group">
+                                <div class="w-14 h-14 rounded-xl bg-amber-50/70 dark:bg-slate-800 p-1.5 shrink-0 border border-amber-200/60 dark:border-slate-700 flex items-center justify-center overflow-hidden shadow-2xs group-hover:scale-105 transition-transform">
                                     <img id="suggestion-driver-preview-img" src="product-images/jj-led-driver-strip.webp" alt="LED Driver" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-[9.5px] font-bold uppercase text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/60 px-1.5 py-0.5 rounded">JJ Ultra</span>
-                                        <span id="suggestion-driver-preview-tag" class="text-[9.5px] font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 px-1.5 py-0.5 rounded">Essential Pair</span>
+                                        <span class="text-[9.5px] font-black uppercase text-amber-900 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/80 px-2 py-0.5 rounded border border-amber-300/80 dark:border-amber-800/60">JJ Ultra</span>
+                                        <span id="suggestion-driver-preview-tag" class="text-[9.5px] font-black text-amber-950 dark:text-amber-200 bg-amber-200/90 dark:bg-amber-900/80 px-2 py-0.5 rounded border border-amber-400/80 dark:border-amber-700/60">★ Essential Companion</span>
                                     </div>
-                                    <h4 id="suggestion-driver-preview-title" class="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">LED Driver for Strip Lights</h4>
-                                    <div class="flex items-center gap-2 mt-0.5">
-                                        <span id="suggestion-driver-preview-price" class="text-xs font-bold text-slate-900 dark:text-white">₹399</span>
-                                        <span class="text-[10px] font-normal text-slate-400">(Wholesale Price)</span>
+                                    <h4 id="suggestion-driver-preview-title" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate mt-1">LED Driver for Strip Lights</h4>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span id="suggestion-driver-preview-price" class="text-sm sm:text-base font-black text-amber-700 dark:text-amber-400">₹399</span>
+                                        <span class="text-[10.5px] font-bold text-slate-400">(Wholesale Price)</span>
+                                        <span class="text-[9.5px] font-extrabold text-emerald-700 bg-emerald-100 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.2 rounded">100% Tested</span>
                                     </div>
                                 </div>
-                                <a id="suggestion-driver-preview-link" href="product.html?id=jj-led-driver-strip-lights" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800 hover:underline shrink-0 flex items-center gap-1" title="View details">
-                                    View <i class="fas fa-external-link-alt text-[9px]"></i>
+                                <a id="suggestion-driver-preview-link" href="product.html?id=jj-led-driver-strip-lights" class="text-xs font-bold text-amber-800 dark:text-amber-300 hover:text-amber-950 bg-amber-100/90 dark:bg-amber-950/80 px-2.5 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 shrink-0 flex items-center gap-1 hover:scale-105 active:scale-95 transition" title="View details">
+                                    View <i class="fas fa-arrow-up-right-from-square text-[9px]"></i>
                                 </a>
                             </div>
 
                             <!-- Driver Variants Selector -->
-                            <div class="mt-3.5 space-y-1.5">
-                                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                    <span id="suggestion-driver-variant-heading">Select Essential Pair:</span>
-                                    <span id="suggestion-driver-variant-label" class="text-teal-800 dark:text-teal-300 font-bold normal-case text-xs">5 AMP Driver</span>
+                            <div class="mt-4 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                    <span id="suggestion-driver-variant-heading" class="flex items-center gap-1.5 text-slate-900 dark:text-slate-100 font-black">
+                                        <i class="fas fa-sliders text-amber-500"></i> Select Essential Pair:
+                                    </span>
+                                    <span id="suggestion-driver-variant-label" class="text-amber-900 dark:text-amber-200 font-black normal-case text-xs bg-amber-100 dark:bg-amber-950/90 px-2.5 py-0.5 rounded-lg border border-amber-300/80 dark:border-amber-700/80">5 AMP Driver</span>
                                 </div>
                                 <div id="suggestion-driver-buttons-grid" class="grid grid-cols-3 gap-2">
                                     <!-- Injected variant buttons (2A/5A/10A or RGB) -->
@@ -424,14 +441,14 @@
                             </div>
 
                             <!-- Driver Guide Details -->
-                            <div id="strip-driver-guide-box" class="mt-2.5 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+                            <div id="strip-driver-guide-box" class="mt-3 p-3 rounded-xl bg-amber-500/10 dark:bg-amber-950/30 border border-amber-300/70 dark:border-amber-600/50 text-[11.5px] text-slate-700 dark:text-slate-200 space-y-1 shadow-2xs">
                                 <!-- Injected guide info -->
                             </div>
 
                             <!-- Add Driver Button -->
-                            <div class="mt-3.5">
-                                <button type="button" onclick="addSuggestedDriverToCart(event)" class="w-full bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-xs transition active:scale-98 cursor-pointer">
-                                    <i class="fas fa-cart-plus text-xs"></i>
+                            <div class="mt-4">
+                                <button type="button" onclick="addSuggestedDriverToCart(event)" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:via-orange-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-orange-500/40 active:scale-[0.98] transition-all cursor-pointer ring-2 ring-amber-300/80 group">
+                                    <i class="fas fa-cart-plus text-sm group-hover:scale-110 transition-transform text-slate-950"></i>
                                     <span id="suggest-btn-text">Add Driver to Cart</span>
                                 </button>
                             </div>
@@ -454,11 +471,23 @@
 
         <!-- RELATED PRODUCTS CAROUSEL / GRID -->
         <div class="mt-12 space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
-                    <i class="fas fa-tags text-teal-700"></i> Related Products in this Category
-                </h2>
-                <a href="index.html" class="text-xs font-bold text-teal-700 hover:text-teal-900">View All Products <i class="fas fa-arrow-right ml-1"></i></a>
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center text-teal-700 dark:text-teal-300 shadow-sm">
+                        <i class="fas fa-tags text-sm"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                            <span>Related Products in this Category</span>
+                            <span id="related-cat-badge" class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-700/60 uppercase tracking-wider"></span>
+                        </h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Hand-picked similar items from our catalog matching this product</p>
+                    </div>
+                </div>
+                <a href="index.html" class="text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-900 dark:hover:text-teal-300 flex items-center gap-1 transition">
+                    <span>View All Products</span>
+                    <i class="fas fa-arrow-right text-[10px]"></i>
+                </a>
             </div>
             <div id="related-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
                 <!-- Injected Related Products -->
@@ -510,107 +539,109 @@
 
     <!-- STRIP LIGHT DRIVER UPSELL MODAL (BUY NOW INTERCEPT DIALOG) -->
     <div id="strip-driver-buynow-modal" class="fixed inset-0 bg-black/60 z-[10000000] hidden items-center justify-center p-3 md:p-6 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="strip-driver-modal-title" onclick="closeStripDriverModal()">
-        <div class="modal-card-box w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[95vh] flex flex-col" onclick="event.stopPropagation()">
+        <div class="modal-card-box w-full max-w-sm sm:max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto flex flex-col" onclick="event.stopPropagation()">
             
             <!-- Modal Header -->
-            <div class="relative bg-slate-900 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-sm shadow-inner">
+            <div class="relative bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 flex items-center justify-between shrink-0 border-b border-slate-800">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs shrink-0">
                         <i class="fas fa-bolt"></i>
                     </span>
-                    <div>
-                        <h2 id="strip-driver-modal-title" class="text-sm sm:text-base font-bold tracking-tight leading-tight">
-                            Add Strip Light Driver?
+                    <div class="min-w-0">
+                        <h2 id="strip-driver-modal-title" class="text-xs sm:text-sm font-black tracking-tight leading-tight truncate">
+                            Add Essential Pairing?
                         </h2>
-                        <p id="strip-driver-modal-subtitle" class="text-[11px] text-slate-400 font-normal">Recommended accessory for Strip Lights</p>
+                        <p id="strip-driver-modal-subtitle" class="text-[10px] text-slate-400 truncate">Recommended companion accessory</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeStripDriverModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" aria-label="Close dialog">
+                <button type="button" onclick="closeStripDriverModal()" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer shrink-0" aria-label="Close dialog">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <!-- Modal Content (Scrollable on small screens) -->
-            <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+            <!-- Modal Content (Scrollable on small screens if needed, but compact) -->
+            <div class="p-3 overflow-y-auto space-y-2.5 max-h-[70vh]">
                 
-                <!-- Current Selected Item Box -->
-                <div class="modal-item-box p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-white dark:bg-slate-700 p-1 shrink-0 border border-slate-200 dark:border-slate-600 flex items-center justify-center overflow-hidden">
-                        <img id="modal-striplight-img" src="" alt="Selected Item" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
+                <!-- Current Selected Item Bar -->
+                <div class="modal-item-box px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <img id="modal-striplight-img" src="" alt="Selected Item" class="w-7 h-7 rounded-lg object-contain bg-white dark:bg-slate-700 p-0.5 border border-slate-200 dark:border-slate-600 shrink-0" onerror="this.src='images/logo.webp'">
+                        <div class="min-w-0 truncate">
+                            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">Selected: </span>
+                            <span id="modal-striplight-title" class="text-xs font-black text-slate-900 dark:text-white truncate">Strip Lights</span>
+                        </div>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <span class="text-[9.5px] font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Your Selected Item</span>
-                        <h4 id="modal-striplight-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Strip Lights</h4>
-                        <p id="modal-striplight-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Qty: 1</p>
-                    </div>
-                    <div class="text-teal-700 dark:text-teal-400 text-base font-bold shrink-0">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
+                    <span id="modal-striplight-sub" class="text-[10px] font-bold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800 shrink-0">Qty: 1</span>
                 </div>
 
-                <!-- Plus Indicator Divider -->
-                <div class="flex items-center justify-center -my-1">
-                    <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 font-bold text-[10px] flex items-center justify-center shadow-xs">
-                        <i class="fas fa-plus"></i>
-                    </span>
-                </div>
+                <!-- Driver Pairing Offer Card (Compact) -->
+                <div class="modal-driver-offer essential-pairing-card relative p-2.5 sm:p-3 rounded-xl space-y-2">
+                    <!-- Top glowing animated shimmer bar -->
+                    <div class="essential-accent-bar absolute top-0 left-0 right-0"></div>
 
-                <!-- Driver Pairing Offer Card -->
-                <div class="modal-driver-offer p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/70 space-y-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-14 h-14 rounded-xl bg-white dark:bg-slate-800 p-1.5 shrink-0 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                    <div class="flex items-center justify-between gap-1.5 pt-0.5">
+                        <span class="essential-pulse-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-xs">
+                            <i class="fas fa-bolt text-[8px]"></i> Essential Pairing
+                        </span>
+                        <span class="text-[9.5px] font-extrabold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-700">
+                            ★ Recommended Add-on
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-lg bg-amber-50/70 dark:bg-slate-800 p-1 shrink-0 border border-amber-200/80 dark:border-amber-700/60 flex items-center justify-center shadow-xs">
                             <img id="modal-driver-offer-img" src="product-images/jj-led-driver-strip.webp" alt="LED Driver" class="w-full h-full object-contain" onerror="this.src='images/logo.webp'">
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-[9.5px] font-bold uppercase text-slate-600 dark:text-slate-300 bg-slate-200/80 dark:bg-slate-700 px-1.5 py-0.5 rounded">JJ Ultra</span>
-                                <span id="modal-driver-feature-tag" class="text-[9.5px] font-semibold text-teal-700 dark:text-teal-400 flex items-center gap-0.5">
-                                    <i class="fas fa-bolt text-[8px]"></i> 12V Power Ready
+                                <span class="text-[9px] font-black uppercase text-amber-900 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/80 px-1 py-0.2 rounded border border-amber-300/80 dark:border-amber-800/60">JJ Ultra</span>
+                                <span id="modal-driver-feature-tag" class="text-[9px] font-black text-amber-800 dark:text-amber-300 flex items-center gap-0.5">
+                                    <i class="fas fa-bolt text-[7px] text-amber-500"></i> Power Ready
                                 </span>
                             </div>
-                            <h4 id="modal-driver-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                            <h4 id="modal-driver-title" class="text-xs font-black text-slate-900 dark:text-white truncate mt-0.5">
                                 LED Driver for Strip Lights
                             </h4>
-                            <div class="flex items-center gap-1.5 mt-0.5">
-                                <span id="modal-driver-preview-price" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">₹399</span>
-                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">(Wholesale Price)</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="modal-driver-preview-price" class="text-xs font-black text-amber-700 dark:text-amber-400">₹399</span>
+                                <span class="text-[9.5px] text-slate-500 dark:text-slate-400 font-normal">(Wholesale Price)</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="border-t border-slate-200 dark:border-slate-700/80 pt-3">
-                        <label id="modal-driver-select-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
+                    <div class="border-t border-amber-200/70 dark:border-amber-800/60 pt-2">
+                        <label id="modal-driver-select-label" class="text-[10px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 block mb-1.5">
                             Select Essential Pair:
                         </label>
-                        <div id="modal-driver-buttons-grid" class="grid grid-cols-3 gap-2">
+                        <div id="modal-driver-buttons-grid" class="grid grid-cols-2 gap-1.5">
                             <!-- Injected or synchronized buttons -->
                         </div>
 
                         <!-- Driver capacity description -->
-                        <div class="mt-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
+                        <div class="mt-2 p-1.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/40 border border-amber-300/60 dark:border-amber-700/60 text-[10.5px] text-slate-700 dark:text-slate-200 leading-snug">
                             <span id="modal-driver-desc-text">
-                                <strong>5 AMP Driver:</strong> Standard heavy-duty driver, ideal for up to 2 rolls (5M to 10M) in false ceilings (★ Recommended).
+                                <strong>5 AMP Driver:</strong> Standard heavy-duty driver (★ Recommended).
                             </span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Info note -->
-                <p id="modal-driver-info-note" class="text-[11px] text-slate-500 dark:text-slate-400 text-center">
-                    <i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.
+                <p id="modal-driver-info-note" class="text-[10px] text-slate-500 dark:text-slate-400 text-center leading-tight">
+                    <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> Tap <strong>Skip</strong> if you already have the accessory.
                 </p>
             </div>
 
-            <!-- Modal Action Buttons: Exactly "Skip" and "Add and buy now" -->
-            <div class="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex flex-col-reverse sm:flex-row items-center gap-2.5 shrink-0">
+            <!-- Modal Action Buttons: Side-by-side, compact -->
+            <div class="p-2.5 sm:p-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
                 <!-- Option 1: Skip -->
-                <button type="button" onclick="skipDriverAndBuyNow()" class="w-full sm:w-1/3 py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider transition cursor-pointer active:scale-98 text-center">
+                <button type="button" onclick="skipDriverAndBuyNow()" class="w-1/3 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs uppercase tracking-wider transition cursor-pointer active:scale-95 text-center">
                     Skip
                 </button>
                 <!-- Option 2: Add and buy now -->
-                <button type="button" onclick="addDriverAndBuyNow()" class="w-full sm:w-2/3 py-2.5 px-5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer active:scale-98 flex items-center justify-center gap-2 text-center">
-                    <i class="fas fa-bolt text-xs"></i>
-                    <span id="modal-add-buynow-btn-label">Add and buy now</span>
+                <button type="button" onclick="addDriverAndBuyNow()" class="w-2/3 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:via-orange-400 hover:to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md shadow-amber-500/25 ring-1 ring-amber-300/70 transition cursor-pointer active:scale-95 flex items-center justify-center gap-1.5 text-center truncate">
+                    <i class="fas fa-bolt text-xs shrink-0"></i>
+                    <span id="modal-add-buynow-btn-label" class="truncate">Add & Buy Now</span>
                 </button>
             </div>
         </div>
@@ -665,6 +696,39 @@
             return params.get('id') || 'new-cob-light';
         }
 
+        function formatCategoryBadge(raw) {
+            if (!raw) return 'General';
+            const s = String(raw).trim();
+            const lower = s.toLowerCase();
+            const map = {
+                'lights and decoratives light': 'Lights & Decoratives',
+                'wires and cabiles': 'Wires & Cables',
+                'switch and sockets': 'Switches & Sockets',
+                'dimmers and regulators': 'Regulators & Dimmers',
+                'pvc plastic items': 'PVC Plastics',
+                'electrical accessories': 'Accessories',
+                'screw and nuts': 'Screws & Nuts',
+                'ceiling plates': 'Ceiling Plates',
+                'modular plates': 'Modular Plates',
+                'flex boxes': 'Flex Boxes',
+                'power strips': 'Power Strips',
+                'gi boxes': 'GI Boxes',
+                'zip tie': 'Zip Ties',
+                'wiring items': 'Wiring Items',
+                'mcb': 'MCB & Breakers',
+                'accesories': 'Accessories',
+                'accessories': 'Accessories',
+                'lightings': 'Lighting',
+                'switches': 'Switches',
+                'sockets': 'Sockets',
+                'fans': 'Fans',
+                'appliances': 'Appliances',
+                'door bells': 'Door Bells'
+            };
+            if (map[lower]) return map[lower];
+            return s.replace(/\b\w/g, c => c.toUpperCase());
+        }
+
         function initProductPage() {
             const productId = getQueryProductId();
             currentProduct = (typeof products !== 'undefined' && Array.isArray(products)) 
@@ -709,38 +773,6 @@
             if (titleEl) titleEl.innerText = (typeof getLocalizedProductName === 'function') ? getLocalizedProductName(currentProduct.name) : currentProduct.name;
             const specEl = document.getElementById('product-short-spec');
             if (specEl) specEl.innerText = currentProduct.spec || currentProduct.description || 'High-grade durable electrical equipment engineered for reliable home and commercial installation.';
-            function formatCategoryBadge(raw) {
-                if (!raw) return 'General';
-                const s = String(raw).trim();
-                const lower = s.toLowerCase();
-                const map = {
-                    'lights and decoratives light': 'Lights & Decoratives',
-                    'wires and cabiles': 'Wires & Cables',
-                    'switch and sockets': 'Switches & Sockets',
-                    'dimmers and regulators': 'Regulators & Dimmers',
-                    'pvc plastic items': 'PVC Plastics',
-                    'electrical accessories': 'Accessories',
-                    'screw and nuts': 'Screws & Nuts',
-                    'ceiling plates': 'Ceiling Plates',
-                    'modular plates': 'Modular Plates',
-                    'flex boxes': 'Flex Boxes',
-                    'power strips': 'Power Strips',
-                    'gi boxes': 'GI Boxes',
-                    'zip tie': 'Zip Ties',
-                    'wiring items': 'Wiring Items',
-                    'mcb': 'MCB & Breakers',
-                    'accesories': 'Accessories',
-                    'accessories': 'Accessories',
-                    'lightings': 'Lighting',
-                    'switches': 'Switches',
-                    'sockets': 'Sockets',
-                    'fans': 'Fans',
-                    'appliances': 'Appliances',
-                    'door bells': 'Door Bells'
-                };
-                if (map[lower]) return map[lower];
-                return s.replace(/\b\w/g, c => c.toUpperCase());
-            }
 
             const brandBadge = document.getElementById('detail-brand-name');
             if (brandBadge) {
@@ -1469,14 +1501,14 @@
                             isRgb: false 
                         }
                     ],
-                    badgeHtml: '<i class="fas fa-plug text-[10px]"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-shield-alt text-teal-700 dark:text-teal-400 text-xs"></i> Heavy Duty Safe Connection',
-                    cardTitle: 'Recommended Essential Pair: Rope Controller or Connector Plug',
+                    badgeHtml: '<i class="fas fa-bolt text-slate-950 text-[10px]"></i> Essential Pairing • Required',
+                    badgeClass: 'essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70',
+                    safeTagHtml: '<i class="fas fa-shield-alt text-emerald-600 dark:text-emerald-400 text-xs"></i> Heavy Duty Safe Connection',
+                    cardTitle: '⚡ Essential Pair: Rope Controller or Connector Plug',
                     cardDesc: 'JJ ultra Rope Lights (120 LEDs) require a rope controller or connector plug to connect to power safely without loose contact.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
-                            <i class="fas fa-plug text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <i class="fas fa-plug text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
                             <div class="space-y-1 leading-snug">
                                 <p><strong class="text-slate-900 dark:text-white">Rope Controller 25 Meter:</strong> Heavy-duty controller cord for continuous rope light runs (★ Recommended • ₹59).</p>
                                 <p><strong class="text-slate-900 dark:text-white">Connector Plug (50 M):</strong> Heavy-duty plug to socket connector cord with voltage adapter (₹129).</p>
@@ -1485,7 +1517,7 @@
                     `,
                     modalTitle: 'Add Essential Pairing for Rope Light?',
                     modalSubtitle: 'Essential accessory for Rope Lights (120 LEDs 25M & 50M)',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Rope lights require a controller or connector plug to connect to power safely. If you already have one, tap <strong>Skip</strong> below.'
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> Rope lights require a controller or connector plug to connect to power safely. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1522,10 +1554,10 @@
                             isRgb: false 
                         }
                     ],
-                    badgeHtml: '<i class="fas fa-palette text-[10px]"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-indigo-600 dark:text-indigo-400 text-xs"></i> RGB Dynamic Sync',
-                    cardTitle: 'Recommended Essential Pair: Heavy RGB Controller or Rope Controller',
+                    badgeHtml: '<i class="fas fa-sparkles text-slate-950 text-[10px]"></i> Essential Pairing • RGB Control',
+                    badgeClass: 'essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70',
+                    safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-indigo-600 dark:text-indigo-400 text-xs"></i> RGB Dynamic Sync Ready',
+                    cardTitle: '⚡ Essential Pair: Heavy RGB Controller or Rope Controller',
                     cardDesc: 'JJ ultra Rope Light RGB 60 LEDs (50 meter) requires a controller to operate dynamic color patterns and safe power supply.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
@@ -1538,7 +1570,7 @@
                     `,
                     modalTitle: 'Add Essential Pairing for RGB Rope Light?',
                     modalSubtitle: 'Essential accessory for Rope Light RGB 60 LEDs 50 meter',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> RGB Rope lights require a controller to operate color effects and power on safely. If you already have one, tap <strong>Skip</strong> below.'
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> RGB Rope lights require a controller to operate color effects and power on safely. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1592,14 +1624,14 @@
                             isRgb: false 
                         }
                     ],
-                    badgeHtml: '<i class="fas fa-plug text-[10px]"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-shield-alt text-teal-700 dark:text-teal-400 text-xs"></i> 12V DC Safe Operation',
-                    cardTitle: 'Recommended Essential Pair: LED Power Driver',
+                    badgeHtml: '<i class="fas fa-bolt text-slate-950 text-[10px]"></i> Essential Pairing • Required for 12V',
+                    badgeClass: 'essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70',
+                    safeTagHtml: '<i class="fas fa-shield-alt text-emerald-600 dark:text-emerald-400 text-xs"></i> 12V DC Safe Operation',
+                    cardTitle: '⚡ Essential Pair: LED Power Driver (Required for 12V)',
                     cardDesc: 'JJ ultra Strip lights (120 & 240 LEDs) require a 12V DC LED power driver to illuminate safely without flickering or burning out.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
-                            <i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
                             <div class="space-y-1 leading-snug">
                                 <p><strong class="text-slate-900 dark:text-white">3 AMP Driver:</strong> Compact driver for single strip runs (1m to 5m) • ₹249.</p>
                                 <p><strong class="text-slate-900 dark:text-white">5 AMP Driver:</strong> Standard driver for 5m to 10m false ceiling runs (★ Recommended • ₹399).</p>
@@ -1609,7 +1641,7 @@
                     `,
                     modalTitle: 'Add Essential Pairing: Strip Light Driver?',
                     modalSubtitle: 'Essential accessory for Strip Lights (120 & 240 LEDs)',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.'
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> Strip lights require a driver to power on. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1635,10 +1667,10 @@
                             isRgb: true 
                         }
                     ],
-                    badgeHtml: '<i class="fas fa-palette text-[10px]"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
+                    badgeHtml: '<i class="fas fa-wand-magic-sparkles text-slate-950 text-[10px]"></i> Essential Pairing • RGB Control',
+                    badgeClass: 'essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70',
                     safeTagHtml: '<i class="fas fa-wand-magic-sparkles text-indigo-600 dark:text-indigo-400 text-xs"></i> Wireless Remote Color Control',
-                    cardTitle: 'Recommended Essential Pair: RGB Controller',
+                    cardTitle: '⚡ Essential Pair: RGB Controller with Wireless Remote',
                     cardDesc: 'JJ ultra Strip Lights RGB (25 Meter) require an RGB Controller to change colors, sync lighting effects, and operate safely.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
@@ -1650,7 +1682,7 @@
                     `,
                     modalTitle: 'Add Essential Pairing: RGB Controller?',
                     modalSubtitle: 'Essential accessory for Strip Lights RGB 25 MTR',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> RGB Strip lights require an RGB controller to operate colors. If you already have one, tap <strong>Skip</strong> below.'
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> RGB Strip lights require an RGB controller to operate colors. If you already have one, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1687,14 +1719,14 @@
                             isRgb: false 
                         }
                     ],
-                    badgeHtml: '<i class="fas fa-link text-[10px]"></i> Essential Pairing',
-                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs',
-                    safeTagHtml: '<i class="fas fa-tools text-teal-700 dark:text-teal-400 text-xs"></i> Solderless Plug & Play Connection',
-                    cardTitle: 'Recommended Essential Pair: Joint Clip or Strip Connector',
+                    badgeHtml: '<i class="fas fa-link text-slate-950 text-[10px]"></i> Essential Pairing • Solderless',
+                    badgeClass: 'essential-pulse-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 ring-2 ring-amber-300/70',
+                    safeTagHtml: '<i class="fas fa-tools text-emerald-600 dark:text-emerald-400 text-xs"></i> Solderless Plug & Play Connection',
+                    cardTitle: '⚡ Essential Pair: Joint Clip or Strip Connector',
                     cardDesc: 'JJ ultra 2in1 Strip Light (25 MTR) installations require solderless joint clips or wired strip connectors for seamless corner bends and cut-strip connections.',
                     guideBoxHtml: `
                         <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
-                            <i class="fas fa-link text-teal-700 dark:text-teal-400 mt-0.5 shrink-0 text-xs"></i>
+                            <i class="fas fa-link text-amber-600 dark:text-amber-400 mt-0.5 shrink-0 text-xs"></i>
                             <div class="space-y-1 leading-snug">
                                 <p><strong class="text-slate-900 dark:text-white">Joint Clip:</strong> Solderless snap-lock joint clip & 90° corner connector for seamless strip joins (★ Recommended • ₹39).</p>
                                 <p><strong class="text-slate-900 dark:text-white">Strip Connector:</strong> Pre-wired red & black lead connector for power supply attachment without soldering (₹39).</p>
@@ -1703,7 +1735,7 @@
                     `,
                     modalTitle: 'Add Essential Pairing for 2in1 Strip Light?',
                     modalSubtitle: 'Essential accessory for 2in1 Strip Light (25 MTR)',
-                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-teal-700 dark:text-teal-400 mr-1"></i> Joint clips and strip connectors make installation fast and solder-free. If you already have accessories, tap <strong>Skip</strong> below.'
+                    modalInfoNoteHtml: '<i class="fas fa-info-circle text-amber-600 dark:text-amber-400 mr-1"></i> Joint clips and strip connectors make installation fast and solder-free. If you already have accessories, tap <strong>Skip</strong> below.'
                 };
             }
 
@@ -1814,12 +1846,12 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.id = `btn-suggest-driver-${v.name.replace(/\s+/g, '-').toLowerCase()}`;
-                    btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border text-center transition cursor-pointer';
+                    btn.className = 'suggest-driver-opt-btn essential-opt-btn p-2 rounded-xl text-center cursor-pointer';
                     btn.onclick = () => selectSuggestionDriverVariant(v.name);
-                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[9px] text-teal-600 dark:text-teal-400"></i>') : '';
+                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[10px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[10px] text-amber-600 dark:text-amber-400"></i>') : '';
                     btn.innerHTML = `
-                        <span class="block text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
-                        <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">${v.sub}</span>
+                        <span class="block text-xs font-black text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
+                        <span class="block text-[10px] text-slate-600 dark:text-slate-300 font-semibold mt-0.5">${v.sub}</span>
                     `;
                     suggGrid.appendChild(btn);
                 });
@@ -1832,12 +1864,12 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.id = `modal-btn-driver-${v.name.replace(/\s+/g, '-').toLowerCase()}`;
-                    btn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border text-center transition cursor-pointer';
+                    btn.className = 'modal-driver-opt-btn essential-opt-btn py-1.5 px-2 rounded-lg text-center cursor-pointer';
                     btn.onclick = () => selectModalDriverVariant(v.name);
-                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[9px] text-teal-600 dark:text-teal-400"></i>') : '';
+                    const recIcon = v.isRecommended ? (v.isRgb ? '<i class="fas fa-sparkles text-[9px] text-indigo-500"></i>' : '<i class="fas fa-check-circle text-[9px] text-amber-600 dark:text-amber-400"></i>') : '';
                     btn.innerHTML = `
-                        <span class="block text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
-                        <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">${v.sub}</span>
+                        <span class="block text-[11px] font-black text-slate-900 dark:text-white flex items-center justify-center gap-1">${v.title} ${recIcon}</span>
+                        <span class="block text-[9.5px] text-slate-600 dark:text-slate-300 font-semibold mt-0.5">${v.sub}</span>
                     `;
                     modalGrid.appendChild(btn);
                 });
@@ -1889,7 +1921,7 @@
 
             // Update modal 'Add and buy now' button text
             const modalAddBtnLabel = document.getElementById('modal-add-buynow-btn-label');
-            if (modalAddBtnLabel) modalAddBtnLabel.textContent = `Add and buy now (${selectedVarObj.name})`;
+            if (modalAddBtnLabel) modalAddBtnLabel.textContent = `Add & Buy Now (${selectedVarObj.title || selectedVarObj.name})`;
 
             // Update modal preview
             const offerImg = document.getElementById('modal-driver-offer-img');
@@ -1915,13 +1947,11 @@
                 const btn = document.getElementById(btnId);
                 if (btn) {
                     if (isSelected) {
-                        if (v.isRgb) {
-                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 text-center transition cursor-pointer shadow-xs';
-                        } else {
-                            btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border-2 border-teal-700 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/30 text-center transition cursor-pointer shadow-xs';
-                        }
+                        btn.className = v.isRgb 
+                            ? 'suggest-driver-opt-btn essential-opt-btn essential-opt-active-rgb p-2 rounded-xl text-center cursor-pointer'
+                            : 'suggest-driver-opt-btn essential-opt-btn essential-opt-active p-2 rounded-xl text-center cursor-pointer';
                     } else {
-                        btn.className = 'suggest-driver-opt-btn p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-center transition cursor-pointer';
+                        btn.className = 'suggest-driver-opt-btn essential-opt-btn essential-opt-inactive p-2 rounded-xl text-center cursor-pointer';
                     }
                 }
 
@@ -1929,13 +1959,11 @@
                 const modalBtn = document.getElementById(modalBtnId);
                 if (modalBtn) {
                     if (isSelected) {
-                        if (v.isRgb) {
-                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 text-center transition cursor-pointer shadow-xs';
-                        } else {
-                            modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border-2 border-teal-700 dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/30 text-center transition cursor-pointer shadow-xs';
-                        }
+                        modalBtn.className = v.isRgb
+                            ? 'modal-driver-opt-btn essential-opt-btn essential-opt-active-rgb py-1.5 px-2 rounded-lg text-center cursor-pointer'
+                            : 'modal-driver-opt-btn essential-opt-btn essential-opt-active py-1.5 px-2 rounded-lg text-center cursor-pointer';
                     } else {
-                        modalBtn.className = 'modal-driver-opt-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-center transition cursor-pointer';
+                        modalBtn.className = 'modal-driver-opt-btn essential-opt-btn essential-opt-inactive py-1.5 px-2 rounded-lg text-center cursor-pointer';
                     }
                 }
             });
@@ -2357,6 +2385,15 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             const relatedGrid = document.getElementById('related-products-grid');
             if (!relatedGrid || !currentProduct) return;
             relatedGrid.innerHTML = "";
+
+            const catBadge = document.getElementById('related-cat-badge');
+            if (catBadge) {
+                const badgeText = (typeof formatCategoryBadge === 'function') 
+                    ? formatCategoryBadge(currentProduct.category) 
+                    : (currentProduct.category || 'General');
+                catBadge.textContent = badgeText;
+                catBadge.classList.remove('hidden');
+            }
             
             const allList = (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0)
                 ? products 
@@ -2367,16 +2404,36 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             const curCat = String(currentProduct.category || '').toLowerCase().trim();
             const curBrand = String(currentProduct.brand || '').toLowerCase().trim();
 
-            // 1. Same category matches
+            function normalizeCat(cat) {
+                const c = String(cat || '').toLowerCase().trim();
+                if (c.includes('light')) return 'lights';
+                if (c.includes('switch') || c.includes('socket')) return 'switches';
+                if (c.includes('wire') || c.includes('cabile')) return 'wires';
+                if (c.includes('fan')) return 'fans';
+                if (c.includes('acces') || c.includes('screw') || c.includes('zip') || c.includes('tie') || c.includes('gi box')) return 'accessories';
+                if (c.includes('plate') || c.includes('flex box') || c.includes('power strip')) return 'modular';
+                if (c.includes('dimmer') || c.includes('regulator')) return 'regulators';
+                if (c.includes('mcb')) return 'mcb';
+                return c;
+            }
+
+            // 1. Same exact category matches
             let related = allList.filter(p => p.id !== currentProduct.id && String(p.category || '').toLowerCase().trim() === curCat);
 
-            // 2. If fewer than 6, supplement with same brand
+            // 2. If fewer than 6, supplement with normalized category matches
+            if (related.length < 6) {
+                const curNorm = normalizeCat(curCat);
+                const simCatMatches = allList.filter(p => p.id !== currentProduct.id && !related.some(r => r.id === p.id) && normalizeCat(p.category) === curNorm);
+                related = related.concat(simCatMatches);
+            }
+
+            // 3. If fewer than 6, supplement with same brand
             if (related.length < 6) {
                 const brandMatches = allList.filter(p => p.id !== currentProduct.id && !related.some(r => r.id === p.id) && String(p.brand || '').toLowerCase().trim() === curBrand);
                 related = related.concat(brandMatches);
             }
 
-            // 3. If still fewer than 6, supplement with other catalog products
+            // 4. If still fewer than 6, supplement with other catalog products
             if (related.length < 6) {
                 const generalMatches = allList.filter(p => p.id !== currentProduct.id && !related.some(r => r.id === p.id));
                 related = related.concat(generalMatches);
@@ -2386,17 +2443,21 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
             finalRelated.forEach(p => {
                 const card = document.createElement('div');
-                card.className = "product-card bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer group relative";
+                card.className = "product-card bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-3 shadow-sm hover:shadow-md hover:border-teal-500/50 dark:hover:border-teal-500/50 transition-all duration-300 flex flex-col justify-between cursor-pointer group relative";
                 card.onclick = () => { window.location.href = `product.html?id=${encodeURIComponent(p.id)}`; };
 
-                const embedded = (typeof getEmbeddedProductImage === 'function') ? getEmbeddedProductImage(p) : '';
+                const embedded = (typeof getEmbeddedProductImage === 'function') 
+                    ? getEmbeddedProductImage(p) 
+                    : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(p) : '');
+                const pImg = p.customImage || (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) || p.image || embedded || '';
+
                 const imgTag = pImg 
-                    ? `<img src="${pImg}" alt="${p.name}" class="w-full aspect-square min-h-[140px] sm:min-h-[160px] object-contain rounded-xl mb-2 group-hover:scale-105 transition" loading="lazy" onerror="handleProductImageFallback(this)">` 
-                    : `<div class="prod-placeholder-inner w-full aspect-square min-h-[140px] sm:min-h-[160px] rounded-xl mb-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                        <div class="prod-placeholder-icon-wrap w-10 h-10 mb-1.5">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    ? `<img src="${pImg}" alt="${p.name}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" onerror="handleProductImageFallback(this)">` 
+                    : `<div class="prod-placeholder-inner w-full h-full flex flex-col items-center justify-center">
+                        <div class="prod-placeholder-icon-wrap w-8 h-8 mb-1 rounded-lg">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         </div>
-                        <span class="prod-coming-soon-badge text-[9.5px] px-2 py-0.5">
+                        <span class="prod-coming-soon-badge text-[9px] px-2 py-0.5">
                             <span class="pulse-dot"></span>
                             <span>Coming Soon</span>
                         </span>
@@ -2409,26 +2470,32 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
                 card.innerHTML = `
                     <div class="relative">
-                        <div class="absolute top-1 right-1 z-10 flex items-center gap-1">
+                        <div class="absolute top-1.5 right-1.5 z-20 flex items-center gap-1">
                             <button type="button" 
-                                    class="product-wishlist-btn w-6 h-6 text-[10px] rounded-full flex items-center justify-center cursor-pointer ${isRelWish ? 'wishlisted' : ''}" 
+                                    class="product-wishlist-btn w-6 h-6 text-[10px] rounded-full flex items-center justify-center cursor-pointer shadow-sm bg-white/90 dark:bg-slate-700/90 hover:bg-rose-50 dark:hover:bg-slate-600 border border-slate-200/80 dark:border-slate-600/80 transition ${isRelWish ? 'wishlisted' : ''}" 
                                     data-wishlist-id="${p.id}" 
-                                    onclick="toggleWishlistItem('${p.id}', event)" 
+                                    onclick="event.stopPropagation(); toggleWishlistItem('${p.id}', event)" 
                                     title="${isRelWish ? 'Remove from Wishlist' : 'Add to Wishlist'}" 
                                     aria-label="Wishlist">
-                                <i class="${isRelWish ? 'fas text-rose-600' : 'far text-slate-500'} fa-heart text-[10px]"></i>
+                                <i class="${isRelWish ? 'fas text-rose-600' : 'far text-slate-500 dark:text-slate-300'} fa-heart text-[10px]"></i>
                             </button>
-                            <button type="button" onclick="event.stopPropagation(); shareProduct('${p.id}', event)" class="w-6 h-6 rounded-full bg-white/90 hover:bg-white shadow text-gray-500 hover:text-teal-700 flex items-center justify-center transition text-[10px]" title="Share Product" aria-label="Share Product">
+                            <button type="button" 
+                                    onclick="event.stopPropagation(); shareProduct('${p.id}', event)" 
+                                    class="w-6 h-6 rounded-full bg-white/90 dark:bg-slate-700/90 hover:bg-white dark:hover:bg-slate-600 shadow-sm border border-slate-200/80 dark:border-slate-600/80 text-gray-500 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 flex items-center justify-center transition text-[10px]" 
+                                    title="Share Product" 
+                                    aria-label="Share Product">
                                 <i class="fas fa-share-alt"></i>
                             </button>
                         </div>
-                        ${imgTag}
-                        <p class="text-[10px] font-bold text-teal-700 uppercase tracking-wide truncate">${p.brand || 'E-ZONE'}</p>
-                        <h4 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${displayName}</h4>
+                        <div class="product-card-img-wrapper relative w-full aspect-square min-h-[140px] sm:min-h-[160px] bg-slate-50 dark:bg-slate-800/60 rounded-xl mb-2.5 overflow-hidden flex items-center justify-center border border-slate-100 dark:border-slate-700/60">
+                            ${imgTag}
+                        </div>
+                        <p class="text-[10px] font-black text-teal-700 dark:text-teal-400 uppercase tracking-wider truncate">${p.brand || 'E-ZONE'}</p>
+                        <h4 class="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-2 mt-0.5 leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">${displayName}</h4>
                     </div>
-                    <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="font-black text-xs text-teal-800">${priceText}</span>
-                        <span class="text-[10px] bg-teal-50 text-teal-700 font-bold px-2 py-0.5 rounded-md">View</span>
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+                        <span class="font-black text-xs sm:text-sm text-teal-800 dark:text-teal-300">${priceText}</span>
+                        <span class="text-[10px] bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 font-bold px-2 py-0.5 rounded-md border border-teal-200/50 dark:border-teal-700/50 group-hover:bg-teal-700 group-hover:text-white dark:group-hover:bg-teal-600 transition-colors">View</span>
                     </div>
                 `;
                 relatedGrid.appendChild(card);
@@ -2489,6 +2556,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             if (currentProduct) {
                 document.getElementById("product-title").innerText = getLocalizedProductName(currentProduct.name);
                 setupProductRoxWidget();
+                renderRelatedProducts();
             }
         }
 
