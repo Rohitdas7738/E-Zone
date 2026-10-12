@@ -1792,12 +1792,30 @@ footer p{line-height:1.7}
                     addToCartWithVariant(id, k, price, event);
                     closeSubItemModal();
                     if (isBuyNow) {
+                        const p = products.find(item => item.id === id);
+                        const currentQty = (p && p.qty) ? p.qty : 1;
+                        const variantImg = (p && p.variantImages && p.variantImages[k]) || 
+                                           (p && p.subVariantImages && p.subVariantImages[k]) || '';
+                        const buyItem = {
+                            id: id,
+                            name: p ? `${p.name} [Option: ${k}]` : `${k}`,
+                            brand: (p && p.brand) || 'E-ZONE',
+                            category: (p && p.category) || '',
+                            price: price,
+                            originalPrice: p ? p.originalPrice : undefined,
+                            discountPercent: p ? p.discountPercent : undefined,
+                            qty: currentQty,
+                            selectedVariant: k,
+                            image: variantImg
+                        };
                         try {
+                            sessionStorage.setItem('ezone_buynow_items', JSON.stringify([buyItem]));
+                            sessionStorage.setItem('ezone_buynow_mode', 'true');
                             sessionStorage.removeItem('ezone_user_emptied_cart');
                         } catch(e) {}
                         saveCartToStorage();
                         setTimeout(() => {
-                            window.location.href = 'checkout.html';
+                            window.location.href = 'checkout.html?buynow=1';
                         }, 50);
                     }
                 };
@@ -1813,13 +1831,31 @@ footer p{line-height:1.7}
         }
 
         function buyNow(id, event) {
+            const p = products.find(item => item.id === id);
             addToCart(id, event);
-            try {
-                sessionStorage.removeItem('ezone_user_emptied_cart');
-            } catch(e) {}
+            if (p) {
+                const currentQty = p.qty || 1;
+                const buyItem = {
+                    id: p.id,
+                    name: p.name,
+                    brand: p.brand || 'E-ZONE',
+                    category: p.category || '',
+                    price: p.price,
+                    originalPrice: p.originalPrice,
+                    discountPercent: p.discountPercent,
+                    qty: currentQty,
+                    selectedVariant: null,
+                    image: p.image || ''
+                };
+                try {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify([buyItem]));
+                    sessionStorage.setItem('ezone_buynow_mode', 'true');
+                    sessionStorage.removeItem('ezone_user_emptied_cart');
+                } catch(e) {}
+            }
             saveCartToStorage();
             setTimeout(() => {
-                window.location.href = 'checkout.html';
+                window.location.href = 'checkout.html?buynow=1';
             }, 50);
         }
 
@@ -2406,10 +2442,10 @@ footer p{line-height:1.7}
             {"id":"new-modern-chandalier-light","name":"Modern LED Chandelier Light","category":"lights and decoratives light","brand":"Kabyo","price":2199,"emoji":"👑","spec":"Royal and elegant LED chandelier for living rooms."},
             {"id":"new-modern-pendant-light","name":"Modern Chandelier Pendant Light","category":"lights and decoratives light","brand":"Kabyo","price":2099,"emoji":"🏮","spec":"Attractive ceiling hanging modern pendant light."},
             {"id":"new-modern-gold-wall-light","name":"Modern LED Wall Light Gold Finish","category":"lights and decoratives light","brand":"Pritam","price":1099,"emoji":"✨","spec":"Gold-finish rich wall light reflecting luxury."},
-            {"id":"new-12w-sconce-lamp","name":"12 Watt Sconce Wall Lamp","category":"lights and decoratives light","brand":"Philips","price":1199,"emoji":"💡","spec":"12W bright sconce light, ideal for passages or bedrooms.","isWattBulb":true,"subVariantPrices":{"3W":449,"5W":699,"7W":899,"9W":999,"12W":1199,"15W":1399,"18W":1699,"20W":1999,"30W":2899,"50W":3999}},
+            {"id":"new-12w-sconce-lamp","name":"12 Watt Sconce Wall Lamp","category":"lights and decoratives light","brand":"Generic","price":1199,"emoji":"💡","spec":"12W bright sconce light, ideal for passages or bedrooms.","isWattBulb":true,"subVariantPrices":{"3W":449,"5W":699,"7W":899,"9W":999,"12W":1199,"15W":1399,"18W":1699,"20W":1999,"30W":2899,"50W":3999}},
             {"id":"new-modern-mesh-wall-lamp","name":"Modern Mesh Design Wall Lamp","category":"lights and decoratives light","brand":"Kinato","price":999,"emoji":"🏮","spec":"Unique mesh design producing wonderful light shades."},
             {"id":"new-oval-crystal-light","name":"Oval Shape Crystal Light","category":"lights and decoratives light","brand":"JJ Ultra","price":999,"emoji":"💎","spec":"Oval crystal light enhancing room glamour."},
-            {"id":"new-crystal-led-panel","name":"Crystal LED Panel Light","category":"lights and decoratives light","brand":"Philips","price":249,"emoji":"🎯","spec":"Ceiling panel light equipped with crystal finishing.","isWattBulb":true,"subVariantPrices":{"3W":249,"5W":399,"7W":599,"9W":999,"12W":1249,"15W":1599,"18W":1999,"20W":2299,"30W":2999,"50W":3899}},
+            {"id":"new-crystal-led-panel","name":"Crystal LED Panel Light","category":"lights and decoratives light","brand":"JJ Ultra","price":249,"emoji":"🎯","spec":"Ceiling panel light equipped with crystal finishing.","isWattBulb":true,"subVariantPrices":{"3W":249,"5W":399,"7W":599,"9W":999,"12W":1249,"15W":1599,"18W":1999,"20W":2299,"30W":2999,"50W":3899}},
             {"id":"new-golden-deer-wall-light","name":"Golden Deer Head LED Wall Light","category":"lights and decoratives light","brand":"Pritam","price":399,"emoji":"🦌","spec":"Golden deer-head styling wall light, absolutely stunning."},
             {"id":"new-tree-design-wall-light","name":"Tree Design Wall Light","category":"lights and decoratives light","brand":"Kabyo","price":1199,"emoji":"🌳","spec":"Artistic tree leaf styled wall light."},
             {"id":"new-techpride-leaf-curtain","name":"Zubbix Leaf LED Curtain Light","category":"lights and decoratives light","brand":"Zubbix","price":349,"emoji":"🌿","spec":"Hanging leaf-shaped LED curtain light.","isColorBulb":true,"subVariantPrices":{"Cool Day Light":349,"Warm White":349,"Red":280,"Blue":349,"Green":329,"Pink":349,"RGB Multi-Color":799}},

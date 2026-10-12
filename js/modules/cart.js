@@ -103,12 +103,31 @@
                     addToCartWithVariant(id, k, price, event);
                     closeSubItemModal();
                     if (isBuyNow) {
+                        const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
+                                  (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
+                        const currentQty = (p && p.qty) ? p.qty : 1;
+                        const variantImg = (p && p.variantImages && p.variantImages[k]) || 
+                                           (p && p.subVariantImages && p.subVariantImages[k]) || 
+                                           (p ? getProductCartImage(p, k) : '');
+                        const buyItem = {
+                            id: id,
+                            name: p ? `${p.name} [Option: ${k}]` : `${k}`,
+                            brand: (p && p.brand) || 'E-ZONE',
+                            category: (p && p.category) || '',
+                            price: price,
+                            originalPrice: p ? p.originalPrice : undefined,
+                            discountPercent: p ? p.discountPercent : undefined,
+                            qty: currentQty,
+                            selectedVariant: k,
+                            image: variantImg
+                        };
+                        setBuyNowSession([buyItem]);
                         try {
                             sessionStorage.removeItem('ezone_user_emptied_cart');
                         } catch(e) {}
                         saveCartToStorage();
                         setTimeout(() => {
-                            window.location.href = 'checkout.html';
+                            window.location.href = 'checkout.html?buynow=1';
                         }, 50);
                     }
                 };
@@ -123,14 +142,53 @@
             selectedSubItemData = null;
         }
 
+        function setBuyNowSession(items) {
+            try {
+                const list = Array.isArray(items) ? items : [items];
+                sessionStorage.setItem('ezone_buynow_items', JSON.stringify(list));
+                sessionStorage.setItem('ezone_buynow_mode', 'true');
+                sessionStorage.removeItem('ezone_user_emptied_cart');
+            } catch(e) {}
+        }
+
+        function clearBuyNowSession() {
+            try {
+                sessionStorage.removeItem('ezone_buynow_items');
+                sessionStorage.removeItem('ezone_buynow_mode');
+            } catch(e) {}
+        }
+
         function buyNow(id, event) {
+            loadCartFromStorage();
+            const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
+                      (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
+            if (!p) return;
+            const currentQty = p.qty || 1;
+            const prodImg = getProductCartImage(p, null);
+
+            // Save to cart as well so item remains in shopping cart
             addToCart(id, event);
+
+            const buyItem = {
+                id: p.id,
+                name: p.name,
+                brand: p.brand || 'E-ZONE',
+                category: p.category || '',
+                price: p.price,
+                originalPrice: p.originalPrice,
+                discountPercent: p.discountPercent,
+                qty: currentQty,
+                selectedVariant: null,
+                image: prodImg
+            };
+            setBuyNowSession([buyItem]);
+
             try {
                 sessionStorage.removeItem('ezone_user_emptied_cart');
             } catch(e) {}
             saveCartToStorage();
             setTimeout(() => {
-                window.location.href = 'checkout.html';
+                window.location.href = 'checkout.html?buynow=1';
             }, 50);
         }
 
@@ -660,4 +718,6 @@
             window.loadCartFromStorage = loadCartFromStorage;
             window.getDiscountInfo = getDiscountInfo;
             window.calculateDiscountFromMrp = calculateDiscountFromMrp;
+            window.setBuyNowSession = setBuyNowSession;
+            window.clearBuyNowSession = clearBuyNowSession;
         }

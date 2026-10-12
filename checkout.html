@@ -617,226 +617,166 @@
                 </span>
             </div>
 
-            <!-- Two-Column Grid: Products List ON LEFT | Price Summary ON RIGHT -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                
-                <!-- Left: List of Cart Items -->
-                <div class="lg:col-span-7 xl:col-span-8 space-y-3" id="cart-items-container">
-                    <!-- Pre-rendered starter items (dynamically refreshed via renderCartPage()) -->
-                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-emerald-500/40 transition-all">
-                        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
-                                <img src="product-images/jj-ultra-strip-lights-120-leds.webp" alt="Strip Lights (120 LEDS)" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
-                                <span class="absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">25% OFF</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">JJ Ultra • lights and decoratives light</span>
-                                    <span class="hidden sm:inline-block text-[9px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1.5 py-0.2 rounded">25% OFF</span>
-                                </div>
-                                <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">Strip Lights (120 LEDS)</h4>
-                                <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-lg mt-1">
-                                    <i class="fas fa-layer-group text-[9px] text-emerald-600"></i>
-                                    <span>Warm White (3000K) • 5 Meter</span>
-                                </div>
-                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                                    <span class="font-black text-sm sm:text-base text-emerald-800 dark:text-emerald-400">₹299</span>
-                                    <span class="text-xs text-slate-400 line-through font-semibold">₹399</span>
-                                    <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hidden xs:inline">(Save ₹100)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
-                            <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-2 py-1 w-24 select-none shadow-2xs">
-                                <button type="button" onclick="changeCartItemQty(0, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity"><i class="fas fa-minus text-[9.5px]"></i></button>
-                                <span class="text-xs font-black text-slate-900 dark:text-white px-1.5">1</span>
-                                <button type="button" onclick="changeCartItemQty(0, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity"><i class="fas fa-plus text-[9.5px]"></i></button>
-                            </div>
-                            <div class="text-right min-w-[70px]">
-                                <span class="text-[10px] text-slate-400 block font-medium">Subtotal</span>
-                                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹299</span>
-                            </div>
-                            <button type="button" onclick="removeFromCart(0)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product" aria-label="Remove product"><i class="fas fa-trash-alt text-xs"></i></button>
-                        </div>
-                    </div>
-                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-emerald-500/40 transition-all">
-                        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
-                                <img src="product-images/aroma-a1039.webp" alt="Aroma Plus 4 Step Fan Regulator 1M" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
-                                <span class="absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">35% OFF</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">Aroma plus • switch and sockets</span>
-                                    <span class="hidden sm:inline-block text-[9px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1.5 py-0.2 rounded">35% OFF</span>
-                                </div>
-                                <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">Aroma Plus 4 Step Fan Regulator 1M</h4>
-                                <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-lg mt-1">
-                                    <i class="fas fa-layer-group text-[9px] text-emerald-600"></i>
-                                    <span>Step: 4 Step Hum-free</span>
-                                </div>
-                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                                    <span class="font-black text-sm sm:text-base text-emerald-800 dark:text-emerald-400">₹205</span>
-                                    <span class="text-xs text-slate-400 line-through font-semibold">₹315</span>
-                                    <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hidden xs:inline">(Save ₹110)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
-                            <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-2 py-1 w-24 select-none shadow-2xs">
-                                <button type="button" onclick="changeCartItemQty(1, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity"><i class="fas fa-minus text-[9.5px]"></i></button>
-                                <span class="text-xs font-black text-slate-900 dark:text-white px-1.5">1</span>
-                                <button type="button" onclick="changeCartItemQty(1, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity"><i class="fas fa-plus text-[9.5px]"></i></button>
-                            </div>
-                            <div class="text-right min-w-[70px]">
-                                <span class="text-[10px] text-slate-400 block font-medium">Subtotal</span>
-                                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹205</span>
-                            </div>
-                            <button type="button" onclick="removeFromCart(1)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product" aria-label="Remove product"><i class="fas fa-trash-alt text-xs"></i></button>
-                        </div>
-                    </div>
-                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-emerald-500/40 transition-all">
-                        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
-                                <img src="product-images/6a-3pin-top.webp" alt="GM 6 Amp 3 Pin Top" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
-                                <span class="absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">30% OFF</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">GM • accesories</span>
-                                    <span class="hidden sm:inline-block text-[9px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1.5 py-0.2 rounded">30% OFF</span>
-                                </div>
-                                <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">GM 6 Amp 3 Pin Top</h4>
-                                <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-lg mt-1">
-                                    <i class="fas fa-layer-group text-[9px] text-emerald-600"></i>
-                                    <span>Type: 6A Solid Brass Pins</span>
-                                </div>
-                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                                    <span class="font-black text-sm sm:text-base text-emerald-800 dark:text-emerald-400">₹49</span>
-                                    <span class="text-xs text-slate-400 line-through font-semibold">₹70</span>
-                                    <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hidden xs:inline">(Save ₹21)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
-                            <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-2 py-1 w-24 select-none shadow-2xs">
-                                <button type="button" onclick="changeCartItemQty(2, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity"><i class="fas fa-minus text-[9.5px]"></i></button>
-                                <span class="text-xs font-black text-slate-900 dark:text-white px-1.5">1</span>
-                                <button type="button" onclick="changeCartItemQty(2, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity"><i class="fas fa-plus text-[9.5px]"></i></button>
-                            </div>
-                            <div class="text-right min-w-[70px]">
-                                <span class="text-[10px] text-slate-400 block font-medium">Subtotal</span>
-                                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹49</span>
-                            </div>
-                            <button type="button" onclick="removeFromCart(2)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product" aria-label="Remove product"><i class="fas fa-trash-alt text-xs"></i></button>
-                        </div>
-                    </div>
-                </div>
+            <!-- Hidden backward-compatible container for cart items -->
+            <div id="cart-items-container" class="hidden"></div>
 
-                <!-- Right: Clean Price Breakdown Box -->
-                <div class="lg:col-span-5 xl:col-span-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
+            <!-- Single Unified Order Summary Box (Order Items with Steppers & Delete + Price Calculation) -->
+            <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                     
-                    <!-- Products Added for Buying (Itemized Mini-Preview with Pictures & Names) -->
-                    <div id="summary-products-preview" class="space-y-2 pb-3 border-b border-slate-200/80 dark:border-slate-700">
-                        <div class="flex items-center justify-between text-xs font-black text-slate-900 dark:text-white pb-0.5">
+                    <!-- Left / Top: Order Items with Steppers and Delete -->
+                    <div id="summary-products-preview" class="lg:col-span-7 xl:col-span-7 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-black text-slate-900 dark:text-white pb-1.5 border-b border-slate-200/80 dark:border-slate-700">
                             <span class="flex items-center gap-1.5"><i class="fas fa-boxes-stacked text-emerald-600"></i> <span>Order Items</span></span>
-                            <span id="summary-preview-count" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-full">3 Items</span>
+                            <span id="summary-preview-count" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/40 px-2.5 py-0.5 rounded-full">3 Items</span>
                         </div>
-                        <div id="summary-products-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-                            <!-- Pre-rendered starter items preview -->
-                            <div class="flex items-center justify-between gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 text-xs">
-                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1 shrink-0 flex items-center justify-center overflow-hidden shadow-2xs">
+                        <div id="summary-products-list" class="space-y-2.5 max-h-[34rem] overflow-y-auto pr-1">
+                            <!-- Pre-rendered starter items preview with steppers and delete buttons -->
+                            <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs hover:border-emerald-500/40 transition-all">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
+                                    <div class="w-13 h-13 sm:w-15 sm:h-15 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
                                         <img src="product-images/jj-ultra-strip-lights-120-leds.webp" alt="Strip Lights (120 LEDS)" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                        <span class="absolute top-0.5 right-0.5 bg-rose-500 text-white text-[7.5px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">25% OFF</span>
                                     </div>
                                     <div class="min-w-0 flex-1">
-                                        <p class="font-bold text-slate-900 dark:text-white truncate text-xs leading-tight">Strip Lights (120 LEDS)</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                                            <span class="text-teal-700 dark:text-teal-300 font-semibold">Warm White (3000K) • 5 Meter • </span>
-                                            <span class="font-bold text-slate-700 dark:text-slate-300">Qty: 1</span>
-                                        </p>
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                            <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">JJ Ultra • lights</span>
+                                            <span class="hidden sm:inline-block text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">25% OFF</span>
+                                        </div>
+                                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-tight truncate">Strip Lights (120 LEDS)</h4>
+                                        <div class="flex items-center gap-2 mt-0.5 text-[10.5px]">
+                                            <span class="text-teal-700 dark:text-teal-300 font-semibold truncate max-w-[150px]">Warm White • 5M</span>
+                                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                                            <span class="font-bold text-slate-700 dark:text-slate-300">₹299 / item</span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <span class="font-black text-xs text-slate-900 dark:text-white block">₹299</span>
-                                    <span class="text-[9.5px] text-slate-400 font-medium block">₹299 each</span>
+                                <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                    <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-1.5 py-0.5 w-22 select-none shadow-2xs">
+                                        <button type="button" onclick="changeCartItemQty(0, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity" title="Decrease quantity"><i class="fas fa-minus text-[9px]"></i></button>
+                                        <span class="text-xs font-black text-slate-900 dark:text-white px-1">1</span>
+                                        <button type="button" onclick="changeCartItemQty(0, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity" title="Increase quantity"><i class="fas fa-plus text-[9px]"></i></button>
+                                    </div>
+                                    <div class="text-right min-w-[65px]">
+                                        <span class="text-[9.5px] text-slate-400 block font-medium">Subtotal</span>
+                                        <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹299</span>
+                                    </div>
+                                    <button type="button" onclick="removeFromCart(0)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product from order" aria-label="Remove product">
+                                        <i class="fas fa-trash-alt text-xs"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 text-xs">
-                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1 shrink-0 flex items-center justify-center overflow-hidden shadow-2xs">
+                            <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs hover:border-emerald-500/40 transition-all">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
+                                    <div class="w-13 h-13 sm:w-15 sm:h-15 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
                                         <img src="product-images/aroma-a1039.webp" alt="Aroma Plus 4 Step Fan Regulator 1M" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                        <span class="absolute top-0.5 right-0.5 bg-rose-500 text-white text-[7.5px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">35% OFF</span>
                                     </div>
                                     <div class="min-w-0 flex-1">
-                                        <p class="font-bold text-slate-900 dark:text-white truncate text-xs leading-tight">Aroma Plus 4 Step Fan Regulator 1M</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                                            <span class="text-teal-700 dark:text-teal-300 font-semibold">Step: 4 Step Hum-free • </span>
-                                            <span class="font-bold text-slate-700 dark:text-slate-300">Qty: 1</span>
-                                        </p>
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                            <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">Aroma plus • switch</span>
+                                            <span class="hidden sm:inline-block text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">35% OFF</span>
+                                        </div>
+                                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-tight truncate">Aroma Plus 4 Step Fan Regulator 1M</h4>
+                                        <div class="flex items-center gap-2 mt-0.5 text-[10.5px]">
+                                            <span class="text-teal-700 dark:text-teal-300 font-semibold truncate max-w-[150px]">Step: 4 Step Hum-free</span>
+                                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                                            <span class="font-bold text-slate-700 dark:text-slate-300">₹205 / item</span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <span class="font-black text-xs text-slate-900 dark:text-white block">₹205</span>
-                                    <span class="text-[9.5px] text-slate-400 font-medium block">₹205 each</span>
+                                <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                    <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-1.5 py-0.5 w-22 select-none shadow-2xs">
+                                        <button type="button" onclick="changeCartItemQty(1, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity" title="Decrease quantity"><i class="fas fa-minus text-[9px]"></i></button>
+                                        <span class="text-xs font-black text-slate-900 dark:text-white px-1">1</span>
+                                        <button type="button" onclick="changeCartItemQty(1, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity" title="Increase quantity"><i class="fas fa-plus text-[9px]"></i></button>
+                                    </div>
+                                    <div class="text-right min-w-[65px]">
+                                        <span class="text-[9.5px] text-slate-400 block font-medium">Subtotal</span>
+                                        <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹205</span>
+                                    </div>
+                                    <button type="button" onclick="removeFromCart(1)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product from order" aria-label="Remove product">
+                                        <i class="fas fa-trash-alt text-xs"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between gap-2.5 py-1.5 text-xs">
-                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1 shrink-0 flex items-center justify-center overflow-hidden shadow-2xs">
+                            <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs hover:border-emerald-500/40 transition-all">
+                                <div class="flex items-center gap-3 min-w-0 flex-1">
+                                    <div class="w-13 h-13 sm:w-15 sm:h-15 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
                                         <img src="product-images/6a-3pin-top.webp" alt="GM 6 Amp 3 Pin Top" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                        <span class="absolute top-0.5 right-0.5 bg-rose-500 text-white text-[7.5px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">30% OFF</span>
                                     </div>
                                     <div class="min-w-0 flex-1">
-                                        <p class="font-bold text-slate-900 dark:text-white truncate text-xs leading-tight">GM 6 Amp 3 Pin Top</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                                            <span class="text-teal-700 dark:text-teal-300 font-semibold">Type: 6A Solid Brass Pins • </span>
-                                            <span class="font-bold text-slate-700 dark:text-slate-300">Qty: 1</span>
-                                        </p>
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                            <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">GM • accessories</span>
+                                            <span class="hidden sm:inline-block text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">30% OFF</span>
+                                        </div>
+                                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-tight truncate">GM 6 Amp 3 Pin Top</h4>
+                                        <div class="flex items-center gap-2 mt-0.5 text-[10.5px]">
+                                            <span class="text-teal-700 dark:text-teal-300 font-semibold truncate max-w-[150px]">6A Brass Pins</span>
+                                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                                            <span class="font-bold text-slate-700 dark:text-slate-300">₹49 / item</span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <span class="font-black text-xs text-slate-900 dark:text-white block">₹49</span>
-                                    <span class="text-[9.5px] text-slate-400 font-medium block">₹49 each</span>
+                                <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                    <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-1.5 py-0.5 w-22 select-none shadow-2xs">
+                                        <button type="button" onclick="changeCartItemQty(2, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity" title="Decrease quantity"><i class="fas fa-minus text-[9px]"></i></button>
+                                        <span class="text-xs font-black text-slate-900 dark:text-white px-1">1</span>
+                                        <button type="button" onclick="changeCartItemQty(2, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity" title="Increase quantity"><i class="fas fa-plus text-[9px]"></i></button>
+                                    </div>
+                                    <div class="text-right min-w-[65px]">
+                                        <span class="text-[9.5px] text-slate-400 block font-medium">Subtotal</span>
+                                        <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">₹49</span>
+                                    </div>
+                                    <button type="button" onclick="removeFromCart(2)" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product from order" aria-label="Remove product">
+                                        <i class="fas fa-trash-alt text-xs"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="space-y-2 text-xs font-bold pt-1">
-                        <div class="flex justify-between text-slate-600 dark:text-slate-300">
-                            <span data-key="cart-subtotal">Total MRP Value</span>
-                            <span class="font-black text-slate-900 dark:text-white" id="summary-items-total">₹784</span>
+                    <!-- Right / Bottom: Clean Price Breakdown Box -->
+                    <div class="lg:col-span-5 xl:col-span-5 bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
+                        <div class="space-y-2 text-xs font-bold pt-1">
+                            <div class="flex justify-between text-slate-600 dark:text-slate-300">
+                                <span data-key="cart-subtotal">Total MRP Value</span>
+                                <span class="font-black text-slate-900 dark:text-white" id="summary-items-total">₹784</span>
+                            </div>
+                            <div class="flex justify-between text-emerald-700 dark:text-emerald-400">
+                                <span data-key="cart-discount-savings">Discount</span>
+                                <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount"><span class="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-400"><span>− ₹231</span><span class="text-[9.5px] font-extrabold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">(29% OFF)</span></span></span>
+                            </div>
+                            <div class="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                                <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> <span data-key="checkout-delivery-fee-label">Delivery Charges</span></span>
+                                <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase" data-key="checkout-free-badge">Free</span>
+                            </div>
+                            <div class="flex justify-between text-emerald-700 dark:text-emerald-400" id="summary-savings-row">
+                                <span data-key="checkout-total-savings-label">Total Savings</span>
+                                <span class="font-black" id="summary-total-savings">₹231</span>
+                            </div>
                         </div>
-                        <div class="flex justify-between text-emerald-700 dark:text-emerald-400">
-                            <span data-key="cart-discount-savings">Discount</span>
-                            <span class="font-bold text-emerald-700 dark:text-emerald-400" id="summary-discount"><span class="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-400"><span>− ₹231</span><span class="text-[9.5px] font-extrabold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">(29% OFF)</span></span></span>
+
+                        <!-- Divider -->
+                        <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-baseline">
+                            <span class="text-sm font-black text-slate-900 dark:text-white uppercase" data-key="checkout-total-payable-label">Total Amount</span>
+                            <span class="text-xl sm:text-2xl font-black text-[#005244] dark:text-emerald-400" id="summary-grand-total">₹553/-</span>
                         </div>
-                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-300">
-                            <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> <span data-key="checkout-delivery-fee-label">Delivery Charges</span></span>
-                            <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase" data-key="checkout-free-badge">Free</span>
+
+                        <!-- Savings Pill Badge -->
+                        <div id="savings-badge-pill" class="bg-emerald-100/80 dark:bg-emerald-950/80 border border-emerald-300/80 dark:border-emerald-700/60 rounded-xl py-1 px-2.5 text-center text-[10.5px] font-black text-emerald-800 dark:text-emerald-200 flex items-center justify-center gap-1.5 shadow-2xs">
+                            <i class="fas fa-shield-halved text-emerald-600"></i>
+                            <span id="savings-badge-text">🎉 You Save ₹231 (29% OFF)</span>
                         </div>
-                        <div class="flex justify-between text-emerald-700 dark:text-emerald-400" id="summary-savings-row">
-                            <span data-key="checkout-total-savings-label">Total Savings</span>
-                            <span class="font-black" id="summary-total-savings">₹231</span>
-                        </div>
+
+                        <!-- Encrypted Security Notice -->
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5 pt-1">
+                            <i class="fas fa-shield-alt text-teal-600"></i>
+                            <span data-key="checkout-secure-badge">Secure checkout with encrypted data</span>
+                        </p>
                     </div>
 
-                    <!-- Divider -->
-                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-baseline">
-                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase" data-key="checkout-total-payable-label">Total Amount</span>
-                        <span class="text-xl sm:text-2xl font-black text-[#005244] dark:text-emerald-400" id="summary-grand-total">₹553/-</span>
-                    </div>
-
-                    <!-- Savings Pill Badge -->
-                    <div id="savings-badge-pill" class="bg-emerald-100/80 dark:bg-emerald-950/80 border border-emerald-300/80 dark:border-emerald-700/60 rounded-xl py-1 px-2.5 text-center text-[10.5px] font-black text-emerald-800 dark:text-emerald-200 flex items-center justify-center gap-1.5 shadow-2xs">
-                        <i class="fas fa-shield-halved text-emerald-600"></i>
-                        <span id="savings-badge-text">🎉 You Save ₹231 (29% OFF)</span>
-                    </div>
-
-                    <!-- Encrypted Security Notice -->
-                    <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5 pt-1">
-                        <i class="fas fa-shield-alt text-teal-600"></i>
-                        <span data-key="checkout-secure-badge">Secure checkout with encrypted data</span>
-                    </p>
                 </div>
             </div>
         </div>
@@ -1724,6 +1664,99 @@
             );
         }
 
+        // Buy Now direct single-item checkout verification
+        function isBuyNowCheckout() {
+            try {
+                const raw = sessionStorage.getItem('ezone_buynow_items');
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed) || parsed.length === 0) return false;
+
+                let hasParam = false;
+                if (typeof window !== "undefined" && window.location && window.location.search) {
+                    if (typeof URLSearchParams !== "undefined") {
+                        const urlParams = new URLSearchParams(window.location.search);
+                        hasParam = urlParams.get('buynow') === '1' || urlParams.get('buynow') === 'true';
+                    } else {
+                        hasParam = /[?&]buynow=(1|true)/i.test(window.location.search);
+                    }
+                }
+                const hasSession = sessionStorage.getItem('ezone_buynow_mode') === 'true';
+                return hasParam || hasSession;
+            } catch(e) {
+                return false;
+            }
+        }
+
+        // Dedicated loadCartFromStorage for checkout with Buy Now support
+        function loadCartFromStorage() {
+            try {
+                if (isBuyNowCheckout()) {
+                    const raw = sessionStorage.getItem('ezone_buynow_items');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            cart = parsed;
+                            if (typeof window !== "undefined") window.cart = cart;
+                            return;
+                        }
+                    }
+                }
+                const raw = localStorage.getItem('ezone_cart');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        cart = parsed;
+                        if (typeof window !== "undefined") window.cart = cart;
+                    } else {
+                        cart = [];
+                        if (typeof window !== "undefined") window.cart = cart;
+                    }
+                } else {
+                    cart = [];
+                    if (typeof window !== "undefined") window.cart = cart;
+                }
+            } catch(e) {
+                cart = [];
+                if (typeof window !== "undefined") window.cart = cart;
+            }
+        }
+
+        // Dedicated saveCartToStorage for checkout with Buy Now synchronization
+        function saveCartToStorage() {
+            try {
+                if (isBuyNowCheckout()) {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify(cart));
+                    if (typeof window !== "undefined") window.cart = cart;
+
+                    // Synchronize with main cart in localStorage without wiping previously added items
+                    let fullCart = [];
+                    const fullRaw = localStorage.getItem('ezone_cart');
+                    if (fullRaw) {
+                        try { fullCart = JSON.parse(fullRaw); } catch(e) { fullCart = []; }
+                        if (!Array.isArray(fullCart)) fullCart = [];
+                    }
+                    cart.forEach(cItem => {
+                        const idx = fullCart.findIndex(fItem => 
+                            String(fItem.id) === String(cItem.id) && 
+                            (fItem.selectedVariant || null) === (cItem.selectedVariant || null)
+                        );
+                        if (idx >= 0) {
+                            fullCart[idx].qty = cItem.qty;
+                            if (cItem.price !== undefined) fullCart[idx].price = cItem.price;
+                        } else {
+                            fullCart.push(JSON.parse(JSON.stringify(cItem)));
+                        }
+                    });
+                    localStorage.setItem('ezone_cart', JSON.stringify(fullCart));
+                    return;
+                }
+
+                localStorage.setItem('ezone_cart', JSON.stringify(cart));
+                if (typeof window !== "undefined") window.cart = cart;
+            } catch(e) {}
+        }
+
         // Render Cart Items
         function renderCartPage() {
             const container = document.getElementById('cart-items-container');
@@ -1733,8 +1766,8 @@
             const miniPreviewCount = document.getElementById('summary-preview-count');
             if (!container) return;
 
-            // If cart is empty and hasn't been explicitly emptied by user in this session, seed defaultStarterItems
-            if ((!Array.isArray(cart) || cart.length === 0) && !sessionStorage.getItem('ezone_user_emptied_cart')) {
+            // If cart is empty, not in Buy Now mode, and hasn't been explicitly emptied by user in this session, seed defaultStarterItems
+            if (!isBuyNowCheckout() && (!Array.isArray(cart) || cart.length === 0) && (typeof sessionStorage !== 'undefined' ? !sessionStorage.getItem('ezone_user_emptied_cart') : true)) {
                 cart = JSON.parse(JSON.stringify(defaultStarterItems));
                 saveCartToStorage();
             }
@@ -1745,24 +1778,21 @@
                 if (miniPreviewCount) miniPreviewCount.innerText = '0 Items';
                 if (miniListContainer) {
                     miniListContainer.innerHTML = `
-                        <div class="text-center py-4 text-slate-400 text-xs">
-                            <i class="fas fa-shopping-basket text-base mb-1"></i>
-                            <p class="font-bold">No products added for buying</p>
+                        <div class="text-center py-8 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 shadow-xs">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center text-lg mb-2 shadow-inner">
+                                <i class="fas fa-shopping-basket"></i>
+                            </div>
+                            <h3 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white">Your Shopping Cart is Empty</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Explore our product catalog to add lights, switches, or accessories.</p>
+                            <a href="index.html" class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl bg-[#005244] hover:bg-[#004237] text-white font-black text-xs uppercase tracking-wider shadow-md transition active:scale-95">
+                                <i class="fas fa-arrow-left"></i> Browse Store
+                            </a>
                         </div>
                     `;
                 }
-                container.innerHTML = `
-                    <div class="text-center py-10 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 shadow-xs">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center text-xl mb-2.5 shadow-inner">
-                            <i class="fas fa-shopping-basket"></i>
-                        </div>
-                        <h3 class="font-black text-sm sm:text-base text-slate-900 dark:text-white">Your Shopping Cart is Empty</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Explore our product catalog to add lights, switches, or accessories.</p>
-                        <a href="index.html" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-black text-xs uppercase tracking-wider shadow-md transition active:scale-95">
-                            <i class="fas fa-arrow-left"></i> Browse Store
-                        </a>
-                    </div>
-                `;
+                if (container) {
+                    container.innerHTML = '';
+                }
                 const itemsTotalEl = document.getElementById('summary-items-total');
                 const discountEl = document.getElementById('summary-discount');
                 const grandTotalEl = document.getElementById('summary-grand-total');
@@ -1819,8 +1849,9 @@
             }
 
             // Render Right Box Mini-Itemized Preview
+            // Render Order Items with Steppers, Subtotal & Delete Button
             if (miniListContainer) {
-                miniListContainer.innerHTML = cart.map(item => {
+                miniListContainer.innerHTML = cart.map((item, idx) => {
                     const qty = Math.max(1, Number(item.qty) || 1);
                     const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
                     const unitPrice = isUnknown ? 0 : Number(item.price);
@@ -1836,137 +1867,89 @@
                         ? getLocalizedProductName(rawName) 
                         : rawName;
                     const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+                    const safeBrand = String(item.brand || catalogProduct?.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+
                     const variantText = item.selectedVariant ? String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch])) : '';
 
+                    const discountInfo = (typeof getDiscountInfo === 'function') 
+                        ? getDiscountInfo(item) 
+                        : { discountPercent: (item.discountPercent || 20), mrp: Math.round(unitPrice * 1.25) };
+                    const mrp = Number(item.originalPrice) || Math.round(discountInfo.mrp) || Math.round(unitPrice * 1.25);
+                    const discountPercent = Number(item.discountPercent) || discountInfo.discountPercent || (mrp > unitPrice ? Math.round(((mrp - unitPrice) / mrp) * 100) : 0);
+
                     return `
-                        <div class="flex items-center justify-between gap-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800/80 last:border-b-0 text-xs">
-                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1 shrink-0 flex items-center justify-center overflow-hidden shadow-2xs">
+                        <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs hover:border-emerald-500/40 transition-all">
+                            <!-- Left: Thumbnail & Details -->
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-13 h-13 sm:w-15 sm:h-15 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 p-1 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs">
                                     <img src="${resolvedImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
+                                    ${discountPercent > 0 ? `
+                                        <span class="absolute top-0.5 right-0.5 bg-rose-500 text-white text-[7.5px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">
+                                            ${discountPercent}% OFF
+                                        </span>
+                                    ` : ''}
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <p class="font-bold text-slate-900 dark:text-white truncate text-xs leading-tight">${safeName}</p>
-                                    <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                                        ${variantText ? `<span class="text-teal-700 dark:text-teal-300 font-semibold">${variantText} • </span>` : ''}
-                                        <span class="font-bold text-slate-700 dark:text-slate-300">Qty: ${qty}</span>
-                                    </p>
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                        <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">
+                                            ${safeBrand}
+                                        </span>
+                                        ${discountPercent > 0 ? `
+                                            <span class="hidden sm:inline-block text-[8.5px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1 py-0.2 rounded">
+                                                ${discountPercent}% OFF
+                                            </span>
+                                        ` : ''}
+                                    </div>
+                                    <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-tight truncate" title="${safeName}">
+                                        ${safeName}
+                                    </h4>
+                                    <div class="flex items-center gap-2 mt-0.5 text-[10.5px]">
+                                        ${variantText ? `
+                                            <span class="text-teal-700 dark:text-teal-300 font-semibold truncate max-w-[150px]">
+                                                ${variantText}
+                                            </span>
+                                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                                        ` : ''}
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">
+                                            ₹${unitPrice.toLocaleString('en-IN')}${unitPrice > 0 ? ' / item' : ''}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="text-right shrink-0">
-                                <span class="font-black text-xs text-slate-900 dark:text-white block">${subtotalText}</span>
-                                ${unitPrice > 0 ? `<span class="text-[9.5px] text-slate-400 font-medium block">₹${unitPrice} each</span>` : ''}
+
+                            <!-- Right: Stepper, Subtotal & Delete Button -->
+                            <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                <!-- Stepper (− 1 +) -->
+                                <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-1.5 py-0.5 w-22 select-none shadow-2xs">
+                                    <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity" title="Decrease quantity">
+                                        <i class="fas fa-minus text-[9px]"></i>
+                                    </button>
+                                    <span class="text-xs font-black text-slate-900 dark:text-white px-1">${qty}</span>
+                                    <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity" title="Increase quantity">
+                                        <i class="fas fa-plus text-[9px]"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Subtotal for this item -->
+                                <div class="text-right min-w-[65px]">
+                                    <span class="text-[9.5px] text-slate-400 block font-medium">Subtotal</span>
+                                    <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${subtotalText}</span>
+                                </div>
+
+                                <!-- Delete Trash Button -->
+                                <button type="button" onclick="removeFromCart(${idx})" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product from order" aria-label="Remove product">
+                                    <i class="fas fa-trash-alt text-xs"></i>
+                                </button>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            // Render Left Column Product Cards
-            container.innerHTML = cart.map((item, idx) => {
-                const qty = Math.max(1, Number(item.qty) || 1);
-                const isUnknown = (item.price === '??' || isNaN(Number(item.price)));
-                const unitPrice = isUnknown ? 0 : Number(item.price);
-                const priceDisplay = isUnknown ? '??' : `₹${unitPrice.toLocaleString('en-IN')}`;
-                const itemTotal = isUnknown ? '??' : `₹${(unitPrice * qty).toLocaleString('en-IN')}`;
-
-                const catalogProduct = catalogList.find(x => x.id === item.id);
-                const resolvedImg = (typeof getProductCartImage === 'function' && catalogProduct)
-                    ? getProductCartImage(catalogProduct, item.selectedVariant, item.image)
-                    : (item.image || (catalogProduct && catalogProduct.image) || (item.images && item.images[0]) || (catalogProduct && catalogProduct.images && catalogProduct.images[0]) || 'images/logo.png');
-
-                const rawName = catalogProduct?.name || item.name || 'Product';
-                const localizedName = (typeof getLocalizedProductName === 'function') 
-                    ? getLocalizedProductName(rawName) 
-                    : rawName;
-                const safeName = String(localizedName || 'Product').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-
-                const safeBrand = String(item.brand || catalogProduct?.brand || 'E-ZONE').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-                const safeCategory = String(item.category || catalogProduct?.category || 'Electrical').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-
-                const variantText = item.selectedVariant ? String(item.selectedVariant).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch])) : '';
-
-                const discountInfo = (typeof getDiscountInfo === 'function') 
-                    ? getDiscountInfo(item) 
-                    : { discountPercent: (item.discountPercent || 20), mrp: Math.round(unitPrice * 1.25) };
-                const mrp = Number(item.originalPrice) || Math.round(discountInfo.mrp) || Math.round(unitPrice * 1.25);
-                const discountPercent = Number(item.discountPercent) || discountInfo.discountPercent || (mrp > unitPrice ? Math.round(((mrp - unitPrice) / mrp) * 100) : 0);
-                const itemSavings = Math.max(0, (mrp - unitPrice) * qty);
-
-                return `
-                    <div class="ez-card-box bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-emerald-500/40 transition-all">
-                        
-                        <!-- Left: Thumbnail & Info -->
-                        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <!-- Product Picture Box with high quality thumbnail and error recovery -->
-                            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative shadow-2xs group-hover:scale-102 transition-transform">
-                                <img src="${resolvedImg}" alt="${safeName}" class="w-full h-full object-contain" onerror="this.src='images/logo.png'">
-                                ${discountPercent > 0 ? `
-                                    <span class="absolute top-1 right-1 bg-rose-500 text-white text-[8px] font-black px-1 py-0.2 rounded shadow-xs sm:hidden">
-                                        ${discountPercent}% OFF
-                                    </span>
-                                ` : ''}
-                            </div>
-
-                            <div class="min-w-0 flex-1">
-                                <!-- Title and Category/Brand Badge -->
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/50">
-                                        ${safeBrand} • ${safeCategory}
-                                    </span>
-                                    ${discountPercent > 0 ? `
-                                        <span class="hidden sm:inline-block text-[9px] font-black text-rose-600 bg-rose-50 border border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-900/40 px-1.5 py-0.2 rounded">
-                                            ${discountPercent}% OFF
-                                        </span>
-                                    ` : ''}
-                                </div>
-
-                                <h4 class="font-black text-xs sm:text-sm text-slate-900 dark:text-white leading-tight">
-                                    ${safeName}
-                                </h4>
-                                
-                                ${variantText ? `
-                                    <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 px-2 py-0.5 rounded-lg mt-1">
-                                        <i class="fas fa-layer-group text-[9px] text-emerald-600"></i>
-                                        <span>${variantText}</span>
-                                    </div>
-                                ` : ''}
-
-                                <!-- Price Row with MRP strikethrough -->
-                                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-                                    <span class="font-black text-sm sm:text-base text-emerald-800 dark:text-emerald-400">${priceDisplay}</span>
-                                    ${mrp > unitPrice ? `<span class="text-xs text-slate-400 line-through font-semibold">₹${Math.round(mrp).toLocaleString('en-IN')}</span>` : ''}
-                                    ${itemSavings > 0 ? `<span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hidden xs:inline">(Save ₹${itemSavings.toLocaleString('en-IN')})</span>` : ''}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: Stepper, Item Total & Delete Button -->
-                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
-                            <!-- Stepper (− 1 +) -->
-                            <div class="inline-flex items-center justify-between border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 rounded-xl px-2 py-1 w-24 select-none shadow-2xs">
-                                <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Decrease quantity">
-                                    <i class="fas fa-minus text-[9.5px]"></i>
-                                </button>
-                                <span class="text-xs font-black text-slate-900 dark:text-white px-1.5">${qty}</span>
-                                <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg text-slate-700 dark:text-slate-300 font-black flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-90 transition cursor-pointer" aria-label="Increase quantity">
-                                    <i class="fas fa-plus text-[9.5px]"></i>
-                                </button>
-                            </div>
-
-                            <!-- Total Price for this item -->
-                            <div class="text-right min-w-[70px]">
-                                <span class="text-[10px] text-slate-400 block font-medium">Subtotal</span>
-                                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${itemTotal}</span>
-                            </div>
-
-                            <!-- Delete Button -->
-                            <button type="button" onclick="removeFromCart(${idx})" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition active:scale-90 cursor-pointer shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900" title="Remove product" aria-label="Remove product">
-                                <i class="fas fa-trash-alt text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            // Clear hidden container
+            if (container) {
+                container.innerHTML = '';
+            }
 
             // Update Summary Price Breakdown Elements
             const grandTotalText = hasUnknownPrice 
@@ -2314,6 +2297,36 @@
 
             saveCustomerDetails();
 
+            // When order is confirmed via WhatsApp:
+            if (isBuyNowCheckout()) {
+                try {
+                    let fullCart = [];
+                    const fullRaw = localStorage.getItem('ezone_cart');
+                    if (fullRaw) {
+                        fullCart = JSON.parse(fullRaw);
+                        if (Array.isArray(fullCart)) {
+                            cart.forEach(orderedItem => {
+                                const idx = fullCart.findIndex(fItem => 
+                                    String(fItem.id) === String(orderedItem.id) && 
+                                    (fItem.selectedVariant || null) === (orderedItem.selectedVariant || null)
+                                );
+                                if (idx >= 0) {
+                                    const oQty = Math.max(1, Number(orderedItem.qty) || 1);
+                                    if (fullCart[idx].qty > oQty) {
+                                        fullCart[idx].qty -= oQty;
+                                    } else {
+                                        fullCart.splice(idx, 1);
+                                    }
+                                }
+                            });
+                            localStorage.setItem('ezone_cart', JSON.stringify(fullCart));
+                        }
+                    }
+                    sessionStorage.removeItem('ezone_buynow_items');
+                    sessionStorage.removeItem('ezone_buynow_mode');
+                } catch(e) {}
+            }
+
             const encoded = encodeURIComponent(msg);
             const waUrl = `https://api.whatsapp.com/send?phone=918276969741&text=${encoded}`;
             window.open(waUrl, '_blank');
@@ -2404,7 +2417,7 @@
         function attachCustomerInputAutoSave() {
             customerInputIds.forEach(id => {
                 const el = document.getElementById(id);
-                if (el) {
+                if (el && typeof el.addEventListener === 'function') {
                     el.addEventListener('input', () => saveCustomerDetails());
                     el.addEventListener('change', () => saveCustomerDetails());
                 }
@@ -2438,14 +2451,46 @@
         function removeFromCart(index) {
             if (!Array.isArray(cart) || index < 0 || index >= cart.length) return;
             const removed = cart.splice(index, 1)[0];
-            if (cart.length === 0) {
-                try { sessionStorage.setItem('ezone_user_emptied_cart', 'true'); } catch(e) {}
+            if (isBuyNowCheckout()) {
+                try {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify(cart));
+                } catch(e) {}
+                if (removed) {
+                    try {
+                        let fullCart = [];
+                        const fullRaw = localStorage.getItem('ezone_cart');
+                        if (fullRaw) {
+                            fullCart = JSON.parse(fullRaw);
+                            if (Array.isArray(fullCart)) {
+                                const idx = fullCart.findIndex(fItem => 
+                                    String(fItem.id) === String(removed.id) && 
+                                    (fItem.selectedVariant || null) === (removed.selectedVariant || null)
+                                );
+                                if (idx >= 0) {
+                                    fullCart.splice(idx, 1);
+                                    localStorage.setItem('ezone_cart', JSON.stringify(fullCart));
+                                }
+                            }
+                        }
+                    } catch(e) {}
+                }
+                if (cart.length === 0) {
+                    try {
+                        sessionStorage.removeItem('ezone_buynow_items');
+                        sessionStorage.removeItem('ezone_buynow_mode');
+                        sessionStorage.setItem('ezone_user_emptied_cart', 'true');
+                    } catch(e) {}
+                }
+            } else {
+                if (cart.length === 0) {
+                    try { sessionStorage.setItem('ezone_user_emptied_cart', 'true'); } catch(e) {}
+                }
+                saveCartToStorage();
             }
-            saveCartToStorage();
             if (typeof updateCartCount === 'function') updateCartCount();
             renderCartPage();
             if (removed) {
-                showToastMessage(`🗑️ Removed ${removed.name || 'product'} from cart`);
+                showToastMessage(`🗑️ Removed ${removed.name || 'product'} from order`);
             }
         }
 
@@ -2555,6 +2600,9 @@
         window.restoreCustomerDetails = restoreCustomerDetails;
         window.changeLanguage = changeLanguage;
         window.toggleCheckoutLangMenu = toggleCheckoutLangMenu;
+        window.isBuyNowCheckout = isBuyNowCheckout;
+        window.loadCartFromStorage = loadCartFromStorage;
+        window.saveCartToStorage = saveCartToStorage;
     </script>
 
     <!-- POLICY & TERMS MODAL DIALOG -->

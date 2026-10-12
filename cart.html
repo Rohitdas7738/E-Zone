@@ -617,11 +617,19 @@
                 }
                 return;
             }
+            try {
+                sessionStorage.removeItem('ezone_buynow_items');
+                sessionStorage.removeItem('ezone_buynow_mode');
+            } catch(e) {}
             window.location.href = 'checkout.html';
         }
 
         // Initialize Page
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                sessionStorage.removeItem('ezone_buynow_items');
+                sessionStorage.removeItem('ezone_buynow_mode');
+            } catch(e) {}
             try {
                 const saved = localStorage.getItem('ezone_language');
                 if (saved && ['bn', 'en', 'hi'].includes(saved)) {

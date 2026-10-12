@@ -2069,7 +2069,7 @@
                 window.saveCartToStorage();
             }
             setTimeout(() => {
-                window.location.href = 'checkout.html';
+                window.location.href = 'checkout.html?buynow=1';
             }, 60);
         }
 
@@ -2087,13 +2087,76 @@
                 openStripDriverModal();
                 return;
             }
+
+            // 1. Add to shopping cart (satisfies "the items should save in cart")
             addProductToBag(event, true);
+
+            // 2. Record Buy Now session for direct checkout
+            const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
+            const mainImgEl = document.getElementById('product-main-image');
+            const activeImage = (mainImgEl && mainImgEl.src && !mainImgEl.src.startsWith('data:image/svg')) ? mainImgEl.src : '';
+            const prodImg = (typeof getProductCartImage === 'function') ? getProductCartImage(currentProduct, selectedVariantName, activeImage) : (activeImage || currentProduct.image || '');
+
+            const buyItem = {
+                id: currentProduct.id,
+                name: selectedVariantName ? `${currentProduct.name} [Option: ${selectedVariantName}]` : currentProduct.name,
+                brand: currentProduct.brand || 'E-ZONE',
+                category: currentProduct.category || '',
+                price: unitPrice,
+                originalPrice: currentProduct.originalPrice,
+                discountPercent: currentProduct.discountPercent,
+                qty: currentQuantity || 1,
+                selectedVariant: selectedVariantName || null,
+                image: prodImg
+            };
+
+            if (typeof setBuyNowSession === 'function') {
+                setBuyNowSession([buyItem]);
+            } else if (typeof window !== 'undefined' && typeof window.setBuyNowSession === 'function') {
+                window.setBuyNowSession([buyItem]);
+            } else {
+                try {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify([buyItem]));
+                    sessionStorage.setItem('ezone_buynow_mode', 'true');
+                } catch(e) {}
+            }
+
             proceedToCheckoutDirectly();
         }
 
         function skipDriverAndBuyNow() {
             closeStripDriverModal();
             addProductToBag(null, true);
+
+            const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
+            const mainImgEl = document.getElementById('product-main-image');
+            const activeImage = (mainImgEl && mainImgEl.src && !mainImgEl.src.startsWith('data:image/svg')) ? mainImgEl.src : '';
+            const prodImg = (typeof getProductCartImage === 'function') ? getProductCartImage(currentProduct, selectedVariantName, activeImage) : (activeImage || currentProduct.image || '');
+
+            const buyItem = {
+                id: currentProduct.id,
+                name: selectedVariantName ? `${currentProduct.name} [Option: ${selectedVariantName}]` : currentProduct.name,
+                brand: currentProduct.brand || 'E-ZONE',
+                category: currentProduct.category || '',
+                price: unitPrice,
+                originalPrice: currentProduct.originalPrice,
+                discountPercent: currentProduct.discountPercent,
+                qty: currentQuantity || 1,
+                selectedVariant: selectedVariantName || null,
+                image: prodImg
+            };
+
+            if (typeof setBuyNowSession === 'function') {
+                setBuyNowSession([buyItem]);
+            } else if (typeof window !== 'undefined' && typeof window.setBuyNowSession === 'function') {
+                window.setBuyNowSession([buyItem]);
+            } else {
+                try {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify([buyItem]));
+                    sessionStorage.setItem('ezone_buynow_mode', 'true');
+                } catch(e) {}
+            }
+
             proceedToCheckoutDirectly();
         }
 
@@ -2101,6 +2164,24 @@
             closeStripDriverModal();
             // 1. Add current light product silently
             addProductToBag(null, true);
+
+            const unitPrice = selectedVariantName ? selectedVariantPrice : currentProduct.price;
+            const mainImgEl = document.getElementById('product-main-image');
+            const activeImage = (mainImgEl && mainImgEl.src && !mainImgEl.src.startsWith('data:image/svg')) ? mainImgEl.src : '';
+            const prodImg = (typeof getProductCartImage === 'function') ? getProductCartImage(currentProduct, selectedVariantName, activeImage) : (activeImage || currentProduct.image || '');
+
+            const buyItems = [{
+                id: currentProduct.id,
+                name: selectedVariantName ? `${currentProduct.name} [Option: ${selectedVariantName}]` : currentProduct.name,
+                brand: currentProduct.brand || 'E-ZONE',
+                category: currentProduct.category || '',
+                price: unitPrice,
+                originalPrice: currentProduct.originalPrice,
+                discountPercent: currentProduct.discountPercent,
+                qty: currentQuantity || 1,
+                selectedVariant: selectedVariantName || null,
+                image: prodImg
+            }];
 
             // 2. Add selected essential pair product silently
             const cfg = getPairedDriverConfig(currentProduct);
@@ -2125,6 +2206,19 @@
                         }
                     }
 
+                    buyItems.push({
+                        id: targetProdId,
+                        name: selectedVarObj.productName || selectedVarObj.name || cfg.driverName || 'LED Driver',
+                        brand: selectedVarObj.brand || 'E-ZONE',
+                        category: 'Accessories',
+                        price: targetPrice,
+                        originalPrice: selectedVarObj.originalPrice,
+                        discountPercent: selectedVarObj.discountPercent,
+                        qty: 1,
+                        selectedVariant: selectedVarObj.variantName || selectedVarObj.name || null,
+                        image: targetImg
+                    });
+
                     if (typeof saveCartToStorage === 'function') {
                         saveCartToStorage();
                     } else if (typeof window !== 'undefined' && typeof window.saveCartToStorage === 'function') {
@@ -2136,6 +2230,17 @@
                         showToastMessage(`🛒 Added ${currentProduct.name} + ${selectedVarObj.name} to cart!`);
                     }
                 }
+            }
+
+            if (typeof setBuyNowSession === 'function') {
+                setBuyNowSession(buyItems);
+            } else if (typeof window !== 'undefined' && typeof window.setBuyNowSession === 'function') {
+                window.setBuyNowSession(buyItems);
+            } else {
+                try {
+                    sessionStorage.setItem('ezone_buynow_items', JSON.stringify(buyItems));
+                    sessionStorage.setItem('ezone_buynow_mode', 'true');
+                } catch(e) {}
             }
 
             // 4. Proceed to checkout

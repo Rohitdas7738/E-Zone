@@ -82,8 +82,8 @@
         <!-- ACTIVE ACCOUNT PROFILE CARD (Visible when Logged In) -->
         <div id="auth-account-card" class="hidden w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 p-6 sm:p-8 text-slate-800 text-center relative">
             <div class="relative w-20 h-20 mx-auto mb-3">
-                <img id="account-avatar-img" src="" alt="Profile Avatar" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md hidden">
-                <div id="account-avatar-initials" class="w-full h-full bg-gradient-to-tr from-teal-700 via-teal-800 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">EZ</div>
+                <img id="account-avatar-img" src="" alt="Profile Avatar" referrerpolicy="no-referrer" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">
+                <div id="account-avatar-initials" class="w-full h-full bg-gradient-to-tr from-teal-700 via-teal-800 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg hidden">EZ</div>
                 <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
             </div>
 
@@ -339,6 +339,62 @@
             }
         }
 
+        function getEmailColor(email) {
+            if (!email) return '005244';
+            const palette = ['005244', '0f766e', '0284c7', '2563eb', '7c3aed', '9333ea', 'c026d3', 'e11d48', 'ea580c', 'd97706'];
+            let hash = 0;
+            const clean = String(email).trim().toLowerCase();
+            for (let i = 0; i < clean.length; i++) {
+                hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+                hash |= 0;
+            }
+            return palette[Math.abs(hash) % palette.length];
+        }
+
+        function getUserInitials(user) {
+            if (!user) return 'EZ';
+            let text = (user.name || '').trim();
+            if (!text && user.email) {
+                text = user.email.split('@')[0].replace(/[._]/g, ' ');
+            }
+            if (!text) return 'EZ';
+            const parts = text.split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+            return text.substring(0, 2).toUpperCase();
+        }
+
+        function getSvgAvatarDataUrl(user) {
+            const email = user?.email || '';
+            const initials = getUserInitials(user);
+            const color = '#' + getEmailColor(email);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+              <defs>
+                <linearGradient id="g_${initials}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${color}"/>
+                  <stop offset="100%" stop-color="#022c22"/>
+                </linearGradient>
+              </defs>
+              <circle cx="64" cy="64" r="64" fill="url(#g_${initials})"/>
+              <text x="50%" y="54%" text-anchor="middle" dy=".35em" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="50" font-weight="900" letter-spacing="1">${initials}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function getAccountAvatarUrl(user) {
+            if (!user) return getSvgAvatarDataUrl(null);
+            if (user.avatar && typeof user.avatar === 'string' && user.avatar.trim() && !user.avatar.includes('default-user')) {
+                return user.avatar.trim();
+            }
+            if (user.photoURL && typeof user.photoURL === 'string' && user.photoURL.trim()) {
+                return user.photoURL.trim();
+            }
+            const initials = getUserInitials(user);
+            const color = getEmailColor(user.email);
+            return `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=${color}&color=ffffff&size=256&bold=true&rounded=true&font-size=0.5`;
+        }
+
         function checkAuthState() {
             const user = getStoredUser();
             const accountCard = document.getElementById('auth-account-card');
@@ -366,15 +422,25 @@
                     phoneEl.classList.add('hidden');
                 }
 
-                if (user.avatar && avatarImg && avatarInitials) {
-                    avatarImg.src = user.avatar;
+                const avatarUrl = getAccountAvatarUrl(user);
+                const fallbackSvg = getSvgAvatarDataUrl(user);
+
+                if (avatarImg) {
+                    avatarImg.referrerPolicy = "no-referrer";
+                    avatarImg.onerror = function() {
+                        this.onerror = null;
+                        this.src = fallbackSvg;
+                    };
+                    avatarImg.src = avatarUrl;
                     avatarImg.classList.remove('hidden');
+                }
+                if (avatarInitials) {
                     avatarInitials.classList.add('hidden');
-                } else if (avatarImg && avatarInitials) {
-                    avatarImg.classList.add('hidden');
-                    avatarInitials.classList.remove('hidden');
-                    const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'EZ';
-                    avatarInitials.innerText = initials;
+                }
+
+                if (!user.avatar || user.avatar.includes('default-user')) {
+                    user.avatar = avatarUrl;
+                    try { localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user)); } catch(e) {}
                 }
 
                 if (badgeEl) {
@@ -480,6 +546,7 @@
                                 emailVerified: fbUser.emailVerified,
                                 loggedInAt: existing.loggedInAt || new Date().toISOString()
                             };
+                            userObj.avatar = getAccountAvatarUrl(userObj);
                             localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
                         }
                         checkAuthState();
@@ -582,6 +649,7 @@
                         emailVerified: fbUser.emailVerified,
                         loggedInAt: new Date().toISOString()
                     };
+                    googleUser.avatar = getAccountAvatarUrl(googleUser);
 
                     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(googleUser));
                     showToast(`✅ Welcome, ${googleUser.name}!`);
@@ -598,6 +666,7 @@
                         provider: 'google',
                         loggedInAt: new Date().toISOString()
                     };
+                    simulatedUser.avatar = getAccountAvatarUrl(simulatedUser);
                     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(simulatedUser));
                     showToast("✅ Signed in successfully!");
                     setTimeout(() => {
@@ -658,6 +727,7 @@
                             emailVerified: fbUser.emailVerified,
                             loggedInAt: new Date().toISOString()
                         };
+                        userData.avatar = getAccountAvatarUrl(userData);
                         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
                     } else {
                         const userCredential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
@@ -673,6 +743,7 @@
                             emailVerified: fbUser.emailVerified,
                             loggedInAt: new Date().toISOString()
                         };
+                        userData.avatar = getAccountAvatarUrl(userData);
                         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
                     }
                 } else {
@@ -686,6 +757,7 @@
                         provider: 'email',
                         loggedInAt: new Date().toISOString()
                     };
+                    user.avatar = getAccountAvatarUrl(user);
                     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
                 }
 

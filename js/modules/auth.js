@@ -106,10 +106,73 @@
         }
     }
 
+    function getEmailColor(email) {
+        if (!email) return '005244';
+        const palette = ['005244', '0f766e', '0284c7', '2563eb', '7c3aed', '9333ea', 'c026d3', 'e11d48', 'ea580c', 'd97706'];
+        let hash = 0;
+        const clean = String(email).trim().toLowerCase();
+        for (let i = 0; i < clean.length; i++) {
+            hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+            hash |= 0;
+        }
+        return palette[Math.abs(hash) % palette.length];
+    }
+
+    function getUserInitials(user) {
+        if (!user) return 'EZ';
+        let text = (user.name || '').trim();
+        if (!text && user.email) {
+            text = user.email.split('@')[0].replace(/[._]/g, ' ');
+        }
+        if (!text) return 'EZ';
+        const parts = text.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+        return text.substring(0, 2).toUpperCase();
+    }
+
+    function getSvgAvatarDataUrl(user) {
+        const email = user?.email || '';
+        const initials = getUserInitials(user);
+        const color = '#' + getEmailColor(email);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+          <defs>
+            <linearGradient id="g_${initials}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${color}"/>
+              <stop offset="100%" stop-color="#022c22"/>
+            </linearGradient>
+          </defs>
+          <circle cx="64" cy="64" r="64" fill="url(#g_${initials})"/>
+          <text x="50%" y="54%" text-anchor="middle" dy=".35em" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="50" font-weight="900" letter-spacing="1">${initials}</text>
+        </svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function getAccountAvatarUrl(user) {
+        if (!user) return getSvgAvatarDataUrl(null);
+        if (user.avatar && typeof user.avatar === 'string' && user.avatar.trim() && !user.avatar.includes('default-user')) {
+            return user.avatar.trim();
+        }
+        if (user.photoURL && typeof user.photoURL === 'string' && user.photoURL.trim()) {
+            return user.photoURL.trim();
+        }
+        const initials = getUserInitials(user);
+        const color = getEmailColor(user.email);
+        return `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=${color}&color=ffffff&size=256&bold=true&rounded=true&font-size=0.5`;
+    }
+
     function getStoredUser() {
         try {
             const data = localStorage.getItem(USER_STORAGE_KEY);
-            return data ? JSON.parse(data) : null;
+            if (!data) return null;
+            const parsed = JSON.parse(data);
+            if (parsed && (parsed.email || parsed.name)) {
+                if (!parsed.avatar || parsed.avatar.includes('default-user')) {
+                    parsed.avatar = getAccountAvatarUrl(parsed);
+                }
+            }
+            return parsed;
         } catch (e) {
             return null;
         }
@@ -118,6 +181,7 @@
     function saveUser(user) {
         try {
             if (user) {
+                user.avatar = getAccountAvatarUrl(user);
                 localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
             } else {
                 localStorage.removeItem(USER_STORAGE_KEY);
@@ -262,21 +326,24 @@
             if (mobileLoginBtnText) mobileLoginBtnText.innerText = shortName;
 
             if (loginIcon) {
-                if (user.avatar) {
-                    loginIcon.className = "hidden";
-                    let avatarImg = document.getElementById('nav-login-avatar');
-                    if (!avatarImg && navLoginBtn) {
-                        avatarImg = document.createElement('img');
-                        avatarImg.id = 'nav-login-avatar';
-                        avatarImg.className = 'w-5 h-5 rounded-full object-cover border border-amber-400 mr-1 inline-block';
-                        navLoginBtn.prepend(avatarImg);
-                    }
-                    if (avatarImg) {
-                        avatarImg.src = user.avatar;
-                        avatarImg.style.display = 'inline-block';
-                    }
-                } else {
-                    loginIcon.className = "fas fa-user-check text-base mb-0.5 text-emerald-400 transition-transform";
+                const avatarUrl = getAccountAvatarUrl(user);
+                const fallbackSvg = getSvgAvatarDataUrl(user);
+                loginIcon.className = "hidden";
+                let avatarImg = document.getElementById('nav-login-avatar');
+                if (!avatarImg && navLoginBtn) {
+                    avatarImg = document.createElement('img');
+                    avatarImg.id = 'nav-login-avatar';
+                    avatarImg.className = 'w-5 h-5 rounded-full object-cover border border-amber-400 mr-1 inline-block';
+                    navLoginBtn.prepend(avatarImg);
+                }
+                if (avatarImg) {
+                    avatarImg.referrerPolicy = 'no-referrer';
+                    avatarImg.onerror = function() {
+                        this.onerror = null;
+                        this.src = fallbackSvg;
+                    };
+                    avatarImg.src = avatarUrl;
+                    avatarImg.style.display = 'inline-block';
                 }
             }
             if (navLoginBtn) {
@@ -318,7 +385,9 @@
 
         if (user) {
             // Logged-in profile view
-            const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'EZ';
+            const initials = getUserInitials(user);
+            const avatarUrl = getAccountAvatarUrl(user);
+            const fallbackSvg = getSvgAvatarDataUrl(user);
             const authProviderBadge = user.provider === 'google' 
                 ? `<span class="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs"><svg class="w-3 h-3" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Google Account</span>`
                 : `<span class="inline-flex items-center gap-1 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fas fa-shield-alt text-teal-600"></i> Verified Email</span>`;
@@ -330,10 +399,7 @@
                     </button>
 
                     <div class="relative w-20 h-20 mx-auto mb-3.5">
-                        ${user.avatar 
-                            ? `<img src="${user.avatar}" alt="${user.name}" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">`
-                            : `<div class="w-full h-full bg-gradient-to-tr from-teal-700 via-teal-800 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-teal-700/20">${initials}</div>`
-                        }
+                        <img src="${avatarUrl}" alt="${user.name}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackSvg}';" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">
                         <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
                     </div>
 
@@ -903,6 +969,10 @@
 
     window.getEZoneUser = getStoredUser;
     window.updateNavLoginUI = updateNavLoginUI;
+    window.getAccountAvatarUrl = getAccountAvatarUrl;
+    window.getSvgAvatarDataUrl = getSvgAvatarDataUrl;
+    window.getUserInitials = getUserInitials;
+    window.getEmailColor = getEmailColor;
 
     // Initialize Firebase & UI on DOMContentLoaded
     function onInit() {
