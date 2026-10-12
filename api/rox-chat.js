@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
       model: clientData.model || 'openai/gpt-oss-120b',
       messages: clientData.messages || [],
       temperature: typeof clientData.temperature === 'number' ? clientData.temperature : 0.6,
-      max_tokens: typeof clientData.max_tokens === 'number' ? clientData.max_tokens : 650
+      max_tokens: typeof clientData.max_tokens === 'number' ? clientData.max_tokens : 1024
     });
 
     const options = {

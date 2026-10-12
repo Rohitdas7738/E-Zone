@@ -88,6 +88,111 @@ html.dark .nav-action-pill:hover {
     color: #2dd4bf !important;
 }
 
+/* Topbar Language Button (Dark Mode) */
+html.dark #topbar-lang-btn {
+    background-color: #062b32 !important;
+    border: 1px solid rgba(45, 212, 191, 0.35) !important;
+    color: #f1f5f9 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark #topbar-lang-btn:hover {
+    background-color: #0c434e !important;
+    border-color: #2dd4bf !important;
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.3) !important;
+}
+
+/* Topbar Language Dropdown Dialogue Box (Dark Mode) */
+html.dark .lang-dropdown-menu,
+html.dark #topbar-lang-menu,
+html.dark #lang-menu {
+    background-color: #061e24 !important;
+    border-color: rgba(45, 212, 191, 0.3) !important;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75), 0 0 1px rgba(45, 212, 191, 0.4) !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark .lang-dropdown-menu button,
+html.dark #topbar-lang-menu button,
+html.dark #lang-menu button {
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(45, 212, 191, 0.12) !important;
+    transition: all 0.15s ease;
+}
+
+html.dark .lang-dropdown-menu button .lang-text,
+html.dark #topbar-lang-menu button .lang-text,
+html.dark #lang-menu button .lang-text {
+    color: #f1f5f9 !important;
+}
+
+html.dark .lang-dropdown-menu button:hover,
+html.dark #topbar-lang-menu button:hover,
+html.dark #lang-menu button:hover {
+    background-color: rgba(13, 148, 136, 0.22) !important;
+}
+
+html.dark .lang-dropdown-menu button:hover .lang-text,
+html.dark #topbar-lang-menu button:hover .lang-text,
+html.dark #lang-menu button:hover .lang-text {
+    color: #ffffff !important;
+}
+
+/* Active / Selected Language Row (Dark Mode) */
+html.dark .lang-dropdown-menu button.lang-active,
+html.dark .lang-dropdown-menu button.bg-teal-50,
+html.dark #topbar-lang-menu button.lang-active,
+html.dark #topbar-lang-menu button.bg-teal-50,
+html.dark #lang-menu button.lang-active,
+html.dark #lang-menu button.bg-teal-50 {
+    background-color: rgba(45, 212, 191, 0.16) !important;
+    border-left: 3px solid #2dd4bf !important;
+}
+
+html.dark .lang-dropdown-menu button.lang-active .lang-text,
+html.dark .lang-dropdown-menu button.bg-teal-50 .lang-text,
+html.dark #topbar-lang-menu button.lang-active .lang-text,
+html.dark #topbar-lang-menu button.bg-teal-50 .lang-text,
+html.dark #lang-menu button.lang-active .lang-text,
+html.dark #lang-menu button.bg-teal-50 .lang-text {
+    color: #2dd4bf !important;
+    font-weight: 800 !important;
+}
+
+/* Secondary / Native Script Labels (বাঙালী, हिंदी, DEFAULT) */
+html.dark .lang-dropdown-menu button .lang-native-label,
+html.dark #topbar-lang-menu button .lang-native-label,
+html.dark #lang-menu button .lang-native-label,
+html.dark .lang-dropdown-menu button span.text-teal-700,
+html.dark .lang-dropdown-menu button span.text-teal-600,
+html.dark #topbar-lang-menu button span.text-teal-700,
+html.dark #topbar-lang-menu button span.text-teal-600,
+html.dark #lang-menu button span.text-teal-700,
+html.dark #lang-menu button span.text-teal-600 {
+    color: #2dd4bf !important;
+    background: rgba(45, 212, 191, 0.12) !important;
+    border: 1px solid rgba(45, 212, 191, 0.25) !important;
+    padding: 1px 6px !important;
+    border-radius: 4px !important;
+}
+
+html.dark .lang-dropdown-menu button.lang-active .lang-native-label,
+html.dark #topbar-lang-menu button.lang-active .lang-native-label,
+html.dark #lang-menu button.lang-active .lang-native-label {
+    color: #ffffff !important;
+    background: rgba(45, 212, 191, 0.28) !important;
+    border-color: rgba(45, 212, 191, 0.45) !important;
+}
+
+/* Checkmark Icon in Dark Mode */
+html.dark .lang-check-icon,
+html.dark .lang-dropdown-menu .lang-check-icon,
+html.dark #topbar-lang-menu .lang-check-icon,
+html.dark #lang-menu .lang-check-icon {
+    color: #2dd4bf !important;
+}
+
 /* --------------------------------------------------------------------------
    3. Navbar Theme Toggle Button (Sun / Moon)
    -------------------------------------------------------------------------- */
@@ -927,9 +1032,24 @@ html.dark .roxx-ad-subtitle-text {
 }
 
 html.dark .roxx-ad-badge-promoted {
-    background: rgba(245, 158, 11, 0.2) !important;
+    background: rgba(245, 158, 11, 0.15) !important;
     color: #fbbf24 !important;
-    border-color: rgba(245, 158, 11, 0.45) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+html.dark .roxx-ad-badge-promoted i {
+    color: #fbbf24 !important;
+}
+
+html.dark .roxx-ad-pill-tag {
+    background: rgba(2, 6, 23, 0.88) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #f1f5f9 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .roxx-ad-pill-tag i {
+    color: #2dd4bf !important;
 }
 
 html.dark .roxx-ad-product-card {
@@ -1009,5 +1129,39 @@ html.dark .prod-coming-soon-badge {
 html.dark .prod-coming-soon-badge .pulse-dot {
     background-color: #2dd4bf !important;
     box-shadow: 0 0 8px rgba(45, 212, 191, 0.7) !important;
+}
+
+/* ================= DARK MODE: ROX AI CHAT STYLES ================= */
+html.dark .roxx-msg-ai {
+    background: #07252d !important;
+    color: #e2e8f0 !important;
+    border-color: #0e3f4a !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .roxx-msg-ai hr {
+    border-top-color: #0e3f4a !important;
+}
+
+html.dark .roxx-msg table {
+    background: #051b21 !important;
+    border-color: #0e3f4a !important;
+    color: #e2e8f0 !important;
+}
+
+html.dark .roxx-msg th {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-bottom-color: #115e59 !important;
+}
+
+html.dark .roxx-msg td {
+    border-bottom-color: #0e3f4a !important;
+    color: #cbd5e1 !important;
+}
+
+html.dark .roxx-typing-indicator {
+    background: #07252d !important;
+    border-color: #0e3f4a !important;
 }
 

@@ -398,6 +398,45 @@
   color: #f0fdfa;
 }
 
+.roxx-msg hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 10px 0;
+}
+
+.roxx-msg ul, .roxx-msg ol {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.roxx-msg li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.roxx-msg table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.roxx-msg th {
+  padding: 6px 8px;
+  font-weight: 700;
+  text-align: left;
+  background: #0f766e;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.roxx-msg td {
+  padding: 5px 8px;
+  word-break: normal;
+  border-bottom: 1px solid #f1f5f9;
+}
+
 /* Typing Indicator Animation */
 .roxx-typing-indicator {
   display: flex;
@@ -447,8 +486,8 @@
 }
 
 .roxx-product-card-img {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 10px;
   background: #ffffff;
   border: 1px solid #ccfbf1;
@@ -458,6 +497,7 @@
   font-size: 22px;
   flex-shrink: 0;
   overflow: hidden;
+  position: relative;
 }
 
 .roxx-product-card-img img {

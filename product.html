@@ -2310,6 +2310,8 @@
             const subTitle = (l === 'bn') 
                 ? 'স্পন্সরড • একসাথে কেনার জন্য প্রস্তাবিত' 
                 : ((l === 'hi') ? 'स्पॉन्सर्ड • अक्सर साथ खरीदा जाता है' : 'Sponsored • Frequently Bought Together');
+            const adBadgeText = (l === 'bn') ? 'স্পন্সরড' : ((l === 'hi') ? 'स्पॉन्सर्ड' : 'Sponsored');
+            const featuredLabel = (l === 'bn') ? 'ফিচার্ড' : ((l === 'hi') ? 'फीचर्ड' : 'Featured');
             
             let itemsHtml = '';
             adProducts.forEach(item => {
@@ -2319,7 +2321,7 @@
                 itemsHtml += `
                     <div class="roxx-ad-product-card" onclick="window.location.href='product.html?id=${encodeURIComponent(item.id)}'">
                         <div class="roxx-ad-img-box">
-                            <span class="roxx-ad-pill-tag">AD</span>
+                            <span class="roxx-ad-pill-tag"><i class="fas fa-sparkles"></i> ${featuredLabel}</span>
                             <img src="${img}" alt="${item.name}" onerror="this.onerror=null; this.src='images/logo.png';">
                         </div>
                         <div class="roxx-ad-info-box">
@@ -2351,7 +2353,7 @@
                             <span class="roxx-ad-subtitle-text">${subTitle}</span>
                         </div>
                     </div>
-                    <span class="roxx-ad-badge-promoted">AD</span>
+                    <span class="roxx-ad-badge-promoted"><i class="fas fa-sparkles"></i> ${adBadgeText}</span>
                 </div>
                 <div class="roxx-ad-list-container">
                     ${itemsHtml}

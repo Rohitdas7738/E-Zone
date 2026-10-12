@@ -68,13 +68,78 @@
       }) || null;
     }
 
+    function cleanTextForSpeech(raw) {
+      if (!raw) return '';
+      let str = String(raw);
+
+      // 1. Remove HTML tags
+      str = str.replace(/<[^>]+>/g, ' ');
+
+      // 2. Decode common HTML entities
+      str = str.replace(/&amp;/g, ' and ')
+               .replace(/&lt;/g, ' ')
+               .replace(/&gt;/g, ' ')
+               .replace(/&quot;/g, ' ')
+               .replace(/&#39;/g, "'")
+               .replace(/&nbsp;/g, ' ');
+
+      // 3. Remove product tags like [[PRODUCT:...]]
+      str = str.replace(/\[\[PRODUCT:[^\]]+\]\]/gi, ' ');
+
+      // 4. Remove code blocks and inline code
+      str = str.replace(/```[\s\S]*?```/g, ' ');
+      str = str.replace(/`([^`]+)`/g, '$1');
+
+      // 5. Remove markdown image tags and links [text](url) -> text
+      str = str.replace(/!\[([^\]]*)\]\([^)]*\)/g, ' ');
+      str = str.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+
+      // 6. Remove markdown tables
+      str = str.replace(/^\s*\|.*\|\s*$/gm, ' ');
+
+      // 7. Remove markdown headers (#, ##, ###)
+      str = str.replace(/^\s*#{1,6}\s+/gm, ' ');
+
+      // 8. Remove blockquotes
+      str = str.replace(/^\s*>\s+/gm, ' ');
+
+      // 9. Remove horizontal rules (---, ***, ___)
+      str = str.replace(/^\s*[-*_]{3,}\s*$/gm, ' ');
+
+      // 10. Remove bold / italic markdown asterisks and underscores
+      str = str.replace(/\*{1,3}([^*]+)\*{1,3}/g, '$1');
+      str = str.replace(/_{1,3}([^_]+)_{1,3}/g, '$1');
+      str = str.replace(/~~([^~]+)~~/g, '$1');
+
+      // 11. Remove bullet markers at line starts
+      str = str.replace(/^\s*[-*+•]\s+/gm, ' ');
+      str = str.replace(/^\s*\d+\.\s+/gm, ' ');
+
+      // 12. Remove any stray asterisks, hashes, pipes, tildes, backticks, equal signs, brackets
+      str = str.replace(/[*#|~`^=\\\[\]]+/g, ' ');
+
+      // 13. Handle dashes: preserve standard hyphenated words (e.g. E-ZONE)
+      // but strip repeated hyphens (-- or ---) and isolated dashes (" - ")
+      str = str.replace(/[-–—]{2,}/g, ' ');
+      str = str.replace(/\s+[-–—]+\s+/g, ', ');
+      str = str.replace(/^\s*[-–—]+\s*/gm, '');
+
+      // 14. Convert currency symbol ₹ to natural speech
+      str = str.replace(/₹\s*(\d+)/g, '$1 rupees');
+
+      // 15. Collapse whitespace
+      str = str.replace(/\s+/g, ' ').trim();
+
+      return str;
+    }
+
     function speakRox(text, lang){
       if (!roxxSoundEnabled) return false;
       if (currentSplashAudio) {
         try { currentSplashAudio.pause(); } catch(e) {}
         currentSplashAudio = null;
       }
-      const cleanText = text.replace(/<[^>]+>/g, '').replace(/\[\[PRODUCT:[^\]]+\]\]/g, '').trim();
+      const cleanText = cleanTextForSpeech(text);
       if (!cleanText) return false;
 
       const targetLang = lang || normalizeLang();
@@ -210,15 +275,34 @@
       if (event) event.stopPropagation();
       if (!['bn', 'en', 'hi'].includes(lang)) return;
       currentChatLanguage = lang;
-      try { localStorage.setItem('ezone_roxx_lang', lang); } catch(e) {}
+      window.currentChatLanguage = lang;
+      window.currentLang = lang;
+      try {
+        localStorage.setItem('ezone_roxx_lang', lang);
+        localStorage.setItem('ezone_language', lang);
+      } catch(e) {}
+
+      // Reset conversation history so the LLM starts fresh without old-language momentum
+      roxChatHistory = [];
       updateLanguageUI();
 
       const langNames = { bn: 'বাংলা (Bengali)', en: 'English', hi: 'हिन्दी (Hindi)' };
       const noticeMsg = lang === 'bn' 
-        ? `🌐 ভাষা পরিবর্তন করা হয়েছে: <strong>${langNames[lang]}</strong>` 
-        : (lang === 'hi' ? `🌐 भाषा बदलकर <strong>${langNames[lang]}</strong> कर दी गई है` : `🌐 Language switched to <strong>${langNames[lang]}</strong>`);
+        ? `🌐 ভাষা পরিবর্তন করা হয়েছে: <strong>${langNames[lang]}</strong><br><span style="font-size:11px;color:#0f766e;">এখন থেকে Rox Ai আপনার সাথে বাংলায় কথা বলবে।</span>` 
+        : (lang === 'hi' 
+          ? `🌐 भाषा बदलकर <strong>${langNames[lang]}</strong> कर दी गई है<br><span style="font-size:11px;color:#0f766e;">अब Rox Ai आपसे हिंदी में बात करेगा।</span>` 
+          : `🌐 Language switched to <strong>${langNames[lang]}</strong><br><span style="font-size:11px;color:#0f766e;">Rox Ai will now converse with you in English.</span>`);
       addRoxxMessage(noticeMsg, false, true);
       speakRox(lang === 'bn' ? 'ভাষা বাংলা করা হয়েছে' : (lang === 'hi' ? 'भाषा हिंदी कर दी गई है' : 'Language set to English'), lang);
+
+      // Synchronize with top navigation language switcher if present
+      if (typeof window.changeLanguage === 'function') {
+        try {
+          if (typeof currentLang !== 'undefined' && currentLang !== lang) {
+            window.changeLanguage(lang);
+          }
+        } catch(err) {}
+      }
     };
 
     window.cycleRoxxLanguage = function(event) {
@@ -249,7 +333,7 @@
       // Update Input Placeholder
       const input = document.getElementById('roxx-chat-input-field');
       if (input) {
-        input.placeholder = l === 'bn' ? 'Rox Ai-কে যেকোনো প্রশ্ন করুন...' : (l === 'hi' ? 'Rox Ai से कोई भी सवाल पूछें...' : 'Ask Rox Ai anything about products & wiring...');
+        input.placeholder = l === 'bn' ? 'Rox Ai-কে পণ্য ও তারের মাপ সম্পর্কে প্রশ্ন করুন...' : (l === 'hi' ? 'Rox Ai से प्रोडक्ट्स और वायरिंग का सवाल पूछें...' : 'Ask Rox Ai anything about products & wiring sizing...');
       }
 
       // Update Suggestion Chips
@@ -264,7 +348,13 @@
     window.setRoxxLanguageSilently = function(lang) {
       if (!['bn', 'en', 'hi'].includes(lang)) return;
       currentChatLanguage = lang;
-      try { localStorage.setItem('ezone_roxx_lang', lang); } catch(e) {}
+      window.currentChatLanguage = lang;
+      window.currentLang = lang;
+      try {
+        localStorage.setItem('ezone_roxx_lang', lang);
+        localStorage.setItem('ezone_language', lang);
+      } catch(e) {}
+      roxChatHistory = [];
       updateLanguageUI();
     };
 
@@ -488,14 +578,60 @@
     };
 
     /* Build Dynamic Catalog Summary for Groq LLM Context */
-    function buildRoxCatalogSummary() {
-      if (typeof products === 'undefined' || !Array.isArray(products) || products.length === 0) {
+    function buildRoxCatalogSummary(queryText = '') {
+      const pList = (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0)
+        ? products
+        : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
+      if (pList.length === 0) {
         return "No products currently loaded in catalog.";
       }
-      return products.slice(0, 45).map(p => {
+
+      const q = (queryText || '').toLowerCase();
+      const qWords = q.split(/\s+/).filter(w => w.length > 2);
+
+      // Prioritize items matching user's query keywords
+      let matched = [];
+      if (qWords.length > 0) {
+        matched = pList.filter(p => {
+          const name = (p.name || '').toLowerCase();
+          const brand = (p.brand || '').toLowerCase();
+          const cat = (p.category || '').toLowerCase();
+          const spec = (p.spec || p.details || '').toLowerCase();
+          return qWords.some(w => name.includes(w) || brand.includes(w) || cat.includes(w) || spec.includes(w));
+        });
+      }
+
+      // Ensure key electrical wiring, switches, fans, and protection components are always in context
+      const essentialCategories = ['wires and cabiles', 'wiring items', 'mcb', 'Fans', 'switch and sockets', 'Modular Plates', 'lights and decoratives light'];
+      let coreItems = [];
+      essentialCategories.forEach(cat => {
+        const fromCat = pList.filter(p => (p.category || '').toLowerCase() === cat.toLowerCase());
+        coreItems = coreItems.concat(fromCat.slice(0, 7));
+      });
+
+      const combined = [];
+      const seenIds = new Set();
+      [...matched, ...coreItems].forEach(p => {
+        if (!seenIds.has(p.id) && combined.length < 55) {
+          seenIds.add(p.id);
+          combined.push(p);
+        }
+      });
+
+      // Fill up to 35 items if needed
+      if (combined.length < 35) {
+        for (const p of pList) {
+          if (!seenIds.has(p.id) && combined.length < 45) {
+            seenIds.add(p.id);
+            combined.push(p);
+          }
+        }
+      }
+
+      return combined.map(p => {
         const disc = p.discountPercent || 20;
         const spec = p.spec || p.details || '';
-        return `- [ID:${p.id}] ${p.name} | Brand: ${p.brand || 'E-ZONE'} | Cat: ${p.category || 'General'} | Price: ₹${p.price} (Discount: ${disc}%) ${spec ? '| Specs: ' + spec.substring(0, 50) : ''}`;
+        return `- [ID:${p.id}] ${p.name} | Brand: ${p.brand || 'E-ZONE'} | Cat: ${p.category || 'General'} | Price: ₹${p.price} (Discount: ${disc}%) ${spec ? '| Specs: ' + spec.substring(0, 55) : ''}`;
       }).join('\n');
     }
 
@@ -506,11 +642,13 @@
       const mrp = (p.price * 1.25).toFixed(0);
       const discount = p.discountPercent || 20;
       const imgUrl = p.image || 'images/logo.webp';
+      const l = normalizeLang();
+      const featuredLabel = (l === 'bn') ? 'ফিচার্ড' : ((l === 'hi') ? 'फीचर्ड' : 'Featured');
 
       return `
         <div class="roxx-product-card-preview" style="margin-top:6px;margin-bottom:6px;">
           <div class="roxx-product-card-img" style="position:relative;">
-            <span class="roxx-ad-pill-tag">AD</span>
+            <span class="roxx-ad-pill-tag"><i class="fas fa-sparkles"></i> ${featuredLabel}</span>
             <img src="${imgUrl}" alt="${p.name}" onerror="this.onerror=null; this.src='images/logo.png';">
           </div>
           <div class="roxx-product-card-details">
@@ -541,57 +679,210 @@
       if (!md) return '';
       let html = md;
 
-      // Convert code blocks and inline code
+      // 1. Code blocks and inline code
       html = html.replace(/```([\s\S]*?)```/g, '<pre style="background:#0f172a;color:#38bdf8;padding:8px;border-radius:8px;font-size:11px;overflow-x:auto;"><code>$1</code></pre>');
       html = html.replace(/`([^`]+)`/g, '<code style="background:#e2e8f0;color:#0f766e;padding:1px 4px;border-radius:4px;font-size:11px;">$1</code>');
 
-      // Convert headers
+      // 2. Headers
       html = html.replace(/^### (.*$)/gim, '<h4 style="font-weight:800;color:#0f766e;margin-top:8px;margin-bottom:4px;font-size:13px;">$1</h4>');
       html = html.replace(/^## (.*$)/gim, '<h3 style="font-weight:800;color:#042f2e;margin-top:10px;margin-bottom:5px;font-size:13.5px;">$1</h3>');
       html = html.replace(/^# (.*$)/gim, '<h2 style="font-weight:900;color:#042f2e;margin-top:12px;margin-bottom:6px;font-size:14px;">$1</h2>');
 
-      // Convert bold and italic
-      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+      // 3. Horizontal rules (---, ***, ___)
+      html = html.replace(/^\s*[-*_]{3,}\s*$/gim, '<hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">');
 
-      // Convert Markdown Tables into clean styled HTML tables
+      // 4. Bold and italic formatting
+      html = html.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+      html = html.replace(/___(.*?)___/g, '<strong><em>$1</em></strong>');
+      html = html.replace(/__(.*?)__/g, '<strong>$1</strong>');
+      html = html.replace(/_([^_\n]+)_/g, '<em>$1</em>');
+
+      // 5. Convert Markdown Tables into responsive horizontal-scrolling containers
       const tableRegex = /\|(.+)\|\r?\n\|[-:\| ]+\|\r?\n((?:\|.*\|\r?\n?)*)/g;
       html = html.replace(tableRegex, function(match, headerLine, bodyLines) {
         const headers = headerLine.split('|').map(h => h.trim()).filter(h => h.length > 0);
         const rows = bodyLines.trim().split('\n').map(r => r.split('|').map(c => c.trim()).filter(c => c.length > 0));
         
-        let tHtml = '<div style="overflow-x:auto;margin:8px 0;"><table style="width:100%;border-collapse:collapse;font-size:11px;background:#ffffff;border:1px solid #ccfbf1;border-radius:8px;overflow:hidden;">';
+        let tHtml = '<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;max-width:100%;"><table style="min-width:340px;width:100%;border-collapse:collapse;font-size:11px;background:#ffffff;border:1px solid #ccfbf1;border-radius:8px;overflow:hidden;white-space:nowrap;">';
         tHtml += '<thead style="background:#0f766e;color:#ffffff;"><tr>';
-        headers.forEach(h => { tHtml += `<th style="padding:6px 8px;text-align:left;border-bottom:1px solid #0f766e;">${h}</th>`; });
+        headers.forEach(h => { tHtml += `<th style="padding:6px 10px;text-align:left;font-weight:700;border-bottom:1px solid #0f766e;white-space:nowrap;">${h}</th>`; });
         tHtml += '</tr></thead><tbody>';
         rows.forEach((row, i) => {
           tHtml += `<tr style="background:${i % 2 === 0 ? '#f0fdfa' : '#ffffff'};border-bottom:1px solid #e2e8f0;">`;
-          row.forEach(cell => { tHtml += `<td style="padding:5px 8px;">${cell}</td>`; });
+          row.forEach(cell => { tHtml += `<td style="padding:6px 10px;white-space:normal;line-height:1.4;">${cell}</td>`; });
           tHtml += '</tr>';
         });
         tHtml += '</tbody></table></div>';
         return tHtml;
       });
 
-      // Convert unordered lists
-      html = html.replace(/^\s*[-•*]\s+(.*$)/gim, '<li style="margin-left:14px;list-style-type:disc;margin-bottom:3px;">$1</li>');
-      html = html.replace(/(<li.*<\/li>)/s, '<ul style="margin:4px 0;padding-left:4px;">$1</ul>');
+      // 6. Group bullet list items
+      html = html.replace(/(?:^[ \t]*[-*+•]\s+[^\n]+(?:\r?\n|$))+/gm, function(listBlock) {
+        const items = listBlock.trim().split(/\r?\n/).map(line => {
+          const content = line.replace(/^[ \t]*[-*+•]\s+/, '').trim();
+          return `<li style="margin-left:14px;list-style-type:disc;margin-bottom:3px;line-height:1.45;">${content}</li>`;
+        }).join('');
+        return `<ul style="margin:6px 0;padding-left:4px;">${items}</ul>`;
+      });
 
-      // Replace product tags [[PRODUCT:id]] or [[PRODUCT:ID:id]] with rich product cards
+      // 7. Group numbered list items
+      html = html.replace(/(?:^[ \t]*\d+\.\s+[^\n]+(?:\r?\n|$))+/gm, function(listBlock) {
+        const items = listBlock.trim().split(/\r?\n/).map(line => {
+          const content = line.replace(/^[ \t]*\d+\.\s+/, '').trim();
+          return `<li style="margin-left:14px;margin-bottom:3px;line-height:1.45;">${content}</li>`;
+        }).join('');
+        return `<ol style="margin:6px 0;padding-left:4px;">${items}</ol>`;
+      });
+
+      // 8. Clean up any leftover stray asterisks or dashes
+      html = html.replace(/\s\*\s/g, ' ');
+      html = html.replace(/(^|\n)\*\s/g, '$1');
+
+      // 9. Replace product tags [[PRODUCT:id]] with rich product cards
       html = html.replace(/\[\[PRODUCT:(?:ID:)?([^\]]+)\]\]/gi, function(m, pId) {
         return renderRoxProductCardHtml(pId.trim());
       });
 
-      // Convert newlines to breaks where appropriate
+      // 10. Convert newlines to breaks where appropriate
       html = html.replace(/\n\n+/g, '<div style="height:6px;"></div>');
       html = html.replace(/\n/g, '<br>');
 
       return html;
     }
 
+    /* Electrical Room Wire Calculation Engine */
+    function calculateRoomWiring(length = 10, width = 12, lang = 'bn') {
+      const area = Math.round(length * width);
+      const perimeter = Math.round(2 * (length + width));
+
+      const lightMeters = Math.min(180, Math.round(45 + area * 0.12));
+      const socketMeters = Math.min(220, Math.round(50 + area * 0.15));
+      const powerMeters = Math.min(180, Math.round(35 + area * 0.10));
+      const acMeters = Math.min(120, Math.round(30 + area * 0.05));
+      const earthMeters = Math.min(180, Math.round(45 + area * 0.10));
+
+      const lightCoils = Math.max(1, Math.ceil(lightMeters / 90));
+      const socketCoils = Math.max(1, Math.ceil(socketMeters / 90));
+      const powerCoils = Math.max(1, Math.ceil(powerMeters / 90));
+      const conduitPipes = Math.max(8, Math.round(perimeter / 5) + 3);
+
+      if (lang === 'bn') {
+        return `⚡ **${length}x${width} ফুট (${area} বর্গফুট) রুমের সম্পূর্ণ ওয়্যারিং ও তারের হিসাব:**
+
+একটি আদর্শ ${length}x${width} ফুট ঘরের জন্য প্রয়োজনীয় তারের মাপ ও হিসাব নিচে দেওয়া হলো:
+
+• **১.০ sq mm তার (লাইট ও ফ্যান সার্কিট):**
+  - লোড: ১টি সিলিং ফ্যান + ৩-৪টি LED লাইট/স্পটলাইট
+  - মোট দৈর্ঘ্য: আনুমানিক **${lightMeters} মিটার**
+  - প্রয়োজনীয় কয়েল: **${lightCoils} কয়েল (৯০ মিটার)** [সুপারিশ: Finolex বা Polycab FR]
+
+• **১.৫ sq mm তার (সাধারণ সকেট ও প্লাগ পয়েন্ট):**
+  - লোড: মোবাইল চার্জার, টিভি, ল্যাপটপ, বেডসাইড সুইচবোর্ড
+  - মোট দৈর্ঘ্য: আনুমানিক **${socketMeters} মিটার**
+  - প্রয়োজনীয় কয়েল: **${socketCoils} কয়েল (৯০ মিটার)** [Polycab বা Havells]
+
+• **২.৫ sq mm তার (হেভি পাওয়ার পয়েন্ট - ১৬A):**
+  - লোড: গিজার, রুম হিটার, আয়রন বা ওয়াশিং মেশিন
+  - মোট দৈর্ঘ্য: আনুমানিক **${powerMeters} মিটার** (DB বক্স থেকে সরাসরি লাইন)
+  - প্রয়োজনীয় কয়েল: **${powerCoils} কয়েল (৯০ মিটার)**
+
+• **৪.০ sq mm তার (১.৫/২ টন ইনভার্টার AC থাকলে):**
+  - লোড: ডেডিকেটেড AC পাওয়ার লাইন
+  - মোট দৈর্ঘ্য: আনুমানিক **${acMeters} মিটার** (কোনো জোড়া ছাড়া সরাসরি DB থেকে)
+
+• **০.৭৫ / ১.০ sq mm সবুজ তার (আর্থিং/গ্রাউন্ডিং):**
+  - সমস্ত সকেটের সুরক্ষা ও শক প্রতিরোধে: আনুমানিক **${earthMeters} মিটার** (১টি কয়েল)
+
+• **প্রয়োজনীয় অ্যাক্সেসরিজ ও পাইপ:**
+  - PVC রিজিড কন্ডুইট পাইপ (২০ মিমি/২৫ মিমি): **${conduitPipes}টি পাইপ** (প্রতিটি ১০ ফুট)
+  - মডুলার সুইচবোর্ড: ১টি ৮-মডিউল (দরজার কাছে) + ১টি ৪-মডিউল (বেডের পাশে) + ১টি ২-মডিউল (AC/পাওয়ার)
+  - MCB ব্রেকার: ১০A (লাইটের জন্য), ১৬A (পাওয়ারের জন্য), ২৫A (AC-র জন্য)
+  - PVC ইনসুলেশন টেপ: ২-৩টি রোল
+
+💡 **বিশেষ টিপস:** সবসময় ফ্লেম রিটার্ডেন্ট (FR) পিওর কপার তার ব্যবহার করুন। আমাদের E-ZONE স্টোরে Finolex ও Polycab-এর অরিজিনাল কয়েল সুলভ মূল্যে উপলব্ধ রয়েছে!`;
+      } else if (lang === 'hi') {
+        return `⚡ **${length}x${width} फीट (${area} वर्गफीट) कमरे के लिए पूरी वायरिंग व वायर की गणना:**
+
+एक स्टैंडर्ड ${length}x${width} फीट कमरे के लिए आवश्यक वायर और सामग्री का पूरा विवरण:
+
+• **1.0 sq mm वायर (लाइट व पंखा सर्किट):**
+  - लोड: 1 सीलिंग फैन + 3-4 LED ट्यूब/बल्ब/स्पॉटलाइट
+  - कुल लंबाई: लगभग **${lightMeters} मीटर**
+  - आवश्यक कॉइल: **${lightCoils} कॉइल (90 मीटर)** [सुझाव: Finolex या Polycab FR]
+
+• **1.5 sq mm वायर (नॉर्मल 6A सॉकेट व टीवी पॉइंट्स):**
+  - लोड: टीवी, मोबाइल चार्जिंग, लैपटॉप, बेडसाइड स्विचबोर्ड
+  - कुल लंबाई: लगभग **${socketMeters} मीटर**
+  - आवश्यक कॉइल: **${socketCoils} कॉइल (90 मीटर)** [Polycab या Havells]
+
+• **2.5 sq mm वायर (16A हैवी पावर प्लग):**
+  - लोड: गीज़र, रूम हीटर, प्रेस, फ्रिज आदि
+  - कुल लंबाई: लगभग **${powerMeters} मीटर** (DB बॉक्स से सीधी लाइन)
+  - आवश्यक कॉइल: **${powerCoils} कॉइल (90 मीटर)**
+
+• **4.0 sq mm वायर (1.5 / 2 टन Split AC के लिए):**
+  - लोड: डेडिकेटेड AC सर्किट लाइन
+  - कुल लंबाई: लगभग **${acMeters} मीटर** (बिना जोड़ के सीधे मेन DB से)
+
+• **0.75 / 1.0 sq mm हरा वायर (अर्थिंग/ग्राउंडिंग):**
+  - सुरक्षा और करंट से बचाव के लिए: लगभग **${earthMeters} मीटर** (1 कॉइल)
+
+• **पाइप व अन्य सामग्री:**
+  - PVC कंड्यूट पाइप (20mm/25mm): **${conduitPipes} पाइप** (प्रत्येक 10 फीट)
+  - मॉड्यूलर स्विच बॉक्स: 1x 8-मॉड्यूल + 1x 4-मॉड्यूल + 1x 2-मॉड्यूल (AC)
+  - MCB ब्रेकर: 10A (लाइट्स), 16A/20A (पावर), 25A (AC)
+  - PVC इंसुलेशन टेप: 2-3 रोल
+
+💡 **टिप:** हमेशा Flame Retardant (FR) शुद्ध कॉपर वायर का ही उपयोग करें। E-ZONE स्टोर पर Finolex और Polycab की 100% ओरिजिनल कॉइल्स उपलब्ध हैं!`;
+      } else {
+        return `⚡ **Comprehensive Electrical Wiring Sizing for ${length}x${width} ft (${area} sq.ft) Room:**
+
+Here is the exact electrical engineering wire breakdown for a standard ${length}x${width} ft room:
+
+• **1.0 sq mm Wire (Lighting & Ceiling Fan Circuit):**
+  - Loads: 1 Ceiling Fan + 3 to 4 LED lights/spotlights
+  - Running Length: Approx. **${lightMeters} meters**
+  - Bundles Needed: **${lightCoils} Coil (90 meters)** [Recommended: Finolex or Polycab FR]
+
+• **1.5 sq mm Wire (General 6A Sockets & TV / Study Board):**
+  - Loads: TV, Laptop, Mobile chargers, Table lamps, bedside outlets
+  - Running Length: Approx. **${socketMeters} meters**
+  - Bundles Needed: **${socketCoils} Coil (90 meters)** [Polycab or Havells FR]
+
+• **2.5 sq mm Wire (16A Heavy Power Outlets):**
+  - Loads: Geyser, Room heater, Iron, Microwave
+  - Running Length: Approx. **${powerMeters} meters** (Dedicated home-run from DB box)
+  - Bundles Needed: **${powerCoils} Coil (90 meters)**
+
+• **4.0 sq mm Wire (For 1.5 Ton / 2 Ton Split AC):**
+  - Loads: Dedicated AC isolator and compressor unit
+  - Running Length: Approx. **${acMeters} meters** (Continuous run without inline joints)
+
+• **0.75 / 1.0 sq mm Green Wire (Earth / Grounding):**
+  - Shock prevention on all 3-pin outlets: Approx. **${earthMeters} meters** (1 Coil)
+
+• **Conduit Pipes & Accessories:**
+  - 20mm/25mm Rigid PVC Conduits: **${conduitPipes} pipes** (10 ft each)
+  - Modular Metal GI Concealed Boxes: 1x 8-Module (entry) + 1x 4-Module (bed) + 1x 2-Module (AC)
+  - MCB Breakers: 10A for lighting, 16A/20A for power outlets, 25A C-curve for AC
+  - Insulation Black Tape: 2-3 rolls
+
+💡 **Electrician Advice:** Always choose Flame Retardant (FR) multi-strand copper wires. Genuine Finolex and Polycab coils are in stock at E-ZONE with instant delivery!`;
+      }
+    }
+
     /* Core Query Processing Engine (Groq LLM + Fallback) */
     async function processRoxxQuery(queryText) {
-      const currentL = normalizeLang();
+      // Intelligently detect query script or respect current language
+      let currentL = currentChatLanguage || normalizeLang();
+      if (/[\u0980-\u09FF]/.test(queryText)) {
+        currentL = 'bn';
+      } else if (/[\u0900-\u097F]/.test(queryText)) {
+        currentL = 'hi';
+      }
+
       addRoxxMessage(queryText, true, false);
       showTypingIndicator();
 
@@ -606,7 +897,7 @@
       const model = config.GROQ_MODEL || 'openai/gpt-oss-120b';
 
       try {
-        const catalogText = buildRoxCatalogSummary();
+        const catalogText = buildRoxCatalogSummary(queryText);
         const store = config.STORE_INFO || {};
 
         const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
@@ -624,35 +915,46 @@ ACTIVE FOCUSED PRODUCT ON SCREEN:
 - Price: ₹${activeProd.price}/- (MRP: ₹${Math.round(activeProd.price * 1.25)}/-)
 - Specification & Technical Details: ${activeProd.spec || activeProd.details || 'Genuine standard product'}
 - Operating Voltage: 220V - 240V AC, 50Hz
-- Context Note: The customer is currently browsing this exact product page and opened the "Ask Rox AI" floating pill button. Answer their questions with deep technical accuracy about this product's wire sizing, power rating, durability, warranty, and WhatsApp order placement!`;
+- Context Note: The customer is currently browsing this exact product page. Answer their questions with deep technical accuracy about this product's wire sizing, power rating, durability, warranty, and WhatsApp order placement!`;
         }
 
         const systemPrompt = `You are Rox AI, the ultra-smart, professional, friendly electrical engineering & sales assistant for "E-ZONE ELECTRIC" shop.
 Store Details:
-- Name: ${store.name || 'E-ZONE ELECTRIC'} (${store.address || 'Kataganj, Kalyani, Nadia, PIN 741250'})
-- Working Hours: ${store.hours || '9:00 AM - 9:30 PM everyday'}
+- Name: ${store.name || 'E-ZONE ELECTRIC'} (${store.address || 'Kataganj, Bedibhawan, Kalyani, Nadia, PIN 741250'})
+- Working Hours: ${store.hours || 'Mon-Sat 9:00 AM - 10:00 PM, Sunday 10:00 AM - 2:00 PM & 4:00 PM - 10:00 PM'}
 - Phone / WhatsApp: ${store.phone1 || '8276969741'} / ${store.phone2 || '9330507738'}
-- Payment: Dynamic UPI QR Code scanner (PhonePe, GPay, Paytm) & WhatsApp ordering.
-- Trusted Brands: ${store.brands || 'Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg'}
+- Payment: Instant Dynamic UPI QR Code (PhonePe, Google Pay, Paytm, BHIM) with zero surcharge, and WhatsApp Ordering.
+- Fast Local Delivery & In-store Pickup available.
+- Trusted Brands: Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg, Aroma Plus.
+- Website Features: Add to Cart, Wishlist, Instant WhatsApp order, Dynamic UPI QR Scanner, Dark/Light mode toggle, Multilingual (English, Bengali, Hindi).
 ${focusedProductContext}
-Live Product Inventory:
+Live Product Inventory Context:
 ${catalogText}
 
-Electrical Engineering Knowledge Rules:
-1. Wire sizing guide:
-   - 1.0 sq mm: Lighting & ceiling fan circuits (up to 6A).
-   - 1.5 sq mm: Standard 6A sockets, TV, general household loads.
-   - 2.5 sq mm: 16A power points, microwave, refrigerator, water geyser.
-   - 4.0 sq mm: 1.5 Ton / 2 Ton Split AC, heavy kitchen appliances (up to 20-25A).
-   - 6.0 sq mm / 10 sq mm: Main intake supply line from energy meter to DB box.
-2. BLDC Fans consume only 28W compared to regular 75W fans (saves ~65% power, runs 3x longer on inverters).
-3. MCB ratings: 6A/10A for lights, 16A/20A for geyser/power sockets, 25A/32A for AC, Double Pole (DP) 40A/63A for mains isolator.
+ELECTRICAL ENGINEERING & ROOM WIRING KNOWLEDGE RULES:
+When the customer asks about room wiring, house wiring, wire calculation, or provides room dimensions (e.g. 10x12 ft, 12x14 ft, etc.):
+1. Calculate the area (Length x Width) and perimeter, and explain running wire requirements:
+   - 1.0 sq mm Wire (Finolex/Polycab FR): For lighting & ceiling fans (1 fan + 3-4 LED lights/spotlights). ~45-60m per room. 1 Coil (90m).
+   - 1.5 sq mm Wire (Polycab/Havells): For standard 6A sockets, TV, bedside outlets, computer. ~50-70m per room. 1 Coil (90m).
+   - 2.5 sq mm Wire (Finolex/Polycab): For 16A heavy power points (Geyser, Room Heater, Microwave, Iron). ~40-60m (dedicated home-run from DB). 1 Coil (90m).
+   - 4.0 sq mm Wire: For 1.5 Ton / 2 Ton Split AC. Continuous run directly from DB to AC isolator switch. ~25-40m.
+   - 0.75 or 1.0 sq mm Green Wire: For Earthing/Grounding on all 3-pin sockets. ~45-60m. 1 Coil (90m).
+   - PVC Conduit Pipes: 20mm/25mm rigid pipes (~8-14 pipes of 10ft each) + Flexible PVC pipe for false ceiling/bends.
+   - Modular Switch Boxes: 1x 8-Module (entrance), 1x 4-Module (bedside), 1x 2-Module (AC/geyser).
+   - MCBs: 10A for lighting, 16A/20A for power sockets, 25A/32A C-curve for AC.
+   - 1 Standard Coil in India = 90 meters (~100 yards).
+2. BLDC Fans consume only 28W vs regular 75W fans (saves ~65% power, runs 3x longer on inverters).
+3. If recommending products, insert their tag as [[PRODUCT:id]] (e.g. [[PRODUCT:finolex-wire-series]], [[PRODUCT:wr-p10]], [[PRODUCT:wr-p15]], [[PRODUCT:wr-p25]], [[PRODUCT:wr-bt-1]]) so the chat renders interactive cards.
 
-Language Instruction:
-- The customer selected current language: **${forcedLanguage}**. You MUST reply in **${forcedLanguage}** unless the user explicitly requests otherwise.
-- If the customer asks about products, recommend matching items from the inventory and insert their tag as [[PRODUCT:id]] so the UI renders interactive action cards.
-- Format responses cleanly with bold text, bullet points, or markdown tables for readability.
-- Be polite, knowledgeable, concise, and helpful.`;
+CRITICAL FORMATTING RULES:
+- NEVER output markdown tables (do NOT use | column |). Mobile screens are narrow, and tables collapse into ugly single-character vertical text. ALWAYS use structured bullet points (•) and bold titles instead.
+- NEVER output raw horizontal rule dashes (---) or dangling asterisks (** or *).
+- Keep replies clean, highly structured, well-spaced, and easy to read.
+
+CRITICAL LANGUAGE REQUIREMENT:
+- The customer's selected language is: **${forcedLanguage}**.
+- You MUST reply 100% in **${forcedLanguage}**.
+- If the chat history has messages in a previous language, IGNORE them and strictly reply in **${forcedLanguage}** now.`;
 
         const messages = [
           { role: 'system', content: systemPrompt },
@@ -671,7 +973,7 @@ Language Instruction:
             model: model,
             messages: messages,
             temperature: 0.6,
-            max_tokens: 650
+            max_tokens: 1024
           }),
           signal: controller.signal
         });
@@ -689,15 +991,21 @@ Language Instruction:
 
             let finalHtml = formatMarkdownToHtml(rawReply);
 
-            // If the LLM didn't insert a product tag but mentioned a product, check and append relevant cards
+            // If the query was about wiring or wires and no card was rendered, append matching wire cards
             const lowerQuery = queryText.toLowerCase();
+            const isWireTopic = lowerQuery.includes('wire') || lowerQuery.includes('তার') || lowerQuery.includes('वायर') || lowerQuery.includes('wiring') || lowerQuery.includes('কয়েল');
             if (!finalHtml.includes('roxx-product-card-preview') && typeof products !== 'undefined' && Array.isArray(products)) {
-              const autoMatched = products.filter(p => {
-                const n = (p.name || '').toLowerCase();
-                const b = (p.brand || '').toLowerCase();
+              let autoMatched = [];
+              if (isWireTopic) {
+                autoMatched = products.filter(p => p.id === 'finolex-wire-series' || p.id === 'wr-p15' || p.id === 'wr-p25' || p.id === 'wr-p10').slice(0, 3);
+              } else {
                 const words = lowerQuery.split(/\s+/).filter(w => w.length > 2);
-                return words.some(w => n.includes(w) || b.includes(w));
-              }).slice(0, 2);
+                autoMatched = products.filter(p => {
+                  const n = (p.name || '').toLowerCase();
+                  const b = (p.brand || '').toLowerCase();
+                  return words.some(w => n.includes(w) || b.includes(w));
+                }).slice(0, 2);
+              }
 
               if (autoMatched.length > 0) {
                 finalHtml += '<div style="margin-top:8px;">';
@@ -721,46 +1029,81 @@ Language Instruction:
       setTimeout(() => {
         const lower = queryText.toLowerCase().trim();
 
-        // 1. Greetings & Hello
+        // 1. Room Wiring Calculation & Sizing Engine (English, Bengali, Hindi)
+        const dimMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:x|\*|by|ইনটু|ক্রস|গুণ)\s*(\d+(?:\.\d+)?)/i) || 
+                         lower.match(/(\d+(?:\.\d+)?)\s*(?:sq\s*ft|square\s*feet|বর্গফুট|বর্গ\s*ফুট|स्क्वायर\s*फीट)/i);
+        const isWiringQuery = lower.includes('wire') || lower.includes('wiring') || lower.includes('তার') || lower.includes('ওয়্যারিং') || lower.includes('वायर') || lower.includes('coil') || lower.includes('কয়েল') || lower.includes('sq mm');
+
+        if (dimMatch || (isWiringQuery && (lower.includes('room') || lower.includes('house') || lower.includes('home') || lower.includes('length') || lower.includes('size') || lower.includes('ঘর') || lower.includes('রুম') || lower.includes('বাড়ি') || lower.includes('হিসাব') || lower.includes('মাপ') || lower.includes('কতটা') || lower.includes('कमरे') || lower.includes('मकान')))) {
+          let roomL = 10;
+          let roomW = 12;
+          if (dimMatch && dimMatch[1] && dimMatch[2]) {
+            roomL = parseFloat(dimMatch[1]) || 10;
+            roomW = parseFloat(dimMatch[2]) || 12;
+          } else if (dimMatch && dimMatch[1]) {
+            const sqFt = parseFloat(dimMatch[1]) || 120;
+            roomL = Math.round(Math.sqrt(sqFt * 0.8));
+            roomW = Math.round(sqFt / roomL);
+          }
+
+          const calcText = calculateRoomWiring(roomL, roomW, currentL);
+          let calcHtml = formatMarkdownToHtml(calcText);
+
+          // Append top wire products
+          if (typeof products !== 'undefined' && Array.isArray(products)) {
+            const wireCards = products.filter(p => p.id === 'finolex-wire-series' || p.id === 'wr-p15' || p.id === 'wr-p25' || p.id === 'wr-bt-1').slice(0, 3);
+            if (wireCards.length > 0) {
+              calcHtml += '<div style="margin-top:10px;"><div style="font-weight:700;font-size:12px;margin-bottom:6px;color:#0f766e;">🛒 ' + (currentL === 'bn' ? 'সুপারিশকৃত তার ও অ্যাক্সেসরিজ:' : (currentL === 'hi' ? 'सुझाई गई वायर और सामग्री:' : 'Recommended Wires & Accessories:')) + '</div>';
+              wireCards.forEach(p => { calcHtml += renderRoxProductCardHtml(p.id); });
+              calcHtml += '</div>';
+            }
+          }
+
+          addRoxxMessage(calcHtml, false, true);
+          speakRox(calcText, currentL);
+          return;
+        }
+
+        // 2. Greetings & Hello
         if (/^(hi|hello|hey|namaste|nomoshkar|নমস্কার|হ্যালো|नमस्ते|হাই)/i.test(lower)) {
           const res = currentL === 'bn' 
-            ? 'নমস্কার! আমি <strong>Rox Ai</strong>। আমি আপনাকে কীভাবে সাহায্য করতে পারি? আপনি পণ্য দেখতে পারেন, দাম বা তারের সাইজ সম্পর্কে জিজ্ঞাসা করতে পারেন।'
+            ? 'নমস্কার! আমি <strong>Rox Ai</strong> — E-ZONE ইলেকট্রিক শপের বুদ্ধিমান সহকারী। আমি আপনাকে কীভাবে সাহায্য করতে পারি? পণ্য অনুসন্ধান, তারের মাপ হিসাব, অর্ডার বা ওয়েবসাইট সম্পর্কিত যেকোনো প্রশ্ন করুন!'
             : (currentL === 'hi' 
-              ? 'नमस्ते! मैं <strong>Rox Ai</strong> हूँ। मैं आपकी क्या मदद कर सकता हूँ? आप प्रोडक्ट्स देख सकते हैं, कीमतें या वायरिंग के बारे में पूछ सकते हैं।'
-              : 'Hello! I am <strong>Rox Ai</strong>. How can I assist you today? Feel free to ask about products, pricing, electrical wiring advice, or orders.');
+              ? 'नमस्ते! मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का स्मार्ट सहायक। मैं आपकी क्या मदद कर सकता हूँ? प्रोडक्ट्स, वायरिंग सलाह, ऑर्डर या वेबसाइट से जुड़े किसी भी सवाल के लिए पूछें!'
+              : 'Hello! I am <strong>Rox Ai</strong> — your E-ZONE Electric Assistant. How can I help you today? Ask me about products, house wiring sizing calculations, order placement, or website features!');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;
         }
 
-        // 2. Who are you / Identity
+        // 3. Who are you / Identity
         if (lower.includes('who are you') || lower.includes('tumi ke') || lower.includes('aap kaun') || lower.includes('তুমি কে') || lower.includes('आप कौन')) {
           const res = currentL === 'bn'
-            ? 'আমি <strong>Rox Ai</strong> — E-ZONE ইলেকট্রিক শপের অফিসিয়াল এআই সহকারী। পণ্যের দাম, অর্ডার, তারের সাইজ হিসাব ও ওয়েবসাইট ব্যবহারের সঠিক পরামর্শ দেওয়া আমার কাজ।'
+            ? 'আমি <strong>Rox Ai</strong> — E-ZONE ইলেকট্রিক শপের অফিসিয়াল এআই সহকারী। পণ্যের দাম, কার্ট, অর্ডার, রুমের তারের সাইজ হিসাব ও ওয়েবসাইট ব্যবহারের সঠিক পরামর্শ দেওয়া আমার কাজ।'
             : (currentL === 'hi'
-              ? 'मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का आधिकारिक AI सहायक। प्रोडक्ट्स की कीमत, ऑर्डर, वायरिंग सलाह और वेबसाइट के उपयोग में आपकी सहायता करना मेरा काम है।'
-              : 'I am <strong>Rox Ai</strong> — the official AI assistant of E-ZONE Electric Shop. I help customers find products, compute electrical sizing, navigate the website, and place orders.');
+              ? 'मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का आधिकारिक AI सहायक। प्रोडक्ट्स की कीमत, ऑर्डर, वायरिंग कैलकुलेशन और वेबसाइट के उपयोग में आपकी सहायता करना मेरा काम है।'
+              : 'I am <strong>Rox Ai</strong> — the official smart assistant of E-ZONE Electric Shop. I help customers choose products, calculate room wire requirements, navigate the website, and place orders smoothly.');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;
         }
 
-        // 3. How to Order / Website Ordering Process
-        if (lower.includes('how to order') || lower.includes('order') || lower.includes('buy') || lower.includes('কিভাবে অর্ডার') || lower.includes('অর্ডার') || lower.includes('ऑर्डर')) {
+        // 4. How to Order / Website Ordering Process
+        if (lower.includes('how to order') || lower.includes('order') || lower.includes('buy') || lower.includes('কিভাবে অর্ডার') || lower.includes('অর্ডার') || lower.includes('ऑर्डर') || lower.includes('কার্ট')) {
           const res = currentL === 'bn'
-            ? '🛍️ <strong>E-ZONE-এ সহজে অর্ডার করার উপায়:</strong><br>১. যেকোনো পণ্যের নিচে <strong>"Add to Cart"</strong> বোতামে চাপুন।<br>২. স্ক্রিনের নিচে বা উপরে <strong>Shopping Cart</strong> খুলুন।<br>৩. আপনার নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।<br>৪. <strong>"Order on WhatsApp"</strong> চাপুন অথবা <strong>UPI QR কোড স্ক্যান</strong> করে সরাসরি পেমেন্ট করুন!'
+            ? '🛍️ <strong>E-ZONE-এ সহজে অর্ডার করার নিয়ম:</strong><br>১. যেকোনো পছন্দের পণ্যের নিচে <strong>"Add to Cart"</strong> চাপুন।<br>২. স্ক্রিনের নিচে বা উপরে <strong>Shopping Cart</strong> আইকনে ক্লিক করুন।<br>৩. আপনার নাম, মোবাইল নম্বর ও ডেলিভারি ঠিকানা লিখুন।<br>৪. <strong>"Order on WhatsApp"</strong>-এ ক্লিক করে সরাসরি হোয়াটসঅ্যাপে পাঠান, অথবা <strong>Instant UPI QR</strong> স্ক্যান করে পেমেন্ট সম্পন্ন করুন!'
             : (currentL === 'hi'
-              ? '🛍️ <strong>E-ZONE पर ऑर्डर कैसे करें:</strong><br>1. किसी भी प्रोडक्ट के नीचे <strong>"Add to Cart"</strong> बटन दबाएं।<br>2. नीचे या ऊपर दिए गए <strong>Shopping Cart</strong> को खोलें।<br>3. अपना नाम, मोबाइल नंबर और पता दर्ज करें।<br>4. <strong>"Order on WhatsApp"</strong> दबाएं या <strong>UPI QR कोड</strong> से तुरंत भुगतान करें!'
-              : '🛍️ <strong>How to Place an Order:</strong><br>1. Click <strong>"Add to Cart"</strong> under any product.<br>2. Open your <strong>Shopping Cart</strong>.<br>3. Enter your Name, Mobile Number, and Delivery Address.<br>4. Click <strong>"Order on WhatsApp"</strong> or scan the <strong>Instant UPI QR Code</strong> for payment!');
+              ? '🛍️ <strong>E-ZONE पर आसानी से ऑर्डर कैसे करें:</strong><br>1. अपनी पसंद के प्रोडक्ट के नीचे <strong>"Add to Cart"</strong> दबाएं।<br>2. नीचे या ऊपर दिए गए <strong>Shopping Cart</strong> को खोलें।<br>3. अपना नाम, मोबाइल नंबर और डिलीवरी पता दर्ज करें।<br>4. <strong>"Order on WhatsApp"</strong> दबाएं या <strong>Instant UPI QR</strong> से तुरंत भुगतान करें!'
+              : '🛍️ <strong>How to Place an Order on E-ZONE:</strong><br>1. Click <strong>"Add to Cart"</strong> on any product.<br>2. Open your <strong>Shopping Cart</strong> (top right or bottom bar).<br>3. Fill in your Name, Phone Number, and Delivery Address.<br>4. Click <strong>"Order on WhatsApp"</strong> to send order details directly, or scan the <strong>Dynamic UPI QR Code</strong> for instant cashless checkout!');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;
         }
 
-        // 4. UPI & QR Payment Guidance
+        // 5. UPI & QR Payment Guidance
         if (lower.includes('qr') || lower.includes('upi') || lower.includes('pay') || lower.includes('phonepe') || lower.includes('gpay') || lower.includes('পেমেন্ট') || lower.includes('पेमेंट')) {
           const res = currentL === 'bn'
-            ? '💳 <strong>সহজ ও সুরক্ষিত UPI QR পেমেন্ট:</strong><br>E-ZONE-এ রয়েছে ডায়নামিক QR পেমেন্ট ইঞ্জিন। কার্টে অর্ডার কনফার্ম করলে স্বয়ংক্রিয়ভাবে মোট টাকার সঠিক QR কোড তৈরি হয়। আপনি <strong>PhonePe, Google Pay, Paytm বা BHIM</strong> দিয়ে স্ক্যান করে পেমেন্ট করতে পারেন।'
+            ? '💳 <strong>সহজ ও সুরক্ষিত UPI QR পেমেন্ট:</strong><br>E-ZONE-এ রয়েছে ডায়নামিক QR পেমেন্ট ইঞ্জিন। কার্টে অর্ডার কনফার্ম করলে স্বয়ংক্রিয়ভাবে মোট টাকার সঠিক QR কোড তৈরি হয়। আপনি <strong>PhonePe, Google Pay, Paytm বা BHIM UPI</strong> দিয়ে স্ক্যান করে পেমেন্ট করতে পারেন।'
             : (currentL === 'hi'
               ? '💳 <strong>सुरक्षित UPI QR पेमेंट:</strong><br>E-ZONE में स्मार्ट डायनामिक QR इंजन है। कार्ट में ऑर्डर फाइनल करते ही कुल राशि का QR कोड बन जाता है। आप <strong>PhonePe, Google Pay, Paytm या BHIM</strong> से आसानी से स्कैन करके भुगतान कर सकते हैं।'
               : '💳 <strong>Dynamic UPI QR Payment:</strong><br>E-ZONE features an instant UPI QR engine. When checking out, a customized QR code matching your exact cart total is generated. You can pay seamlessly using <strong>PhonePe, Google Pay, Paytm, or BHIM UPI</strong>.');
@@ -769,46 +1112,70 @@ Language Instruction:
           return;
         }
 
-        // 5. Shop Timing, Location & Contact
-        if (lower.includes('timing') || lower.includes('time') || lower.includes('open') || lower.includes('hours') || lower.includes('address') || lower.includes('location') || lower.includes('phone') || lower.includes('contact') || lower.includes('ঠিকানা') || lower.includes('সময়') || lower.includes('দোকান') || lower.includes('দোকানের সময়') || lower.includes('दुकान') || lower.includes('समय') || lower.includes('पता')) {
+        // 6. Delivery & Shipping Policy
+        if (lower.includes('delivery') || lower.includes('shipping') || lower.includes('ডেলিভারি') || lower.includes('হোম ডেলিভারি') || lower.includes('डिलीवरी')) {
           const res = currentL === 'bn'
-            ? '📍 <strong>E-ZONE ELECTRIC শপ বিবরণ:</strong><br>🕒 <strong>খোলা থাকার সময়:</strong><br>• সোম - শনি: সকাল ৯:০০ টা – রাত ১০:০০ টা<br>• রবিবার: সকাল ১০:০০ টা – দুপুর ২:০০ টা এবং বিকেল ৪:০০ টা – রাত ১০:০০ টা<br>📞 <strong>ফোন:</strong> 8276969741 / 9330507738<br>🏢 <strong>ঠিকানা:</strong> কাটাহাট, বেদীভবন, কল্যাণী, নদীয়া, পিন - ৭৪১২৫০<br>⚡ জেনুইন ব্র্যান্ডের সব ধরণের ইলেকট্রিক্যাল সামগ্রী পাইকারি ও খুচরো মূল্যে পাওয়া যায়।'
+            ? '🚚 <strong>ডেলিভারি ও সংগ্রহ সুবিধা:</strong><br>• কল্যাণী, কাটাহাট, বেদীভবন ও নদীয়া সংলগ্ন এলাকায় আমরা দ্রুত লোকাল হোম ডেলিভারি প্রদান করি।<br>• এছাড়া আপনি আমাদের কাটাহাট শোরুম থেকে সরাসরি সেলফ-পিকআপ করতে পারেন।<br>• বাল্ক ও বড় অর্ডারের জন্য ইলেকট্রিশিয়ান ও কন্ট্রাক্টরদের জন্য বিশেষ ট্রান্সপোর্ট সুবিধা রয়েছে।'
             : (currentL === 'hi'
-              ? '📍 <strong>E-ZONE ELECTRIC शॉप विवरण:</strong><br>🕒 <strong>समय:</strong><br>• सोम - शनि: सुबह 9:00 बजे – रात 10:00 बजे<br>• रविवार: सुबह 10:00 बजे – दोपहर 2:00 बजे और शाम 4:00 बजे – रात 10:00 बजे<br>📞 <strong>फोन:</strong> 8276969741 / 9330507738<br>🏢 <strong>पता:</strong> कतागंज, बेदीभवन, कल्याणी, नदिया, पिन - 741250<br>⚡ सभी ओरिजिनल ब्रांडेड इलेक्ट्रिकल सामान थोक व खुदरा दामों पर उपलब्ध हैं।'
+              ? '🚚 <strong>डिलीवरी व पिकअप सुविधा:</strong><br>• कल्याणी, कतागंज, बेदीभवन और नदिया के आस-पास के क्षेत्रों में हम त्वरित लोकल डिलीवरी प्रदान करते हैं।<br>• आप हमारे कतागंज स्टोर से डायरेक्ट पिकअप भी कर सकते हैं।<br>• इलेक्ट्रीशियन और ठेकेदारों के भारी ऑर्डर पर विशेष ट्रांसपोर्ट सहायता उपलब्ध है।'
+              : '🚚 <strong>Delivery & Store Pickup:</strong><br>• We provide fast local doorstep delivery across Kalyani, Kataganj, Bedibhawan, and Nadia district.<br>• You can also opt for in-store pickup directly at our Kataganj showroom.<br>• Special transport arrangements are available for electricians and bulk contractor orders.');
+          addRoxxMessage(res, false, true);
+          speakRox(res, currentL);
+          return;
+        }
+
+        // 7. Discounts & Wholesale Pricing
+        if (lower.includes('discount') || lower.includes('wholesale') || lower.includes('bulk') || lower.includes('offer') || lower.includes('ছাড়') || lower.includes('ডিসকাউন্ট') || lower.includes('পাইকারি') || lower.includes('डिस्काउंट') || lower.includes('थोक')) {
+          const res = currentL === 'bn'
+            ? '🏷️ <strong>আকর্ষণীয় ছাড় ও পাইকারি সুবিধা:</strong><br>• E-ZONE-এ আসল MRP-র ওপর <strong>২০% থেকে ৪০% পর্যন্ত ডিসকাউন্ট</strong> দেওয়া হয়!<br>• ইলেকট্রিশিয়ান, বিল্ডার ও বড় প্রজেক্টের জন্য আমাদের রয়েছে এক্সক্লুসিভ <strong>পাইকারি (Wholesale) রেট</strong>।<br>• বিস্তারিত পাইকারি কোটেশনের জন্য আমাদের নম্বরে <strong>(8276969741 / 9330507738)</strong> হোয়াটসঅ্যাপ করুন।'
+            : (currentL === 'hi'
+              ? '🏷️ <strong>आकर्षक छूट व थोक दरें:</strong><br>• E-ZONE पर ओरिजिनल MRP पर <strong>20% से 40% तक की भारी छूट</strong> मिलती है!<br>• इलेक्ट्रीशियन और बड़े प्रोजेक्ट्स के लिए स्पेशल <strong>थोक (Wholesale) दरें</strong> उपलब्ध हैं।<br>• भारी मात्रा में खरीद के लिए हमें सीधे <strong>(8276969741 / 9330507738)</strong> पर संपर्क करें।'
+              : '🏷️ <strong>Discounts & Wholesale Rates:</strong><br>• Enjoy <strong>20% to 40% OFF</strong> genuine MRP across our electrical inventory!<br>• Certified electricians, contractors, and home renovators receive dedicated <strong>Wholesale project pricing</strong>.<br>• Reach us on WhatsApp at <strong>8276969741 / 9330507738</strong> for bulk quotations.');
+          addRoxxMessage(res, false, true);
+          speakRox(res, currentL);
+          return;
+        }
+
+        // 8. Warranty & Authenticity
+        if (lower.includes('warranty') || lower.includes('guarantee') || lower.includes('genuine') || lower.includes('original') || lower.includes('ওয়ারেন্টি') || lower.includes('গ্যারান্টি') || lower.includes('गारंटी') || lower.includes('वारंटी')) {
+          const res = currentL === 'bn'
+            ? '🛡️ <strong>১০০% আসল পণ্য ও ব্র্যান্ড ওয়ারেন্টি:</strong><br>• E-ZONE শুধুমাত্র ১০০% অরিজিনাল ও ISI সার্টিফাইড পণ্য বিক্রি করে।<br>• LED লাইট: ১ থেকে ২ বছরের ম্যানুফ্যাকচারার রিপ্লেসমেন্ট ওয়ারেন্টি।<br>• BLDC ফ্যান: ২ থেকে ৩ বছরের অন-সাইট ওয়ারেন্টি।<br>• Finolex ও Polycab তার: ১০০% খাঁটি ফ্লেম রিটার্ডেন্ট (FR) ইলেকট্রোলাইটিক কপার গ্যারান্টি।'
+            : (currentL === 'hi'
+              ? '🛡️ <strong>100% ओरिजिनल सामान व ब्रांड वारंटी:</strong><br>• E-ZONE केवल 100% असली और ISI सर्टिफाइड ब्रांड्स के प्रोडक्ट्स रखता है।<br>• LED लाइट्स: 1 से 2 साल की ऑफिशियल कंपनी वारंटी।<br>• BLDC पंखे: 2 से 3 साल की कंपनी ऑन-साइट वारंटी।<br>• Finolex और Polycab वायर: 100% शुद्ध कॉपर Flame Retardant (FR) सुरक्षा।'
+              : '🛡️ <strong>100% Authenticity & Brand Warranty:</strong><br>• E-ZONE stocks strictly original, ISI-marked, and certified electrical supplies.<br>• LED Lights: 1 to 2 Years official manufacturer replacement warranty.<br>• BLDC Fans: 2 to 3 Years company on-site warranty with remote control.<br>• Pure Copper Wires: 100% Flame Retardant (FR) certified from Finolex & Polycab.');
+          addRoxxMessage(res, false, true);
+          speakRox(res, currentL);
+          return;
+        }
+
+        // 9. Shop Timing, Location & Contact
+        if (lower.includes('timing') || lower.includes('time') || lower.includes('open') || lower.includes('hours') || lower.includes('address') || lower.includes('location') || lower.includes('phone') || lower.includes('contact') || lower.includes('ঠিকানা') || lower.includes('সময়') || lower.includes('দোকান') || lower.includes('दुकान') || lower.includes('समय') || lower.includes('पता')) {
+          const res = currentL === 'bn'
+            ? '📍 <strong>E-ZONE ELECTRIC শপ বিবরণ:</strong><br>🕒 <strong>খোলা থাকার সময়:</strong><br>• সোম - শনি: সকাল ৯:০০ টা – রাত ১০:০০ টা<br>• রবিবার: সকাল ১০:০০ টা – দুপুর ২:০০ টা এবং বিকেল ৪:০০ টা – রাত ১০:০০ টা<br>📞 <strong>ফোন / হোয়াটসঅ্যাপ:</strong> 8276969741 / 9330507738<br>🏢 <strong>ঠিকানা:</strong> কাটাহাট, বেদীভবন, কল্যাণী, নদীয়া, পিন - ৭৪১২৫০<br>⚡ সব ধরনের জেনুইন ইলেকট্রিক্যাল সামগ্রী পাইকারি ও খুচরো মূল্যে পাওয়া যায়।'
+            : (currentL === 'hi'
+              ? '📍 <strong>E-ZONE ELECTRIC शॉप विवरण:</strong><br>🕒 <strong>समय:</strong><br>• सोम - शनि: सुबह 9:00 बजे – रात 10:00 बजे<br>• रविवार: सुबह 10:00 बजे – दोपहर 2:00 बजे और शाम 4:00 बजे – रात 10:00 बजे<br>📞 <strong>फोन:</strong> 8276969741 / 9330507738<br>🏢 <strong>पता:</strong> कतागंज, बेदीभवन, कल्याणी, नदिया, पिन - 741250<br>⚡ सभी ओरिजिनल ब्रांडेड सामान थोक व खुदरा दामों पर उपलब्ध हैं।'
               : '📍 <strong>E-ZONE ELECTRIC Store Info:</strong><br>🕒 <strong>Operational Hours:</strong><br>• Mon - Sat: 09:00 AM – 10:00 PM<br>• Sunday: 10:00 AM – 02:00 PM &amp; 04:00 PM – 10:00 PM<br>📞 <strong>Phone:</strong> 8276969741 / 9330507738<br>🏢 <strong>Location:</strong> Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250<br>⚡ Genuine wholesale and retail electrical solutions.');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;
         }
 
-        // 6. House Wiring & Sizing Calculations
-        if (lower.includes('wire size') || lower.includes('ac wire') || lower.includes('wiring') || lower.includes('sq mm') || lower.includes('তারের সাইজ') || lower.includes('তার') || lower.includes('तार')) {
-          const res = currentL === 'bn'
-            ? '⚡ <strong>বাড়ি ও দোকানের সঠিক তারের সাইজ নির্বাচন:</strong><br>• <strong>1.0 sq mm:</strong> লাইট ও ফ্যান পয়েন্টের জন্য।<br>• <strong>1.5 sq mm:</strong> সাধারণ 6A প্লাগ পয়েন্ট ও টিভির জন্য।<br>• <strong>2.5 sq mm:</strong> 16A পাওয়ার পয়েন্ট, গিজার ও মাইক্রোওয়েভের জন্য।<br>• <strong>4.0 sq mm:</strong> 1.5 টন / 2 টন ইনভার্টার AC ও হাই লোডের জন্য।<br>• <strong>6.0 sq mm:</strong> মেইন মিটার থেকে ডিস্ট্রিবিউশন বক্সের জন্য।<br>🔥 আমরা <strong>Finolex ও Polycab</strong> ফ্লেম রিটার্ডেন্ট (FR) কপার তার ব্যবহারের পরামর্শ দিই।'
-            : (currentL === 'hi'
-              ? '⚡ <strong>हाउस वायरिंग के लिए सही वायर साइज:</strong><br>• <strong>1.0 sq mm:</strong> लाइट और पंखों के लिए।<br>• <strong>1.5 sq mm:</strong> सामान्य 6A सॉकेट और टीवी के लिए।<br>• <strong>2.5 sq mm:</strong> 16A पावर प्लग, गीज़र और ओवन के लिए।<br>• <strong>4.0 sq mm:</strong> 1.5 टन / 2 टन AC और भारी लोड के लिए।<br>• <strong>6.0 sq mm:</strong> मेन मीटर से DB बॉक्स की सप्लाई के लिए।'
-              : '⚡ <strong>House Wiring Sizing Recommendations:</strong><br>• <strong>1.0 sq mm:</strong> Lighting & Ceiling Fan points.<br>• <strong>1.5 sq mm:</strong> 6A Standard Socket outlets & TV.<br>• <strong>2.5 sq mm:</strong> 16A Heavy Power points, Geysers & Ovens.<br>• <strong>4.0 sq mm:</strong> 1.5 Ton / 2 Ton Inverter AC & High loads.<br>• <strong>6.0 sq mm:</strong> Main incoming line to DB box.<br>🔥 We recommend Flame Retardant (FR) Pure Copper <strong>Finolex & Polycab</strong> wires.');
-          addRoxxMessage(res, false, true);
-          speakRox(res, currentL);
-          return;
-        }
-
-        // 7. BLDC Fan Advice
+        // 10. BLDC Fan Advice
         if (lower.includes('bldc') || lower.includes('fan') || lower.includes('energy saving') || lower.includes('power saving') || lower.includes('ফ্যান') || lower.includes('पंखा')) {
           const res = currentL === 'bn'
-            ? '🌀 <strong>BLDC ফ্যানের বিশেষত্ব:</strong><br>BLDC (Brushless DC) ফ্যান সাধারণ ফ্যানের (75W) তুলনায় মাত্র <strong>28W বিদ্যুৎ</strong> খরচ করে, যা আপনার <strong>৬৫% পর্যন্ত বিদ্যুৎ বিল সাশ্রয়</strong> করে! এছাড়া এর সাথে থাকে স্মার্ট রিমোট কন্ট্রোল, টাইমার ও স্লিপ মোড।'
+            ? '🌀 <strong>BLDC ফ্যানের বিশেষত্ব:</strong><br>BLDC (Brushless DC) ফ্যান সাধারণ ফ্যানের (75W) তুলনায় মাত্র <strong>28W বিদ্যুৎ</strong> খরচ করে, যা আপনার <strong>৬৫% পর্যন্ত বিদ্যুৎ বিল সাশ্রয়</strong> করে! এছাড়া এর সাথে থাকে স্মার্ট রিমোট কন্ট্রোল, টাইমার ও স্লিপ মোড। ইনভার্টারে এটি সাধারণ ফ্যানের চেয়ে ৩ গুণ বেশি সময় চলে।'
             : (currentL === 'hi'
               ? '🌀 <strong>BLDC पंखों की खासियत:</strong><br>BLDC पंखे साधारण 75W पंखों के मुकाबले केवल <strong>28W बिजली</strong> लेते हैं, जिससे <strong>65% तक बिजली बिल की बचत</strong> होती है! साथ ही इसमें रिमोट कंट्रोल और टाइमर की सुविधा मिलती है।'
-              : '🌀 <strong>Why Choose BLDC Fans?</strong><br>BLDC (Brushless DC) fans consume only <strong>28 Watts</strong> compared to standard 75W fans, saving up to <strong>65% on electricity bills</strong>! They also come with smart remote control, timer modes, and silent operation.');
+              : '🌀 <strong>Why Choose BLDC Fans?</strong><br>BLDC (Brushless DC) fans consume only <strong>28 Watts</strong> compared to standard 75W fans, saving up to <strong>65% on electricity bills</strong>! They also come with smart remote control, timer modes, and run 3x longer on home inverters.');
           addRoxxMessage(res, false, true);
           speakRox(res, currentL);
           return;
         }
 
-        // 8. MCB & Electrical Safety
+        // 11. MCB & Electrical Safety
         if (lower.includes('mcb') || lower.includes('breaker') || lower.includes('safety') || lower.includes('ফিউজ') || lower.includes('ब्रेकर')) {
           const res = currentL === 'bn'
-            ? '🔌 <strong>MCB (Miniature Circuit Breaker) নির্দেশিকা:</strong><br>• <strong>6A / 10A:</strong> লাইটিং সার্কিটের জন্য।<br>• <strong>16A / 20A:</strong> সাধারণ পাওয়ার প্লাগ ও গিজারের জন্য।<br>• <strong>25A / 32A:</strong> AC ও হাই লোড অ্যাপ্লায়েন্সের জন্য।<br>• <strong>Double Pole (DP):</strong> মেইন সাপ্লাই সম্পূর্ণ আইসোলেট করার জন্য।<br>শর্ট সার্কিট ও ওভারলোড থেকে ঘর ও দোকান সুরক্ষিত রাখতে সঠিক রেটিংয়ের MCB ব্যবহার অত্যন্ত জরুরি।'
+            ? '🔌 <strong>MCB (Miniature Circuit Breaker) নির্দেশিকা:</strong><br>• <strong>6A / 10A:</strong> লাইটিং সার্কিটের জন্য।<br>• <strong>16A / 20A:</strong> সাধারণ পাওয়ার প্লাগ ও গিজারের জন্য।<br>• <strong>25A / 32A:</strong> AC ও হাই লোড অ্যাপ্লায়েন্সের জন্য।<br>• <strong>Double Pole (DP) 40A/63A:</strong> মেইন সাপ্লাই সম্পূর্ণ আইসোলেট করার জন্য।<br>শর্ট সার্কিট ও ওভারলোড থেকে ঘর ও দোকান সুরক্ষিত রাখতে সঠিক রেটিংয়ের MCB ব্যবহার অত্যন্ত জরুরি।'
             : (currentL === 'hi'
               ? '🔌 <strong>MCB (Miniature Circuit Breaker) गाइड:</strong><br>• <strong>6A / 10A:</strong> लाइटिंग सर्किट के लिए।<br>• <strong>16A / 20A:</strong> नॉर्मल पावर प्लग और गीज़र के लिए।<br>• <strong>25A / 32A:</strong> AC और हाई लोड अप्लायंसेज के लिए।<br>• <strong>Double Pole (DP):</strong> मेन सप्लाई आइसोलेशन के लिए।'
               : '🔌 <strong>MCB Safety Rating Guide:</strong><br>• <strong>6A / 10A:</strong> Lighting & Fan circuits.<br>• <strong>16A / 20A:</strong> 16A Power sockets, Refrigerators, Geysers.<br>• <strong>25A / 32A:</strong> Air Conditioners & Sub-mains.<br>• <strong>Double Pole (DP):</strong> Total main power isolation.<br>Properly rated MCBs safeguard your wiring against overcurrent and short circuits.');
@@ -817,19 +1184,7 @@ Language Instruction:
           return;
         }
 
-        // 9. Brand queries
-        if (lower.includes('brand') || lower.includes('philips') || lower.includes('finolex') || lower.includes('havells') || lower.includes('polycab') || lower.includes('pritam') || lower.includes('atomberg') || lower.includes('crompton') || lower.includes('ব্র্যান্ড') || lower.includes('ब्रांड')) {
-          const res = currentL === 'bn'
-            ? '🏢 <strong>E-ZONE-এর বিশ্বস্ত ব্র্যান্ডসমূহ:</strong><br>আমরা শুধুমাত্র শীর্ষস্থানীয় ও সার্টিফাইড ব্র্যান্ডের পণ্য সরবরাহ করি — <strong>Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg</strong> ইত্যাদি। আপনি উপরে Brand Filter থেকে নির্দিষ্ট ব্র্যান্ড নির্বাচন করতে পারেন!'
-            : (currentL === 'hi'
-              ? '🏢 <strong>E-ZONE के भरोसेमंद ब्रांड्स:</strong><br>हम केवल टॉप और सर्टिफाइड ब्रांड्स के प्रोडक्ट रखते हैं — <strong>Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg</strong> आदि। आप ऊपर दिए गए Brand Filter से अपनी पसंद का ब्रांड चुन सकते हैं।'
-              : '🏢 <strong>Trusted Brands at E-ZONE:</strong><br>We stock original genuine products from top certified brands including <strong>Finolex, Philips, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg</strong> and more. You can also filter by manufacturer in the top brand bar!');
-          addRoxxMessage(res, false, true);
-          speakRox(res, currentL);
-          return;
-        }
-
-        // 10. Search Catalog for Relevant Products & Render Rich Action Cards
+        // 12. Search Catalog for Relevant Products & Render Rich Action Cards
         if (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0) {
           const matched = products.filter(p => {
             const name = (p.name || '').toLowerCase();
@@ -865,12 +1220,12 @@ Language Instruction:
           }
         }
 
-        // 11. Intelligent Conversational Fallback
+        // 13. Intelligent Conversational Fallback
         const fallback = currentL === 'bn' 
-          ? 'আমি E-ZONE Electric-এর ক্যাটালগ ও ওয়্যারিং ডাটাবেসে এটি অনুসন্ধান করেছি। আপনি যেকোনো নির্দিষ্ট ক্যাটাগরি (যেমন <em>Wires, Lights, Fans, Switches, MCB</em>) দেখতে পারেন, অথবা কোনো পণ্যের কার্ডের নিচে <strong>Ask AI</strong> চাপুন।'
+          ? 'আমি E-ZONE Electric-এর ক্যাটালগ ও ওয়্যারিং ডাটাবেসে এটি অনুসন্ধান করেছি। আপনি যেকোনো পণ্যের নাম (যেমন <em>Finolex তার, Philips লাইট, BLDC ফ্যান, MCB</em>) অথবা ঘরের সাইজ (যেমন <em>১০x১২ রুমের তার</em>) লিখে প্রশ্ন করতে পারেন!'
           : (currentL === 'hi'
-            ? 'मैंने E-ZONE Electric कैटलॉग में खोज की है। आप किसी भी श्रेणी (जैसे <em>Wires, Lights, Fans, Switches, MCB</em>) को सर्च कर सकते हैं या किसी प्रोडक्ट के नीचे <strong>Ask AI</strong> दबा सकते हैं।'
-            : 'I searched the E-ZONE Electric store catalog and wiring database. You can search by specific categories like <em>Wires, Lights, Fans, Switches, MCBs</em>, or click "Ask AI" under any product card for instant specifications.');
+            ? 'मैंने E-ZONE Electric कैटलॉग में खोज की है। आप किसी भी प्रोडक्ट (जैसे <em>Finolex वायर, Philips लाइट, BLDC पंखा, MCB</em>) या कमरे की माप (जैसे <em>१०x१२ कमरे का वायर</em>) लिखकर पूछ सकते हैं!'
+            : 'I searched the E-ZONE Electric store catalog and wiring database. You can ask about any product (e.g. <em>Finolex Wires, Philips Lights, BLDC Fans, MCBs</em>) or room dimensions (e.g. <em>10x12 room wire calculation</em>)!');
         addRoxxMessage(fallback, false, true);
         speakRox(fallback, currentL);
       }, 350);

@@ -997,7 +997,7 @@ footer {
    CONSTANT BOTTOM NAVIGATION DOCK (SMARTPHONES & TABLETS)
    Features: Home, Products, Services, Wishlist, Cart
    ========================================================= */
-#mobile-bottom-nav {
+#mobile-bottom-nav:not(.hidden) {
   display: flex !important;
   position: fixed !important;
   bottom: 0 !important;
@@ -1009,6 +1009,17 @@ footer {
   -webkit-backdrop-filter: blur(16px) !important;
   border-top: 1px solid rgba(13, 148, 136, 0.6) !important;
   box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+#mobile-bottom-nav.hidden,
+body.checkout-page #mobile-bottom-nav,
+body.checkout-page [id*="mobile-bottom-nav"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
 }
 
 #mobile-bottom-nav .bottom-nav-inner {
@@ -1036,7 +1047,7 @@ footer {
 
 /* Content padding clearance on smartphones and tablets */
 @media (max-width: 1199px) {
-  body {
+  body:not(.checkout-page) {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
@@ -1613,16 +1624,25 @@ footer {
 }
 
 .roxx-ad-badge-promoted {
-  font-size: 10px;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: 9.5px;
+  font-weight: 800;
   letter-spacing: 0.04em;
-  background: #fef9c3;
-  color: #854d0e;
+  text-transform: uppercase;
+  background: #fefce8;
+  color: #92400e;
   border: 1px solid #fef08a;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 2.5px 8px;
+  border-radius: 9999px;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.roxx-ad-badge-promoted i {
+  color: #d97706;
+  font-size: 8px;
 }
 
 .roxx-ad-list-container {
@@ -1652,8 +1672,8 @@ footer {
 
 .roxx-ad-img-box {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 10px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -1673,17 +1693,32 @@ footer {
 
 .roxx-ad-pill-tag {
   position: absolute;
-  top: 1px;
-  left: 1px;
-  font-size: 7.5px;
-  font-weight: 900;
-  background: #f59e0b;
-  color: #ffffff;
-  padding: 0 3px;
-  border-radius: 3px;
-  line-height: 1.1;
-  z-index: 2;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  top: 2px;
+  left: 2px;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 1.5px 4.5px;
+  border-radius: 5px;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  z-index: 3;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.roxx-ad-pill-tag i {
+  color: #fbbf24;
+  font-size: 6.5px;
 }
 
 .roxx-ad-info-box {
@@ -2146,6 +2181,46 @@ html.dark .essential-opt-inactive:hover,
   border-color: #fbbf24 !important;
   background: rgba(120, 53, 15, 0.45) !important;
   transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Language Dropdown Dialogue Box Core Styles
+   ========================================================================== */
+.lang-dropdown-menu,
+#topbar-lang-menu,
+#lang-menu {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.lang-dropdown-menu button {
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.lang-dropdown-menu button .lang-text {
+  font-weight: 700;
+}
+
+.lang-dropdown-menu button.lang-active {
+  background-color: #f0fdfa;
+  border-left: 3px solid #0f766e;
+}
+
+.lang-dropdown-menu button.lang-active .lang-text {
+  color: #0f766e;
+  font-weight: 800;
+}
+
+/* Ensure hidden checkmark icons are never shown on unselected rows */
+.lang-check-icon.hidden,
+i.lang-check-icon.hidden {
+  display: none !important;
+}
+
+.lang-check-icon:not(.hidden),
+i.lang-check-icon:not(.hidden) {
+  display: inline-block !important;
 }
 
 

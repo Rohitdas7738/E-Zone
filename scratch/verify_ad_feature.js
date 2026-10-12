@@ -26,8 +26,8 @@ console.log('4. index.html chatbot does NOT show product ad card:', indexNoAdCar
 // 5. Ad card inside chatbot has exact reference elements
 const hasRefElements = prodHtml.includes('Rox AI Recommended Deals') &&
                        prodHtml.includes('Sponsored • Frequently Bought Together') &&
-                       prodHtml.includes('roxx-ad-badge-promoted">AD</span>') &&
-                       prodHtml.includes('roxx-ad-pill-tag">AD</span>') &&
+                       prodHtml.includes('roxx-ad-badge-promoted') &&
+                       prodHtml.includes('roxx-ad-pill-tag') &&
                        prodHtml.includes('roxx-ad-cart-btn');
 console.log('5. Chatbot ad card matches reference design elements:', hasRefElements);
 

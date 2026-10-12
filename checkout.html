@@ -86,11 +86,12 @@
         /* WhatsApp Button Subtext - ALWAYS Crisp Bright Mint / White with high contrast */
         .confirm-whatsapp-btn p,
         button.confirm-whatsapp-btn p,
-        #confirm-order-wa-btn p,
-        button p.wa-subtext {
-            color: #e6fffa !important;
-            opacity: 0.95 !important;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        #confirm-order-wa-btn {
+            background-color: #f43361 !important;
+            color: #ffffff !important;
+        }
+        #confirm-order-wa-btn:hover {
+            background-color: #de2052 !important;
         }
 
         html:not(.dark) .text-slate-900,
@@ -385,7 +386,7 @@
     </div>
 
     <!-- MAIN CHECKOUT CONTENT -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 pb-24 xl:pb-8">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 pb-40 sm:pb-44">
         
         <!-- HERO BANNER CARD (Glowing Emerald Header Matching Prototype) -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#004d40] via-[#005f50] to-[#00473b] border border-emerald-600/30 text-white p-4.5 sm:p-6 shadow-lg shadow-emerald-950/15 select-none">
@@ -752,6 +753,10 @@
                                 <span class="flex items-center gap-1.5"><i class="fas fa-truck-fast text-emerald-600"></i> <span data-key="checkout-delivery-fee-label">Delivery Charges</span></span>
                                 <span class="font-black text-emerald-700 dark:text-emerald-400 uppercase" data-key="checkout-free-badge">Free</span>
                             </div>
+                            <div class="flex justify-between items-center text-slate-600 dark:text-slate-300" id="summary-payment-fee-row">
+                                <span class="flex items-center gap-1.5"><i class="fas fa-wallet text-amber-500"></i> <span id="summary-payment-fee-label">Payment Option</span></span>
+                                <span class="font-black text-slate-800 dark:text-slate-200" id="summary-payment-fee-val">COD (+₹10)</span>
+                            </div>
                             <div class="flex justify-between text-emerald-700 dark:text-emerald-400" id="summary-savings-row">
                                 <span data-key="checkout-total-savings-label">Total Savings</span>
                                 <span class="font-black" id="summary-total-savings">₹231</span>
@@ -781,19 +786,23 @@
             </div>
         </div>
 
-        <!-- MAIN CTA BUTTON: CONFIRM ORDER ON WHATSAPP (Positioned Above "You May Also Need") -->
-        <div class="pt-2 pb-1">
-            <button type="button" id="confirm-order-wa-btn" onclick="confirmOrderOnWhatsApp()" class="confirm-whatsapp-btn w-full bg-gradient-to-r from-[#005244] via-[#006050] to-[#005244] hover:from-[#004237] hover:to-[#004237] text-white rounded-2xl py-3.5 sm:py-4 px-4 text-center shadow-lg shadow-emerald-950/25 active:scale-[0.99] transition cursor-pointer group">
-                <div class="flex items-center justify-center gap-2.5 font-black text-sm sm:text-base tracking-wide uppercase text-white">
-                    <i class="fab fa-whatsapp text-xl text-emerald-300 group-hover:scale-110 transition-transform"></i>
-                    <span class="hidden sm:inline" data-key="checkout-confirm-wa-btn">CONFIRM ORDER ON WHATSAPP</span>
-                    <span class="sm:hidden" data-key="checkout-confirm-wa-btn">Confirm Order on WhatsApp</span>
+        <!-- DIRECT ORDER HIGHLIGHT BANNER (Points to Fixed Footer) -->
+        <div class="pt-1 pb-1">
+            <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-slate-800/80 dark:via-emerald-950/30 dark:to-slate-800/80 border border-emerald-200/80 dark:border-emerald-800/50 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-black text-slate-900 dark:text-white truncate">Direct WhatsApp Order Confirmation</p>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium truncate">Review your items and confirm your order using the fixed footer bar below.</p>
+                    </div>
                 </div>
-                <p class="wa-subtext text-[11px] sm:text-xs font-medium mt-1 leading-snug" style="color: #e6fffa !important;">
-                    <span class="hidden sm:inline" data-key="checkout-confirm-wa-sub">Click above to send your order items and delivery details directly on WhatsApp to Rohit Das for immediate confirmation!</span>
-                    <span class="sm:hidden" data-key="checkout-confirm-wa-sub">Click to send your order details on WhatsApp for fast dispatch.</span>
-                </p>
-            </button>
+                <div class="shrink-0 flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    <i class="fas fa-shield-halved text-emerald-600"></i>
+                    <span class="hidden sm:inline">100% Genuine</span>
+                </div>
+            </div>
         </div>
 
         <!-- SECTION 3: YOU MAY ALSO NEED (POPULAR ACCESSORIES) -->
@@ -996,7 +1005,7 @@
     </main>
 
     <!-- FOOTER (Matching Reference Footer & Design Attribution) -->
-    <footer class="mt-auto bg-[#00382e] border-t border-emerald-900/60 text-slate-300 py-6 sm:py-8 text-xs text-center select-none">
+    <footer class="mt-auto bg-[#00382e] border-t border-emerald-900/60 text-slate-300 py-6 sm:py-8 text-xs text-center select-none pb-36 sm:pb-40">
         <div class="max-w-5xl mx-auto px-4 space-y-3.5">
             <!-- Brand & Tagline -->
             <div class="flex items-center justify-center gap-2.5">
@@ -1064,8 +1073,8 @@
     <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
     <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-[#00483c] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-400 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
 
-    <!-- MOBILE BOTTOM NAVIGATION DOCK (FIXED FOR SMARTPHONES) -->
-    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+    <!-- MOBILE BOTTOM NAVIGATION DOCK (HIDDEN ON CHECKOUT FOR FIXED FOOTER) -->
+    <div id="mobile-bottom-nav" class="hidden">
         <div class="bottom-nav-inner flex items-center justify-around w-full max-w-[720px] mx-auto">
             <a href="index.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
                 <i class="fas fa-home text-lg mb-0.5"></i>
@@ -1798,9 +1807,11 @@
                 const grandTotalEl = document.getElementById('summary-grand-total');
                 const savingsEl = document.getElementById('summary-total-savings');
                 const savingsPill = document.getElementById('savings-badge-pill');
+                const footerConfirmPriceEl = document.getElementById('footer-confirm-btn-price');
                 if (itemsTotalEl) itemsTotalEl.innerText = '₹0';
                 if (discountEl) discountEl.innerText = '− ₹0';
                 if (grandTotalEl) grandTotalEl.innerText = '₹0/-';
+                if (footerConfirmPriceEl) footerConfirmPriceEl.innerText = '₹0';
                 if (savingsEl) savingsEl.innerText = '₹0';
                 if (savingsPill) savingsPill.classList.add('hidden');
                 return;
@@ -1951,16 +1962,28 @@
                 container.innerHTML = '';
             }
 
+            // Account for Payment Handling Fee: +₹10 if COD, 0 if online
+            const codHandlingFee = (typeof currentPaymentMethod !== 'undefined' && currentPaymentMethod === 'cod') ? 10 : 0;
+            const finalPayableTotal = itemsTotal + codHandlingFee;
+
             // Update Summary Price Breakdown Elements
             const grandTotalText = hasUnknownPrice 
-                ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') 
-                : `₹${itemsTotal.toLocaleString('en-IN')}/-`;
+                ? (finalPayableTotal > 0 ? `₹${finalPayableTotal.toLocaleString('en-IN')} + ??` : '??') 
+                : `₹${finalPayableTotal.toLocaleString('en-IN')}/-`;
             const itemsTotalEl = document.getElementById('summary-items-total');
             const discountEl = document.getElementById('summary-discount');
             const grandTotalEl = document.getElementById('summary-grand-total');
             const savingsEl = document.getElementById('summary-total-savings');
             const savingsPill = document.getElementById('savings-badge-pill');
             const savingsText = document.getElementById('savings-badge-text');
+            const footerConfirmPriceEl = document.getElementById('footer-confirm-btn-price');
+            const paymentFeeValEl = document.getElementById('summary-payment-fee-val');
+
+            if (paymentFeeValEl) {
+                paymentFeeValEl.innerHTML = (currentPaymentMethod === 'cod') 
+                    ? `<span class="font-bold text-slate-800 dark:text-slate-200">+ ₹10</span>`
+                    : `<span class="font-bold text-emerald-600 dark:text-emerald-400 uppercase">FREE</span>`;
+            }
 
             const discountPct = mrpTotal > 0 ? Math.round((totalSavings / mrpTotal) * 100) : 0;
 
@@ -1973,6 +1996,11 @@
                 }
             }
             if (grandTotalEl) grandTotalEl.innerText = grandTotalText;
+            if (footerConfirmPriceEl) {
+                footerConfirmPriceEl.innerText = hasUnknownPrice 
+                    ? (finalPayableTotal > 0 ? `₹${finalPayableTotal.toLocaleString('en-IN')} + ??` : '??') 
+                    : `₹${finalPayableTotal.toLocaleString('en-IN')}`;
+            }
             if (savingsEl) savingsEl.innerText = (totalSavings > 0) ? `₹${Math.round(totalSavings).toLocaleString('en-IN')}` : `₹0`;
             if (savingsPill && savingsText) {
                 if (totalSavings > 0) {
@@ -2287,11 +2315,20 @@
             msg += `\n📦 *ORDERED ITEMS (${cart.length}):*\n`;
             msg += itemsTextList.join('\n') + '\n\n';
 
+            const codFee = (typeof currentPaymentMethod !== 'undefined' && currentPaymentMethod === 'cod') ? 10 : 0;
+            const finalPayable = itemsTotal + codFee;
+
             if (totalSavings > 0) {
                 msg += `🏷️ *Total MRP Value:* ₹${Math.round(mrpTotal).toLocaleString('en-IN')}\n`;
                 msg += `🎁 *Discount Saved:* −₹${Math.round(totalSavings).toLocaleString('en-IN')}${savingsPercent > 0 ? ` (${savingsPercent}% OFF)` : ''}\n`;
             }
-            msg += `💰 *TOTAL PAYABLE:* ${hasUnknownPrice ? (itemsTotal > 0 ? `₹${itemsTotal.toLocaleString('en-IN')} + ??` : '??') : `₹${itemsTotal.toLocaleString('en-IN')}/-`}\n`;
+            msg += `💳 *Payment Method:* ${currentPaymentMethod === 'online' ? 'Online Payment (Instant UPI/QR)' : 'Cash on Delivery (Cash/UPI)'}\n`;
+            if (currentPaymentMethod === 'cod') {
+                msg += `💵 *COD Handling Fee:* +₹10\n`;
+            } else {
+                msg += `💵 *Online Payment Fee:* FREE (₹0)\n`;
+            }
+            msg += `💰 *TOTAL PAYABLE:* ${hasUnknownPrice ? (finalPayable > 0 ? `₹${finalPayable.toLocaleString('en-IN')} + ??` : '??') : `₹${finalPayable.toLocaleString('en-IN')}/-`}\n`;
             msg += `🚚 *Delivery Charges:* FREE\n\n`;
             msg += `✅ *Status:* Order details confirmed. Please confirm and pack!`;
 
@@ -2518,8 +2555,104 @@
                 }
             });
 
+            if (typeof updatePaymentMethodUI === 'function') {
+                updatePaymentMethodUI();
+            }
             renderCartPage();
             renderPopularAccessories();
+        }
+
+        // ==========================================
+        // PAYMENT METHOD SELECTION & FOOTER STRIP
+        // ==========================================
+        let currentPaymentMethod = 'cod';
+        try {
+            const savedMethod = localStorage.getItem('ezone_payment_method');
+            if (savedMethod === 'online' || savedMethod === 'cod') {
+                currentPaymentMethod = savedMethod;
+            }
+        } catch(e) {}
+        window.currentPaymentMethod = currentPaymentMethod;
+
+        function openPaymentMethodModal() {
+            const modal = document.getElementById('payment-method-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updatePaymentMethodUI();
+        }
+
+        function closePaymentMethodModal() {
+            const modal = document.getElementById('payment-method-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectPaymentMethod(method) {
+            currentPaymentMethod = (method === 'online') ? 'online' : 'cod';
+            window.currentPaymentMethod = currentPaymentMethod;
+            try {
+                localStorage.setItem('ezone_payment_method', currentPaymentMethod);
+            } catch(e) {}
+            updatePaymentMethodUI();
+            renderCartPage();
+        }
+
+        function updatePaymentMethodUI() {
+            const isCod = currentPaymentMethod === 'cod';
+            const titleEl = document.getElementById('footer-payment-title');
+            const subEl = document.getElementById('footer-payment-subtitle');
+            const iconBox = document.getElementById('footer-payment-icon-box');
+            const codCard = document.getElementById('payment-card-cod');
+            const onlineCard = document.getElementById('payment-card-online');
+            const codRadio = document.getElementById('radio-payment-cod');
+            const onlineRadio = document.getElementById('radio-payment-online');
+
+            if (codRadio) codRadio.checked = isCod;
+            if (onlineRadio) onlineRadio.checked = !isCod;
+
+            if (codCard) {
+                if (isCod) {
+                    codCard.className = 'payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-[#f43361] bg-pink-50/60 dark:bg-pink-950/30';
+                } else {
+                    codCard.className = 'payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+                }
+            }
+            if (onlineCard) {
+                if (!isCod) {
+                    onlineCard.className = 'payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-[#f43361] bg-pink-50/60 dark:bg-pink-950/30';
+                } else {
+                    onlineCard.className = 'payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+                }
+            }
+
+            const dict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
+
+            if (titleEl) {
+                const key = isCod ? 'checkout-payment-cod-title' : 'checkout-payment-online-title';
+                titleEl.innerText = (dict && dict[key]) ? dict[key] : (isCod ? 'Cash on delivery(Cash/UPI)' : 'Online payment (Instant UPI/QR)');
+            }
+            if (subEl) {
+                const key = isCod ? 'checkout-payment-cod-sub' : 'checkout-payment-online-sub';
+                subEl.innerText = (dict && dict[key]) ? dict[key] : (isCod ? '₹ 10 is applied extra for this option.' : 'Zero extra charge for this option.');
+            }
+
+            if (iconBox) {
+                if (isCod) {
+                    iconBox.innerHTML = `
+                        <svg class="w-7 h-5 text-slate-800 dark:text-slate-200" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="1" y="1" width="26" height="18" rx="3" stroke="currentColor" fill="none"/>
+                            <rect x="3.5" y="3.5" width="21" height="13" rx="1.5" stroke="currentColor" stroke-dasharray="1 1" opacity="0.3"/>
+                            <text x="14" y="13" font-size="9.5" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui, -apple-system, sans-serif">₹</text>
+                        </svg>
+                    `;
+                } else {
+                    iconBox.innerHTML = `
+                        <i class="fas fa-qrcode text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                    `;
+                }
+            }
         }
 
         window.addEventListener('storage', (e) => {
@@ -2563,6 +2696,7 @@
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
             restoreCustomerDetails();
             changeLanguage(currentLang || 'en');
+            updatePaymentMethodUI();
             attachCustomerInputAutoSave();
 
             // Backdrop click handler for policy modal
@@ -2570,6 +2704,14 @@
             if (policyModal) {
                 policyModal.addEventListener('click', (e) => {
                     if (e.target === policyModal) closePolicyModal();
+                });
+            }
+
+            // Backdrop click handler for payment method modal
+            const payModal = document.getElementById('payment-method-modal');
+            if (payModal) {
+                payModal.addEventListener('click', (e) => {
+                    if (e.target === payModal) closePaymentMethodModal();
                 });
             }
         }
@@ -2603,6 +2745,10 @@
         window.isBuyNowCheckout = isBuyNowCheckout;
         window.loadCartFromStorage = loadCartFromStorage;
         window.saveCartToStorage = saveCartToStorage;
+        window.openPaymentMethodModal = openPaymentMethodModal;
+        window.closePaymentMethodModal = closePaymentMethodModal;
+        window.selectPaymentMethod = selectPaymentMethod;
+        window.updatePaymentMethodUI = updatePaymentMethodUI;
     </script>
 
     <!-- POLICY & TERMS MODAL DIALOG -->
@@ -2647,6 +2793,110 @@
                     <i class="fab fa-whatsapp text-xs"></i>
                     <span>Contact on WhatsApp</span>
                 </a>
+            </div>
+        </div>
+    <!-- FIXED CHECKOUT BOTTOM FOOTER BAR (MATCHING REFERENCE MEESHO DESIGN) -->
+    <div id="checkout-fixed-footer-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] select-none">
+        <div class="max-w-2xl sm:max-w-3xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 space-y-2">
+            
+            <!-- Top Row: Payment Method Strip + Change Action (Matching Reference Image) -->
+            <div id="footer-payment-strip" class="flex items-center justify-between gap-3 p-1 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer" onclick="openPaymentMethodModal()" role="button" tabindex="0" title="Click to change payment method">
+                <!-- Left: Payment Icon + Title & Subtitle -->
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div id="footer-payment-icon-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
+                        <svg class="w-7 h-5 text-slate-800 dark:text-slate-200" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="1" y="1" width="26" height="18" rx="3" stroke="currentColor" fill="none"/>
+                            <rect x="3.5" y="3.5" width="21" height="13" rx="1.5" stroke="currentColor" stroke-dasharray="1 1" opacity="0.3"/>
+                            <text x="14" y="13" font-size="9.5" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui, -apple-system, sans-serif">₹</text>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 leading-tight">
+                        <h4 id="footer-payment-title" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate" data-key="checkout-payment-cod-title">
+                            Cash on delivery(Cash/UPI)
+                        </h4>
+                        <p id="footer-payment-subtitle" class="text-[10.5px] sm:text-xs text-slate-400 dark:text-slate-400 font-medium truncate mt-0.5" data-key="checkout-payment-cod-sub">
+                            ₹ 10 is applied extra for this option.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Change Button in Meesho Pink / Rose Accent -->
+                <button type="button" onclick="event.stopPropagation(); openPaymentMethodModal();" class="text-[#f43361] hover:text-[#d81b4c] dark:text-[#ff4070] dark:hover:text-[#ff6088] font-black text-xs sm:text-sm px-2.5 py-1 rounded-lg hover:bg-pink-50 dark:hover:bg-pink-950/40 transition active:scale-95 shrink-0 cursor-pointer" data-key="checkout-payment-change">
+                    Change
+                </button>
+            </div>
+
+            <!-- Bottom Row: Full-Width Confirm & Place Order on WhatsApp Button -->
+            <button type="button" id="confirm-order-wa-btn" onclick="confirmOrderOnWhatsApp()" class="confirm-whatsapp-btn w-full bg-[#f43361] hover:bg-[#e02854] text-white rounded-xl sm:rounded-2xl py-3 sm:py-3.5 px-4 text-center shadow-lg shadow-pink-500/25 active:scale-[0.99] transition cursor-pointer group flex items-center justify-center gap-2">
+                <i class="fab fa-whatsapp text-lg sm:text-xl text-white group-hover:scale-110 transition-transform"></i>
+                <span class="font-black text-sm sm:text-base tracking-wide text-white">
+                    <span data-key="checkout-confirm-place-order">Confirm &amp; Place order</span> <span id="footer-confirm-btn-price">₹553</span>
+                </span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- PAYMENT METHOD SELECTOR MODAL -->
+    <div id="payment-method-modal" class="fixed inset-0 z-[2000000] bg-black/70 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 transition-opacity">
+        <div class="bg-white dark:bg-[#07242c] text-slate-900 dark:text-slate-100 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-teal-800/80 relative select-none">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-teal-900/60">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-pink-50 dark:bg-pink-950/60 text-[#f43361] flex items-center justify-center text-base">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">Payment Method</h3>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Select your preferred payment option</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePaymentMethodModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition active:scale-90 cursor-pointer">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body: Choices -->
+            <div class="py-4 space-y-3">
+                <!-- Option 1: Cash on Delivery -->
+                <div class="payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-[#f43361] bg-pink-50/60 dark:bg-pink-950/30" id="payment-card-cod" onclick="selectPaymentMethod('cod')">
+                    <input type="radio" name="checkout-payment-radio" value="cod" id="radio-payment-cod" checked class="w-4 h-4 text-[#f43361] accent-[#f43361]">
+                    <div class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
+                        <svg class="w-6 h-4 text-slate-800 dark:text-slate-200" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="1" y="1" width="26" height="18" rx="3" stroke="currentColor" fill="none"/>
+                            <text x="14" y="13" font-size="9.5" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">₹</text>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Cash on delivery (Cash/UPI)</span>
+                            <span class="text-[10px] font-extrabold text-amber-700 bg-amber-100 dark:bg-amber-950/80 px-2 py-0.5 rounded-full">+ ₹10 Fee</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">Pay in cash or UPI at your doorstep upon delivery.</p>
+                    </div>
+                </div>
+
+                <!-- Option 2: Online Payment -->
+                <div class="payment-option-card flex items-center gap-3.5 p-3.5 rounded-2xl border-2 cursor-pointer transition-all border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" id="payment-card-online" onclick="selectPaymentMethod('online')">
+                    <input type="radio" name="checkout-payment-radio" value="online" id="radio-payment-online" class="w-4 h-4 text-[#f43361] accent-[#f43361]">
+                    <div class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                        <i class="fas fa-qrcode text-base"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">Online Payment (UPI/QR)</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 rounded-full">FREE (₹0)</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">Zero extra fee. Instant UPI QR verification on WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="pt-3.5 border-t border-slate-100 dark:border-teal-900/60 flex items-center justify-end gap-2">
+                <button type="button" onclick="closePaymentMethodModal()" class="w-full py-2.5 rounded-xl bg-[#f43361] hover:bg-[#e02854] text-white font-black text-xs sm:text-sm tracking-wide transition active:scale-95 cursor-pointer shadow-md shadow-pink-500/25">
+                    Apply &amp; Continue
+                </button>
             </div>
         </div>
     </div>

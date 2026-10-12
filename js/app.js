@@ -55,15 +55,21 @@
             });
 
             // Update active checkmarks inside all dropdowns
-            document.querySelectorAll('.lang-dropdown-menu button[data-lang]').forEach(btn => {
+            document.querySelectorAll('.lang-dropdown-menu button[data-lang], #topbar-lang-menu button[data-lang], #lang-menu button[data-lang]').forEach(btn => {
                 const isSelected = btn.dataset.lang === currentLang;
                 const checkIcon = (typeof btn.querySelector === 'function') ? btn.querySelector('.lang-check-icon') : null;
                 if (isSelected) {
-                    btn.classList.add('bg-teal-50', 'text-teal-900', 'font-black');
-                    if (checkIcon) checkIcon.classList.remove('hidden');
+                    btn.classList.add('lang-active', 'bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) {
+                        checkIcon.classList.remove('hidden');
+                        checkIcon.style.display = 'inline-block';
+                    }
                 } else {
-                    btn.classList.remove('bg-teal-50', 'text-teal-900', 'font-black');
-                    if (checkIcon) checkIcon.classList.add('hidden');
+                    btn.classList.remove('lang-active', 'bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) {
+                        checkIcon.classList.add('hidden');
+                        checkIcon.style.display = 'none';
+                    }
                 }
             });
 

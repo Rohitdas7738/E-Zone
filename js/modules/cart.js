@@ -633,6 +633,29 @@
             }
         }
 
+        function buyOnlyThisItem(index) {
+            loadCartFromStorage();
+            const currentCart = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : [];
+            const targetItem = currentCart[index];
+            if (!targetItem) return;
+
+            const buyItem = {
+                id: targetItem.id,
+                name: targetItem.name,
+                brand: targetItem.brand || 'E-ZONE',
+                price: targetItem.price,
+                originalPrice: targetItem.originalPrice || targetItem.price,
+                discountPercent: targetItem.discountPercent || 0,
+                selectedVariant: targetItem.selectedVariant || null,
+                qty: Math.max(1, Number(targetItem.qty) || 1),
+                image: targetItem.image || '',
+                emoji: targetItem.emoji || '📦'
+            };
+
+            setBuyNowSession([buyItem]);
+            window.location.href = 'checkout.html?buynow=1';
+        }
+
         function getDiscountInfo(item) {
             if (item?.price === '??' || (typeof item?.price === 'string' && isNaN(Number(item?.price)))) {
                 return {
@@ -720,4 +743,5 @@
             window.calculateDiscountFromMrp = calculateDiscountFromMrp;
             window.setBuyNowSession = setBuyNowSession;
             window.clearBuyNowSession = clearBuyNowSession;
+            window.buyOnlyThisItem = buyOnlyThisItem;
         }

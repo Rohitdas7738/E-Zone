@@ -402,6 +402,10 @@
                 ? locales[currentLang]['cart-item-total'] 
                 : 'Item Total';
 
+            const buyOnlyThisLabel = (typeof locales !== 'undefined' && locales[currentLang] && locales[currentLang]['cart-buy-only-this']) 
+                ? locales[currentLang]['cart-buy-only-this'] 
+                : 'Buy Only This';
+
             listEl.innerHTML = currentCart.map((item, index) => {
                 const qty = Math.max(1, Number(item.qty) || 1);
                 const info = (typeof getDiscountInfo === 'function') ? getDiscountInfo(item) : { salePrice: Number(item.price) || 0, mrp: Number(item.price) || 0, savings: 0, discountPercent: 0 };
@@ -455,23 +459,32 @@
                         </div>
 
                         <!-- Stepper, Item Total & Remove Actions -->
-                        <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                            <!-- Stepper -->
-                            <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                                <button type="button" onclick="changeCartItemQty(${index}, -1)" class="qty-btn w-8 h-8 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer" title="Decrease quantity">−</button>
-                                <span class="w-8 text-center text-xs font-black text-slate-900">${qty}</span>
-                                <button type="button" onclick="changeCartItemQty(${index}, 1)" class="qty-btn w-8 h-8 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer" title="Increase quantity">+</button>
+                        <div class="flex flex-col sm:flex-row sm:items-center items-stretch sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                            <!-- Stepper & Subtotal row -->
+                            <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto">
+                                <!-- Stepper -->
+                                <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                                    <button type="button" onclick="changeCartItemQty(${index}, -1)" class="qty-btn w-8 h-8 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer" title="Decrease quantity">−</button>
+                                    <span class="w-8 text-center text-xs font-black text-slate-900">${qty}</span>
+                                    <button type="button" onclick="changeCartItemQty(${index}, 1)" class="qty-btn w-8 h-8 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center cursor-pointer" title="Increase quantity">+</button>
+                                </div>
+
+                                <!-- Subtotal for this item -->
+                                <div class="text-right sm:w-24">
+                                    <span class="text-[10px] text-slate-400 font-bold block">${itemTotalLabel}</span>
+                                    <span class="text-xs sm:text-sm font-black text-teal-800 block">₹${Math.round(itemTotal).toLocaleString('en-IN')}</span>
+                                </div>
+
+                                <!-- Delete button -->
+                                <button type="button" onclick="removeFromCart(${index})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-xl transition cursor-pointer shrink-0" title="Remove from Cart">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
                             </div>
 
-                            <!-- Subtotal for this item -->
-                            <div class="text-right sm:w-24">
-                                <span class="text-[10px] text-slate-400 font-bold block">${itemTotalLabel}</span>
-                                <span class="text-xs sm:text-sm font-black text-teal-800 block">₹${Math.round(itemTotal).toLocaleString('en-IN')}</span>
-                            </div>
-
-                            <!-- Delete button -->
-                            <button type="button" onclick="removeFromCart(${index})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-2 rounded-xl transition cursor-pointer" title="Remove from Cart">
-                                <i class="fas fa-trash-alt text-sm"></i>
+                            <!-- Buy Only This Button -->
+                            <button type="button" onclick="buyOnlyThisItem(${index})" class="buy-only-this-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs shadow-xs hover:shadow-md transition active:scale-95 cursor-pointer whitespace-nowrap group shrink-0" title="Checkout only with this single product">
+                                <i class="fas fa-bolt text-amber-950 group-hover:scale-110 transition-transform"></i>
+                                <span>${buyOnlyThisLabel}</span>
                             </button>
                         </div>
                     </div>
@@ -609,6 +622,41 @@
             }
         }
 
+        function buyOnlyThisItem(index) {
+            if (typeof loadCartFromStorage === 'function') {
+                loadCartFromStorage();
+            }
+            const currentCart = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : [];
+            const targetItem = currentCart[index];
+            if (!targetItem) {
+                if (typeof showToastMessage === 'function') {
+                    showToastMessage("⚠️ Item not found in cart");
+                }
+                return;
+            }
+
+            const buyItem = {
+                id: targetItem.id,
+                name: targetItem.name,
+                brand: targetItem.brand || 'E-ZONE',
+                price: targetItem.price,
+                originalPrice: targetItem.originalPrice || targetItem.price,
+                discountPercent: targetItem.discountPercent || 0,
+                selectedVariant: targetItem.selectedVariant || null,
+                qty: Math.max(1, Number(targetItem.qty) || 1),
+                image: targetItem.image || '',
+                emoji: targetItem.emoji || '📦'
+            };
+
+            try {
+                sessionStorage.setItem('ezone_buynow_items', JSON.stringify([buyItem]));
+                sessionStorage.setItem('ezone_buynow_mode', 'true');
+                sessionStorage.removeItem('ezone_user_emptied_cart');
+            } catch(e) {}
+
+            window.location.href = 'checkout.html?buynow=1';
+        }
+
         function proceedToCheckout(event) {
             if (event) event.preventDefault();
             if (!cart || cart.length === 0) {
@@ -647,6 +695,7 @@
         window.renderRecentlyViewed = renderRecentlyViewed;
         window.quickAddFromRecent = quickAddFromRecent;
         window.proceedToCheckout = proceedToCheckout;
+        window.buyOnlyThisItem = buyOnlyThisItem;
         window.changeLanguage = changeLanguage;
     </script>
 

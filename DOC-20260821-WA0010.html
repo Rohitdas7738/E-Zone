@@ -811,18 +811,18 @@ footer p{line-height:1.7}
                         <i class="fas fa-ellipsis-v text-[9px]"></i> 
                         <span id="current-lang-label">Language</span>
                     </button>
-                    <div id="lang-menu" class="hidden absolute left-0 sm:right-0 mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden text-xs">
-                        <button type="button" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>English</span>
-                            <span class="text-[10px] text-teal-600 font-semibold uppercase">Default</span>
+                    <div id="lang-menu" class="lang-dropdown-menu hidden absolute left-0 sm:right-0 mt-2 w-44 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span class="lang-text">English</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden" style="display:none;"></i></span>
+                            <span class="lang-native-label text-[10px] text-teal-600 font-semibold uppercase">Default</span>
                         </button>
-                        <button type="button" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>Bengali</span>
-                            <span class="text-[11px] text-teal-700">বাঙালী</span>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 border-b border-gray-100 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span class="lang-text">Bengali</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden" style="display:none;"></i></span>
+                            <span class="lang-native-label text-[11px] text-teal-700">বাঙালী</span>
                         </button>
-                        <button type="button" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
-                            <span>Hindi</span>
-                            <span class="text-[11px] text-teal-700">हिंदी</span>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 cursor-pointer font-bold flex items-center justify-between text-slate-800">
+                            <span class="flex items-center gap-1.5"><span class="lang-text">Hindi</span><i class="fas fa-check text-teal-600 text-xs lang-check-icon hidden" style="display:none;"></i></span>
+                            <span class="lang-native-label text-[11px] text-teal-700">हिंदी</span>
                         </button>
                     </div>
                 </div>
@@ -3525,6 +3525,25 @@ footer p{line-height:1.7}
                 const key = el.getAttribute('data-key');
                 if(locales[langCode] && locales[langCode][key]) {
                     el.innerText = locales[langCode][key];
+                }
+            });
+
+            // Update active state in language menu
+            document.querySelectorAll('#lang-menu button[data-lang], .lang-dropdown-menu button[data-lang]').forEach(btn => {
+                const isSelected = btn.dataset.lang === langCode;
+                const checkIcon = (typeof btn.querySelector === 'function') ? btn.querySelector('.lang-check-icon') : null;
+                if (isSelected) {
+                    btn.classList.add('lang-active', 'bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) {
+                        checkIcon.classList.remove('hidden');
+                        checkIcon.style.display = 'inline-block';
+                    }
+                } else {
+                    btn.classList.remove('lang-active', 'bg-teal-50', 'text-teal-900', 'font-black');
+                    if (checkIcon) {
+                        checkIcon.classList.add('hidden');
+                        checkIcon.style.display = 'none';
+                    }
                 }
             });
             renderProducts();
