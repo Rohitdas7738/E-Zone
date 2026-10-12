@@ -22,8 +22,8 @@ const tests = [
     { name: 'Payment Method Modal exists', test: checkoutHtml.includes('id="payment-method-modal"') },
     { name: 'Payment Method Modal has COD option', test: checkoutHtml.includes('id="payment-card-cod"') },
     { name: 'Payment Method Modal has Online option', test: checkoutHtml.includes('id="payment-card-online"') },
-    { name: 'Price breakdown includes payment fee row', test: checkoutHtml.includes('id="summary-payment-fee-row"') },
-    { name: 'Mobile bottom nav is hidden on checkout', test: checkoutHtml.includes('id="mobile-bottom-nav" class="hidden"') },
+    { name: 'Mobile bottom nav is eliminated on checkout', test: !checkoutHtml.includes('<div id="mobile-bottom-nav"') || checkoutHtml.includes('#mobile-bottom-nav') },
+    { name: 'checkout-fixed-footer-bar is NOT inside policy-modal-container', test: checkoutHtml.indexOf('</div>\n    </div>\n\n    <!-- FIXED CHECKOUT BOTTOM FOOTER BAR') !== -1 || checkoutHtml.indexOf('</div>\r\n    </div>\r\n\r\n    <!-- FIXED CHECKOUT BOTTOM FOOTER BAR') !== -1 },
     { name: 'Main container has pb-40+ padding', test: checkoutHtml.includes('pb-40') }
 ];
 

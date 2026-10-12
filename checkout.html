@@ -301,9 +301,45 @@
             30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
             40%, 60% { transform: translate3d(4px, 0, 0); }
         }
+
+        /* STRICT OVERRIDE: Eliminate Mobile Bottom Dock (Home/Products/Services/Wishlist/Cart) on Checkout */
+        #mobile-bottom-nav,
+        .mobile-bottom-nav,
+        nav#mobile-bottom-nav,
+        [id*="mobile-bottom-nav"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+            max-height: 0 !important;
+            pointer-events: none !important;
+            position: absolute !important;
+            top: -9999px !important;
+            overflow: hidden !important;
+            z-index: -9999 !important;
+        }
+
+        /* Fixed Checkout Footer Bar (Highest Z-Index & Clean Styling Matching img2 Reference) */
+        #checkout-fixed-footer-bar {
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 99999 !important;
+            display: block !important;
+            background-color: #ffffff !important;
+            border-top: 1px solid #e2e8f0 !important;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        html.dark #checkout-fixed-footer-bar {
+            background-color: #07242c !important;
+            border-top: 1px solid #0e3f4a !important;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6) !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-[#031418] dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
+<body class="checkout-page bg-slate-50 text-slate-800 dark:bg-[#031418] dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
 
     <!-- TOP NAVBAR (PRESERVED EXACTLY AS IS) -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-teal-800/80 text-white shadow-md select-none">
@@ -1073,31 +1109,6 @@
     <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
     <div id="ezone-global-toast" class="fixed top-5 right-5 z-[2000000] bg-[#00483c] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-400 transition-all duration-300 transform translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-2"></div>
 
-    <!-- MOBILE BOTTOM NAVIGATION DOCK (HIDDEN ON CHECKOUT FOR FIXED FOOTER) -->
-    <div id="mobile-bottom-nav" class="hidden">
-        <div class="bottom-nav-inner flex items-center justify-around w-full max-w-[720px] mx-auto">
-            <a href="index.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
-                <i class="fas fa-home text-lg mb-0.5"></i>
-                <span>Home</span>
-            </a>
-            <a href="index.html#categories-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
-                <i class="fas fa-boxes text-lg mb-0.5"></i>
-                <span>Products</span>
-            </a>
-            <a href="index.html#services-section" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-gray-300 transition-colors">
-                <i class="fas fa-tools text-lg mb-0.5"></i>
-                <span>Services</span>
-            </a>
-            <a href="wishlist.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-rose-400 text-gray-300 transition-colors relative cursor-pointer" aria-label="Wishlist">
-                <i class="fas fa-heart text-lg mb-0.5 text-rose-500"></i>
-                <span>Wishlist</span>
-            </a>
-            <a href="cart.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 rounded-xl text-[10.5px] sm:text-xs font-bold hover:text-amber-400 text-amber-400 transition-colors relative" aria-label="Cart">
-                <i class="fas fa-shopping-cart text-lg mb-0.5 text-amber-400"></i>
-                <span>Cart</span>
-            </a>
-        </div>
-    </div>
 
     <!-- Core Dependencies -->
     <script src="js/data/locales.js"></script>
@@ -2795,9 +2806,11 @@
                 </a>
             </div>
         </div>
+    </div>
+
     <!-- FIXED CHECKOUT BOTTOM FOOTER BAR (MATCHING REFERENCE MEESHO DESIGN) -->
     <div id="checkout-fixed-footer-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] select-none">
-        <div class="max-w-2xl sm:max-w-3xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 space-y-2">
+        <div class="max-w-2xl sm:max-w-3xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 space-y-2 pb-[calc(env(safe-area-inset-bottom,0px)+10px)]">
             
             <!-- Top Row: Payment Method Strip + Change Action (Matching Reference Image) -->
             <div id="footer-payment-strip" class="flex items-center justify-between gap-3 p-1 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer" onclick="openPaymentMethodModal()" role="button" tabindex="0" title="Click to change payment method">
