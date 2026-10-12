@@ -148,7 +148,7 @@ mockElement('order-customer-address').value = 'Kataganj, Nadia';
 let generatedUrl = '';
 sandbox.window.open = (url) => { generatedUrl = url; };
 sandbox.confirmOrderOnWhatsApp();
-console.log('URL generated successfully:', generatedUrl.startsWith('https://wa.me/918276969741?text='));
+console.log('URL generated successfully:', generatedUrl.includes('918276969741') && generatedUrl.includes('text='));
 const decodedMsg = decodeURIComponent(generatedUrl);
 console.log('Message includes customer name?', decodedMsg.includes('Rohit Customer'));
 console.log('Message includes ordered items details?', decodedMsg.includes('ORDERED ITEMS'));

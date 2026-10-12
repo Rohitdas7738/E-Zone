@@ -2315,7 +2315,7 @@
             saveCustomerDetails();
 
             const encoded = encodeURIComponent(msg);
-            const waUrl = `https://wa.me/918276969741?text=${encoded}`;
+            const waUrl = `https://api.whatsapp.com/send?phone=918276969741&text=${encoded}`;
             window.open(waUrl, '_blank');
         }
 

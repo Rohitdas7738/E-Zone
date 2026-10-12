@@ -367,7 +367,7 @@
             }
 
             const encoded = encodeURIComponent(msg);
-            window.open(`https://wa.me/919330507738?text=${encoded}`, '_blank');
+            window.open(`https://api.whatsapp.com/send?phone=919330507738&text=${encoded}`, '_blank');
 
             if (typeof showToastMessage === 'function') {
                 showToastMessage(method === 'online' ? "✅ Order & Payment details sent to WhatsApp!" : "📦 COD Order details sent to WhatsApp!");
