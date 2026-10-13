@@ -348,17 +348,16 @@
             <div class="roxx-chat-header">
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
-                        <img src="images/rox-ai-logo.png" alt="Rox Ai">
+                        <img src="images/rox-ai-logo.png" alt="Rox AI Logo">
                         <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">
                         <div class="roxx-chat-header-title">
-                            <h3>Rox Ai</h3>
-                            <span class="roxx-badge-pro">AI ASSISTANT</span>
+                            <h3>Rox <span class="roxx-title-ai">AI</span></h3>
                         </div>
                         <p class="roxx-chat-header-subtitle">
                             <span class="roxx-online-dot"></span>
-                            <span id="roxx-header-status-text">Online • E-Zone Assistant</span>
+                            <span id="roxx-header-status-text">Online • Your Smart Shopping Assistant</span>
                         </p>
                     </div>
                 </div>
@@ -366,10 +365,13 @@
                 <div class="roxx-chat-header-actions">
                     <button type="button" class="roxx-hdr-btn roxx-lang-btn" id="roxx-lang-toggle-btn" onclick="cycleRoxxLanguage(event)" title="Change Language">
                         <i class="fas fa-globe"></i>
-                        <span id="roxx-current-lang-pill">BN</span>
+                        <span id="roxx-current-lang-pill">EN</span>
                     </button>
-                    <button type="button" class="roxx-hdr-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox Ai">
-                        <i class="fas fa-chevron-down"></i>
+                    <button type="button" class="roxx-hdr-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Close Rox AI" aria-label="Close Rox AI">
+                        <i class="fas fa-times"></i>
                     </button>
                 </div>
             </div>
@@ -377,10 +379,13 @@
             <div class="roxx-chat-messages" id="roxx-chat-msg-container"></div>
 
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
-                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask Rox Ai anything about products..." autocomplete="off">
-                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+                <div class="roxx-chat-input-wrapper">
+                    <span class="roxx-input-sparkle"><i class="fas fa-sparkles"></i></span>
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
             </form>
         </div>
     </div>

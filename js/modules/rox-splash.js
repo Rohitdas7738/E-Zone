@@ -17,34 +17,22 @@
 
     const suggestionChipsByLang = {
       bn: [
-        { label: "💡 LED লাইট", query: "LED Lights" },
-        { label: "⚡ তারের সাইজ", query: "House Wiring Sizing" },
-        { label: "🌀 BLDC ফ্যান", query: "BLDC Fan Savings" },
-        { label: "🔌 MCB ও সুরক্ষা", query: "MCB Safety ratings" },
-        { label: "📦 অর্ডার করার নিয়ম", query: "How to order?" },
-        { label: "💳 UPI QR পেমেন্ট", query: "UPI QR Payment" },
-        { label: "🕒 দোকানের সময়", query: "Shop Timing" },
-        { label: "❄️ AC ওয়্যারিং পরামর্শ", query: "Wire size for AC" }
+        { label: "পণ্য খুঁজুন", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
+        { label: "সেরা অফার", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
+        { label: "অর্ডার ট্র্যাক", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
+        { label: "সাহায্য চাই?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
       ],
       hi: [
-        { label: "💡 LED लाइट्स", query: "LED Lights" },
-        { label: "⚡ वायर साइज सलाह", query: "House Wiring" },
-        { label: "🌀 BLDC पंखे", query: "BLDC Fan benefits" },
-        { label: "🔌 MCB सुरक्षा", query: "MCB Breaker ratings" },
-        { label: "📦 ऑर्डर कैसे करें", query: "How to order?" },
-        { label: "💳 UPI QR पेमेंट", query: "UPI QR Payment" },
-        { label: "🕒 दुकान का समय", query: "Shop Timing" },
-        { label: "❄️ AC वायरिंग गाइड", query: "Wire size for AC" }
+        { label: "प्रोडक्ट खोजें", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
+        { label: "बेस्ट ऑफर्स", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
+        { label: "ऑर्डर ट्रैक", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
+        { label: "कोई मदद?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
       ],
       en: [
-        { label: "💡 LED Lights", query: "LED Lights" },
-        { label: "⚡ House Wiring", query: "House Wiring Sizing" },
-        { label: "🌀 BLDC Fans", query: "BLDC Fan Savings" },
-        { label: "🔌 MCB Safety", query: "MCB Breaker Guide" },
-        { label: "📦 How to Order", query: "How to order?" },
-        { label: "💳 UPI QR Payment", query: "UPI QR Payment" },
-        { label: "🕒 Shop Hours", query: "Shop Timing" },
-        { label: "❄️ AC Wiring Advice", query: "Wire size for AC" }
+        { label: "Find Products", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
+        { label: "Best Offers", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
+        { label: "Track Order", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
+        { label: "Any Help?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
       ]
     };
 
@@ -250,26 +238,223 @@
 
     /* ================= ROX AI CHATBOX & GROQ LLM INTEGRATION ================= */
 
+    const ROX_STORAGE_MSGS = 'ezone_rox_chat_messages';
+    const ROX_STORAGE_HIST = 'ezone_rox_chat_history';
+    const ROX_STORAGE_OPEN = 'ezone_rox_chat_open';
+    const ROX_STORAGE_DRAFT = 'ezone_rox_chat_draft';
+    const ROX_MAX_STORED_MSGS = 60;
+    const ROX_MAX_HIST_ITEMS = 8;
+
+    function getSavedRoxMessages() {
+      try {
+        const raw = localStorage.getItem(ROX_STORAGE_MSGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveRoxMessagesToStorage(messagesList) {
+      try {
+        if (Array.isArray(messagesList)) {
+          const trimmed = messagesList.slice(-ROX_MAX_STORED_MSGS);
+          localStorage.setItem(ROX_STORAGE_MSGS, JSON.stringify(trimmed));
+        }
+      } catch (e) {}
+    }
+
+    function appendSavedRoxMessage(text, isUser, html) {
+      try {
+        const list = getSavedRoxMessages() || [];
+        list.push({
+          text: text,
+          isUser: !!isUser,
+          html: !!html,
+          timestamp: Date.now()
+        });
+        saveRoxMessagesToStorage(list);
+      } catch (e) {}
+    }
+
+    function getSavedRoxHistory() {
+      try {
+        const raw = localStorage.getItem(ROX_STORAGE_HIST);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveRoxHistoryToStorage() {
+      try {
+        localStorage.setItem(ROX_STORAGE_HIST, JSON.stringify(roxChatHistory.slice(-ROX_MAX_HIST_ITEMS)));
+      } catch (e) {}
+    }
+    window.saveRoxHistoryToStorage = saveRoxHistoryToStorage;
+
+    function saveRoxDraftToStorage(draftText) {
+      try {
+        if (typeof draftText === 'string' && draftText.trim()) {
+          localStorage.setItem(ROX_STORAGE_DRAFT, draftText);
+        } else {
+          localStorage.removeItem(ROX_STORAGE_DRAFT);
+        }
+      } catch (e) {}
+    }
+    window.saveRoxDraftToStorage = saveRoxDraftToStorage;
+
+    function setRoxWidgetOpenState(isOpen) {
+      try {
+        localStorage.setItem(ROX_STORAGE_OPEN, isOpen ? 'true' : 'false');
+      } catch (e) {}
+    }
+    window.setRoxWidgetOpenState = setRoxWidgetOpenState;
+
+    function scrollRoxContainerToBottom() {
+      const raf = (typeof window !== 'undefined' && window.requestAnimationFrame) || (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : null) || setTimeout;
+      raf(() => {
+        const container = document.getElementById('roxx-chat-msg-container');
+        const fullStream = document.getElementById('rox-full-stream-scroll');
+        if (fullStream) {
+          fullStream.scrollTop = fullStream.scrollHeight;
+        }
+        if (container) {
+          container.scrollTop = container.scrollHeight;
+        }
+      }, 0);
+    }
+
     function getInitialGreeting(lang) {
       const l = lang || normalizeLang();
-      return l === 'bn' 
-        ? 'নমস্কার! আমি <strong>Rox Ai</strong> — E-ZONE ইলেকট্রিক শপের বুদ্ধিমান সহকারী।<br>পণ্য, তারের সাইজ পরামর্শ, দাম, অর্ডার বা ওয়েবসাইট সম্পর্কিত যেকোনো প্রশ্ন আপনি আমাকে করতে পারেন!'
-        : (l === 'hi' 
-          ? 'नमस्ते! मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का स्मार्ट असिस्टेंट।<br>प्रोडक्ट, वायरिंग सलाह, कीमत, ऑर्डर या वेबसाइट से जुड़े किसी भी सवाल के लिए मुझसे पूछें!'
-          : 'Hello! I am <strong>Rox Ai</strong> — your intelligent E-ZONE Electric Assistant.<br>Feel free to ask me anything about our products, electrical wiring advice, pricing, WhatsApp ordering, or how to use the website!');
+      const robotAsset = 'images/rox-ai-robot.jpg';
+      const titles = {
+        bn: { title: 'নমস্কার!', iam: 'আমি', ai: 'Rox AI', desc: 'আমাদের ইলেকট্রিক পণ্য, অফার বা অর্ডার সম্পর্কে যেকোনো প্রশ্ন করুন।' },
+        hi: { title: 'नमस्ते!', iam: 'मैं हूँ', ai: 'Rox AI', desc: 'हमारे इलेक्ट्रिकल प्रोडक्ट्स, ऑफर्स या स्टोर डिटेल्स के बारे में कुछ भी पूछें।' },
+        en: { title: 'Hello!', iam: "I'm", ai: 'Rox AI', desc: 'Ask me anything about our electrical products, offers, or store details.' }
+      };
+      const t = titles[l] || titles.en;
+      return `<div class="roxx-welcome-hero-card">
+        <div class="roxx-hero-robot-wrapper">
+          <div class="roxx-hero-robot-glow"></div>
+          <img src="${robotAsset}" alt="Rox AI Robot" class="roxx-hero-robot-img" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+        </div>
+        <div class="roxx-hero-content">
+          <h4 class="roxx-hero-greeting-title">${t.title}</h4>
+          <div class="roxx-hero-greeting-sub">${t.iam} <span class="roxx-hero-ai">${t.ai}</span></div>
+          <p class="roxx-hero-desc">${t.desc}</p>
+        </div>
+      </div>`;
+    }
+
+    function createMessageElement(text, isUser = false, html = false) {
+      const isHero = typeof text === 'string' && text.includes('roxx-welcome-hero-card');
+      const div = document.createElement('div');
+      div.className = isHero ? 'roxx-hero-msg-wrap' : ('roxx-msg ' + (isUser ? 'roxx-msg-user' : 'roxx-msg-ai'));
+      if (html) {
+        div.innerHTML = text;
+      } else {
+        div.textContent = text;
+      }
+      if (!isUser && !isHero && !div.querySelector('.roxx-listen-btn') && !div.querySelector('.roxx-msg-actions')) {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'roxx-msg-actions';
+        actionsDiv.innerHTML = '<button type="button" class="roxx-msg-action-btn roxx-listen-btn" onclick="speakRoxMessage(this, event)" title="Listen to response" aria-label="Listen"><i class="fas fa-volume-up"></i> <span>Listen</span></button>';
+        div.appendChild(actionsDiv);
+      }
+      return div;
+    }
+
+    function handleRoxxInputTyping() {
+      const input = document.getElementById('roxx-chat-input-field');
+      const chatbox = document.getElementById('roxx-ai-chatbox');
+      if (!input || !chatbox) return;
+      const hasText = !!(input.value && input.value.trim().length > 0);
+      if (hasText) {
+        chatbox.classList.add('roxx-typing-active');
+      } else {
+        chatbox.classList.remove('roxx-typing-active');
+      }
+    }
+    window.handleRoxxInputTyping = handleRoxxInputTyping;
+
+    function setupRoxDraftSync() {
+      const input = document.getElementById('roxx-chat-input-field');
+      if (!input || input._hasRoxDraftSync) return;
+      input._hasRoxDraftSync = true;
+      input.addEventListener('input', function() {
+        saveRoxDraftToStorage(input.value);
+        handleRoxxInputTyping();
+      });
+      handleRoxxInputTyping();
     }
 
     function initRoxxChatMessages() {
       const container = document.getElementById('roxx-chat-msg-container');
       if (!container) return;
-      if (container.children.length === 0) {
-        const greetDiv = document.createElement('div');
-        greetDiv.className = 'roxx-msg roxx-msg-ai';
-        greetDiv.innerHTML = getInitialGreeting();
-        container.appendChild(greetDiv);
+
+      // Restore LLM chat history from localStorage
+      const savedHist = getSavedRoxHistory();
+      if (savedHist && Array.isArray(savedHist) && savedHist.length > 0) {
+        roxChatHistory = savedHist;
       }
+
+      // Restore messages or initialize initial greeting
+      const savedMsgs = getSavedRoxMessages();
+      if (savedMsgs && savedMsgs.length > 0) {
+        if (savedMsgs.length === 1 && !savedMsgs[0].isUser && !String(savedMsgs[0].text || '').includes('roxx-welcome-hero-card')) {
+          savedMsgs[0].text = getInitialGreeting();
+          savedMsgs[0].html = true;
+          saveRoxMessagesToStorage(savedMsgs);
+        }
+        container.innerHTML = '';
+        savedMsgs.forEach(m => {
+          const el = createMessageElement(m.text, m.isUser, m.html);
+          container.appendChild(el);
+        });
+        scrollRoxContainerToBottom();
+      } else {
+        if (container.children.length === 0) {
+          const greetingText = getInitialGreeting();
+          const greetDiv = createMessageElement(greetingText, false, true);
+          container.appendChild(greetDiv);
+          saveRoxMessagesToStorage([{
+            text: greetingText,
+            isUser: false,
+            html: true,
+            timestamp: Date.now()
+          }]);
+        }
+      }
+
+      // Restore draft text in input
+      try {
+        const draft = localStorage.getItem(ROX_STORAGE_DRAFT);
+        const input = document.getElementById('roxx-chat-input-field');
+        if (input && draft && !input.value) {
+          input.value = draft;
+        }
+      } catch (e) {}
+
+      setupRoxDraftSync();
+
+      // If widget was expanded before reload, keep it open
+      const widget = document.getElementById('roxx-ai-widget');
+      if (widget) {
+        const wasOpen = localStorage.getItem(ROX_STORAGE_OPEN) === 'true';
+        if (wasOpen && !widget.classList.contains('roxx-expanded-mode')) {
+          widget.classList.remove('roxx-pill-mode');
+          widget.classList.add('roxx-expanded-mode');
+          scrollRoxContainerToBottom();
+        }
+      }
+
       updateLanguageUI();
     }
+    window.initRoxxChatMessages = initRoxxChatMessages;
 
     /* Language Switcher Functions */
     window.setRoxxLanguage = function(lang, event) {
@@ -285,6 +470,7 @@
 
       // Reset conversation history so the LLM starts fresh without old-language momentum
       roxChatHistory = [];
+      saveRoxHistoryToStorage();
       updateLanguageUI();
 
       const langNames = { bn: 'বাংলা (Bengali)', en: 'English', hi: 'हिन्दी (Hindi)' };
@@ -334,14 +520,20 @@
       // Update Input Placeholder
       const input = document.getElementById('roxx-chat-input-field');
       if (input) {
-        input.placeholder = l === 'bn' ? 'Rox Ai-কে পণ্য ও তারের মাপ সম্পর্কে প্রশ্ন করুন...' : (l === 'hi' ? 'Rox Ai से प्रोडक्ट्स और वायरिंग का सवाल पूछें...' : 'Ask Rox Ai anything about products & wiring sizing...');
+        input.placeholder = l === 'bn' ? 'যেকোনো কিছু জিজ্ঞাসা করুন...' : (l === 'hi' ? 'कुछ भी पूछें...' : 'Ask me anything...');
       }
 
-      // Update Suggestion Chips
+      // Update Suggestion Chips (2x2 Grid Matching Reference)
       const suggestionsContainer = document.getElementById('roxx-chat-suggestions');
       if (suggestionsContainer && suggestionChipsByLang[l]) {
         suggestionsContainer.innerHTML = suggestionChipsByLang[l].map(c => 
-          `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}">${c.label}</button>`
+          `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}" aria-label="${c.label}">
+            <span class="roxx-chip-left">
+              <span class="roxx-chip-icon-badge">${c.icon || '<i class="fas fa-sparkles"></i>'}</span>
+              <span class="roxx-chip-label">${c.label}</span>
+            </span>
+            <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+          </button>`
         ).join('');
       }
     }
@@ -356,6 +548,7 @@
         localStorage.setItem('ezone_language', lang);
       } catch(e) {}
       roxChatHistory = [];
+      saveRoxHistoryToStorage();
       updateLanguageUI();
     };
 
@@ -365,7 +558,8 @@
     }
 
     window.toggleRoxxChat = function(shouldOpen) {
-      if (isHomePage() && shouldOpen !== false) {
+      const isMobileScreen = (typeof window !== 'undefined' && window.innerWidth < 768);
+      if (isHomePage() && isMobileScreen && shouldOpen !== false) {
         window.location.href = 'rox-ai.html';
         return;
       }
@@ -380,20 +574,19 @@
         initRoxxChatMessages();
         widget.classList.remove('roxx-pill-mode');
         widget.classList.add('roxx-expanded-mode');
+        setRoxWidgetOpenState(true);
         
         const input = document.getElementById('roxx-chat-input-field');
         if (input) {
           setTimeout(() => input.focus(), 250);
         }
 
-        const container = document.getElementById('roxx-chat-msg-container');
-        if (container) {
-          setTimeout(() => { container.scrollTop = container.scrollHeight; }, 100);
-        }
+        scrollRoxContainerToBottom();
         // Automatic voice welcome stopped
       } else {
         widget.classList.remove('roxx-expanded-mode');
         widget.classList.add('roxx-pill-mode');
+        setRoxWidgetOpenState(false);
 
         if (currentSplashAudio) {
           try { currentSplashAudio.pause(); } catch(e){}
@@ -406,7 +599,8 @@
     };
 
     window.openRoxCustomerChat = function() {
-      if (isHomePage()) {
+      const isMobileScreen = (typeof window !== 'undefined' && window.innerWidth < 768);
+      if (isHomePage() && isMobileScreen) {
         window.location.href = 'rox-ai.html';
         return;
       }
@@ -436,14 +630,27 @@
     window.clearRoxxChat = function(event) {
       if (event) event.stopPropagation();
       roxChatHistory = [];
+      try {
+        localStorage.removeItem(ROX_STORAGE_MSGS);
+        localStorage.removeItem(ROX_STORAGE_HIST);
+        localStorage.removeItem(ROX_STORAGE_DRAFT);
+      } catch(e) {}
       const container = document.getElementById('roxx-chat-msg-container');
       if (container) {
         container.innerHTML = '';
-        const greetDiv = document.createElement('div');
-        greetDiv.className = 'roxx-msg roxx-msg-ai';
-        greetDiv.innerHTML = getInitialGreeting();
+        const greetingText = getInitialGreeting();
+        const greetDiv = createMessageElement(greetingText, false, true);
         container.appendChild(greetDiv);
+        saveRoxMessagesToStorage([{
+          text: greetingText,
+          isUser: false,
+          html: true,
+          timestamp: Date.now()
+        }]);
       }
+      const input = document.getElementById('roxx-chat-input-field');
+      if (input) input.value = '';
+      if (typeof handleRoxxInputTyping === 'function') handleRoxxInputTyping();
     };
 
     function showTypingIndicator() {
@@ -454,7 +661,7 @@
       ind.id = 'roxx-active-typing-indicator';
       ind.innerHTML = '<span class="roxx-typing-dot"></span><span class="roxx-typing-dot"></span><span class="roxx-typing-dot"></span>';
       container.appendChild(ind);
-      container.scrollTop = container.scrollHeight;
+      scrollRoxContainerToBottom();
       return ind;
     }
 
@@ -467,22 +674,12 @@
       removeTypingIndicator();
       const container = document.getElementById('roxx-chat-msg-container');
       if (!container) return;
-      const div = document.createElement('div');
-      div.className = 'roxx-msg ' + (isUser ? 'roxx-msg-user' : 'roxx-msg-ai');
-      if (html) {
-        div.innerHTML = text;
-      } else {
-        div.textContent = text;
-      }
-      if (!isUser) {
-        const actionsDiv = document.createElement('div');
-        actionsDiv.className = 'roxx-msg-actions';
-        actionsDiv.innerHTML = '<button type="button" class="roxx-msg-action-btn roxx-listen-btn" onclick="speakRoxMessage(this, event)" title="Listen to response" aria-label="Listen"><i class="fas fa-volume-up"></i> <span>Listen</span></button>';
-        div.appendChild(actionsDiv);
-      }
+      const div = createMessageElement(text, isUser, html);
       container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
+      scrollRoxContainerToBottom();
+      appendSavedRoxMessage(text, isUser, html);
     }
+    window.addRoxxMessage = addRoxxMessage;
 
     window.speakRoxMessage = function(buttonEl, event) {
       if (event) event.stopPropagation();
@@ -606,7 +803,9 @@
     window.handleRoxxChipClick = function(buttonEl) {
       const query = buttonEl.getAttribute('data-query') || buttonEl.textContent.trim();
       const input = document.getElementById('roxx-chat-input-field');
-      if (input) input.value = query;
+      if (input) input.value = '';
+      saveRoxDraftToStorage('');
+      if (typeof handleRoxxInputTyping === 'function') handleRoxxInputTyping();
       processRoxxQuery(query);
     };
 
@@ -617,6 +816,8 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
+      saveRoxDraftToStorage('');
+      if (typeof handleRoxxInputTyping === 'function') handleRoxxInputTyping();
       processRoxxQuery(text);
     };
 
@@ -681,7 +882,7 @@
       const featuredLabel = (l === 'bn') ? 'ফিচার্ড' : ((l === 'hi') ? 'फीचर्ड' : 'Featured');
 
       return `
-        <div class="roxx-product-card-preview" style="margin-top:6px;margin-bottom:6px;">
+        <div class="roxx-product-card-preview">
           <div class="roxx-product-card-img" style="position:relative;">
             <span class="roxx-ad-pill-tag"><i class="fas fa-sparkles"></i> ${featuredLabel}</span>
             <img src="${safeImg}" alt="${safeName}" onerror="this.onerror=null; this.src='images/logo.png';">
@@ -690,8 +891,9 @@
             <div class="roxx-product-card-brand">${safeBrand} • ${safeCat}</div>
             <div class="roxx-product-card-name" title="${safeName}">${safeName}</div>
             <div class="roxx-product-card-price">
-              ₹${p.price} <span style="font-size:10px;text-decoration:line-through;color:#94a3b8;font-weight:normal;">₹${mrp}</span>
-              <span style="font-size:9px;background:#fee2e2;color:#ef4444;padding:1px 4px;border-radius:4px;font-weight:bold;margin-left:4px;">${discount}% OFF</span>
+              <span class="roxx-price-val">₹${p.price}</span>
+              <span class="roxx-mrp-val">₹${mrp}</span>
+              <span class="roxx-discount-tag">${discount}% OFF</span>
             </div>
           </div>
           <div class="roxx-product-card-btns">
@@ -701,7 +903,7 @@
             <button type="button" class="roxx-product-card-action" onclick="openRoxProductFromChat('${safeId}', event)" title="View Specs">
               <i class="fas fa-eye"></i> Specs
             </button>
-            <button type="button" class="roxx-product-card-action" style="background:#0284c7;color:#fff;" onclick="if(window.shareProduct) window.shareProduct('${safeId}', event)" title="Share Product">
+            <button type="button" class="roxx-product-card-action roxx-share-btn" onclick="if(window.shareProduct) window.shareProduct('${safeId}', event)" title="Share Product">
               <i class="fas fa-share-alt"></i> Share
             </button>
           </div>
@@ -752,6 +954,10 @@
         tHtml += '</tbody></table></div>';
         return tHtml;
       });
+
+      // Step 6.5: Isolate product tags to clean standalone blocks so they never get trapped in <li> or <ul>
+      html = html.replace(/^[ \t]*[-*+•]?\s*(\[\[PRODUCT:[^\]]+\]\])/gim, '\n\n$1\n\n');
+      html = html.replace(/([^\n])\s*(\[\[PRODUCT:[^\]]+\]\])/g, '$1\n\n$2\n\n');
 
       // Step 7: Bullet and numbered lists
       html = html.replace(/(?:^[ \t]*[-*+•]\s+[^\n]+(?:\r?\n|$))+/gm, function(listBlock) {
@@ -907,6 +1113,16 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
       }
     }
 
+    function recordAssistantHistory(content) {
+      if (!content) return;
+      const clean = (typeof cleanTextForSpeech === 'function') 
+        ? cleanTextForSpeech(content) 
+        : String(content).replace(/<[^>]*>/g, '').trim();
+      roxChatHistory.push({ role: 'assistant', content: clean });
+      if (roxChatHistory.length > 8) roxChatHistory.shift();
+      saveRoxHistoryToStorage();
+    }
+
     /* Core Query Processing Engine (Groq LLM + Fallback) */
     async function processRoxxQuery(queryText) {
       // Intelligently detect query script or respect current language
@@ -920,9 +1136,10 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
       addRoxxMessage(queryText, true, false);
       showTypingIndicator();
 
-      // Store in conversation history
+      // Store in conversation history & persist
       roxChatHistory.push({ role: 'user', content: queryText });
       if (roxChatHistory.length > 8) roxChatHistory.shift();
+      saveRoxHistoryToStorage();
 
       // Clean up any legacy client-side cached API keys
       try { localStorage.removeItem('ezone_groq_api_key'); } catch(e) {}
@@ -963,8 +1180,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
           const rawReply = (msg && msg.content) ? msg.content : (msg && msg.reasoning ? msg.reasoning : '');
           
           if (rawReply) {
-            roxChatHistory.push({ role: 'assistant', content: rawReply });
-            if (roxChatHistory.length > 8) roxChatHistory.shift();
+            recordAssistantHistory(rawReply);
 
             let finalHtml = formatMarkdownToHtml(rawReply);
 
@@ -1017,6 +1233,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
 
           const calcText = calculateRoomWiring(roomL, roomW, currentL);
           let calcHtml = formatMarkdownToHtml(calcText);
+          recordAssistantHistory(calcText);
 
           // Append top wire products
           if (typeof products !== 'undefined' && Array.isArray(products)) {
@@ -1040,6 +1257,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi' 
               ? 'नमस्ते! मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का स्मार्ट सहायक। मैं आपकी क्या मदद कर सकता हूँ? प्रोडक्ट्स, वायरिंग सलाह, ऑर्डर या वेबसाइट से जुड़े किसी भी सवाल के लिए पूछें!'
               : 'Hello! I am <strong>Rox Ai</strong> — your E-ZONE Electric Assistant. How can I help you today? Ask me about products, house wiring sizing calculations, order placement, or website features!');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1052,6 +1270,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? 'मैं <strong>Rox Ai</strong> हूँ — E-ZONE इलेक्ट्रिक शॉप का आधिकारिक AI सहायक। प्रोडक्ट्स की कीमत, ऑर्डर, वायरिंग कैलकुलेशन और वेबसाइट के उपयोग में आपकी सहायता करना मेरा काम है।'
               : 'I am <strong>Rox Ai</strong> — the official smart assistant of E-ZONE Electric Shop. I help customers choose products, calculate room wire requirements, navigate the website, and place orders smoothly.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1064,6 +1283,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🛍️ <strong>E-ZONE पर आसानी से ऑर्डर कैसे करें:</strong><br>1. अपनी पसंद के प्रोडक्ट के नीचे <strong>"Add to Cart"</strong> दबाएं।<br>2. नीचे या ऊपर दिए गए <strong>Shopping Cart</strong> को खोलें।<br>3. अपना नाम, मोबाइल नंबर और डिलीवरी पता दर्ज करें।<br>4. <strong>"Order on WhatsApp"</strong> दबाएं या <strong>Instant UPI QR</strong> से तुरंत भुगतान करें!'
               : '🛍️ <strong>How to Place an Order on E-ZONE:</strong><br>1. Click <strong>"Add to Cart"</strong> on any product.<br>2. Open your <strong>Shopping Cart</strong> (top right or bottom bar).<br>3. Fill in your Name, Phone Number, and Delivery Address.<br>4. Click <strong>"Order on WhatsApp"</strong> to send order details directly, or scan the <strong>Dynamic UPI QR Code</strong> for instant cashless checkout!');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1076,6 +1296,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '💳 <strong>सुरक्षित UPI QR पेमेंट:</strong><br>E-ZONE में स्मार्ट डायनामिक QR इंजन है। कार्ट में ऑर्डर फाइनल करते ही कुल राशि का QR कोड बन जाता है। आप <strong>PhonePe, Google Pay, Paytm या BHIM</strong> से आसानी से स्कैन करके भुगतान कर सकते हैं।'
               : '💳 <strong>Dynamic UPI QR Payment:</strong><br>E-ZONE features an instant UPI QR engine. When checking out, a customized QR code matching your exact cart total is generated. You can pay seamlessly using <strong>PhonePe, Google Pay, Paytm, or BHIM UPI</strong>.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1088,6 +1309,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🚚 <strong>डिलीवरी व पिकअप सुविधा:</strong><br>• कल्याणी, कतागंज, बेदीभवन और नदिया के आस-पास के क्षेत्रों में हम त्वरित लोकल डिलीवरी प्रदान करते हैं।<br>• आप हमारे कतागंज स्टोर से डायरेक्ट पिकअप भी कर सकते हैं।<br>• इलेक्ट्रीशियन और ठेकेदारों के भारी ऑर्डर पर विशेष ट्रांसपोर्ट सहायता उपलब्ध है।'
               : '🚚 <strong>Delivery & Store Pickup:</strong><br>• We provide fast local doorstep delivery across Kalyani, Kataganj, Bedibhawan, and Nadia district.<br>• You can also opt for in-store pickup directly at our Kataganj showroom.<br>• Special transport arrangements are available for electricians and bulk contractor orders.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1100,6 +1322,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🏷️ <strong>आकर्षक छूट व थोक दरें:</strong><br>• E-ZONE पर ओरिजिनल MRP पर <strong>20% से 40% तक की भारी छूट</strong> मिलती है!<br>• इलेक्ट्रीशियन और बड़े प्रोजेक्ट्स के लिए स्पेशल <strong>थोक (Wholesale) दरें</strong> उपलब्ध हैं।<br>• भारी मात्रा में खरीद के लिए हमें सीधे <strong>(8276969741 / 9330507738)</strong> पर संपर्क करें।'
               : '🏷️ <strong>Discounts & Wholesale Rates:</strong><br>• Enjoy <strong>20% to 40% OFF</strong> genuine MRP across our electrical inventory!<br>• Certified electricians, contractors, and home renovators receive dedicated <strong>Wholesale project pricing</strong>.<br>• Reach us on WhatsApp at <strong>8276969741 / 9330507738</strong> for bulk quotations.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1112,6 +1335,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🛡️ <strong>100% ओरिजिनल सामान व ब्रांड वारंटी:</strong><br>• E-ZONE केवल 100% असली और ISI सर्टिफाइड ब्रांड्स के प्रोडक्ट्स रखता है।<br>• LED लाइट्स: 1 से 2 साल की ऑफिशियल कंपनी वारंटी।<br>• BLDC पंखे: 2 से 3 साल की कंपनी ऑन-साइट वारंटी।<br>• Finolex और Polycab वायर: 100% शुद्ध कॉपर Flame Retardant (FR) सुरक्षा।'
               : '🛡️ <strong>100% Authenticity & Brand Warranty:</strong><br>• E-ZONE stocks strictly original, ISI-marked, and certified electrical supplies.<br>• LED Lights: 1 to 2 Years official manufacturer replacement warranty.<br>• BLDC Fans: 2 to 3 Years company on-site warranty with remote control.<br>• Pure Copper Wires: 100% Flame Retardant (FR) certified from Finolex & Polycab.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1124,6 +1348,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '📍 <strong>E-ZONE ELECTRIC शॉप विवरण:</strong><br>🕒 <strong>समय:</strong><br>• सोम - शनि: सुबह 9:00 बजे – रात 10:00 बजे<br>• रविवार: सुबह 10:00 बजे – दोपहर 2:00 बजे और शाम 4:00 बजे – रात 10:00 बजे<br>📞 <strong>फोन:</strong> 8276969741 / 9330507738<br>🏢 <strong>पता:</strong> कतागंज, बेदीभवन, कल्याणी, नदिया, पिन - 741250<br>⚡ सभी ओरिजिनल ब्रांडेड सामान थोक व खुदरा दामों पर उपलब्ध हैं।'
               : '📍 <strong>E-ZONE ELECTRIC Store Info:</strong><br>🕒 <strong>Operational Hours:</strong><br>• Mon - Sat: 09:00 AM – 10:00 PM<br>• Sunday: 10:00 AM – 02:00 PM &amp; 04:00 PM – 10:00 PM<br>📞 <strong>Phone:</strong> 8276969741 / 9330507738<br>🏢 <strong>Location:</strong> Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250<br>⚡ Genuine wholesale and retail electrical solutions.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1136,6 +1361,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🌀 <strong>BLDC पंखों की खासियत:</strong><br>BLDC पंखे साधारण 75W पंखों के मुकाबले केवल <strong>28W बिजली</strong> लेते हैं, जिससे <strong>65% तक बिजली बिल की बचत</strong> होती है! साथ ही इसमें रिमोट कंट्रोल और टाइमर की सुविधा मिलती है।'
               : '🌀 <strong>Why Choose BLDC Fans?</strong><br>BLDC (Brushless DC) fans consume only <strong>28 Watts</strong> compared to standard 75W fans, saving up to <strong>65% on electricity bills</strong>! They also come with smart remote control, timer modes, and run 3x longer on home inverters.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1148,6 +1374,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
             : (currentL === 'hi'
               ? '🔌 <strong>MCB (Miniature Circuit Breaker) गाइड:</strong><br>• <strong>6A / 10A:</strong> लाइटिंग सर्किट के लिए।<br>• <strong>16A / 20A:</strong> नॉर्मल पावर प्लग और गीज़र के लिए।<br>• <strong>25A / 32A:</strong> AC और हाई लोड अप्लायंसेज के लिए।<br>• <strong>Double Pole (DP):</strong> मेन सप्लाई आइसोलेशन के लिए।'
               : '🔌 <strong>MCB Safety Rating Guide:</strong><br>• <strong>6A / 10A:</strong> Lighting & Fan circuits.<br>• <strong>16A / 20A:</strong> 16A Power sockets, Refrigerators, Geysers.<br>• <strong>25A / 32A:</strong> Air Conditioners & Sub-mains.<br>• <strong>Double Pole (DP):</strong> Total main power isolation.<br>Properly rated MCBs safeguard your wiring against overcurrent and short circuits.');
+          recordAssistantHistory(res);
           addRoxxMessage(res, false, true);
           // speakRox stopped
           return;
@@ -1179,11 +1406,11 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
               resHtml += renderRoxProductCardHtml(p.id);
             });
             resHtml += '</div>';
-            addRoxxMessage(resHtml, false, true);
-
             const speakText = currentL === 'bn' 
               ? ('আমি ' + matched.length + 'টি পণ্য পেয়েছি। আপনি সরাসরি কার্টে যোগ করতে পারেন বা স্পেসিফিকেশন দেখতে পারেন।')
               : (currentL === 'hi' ? ('मुझे ' + matched.length + ' प्रोडक्ट्स मिले हैं। आप सीधे कार्ट में जोड़ सकते हैं।') : ('Found ' + matched.length + ' matching products. You can add them to your cart directly.'));
+            recordAssistantHistory(speakText);
+            addRoxxMessage(resHtml, false, true);
             // speakRox stopped
             return;
           }
@@ -1195,10 +1422,12 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
           : (currentL === 'hi'
             ? 'मैंने E-ZONE Electric कैटलॉग में खोज की है। आप किसी भी प्रोडक्ट (जैसे <em>Finolex वायर, Philips लाइट, BLDC पंखा, MCB</em>) या कमरे की माप (जैसे <em>१०x१२ कमरे का वायर</em>) लिखकर पूछ सकते हैं!'
             : 'I searched the E-ZONE Electric store catalog and wiring database. You can ask about any product (e.g. <em>Finolex Wires, Philips Lights, BLDC Fans, MCBs</em>) or room dimensions (e.g. <em>10x12 room wire calculation</em>)!');
+        recordAssistantHistory(fallback);
         addRoxxMessage(fallback, false, true);
         // speakRox stopped
       }, 350);
     }
+    window.processRoxxQuery = processRoxxQuery;
 
     // Auto-close on click outside
     document.addEventListener('click', function(e) {
@@ -1223,6 +1452,26 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
     // Initialize messages on page load
     document.addEventListener('DOMContentLoaded', function() {
       initRoxxChatMessages();
+    });
+
+    // Sync draft and widget state before page unloads (e.g. toggling Desktop site in mobile browsers)
+    function handleRoxSaveBeforeUnload() {
+      const input = document.getElementById('roxx-chat-input-field');
+      if (input && typeof saveRoxDraftToStorage === 'function') {
+        saveRoxDraftToStorage(input.value);
+      }
+      const widget = document.getElementById('roxx-ai-widget');
+      if (widget && typeof setRoxWidgetOpenState === 'function') {
+        setRoxWidgetOpenState(widget.classList.contains('roxx-expanded-mode'));
+      }
+    }
+
+    window.addEventListener('beforeunload', handleRoxSaveBeforeUnload);
+    window.addEventListener('pagehide', handleRoxSaveBeforeUnload);
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden') {
+        handleRoxSaveBeforeUnload();
+      }
     });
 
 })();

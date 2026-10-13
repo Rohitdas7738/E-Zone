@@ -670,6 +670,11 @@
                         }
                     }, 400);
                 }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('q');
+                    window.history.replaceState({}, document.title, cleanUrl.pathname + (cleanUrl.search ? cleanUrl.search : ''));
+                } catch(e) {}
             }
         }
 

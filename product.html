@@ -2817,16 +2817,16 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             <div class="roxx-chat-header">
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
-                        <img src="images/rox-ai-logo.png" alt="Rox Ai">
+                        <img src="images/rox-ai-logo.png" alt="Rox AI Logo">
                         <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">
                         <div class="roxx-chat-header-title">
-                            <h3>Rox Ai</h3>
+                            <h3>Rox <span class="roxx-title-ai">AI</span></h3>
                         </div>
                         <p class="roxx-chat-header-subtitle">
                             <span class="roxx-online-dot"></span>
-                            <span id="roxx-header-status-text">Online • Product Expert</span>
+                            <span id="roxx-header-status-text">Online • Your Smart Shopping Assistant</span>
                         </p>
                     </div>
                 </div>
@@ -2842,8 +2842,11 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                     <button type="button" class="roxx-hdr-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
                         <i class="fas fa-trash-alt"></i>
                     </button>
-                    <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox Ai" aria-label="Minimize Rox Ai">
-                        <i class="fas fa-chevron-down"></i>
+                    <button type="button" class="roxx-hdr-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Close Rox AI" aria-label="Close Rox AI">
+                        <i class="fas fa-times"></i>
                     </button>
                 </div>
             </div>
@@ -2866,11 +2869,11 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 <div class="flex items-center gap-2 overflow-hidden">
                     <span class="w-6 h-6 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0 text-[10px] font-black shadow-xs">AI</span>
                     <div class="truncate text-left">
-                        <span class="font-bold text-[12px] text-slate-900 block truncate" id="roxx-banner-product-name">Loading Product...</span>
-                        <span class="text-[10px] text-teal-700 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
+                        <span class="font-bold text-[12px] text-slate-100 block truncate" id="roxx-banner-product-name">Loading Product...</span>
+                        <span class="text-[10px] text-teal-400 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
                     </div>
                 </div>
-                <span class="text-[11px] font-black bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-200" id="roxx-banner-product-price">₹0/-</span>
+                <span class="text-[11px] font-black bg-teal-900/60 text-teal-300 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-500/30" id="roxx-banner-product-price">₹0/-</span>
             </div>
 
             <!-- Messages Area -->
@@ -2883,15 +2886,18 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 <!-- Dynamically injected based on currentProduct -->
             </div>
 
-            <!-- Footer Input with Voice Mic & Send -->
+            <!-- Footer Input with Capsule Design, Voice Mic & Glowing Send Button -->
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
-                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask anything about this product..." autocomplete="off">
-                <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
-                    <i class="fas fa-microphone" id="roxx-mic-icon"></i>
-                </button>
-                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+                <div class="roxx-chat-input-wrapper">
+                    <span class="roxx-input-sparkle"><i class="fas fa-sparkles"></i></span>
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
+                        <i class="fas fa-microphone" id="roxx-mic-icon"></i>
+                    </button>
+                    <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
             </form>
         </div>
     </div>
