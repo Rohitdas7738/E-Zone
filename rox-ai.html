@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Rox Ai — E-ZONE Electric Assistant</title>
+    <meta name="description" content="Chat with Rox Ai, the official smart electrical assistant for E-ZONE Electric. Get pricing, genuine brand advice, house wiring sizing calculations, and WhatsApp ordering support.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta name="theme-color" content="#0f766e">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN standalone) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Project Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <link rel="stylesheet" href="css/modern-ui.css">
+    <link rel="stylesheet" href="css/roxx-ai.css">
+
+    <style>
+        html, html body.rox-standalone-page {
+            height: 100% !important;
+            height: 100dvh !important;
+            min-height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+
+        body.rox-standalone-page {
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        html.dark, html.dark body.rox-standalone-page {
+            background: #021a1f !important;
+            color: #f1f5f9;
+        }
+
+        .rox-page-header {
+            background: linear-gradient(135deg, #042f2e 0%, #0f766e 60%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(4, 47, 46, 0.25);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            z-index: 50;
+            width: 100%;
+        }
+
+        .rox-hdr-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .rox-hdr-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex-shrink: 1;
+        }
+
+        .rox-hdr-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .rox-hdr-back-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+        .rox-hdr-back-btn:active {
+            transform: scale(0.95);
+        }
+
+        .rox-hdr-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .rox-hdr-avatar {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: #021a1f;
+            border: 1.5px solid #2dd4bf;
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+        .rox-hdr-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .rox-hdr-avatar-dot {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 7px;
+            height: 7px;
+            background: #34d399;
+            border: 1.5px solid #042f2e;
+            border-radius: 9999px;
+        }
+
+        .rox-hdr-title-wrap {
+            min-width: 0;
+        }
+
+        .rox-hdr-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            white-space: nowrap;
+            letter-spacing: 0.01em;
+            margin: 0;
+        }
+
+        .rox-hdr-subtitle {
+            font-size: 10.5px;
+            color: #ccfbf1;
+            font-weight: 500;
+            white-space: nowrap;
+            display: none;
+            margin: 0;
+            line-height: 1.2;
+        }
+        @media (min-width: 768px) {
+            .rox-hdr-subtitle {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+        }
+
+        .rox-pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #34d399;
+            display: inline-block;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .rox-hdr-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .rox-hdr-lang-group {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            padding: 2px;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        .rox-hdr-lang-btn {
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+        .rox-hdr-lang-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .rox-hdr-lang-btn.active {
+            background: #14b8a6;
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+        }
+
+        .rox-hdr-icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            text-decoration: none;
+            position: relative;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .rox-hdr-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+            color: #ffffff;
+        }
+        .rox-hdr-icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        .rox-hdr-cart-btn {
+            background: #10b981;
+            border-color: #34d399;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+        }
+        .rox-hdr-cart-btn:hover {
+            background: #059669;
+        }
+
+        .rox-hdr-cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 800;
+            min-width: 15px;
+            height: 15px;
+            padding: 0 3px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #ffffff;
+            line-height: 1;
+        }
+
+        /* Mobile layout styling (< 420px) */
+        @media (max-width: 420px) {
+            .rox-hdr-inner {
+                padding: 6px 8px;
+                gap: 5px;
+            }
+            .rox-hdr-left {
+                gap: 5px;
+            }
+            .rox-hdr-back-btn {
+                padding: 4px 7px;
+                font-size: 11px;
+                gap: 3px;
+            }
+            .rox-hdr-avatar {
+                width: 28px;
+                height: 28px;
+            }
+            .rox-hdr-title {
+                font-size: 13.5px;
+            }
+            .rox-hdr-actions {
+                gap: 4px;
+            }
+            .rox-hdr-lang-group {
+                padding: 1.5px;
+            }
+            .rox-hdr-lang-btn {
+                padding: 2.5px 5.5px;
+                font-size: 9.5px;
+            }
+            .rox-hdr-icon-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 10.5px;
+            }
+        }
+
+        /* Ultra small mobile layout (< 350px) */
+        @media (max-width: 350px) {
+            .rox-hdr-inner {
+                padding: 5px 6px;
+                gap: 3px;
+            }
+            .rox-hdr-back-btn {
+                padding: 4px 6px;
+            }
+            .rox-back-text {
+                display: none; /* Icon-only back button on ultra-small screens */
+            }
+            .rox-hdr-avatar {
+                width: 26px;
+                height: 26px;
+            }
+            .rox-hdr-title {
+                font-size: 12.5px;
+            }
+            .rox-hdr-lang-btn {
+                padding: 2px 4px;
+                font-size: 9px;
+            }
+            .rox-hdr-icon-btn {
+                width: 26px;
+                height: 26px;
+                font-size: 10px;
+            }
+        }
+
+        .rox-main-chat-container {
+            flex: 1 1 0% !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            max-height: none !important;
+            width: 100% !important;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex !important;
+            flex-direction: column !important;
+            position: relative;
+            background: #ffffff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 1px solid rgba(226, 232, 240, 0.8);
+            border-right: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        @media (max-width: 960px) {
+            .rox-main-chat-container {
+                max-width: 100% !important;
+                border-left: none !important;
+                border-right: none !important;
+                box-shadow: none !important;
+            }
+        }
+
+        html.dark .rox-main-chat-container {
+            background: #03232a;
+            border-color: rgba(15, 118, 110, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Stream area */
+        .rox-full-stream {
+            flex: 1 1 0% !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            padding: 16px 16px 12px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Intro banner */
+        .rox-hero-intro {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+            border: 1.5px solid #ccfbf1;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.06);
+        }
+
+        html.dark .rox-hero-intro {
+            background: linear-gradient(135deg, #042f2e 0%, #083344 100%);
+            border-color: rgba(45, 212, 191, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Safety card banner */
+        .rox-safety-banner {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        html.dark .rox-safety-banner {
+            background: rgba(120, 53, 15, 0.25);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fde68a;
+        }
+
+        /* Bottom input container */
+        .rox-full-input-bar {
+            padding: 10px 16px 12px;
+            padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+            background: #ffffff;
+            border-top: 1.5px solid #e2e8f0;
+            flex-shrink: 0 !important;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        html.dark .rox-full-input-bar {
+            background: #021a1f;
+            border-top-color: rgba(15, 118, 110, 0.35);
+        }
+
+        /* Override roxx-ai-widget to render inline in full page */
+        #roxx-ai-widget {
+            display: none !important;
+        }
+
+        .roxx-chat-messages {
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        .roxx-chip {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="rox-standalone-page">
+
+    <!-- FULL PAGE ROX AI TOP NAVIGATION -->
+    <header class="rox-page-header">
+        <div class="rox-hdr-inner">
+            <!-- Left: Back button & Logo -->
+            <div class="rox-hdr-left">
+                <a href="index.html" class="rox-hdr-back-btn" title="Back to E-ZONE Store" aria-label="Back to E-ZONE Store">
+                    <i class="fas fa-arrow-left"></i>
+                    <span class="rox-back-text">Store</span>
+                </a>
+
+                <div class="rox-hdr-brand">
+                    <div class="rox-hdr-avatar">
+                        <img src="images/rox-ai-logo.png" alt="Rox Ai Logo">
+                        <span class="rox-hdr-avatar-dot"></span>
+                    </div>
+                    <div class="rox-hdr-title-wrap">
+                        <h1 class="rox-hdr-title">Rox Ai</h1>
+                        <p class="rox-hdr-subtitle">
+                            <span class="rox-pulse-dot"></span>
+                            <span>E-ZONE Electrical Assistant</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Actions: Language Switcher, Sound, Clear, Cart (ALWAYS FULLY VISIBLE) -->
+            <div class="rox-hdr-actions">
+                <!-- Language Selector -->
+                <div class="rox-hdr-lang-group" role="group" aria-label="Language Selector">
+                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
+                    <button type="button" class="rox-hdr-lang-btn active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">EN</button>
+                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+                </div>
+
+                <!-- Sound toggle -->
+                <button type="button" class="rox-hdr-icon-btn" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                    <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                </button>
+
+                <!-- Clear Chat -->
+                <button type="button" class="rox-hdr-icon-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+
+                <!-- Cart Button -->
+                <a href="cart.html" class="rox-hdr-icon-btn rox-hdr-cart-btn" title="View Cart" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="rox-hdr-cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CHAT INTERFACE CONTAINER -->
+    <main class="rox-main-chat-container">
+        
+        <!-- Active Product Preview Banner (if loaded via ?productId=...) -->
+        <div id="rox-page-product-context-banner" class="hidden roxx-active-product-banner">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+                <span class="text-xs text-teal-800 dark:text-teal-200 font-bold flex items-center gap-1 flex-shrink-0">
+                    <i class="fas fa-crosshairs text-teal-600"></i> Focused Product:
+                </span>
+                <span id="rox-focused-product-title" class="text-xs text-slate-800 dark:text-slate-100 font-extrabold truncate"></span>
+            </div>
+            <button type="button" onclick="clearRoxFocusedProduct()" class="text-[11px] text-slate-500 hover:text-red-500 font-bold px-2 py-0.5 rounded flex-shrink-0">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Chat Stream Area -->
+        <div class="rox-full-stream" id="rox-full-stream-scroll">
+            
+            <!-- Hero Welcome Card -->
+            <div class="rox-hero-intro">
+                <div class="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center text-xl shadow-md flex-shrink-0">
+                    <i class="fas fa-bolt text-amber-300"></i>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-sm sm:text-base font-extrabold text-teal-950 dark:text-teal-100 mb-1">
+                        E-ZONE Electric • Smart AI Assistant
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Ask about genuine electrical products (Finolex, Philips, Havells, Polycab), room wire sizing estimates, MCB breaker ratings, discounts, store pickup in Kataganj, or WhatsApp ordering.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Prominent Safety Disclaimer Banner -->
+            <div class="rox-safety-banner">
+                <i class="fas fa-shield-halved text-base flex-shrink-0 text-amber-600"></i>
+                <div>
+                    <strong>Electrical Safety Notice:</strong> All wire sizing and calculation guidance provided by Rox Ai are engineering estimates for planning only. Actual installations must follow local safety regulations (IS 732) and be verified by a licensed electrician.
+                </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="roxx-chat-messages" id="roxx-chat-msg-container">
+                <!-- Initial welcome message loaded automatically -->
+            </div>
+        </div>
+
+        <!-- Quick Suggestion Chips Bar -->
+        <div class="px-5 py-2.5 bg-slate-50 dark:bg-[#02181d] border-t border-slate-200/80 dark:border-teal-900/40 flex-shrink-0 overflow-x-auto scrollbar-none">
+            <div class="roxx-chat-suggestions flex items-center gap-2" id="roxx-chat-suggestions">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="House Wiring Sizing">⚡ House Wiring</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="LED Lights">💡 LED Lights</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="BLDC Fan Savings">🌀 BLDC Fans</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="MCB Safety ratings">🔌 MCB & Safety</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="How to order?">📦 How to Order</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="UPI QR Payment">💳 UPI QR Payment</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Shop Timing">🕒 Shop Hours</button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Wire size for AC">❄️ AC Wiring Advice</button>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Chat Input Bar -->
+        <div class="rox-full-input-bar">
+            <form class="roxx-chat-footer flex items-center gap-2" onsubmit="handleRoxxSubmit(event)">
+                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input flex-1 px-4 py-3 bg-slate-100 dark:bg-[#042f2e]/60 border border-slate-300 dark:border-teal-700/80 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 dark:text-white" placeholder="Ask Rox Ai anything about products & wiring sizing..." autocomplete="off">
+                
+                <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn w-11 h-11 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-300 dark:border-teal-700 flex items-center justify-center transition-all hover:scale-105 flex-shrink-0" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
+                    <i class="fas fa-microphone text-base" id="roxx-mic-icon"></i>
+                </button>
+                
+                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn w-11 h-11 rounded-2xl bg-gradient-to-r from-teal-700 to-teal-500 hover:from-teal-800 hover:to-teal-600 text-white flex items-center justify-center transition-all hover:scale-105 shadow-md flex-shrink-0" aria-label="Send message">
+                    <i class="fas fa-paper-plane text-base"></i>
+                </button>
+            </form>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-teal-400/80 px-1">
+                <span>E-ZONE ELECTRIC • Kataganj, Kalyani, Nadia (PIN 741250)</span>
+                <span>Powered by Groq LLM</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- CORE SCRIPTS & ROX AI LOGIC -->
+    <script src="js/data/locales.js"></script>
+    <script src="js/data/products.js"></script>
+    <script src="js/data/config.js"></script>
+    <script src="js/modules/state.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/wishlist.js"></script>
+    <script src="js/modules/share.js"></script>
+    <script src="js/modules/theme.js"></script>
+    <script src="js/modules/rox-splash.js"></script>
+
+    <!-- PAGE CONTROLLER -->
+    <script>
+        function checkUrlParamsAndInit() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('productId') || params.get('id');
+            const query = params.get('q');
+
+            // Update cart count badge
+            if (typeof updateCartCount === 'function') {
+                updateCartCount();
+            }
+            try {
+                const storedCart = JSON.parse(localStorage.getItem('ezone_cart') || '[]');
+                const totalQty = storedCart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+                const badge = document.getElementById('cart-count') || document.getElementById('cart-count-badge');
+                if (badge) badge.textContent = totalQty;
+            } catch(e) {}
+
+            if (productId && typeof products !== 'undefined') {
+                const prod = products.find(p => p.id === productId);
+                if (prod) {
+                    window.currentProduct = prod;
+                    const banner = document.getElementById('rox-page-product-context-banner');
+                    const title = document.getElementById('rox-focused-product-title');
+                    if (banner && title) {
+                        title.textContent = prod.name + ' (₹' + prod.price + ')';
+                        banner.classList.remove('hidden');
+                    }
+                }
+            }
+
+            if (query) {
+                const input = document.getElementById('roxx-chat-input-field');
+                if (input) {
+                    input.value = query;
+                    setTimeout(() => {
+                        if (typeof processRoxxQuery === 'function') {
+                            processRoxxQuery(query);
+                        }
+                    }, 400);
+                }
+            }
+        }
+
+        function clearRoxFocusedProduct() {
+            window.currentProduct = null;
+            const banner = document.getElementById('rox-page-product-context-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        // Auto-scroll stream when new messages are added
+        const msgContainer = document.getElementById('roxx-chat-msg-container');
+        const scrollArea = document.getElementById('rox-full-stream-scroll');
+        if (msgContainer && scrollArea) {
+            const observer = new MutationObserver(() => {
+                scrollArea.scrollTop = scrollArea.scrollHeight;
+            });
+            observer.observe(msgContainer, { childList: true, subtree: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUrlParamsAndInit();
+        });
+    </script>
+</body>
+</html>

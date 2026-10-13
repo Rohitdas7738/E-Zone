@@ -907,3 +907,58 @@ body.modal-open #roxx-ai-widget {
   background: rgba(255, 255, 255, 0.35);
 }
 
+/* Message Action Toolbar & Listen Button */
+.roxx-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 118, 110, 0.12);
+}
+
+.roxx-msg-action-btn {
+  background: rgba(240, 253, 250, 0.85);
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.roxx-msg-action-btn:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+}
+
+.roxx-msg-action-btn:active {
+  transform: scale(0.96);
+}
+
+html.dark .roxx-msg-actions {
+  border-top-color: rgba(45, 212, 191, 0.15);
+}
+
+html.dark .roxx-msg-action-btn {
+  background: rgba(4, 47, 46, 0.85);
+  border-color: rgba(45, 212, 191, 0.4);
+  color: #5eead4;
+}
+
+html.dark .roxx-msg-action-btn:hover {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #5eead4;
+}
+
+

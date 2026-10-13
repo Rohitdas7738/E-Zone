@@ -52,93 +52,14 @@ const MIME_TYPES = {
   '.eot': 'application/vnd.ms-fontobject'
 };
 
+const roxChatHandler = require('./api/rox-chat');
+
 const server = http.createServer((req, res) => {
   let reqUrl = decodeURI(req.url.split('?')[0]);
 
-  // Secure Backend Proxy for Groq AI (Keeps GROQ_API_KEY safe and unexposed)
+  // Secure Backend Proxy for Groq AI
   if (reqUrl === '/api/rox-chat' || reqUrl === '/api/chat') {
-    if (req.method === 'OPTIONS') {
-      res.writeHead(200, {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-      });
-      return res.end();
-    }
-
-    if (req.method !== 'POST') {
-      res.writeHead(405, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'Method Not Allowed' }));
-    }
-
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      res.writeHead(503, { 
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
-      });
-      return res.end(JSON.stringify({ 
-        error: 'GROQ_API_KEY is not configured on the server environment. Please set GROQ_API_KEY in .env file.' 
-      }));
-    }
-
-    let requestBody = '';
-    req.on('data', chunk => { requestBody += chunk; });
-    req.on('end', () => {
-      try {
-        const clientData = JSON.parse(requestBody || '{}');
-        const payload = JSON.stringify({
-          model: clientData.model || 'openai/gpt-oss-120b',
-          messages: clientData.messages || [],
-          temperature: typeof clientData.temperature === 'number' ? clientData.temperature : 0.6,
-          max_tokens: typeof clientData.max_tokens === 'number' ? clientData.max_tokens : 1024
-        });
-
-        const options = {
-          hostname: 'api.groq.com',
-          port: 443,
-          path: '/openai/v1/chat/completions',
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`,
-            'Content-Length': Buffer.byteLength(payload)
-          }
-        };
-
-        const groqReq = https.request(options, (groqRes) => {
-          let groqData = '';
-          groqRes.on('data', chunk => { groqData += chunk; });
-          groqRes.on('end', () => {
-            res.writeHead(groqRes.statusCode || 200, {
-              'Content-Type': 'application/json; charset=UTF-8',
-              'Access-Control-Allow-Origin': '*',
-              'Cache-Control': 'no-cache'
-            });
-            res.end(groqData);
-          });
-        });
-
-        groqReq.on('error', (err) => {
-          console.error('Groq proxy request error:', err);
-          res.writeHead(502, { 
-            'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
-          });
-          res.end(JSON.stringify({ error: 'Failed to communicate with Groq AI API.' }));
-        });
-
-        groqReq.write(payload);
-        groqReq.end();
-      } catch (err) {
-        res.writeHead(400, { 
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*'
-        });
-        res.end(JSON.stringify({ error: 'Invalid JSON request payload.' }));
-      }
-    });
-    return;
+    return roxChatHandler(req, res);
   }
 
   // Special direct download endpoint for PDF
@@ -206,6 +127,8 @@ const server = http.createServer((req, res) => {
     reqUrl = '/checkout.html';
   } else if (reqUrl === '/login' || reqUrl === '/signin') {
     reqUrl = '/login.html';
+  } else if (reqUrl === '/rox-ai' || reqUrl === '/rox' || reqUrl === '/ai') {
+    reqUrl = '/rox-ai.html';
   }
 
   let filePath = path.join(BASE_DIR, reqUrl);
