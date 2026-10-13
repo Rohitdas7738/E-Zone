@@ -166,20 +166,20 @@
             </div>
         </div>
 
-        <!-- RIGHT SIDE NAVIGATION (TABLETS SHOW ONLY LOGIN; DESKTOPS SHOW ALL 5 FEATURES) -->
+        <!-- RIGHT SIDE NAVIGATION (DESKTOPS, PCS & TABLETS SHOW ALL FEATURES) -->
         <div class="header-right-nav hidden md:flex items-center gap-3 lg:gap-6 text-xs font-bold uppercase tracking-wider text-gray-300 shrink-0">
-            <!-- These 4 duplicate items are HIDDEN on tablets/iPads (< 1200px) because they are in the bottom dock, and VISIBLE on desktop (xl+) -->
-            <a href="index.html" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
-            <a href="#categories-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
-            <a href="#services-section" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
-            <a href="wishlist.html" id="nav-wishlist-btn" class="desktop-nav-link-item hidden xl:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
+            <!-- Navigation items visible on desktops, PCs, laptops, and tablets (md+) -->
+            <a href="index.html" class="desktop-nav-link-item hidden md:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-home text-base mb-0.5"></i> <span data-key="nav-home">Home</span></a>
+            <a href="#categories-section" class="desktop-nav-link-item hidden md:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-boxes text-base mb-0.5"></i> <span data-key="nav-products">Products</span></a>
+            <a href="#services-section" class="desktop-nav-link-item hidden md:flex hover:text-amber-400 flex-col items-center transition"><i class="fas fa-tools text-base mb-0.5"></i> <span data-key="nav-services">Services</span></a>
+            <a href="wishlist.html" id="nav-wishlist-btn" class="desktop-nav-link-item hidden md:flex hover:text-rose-400 text-gray-300 flex-col items-center transition cursor-pointer relative group" title="My Wishlist" aria-label="Wishlist">
                 <div class="relative">
                     <i class="fas fa-heart text-base mb-0.5 group-hover:scale-110 text-rose-500 transition-transform"></i>
                     <span id="nav-wishlist-count" class="absolute -top-1.5 -right-2.5 bg-rose-600 text-white font-black text-[10px] min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full border border-black shadow" style="display:none;">0</span>
                 </div>
                 <span data-key="nav-wishlist">Wishlist</span>
             </a>
-            <a href="cart.html" id="nav-cart-btn" class="desktop-nav-link-item hidden xl:flex hover:text-amber-400 flex-col items-center text-gray-300 transition cursor-pointer relative group" title="Shopping Cart" aria-label="Shopping Cart">
+            <a href="cart.html" id="nav-cart-btn" class="desktop-nav-link-item hidden md:flex hover:text-amber-400 flex-col items-center text-gray-300 transition cursor-pointer relative group" title="Shopping Cart" aria-label="Shopping Cart">
                 <div class="relative">
                     <i class="fas fa-shopping-cart text-base mb-0.5 group-hover:scale-110 transition-transform"></i>
                     <span id="nav-cart-count" class="absolute -top-1.5 -right-2.5 bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full border border-black shadow">0</span>
@@ -201,8 +201,8 @@
         </div>
     </nav>
 
-    <!-- BOTTOM NAVIGATION DOCK (FIXED/CONSTANT FOR SMARTPHONES & TABLETS: HOME, PRODUCTS, SERVICES, WISHLIST, CART) -->
-    <div id="mobile-bottom-nav" class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
+    <!-- BOTTOM NAVIGATION DOCK (STRICTLY FOR SMARTPHONES ONLY: HOME, PRODUCTS, SERVICES, WISHLIST, CART) -->
+    <div id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-t border-teal-900/80 px-2 sm:px-4 py-1.5 shadow-2xl flex items-center justify-around text-gray-400 select-none pb-[calc(env(safe-area-inset-bottom,0px)+6px)]">
         <div class="bottom-nav-inner">
             <a href="index.html" class="flex flex-col items-center justify-center py-1 px-2.5 sm:px-4 md:px-6 rounded-xl text-[10.5px] sm:text-xs font-bold tracking-tight hover:text-amber-400 text-amber-400 transition-colors">
                 <i class="fas fa-home text-lg sm:text-xl mb-0.5"></i>

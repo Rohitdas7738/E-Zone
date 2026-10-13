@@ -337,6 +337,119 @@
             border-top: 1px solid #0e3f4a !important;
             box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6) !important;
         }
+
+        /* Professional Minimalist "Use Current Location" Button */
+        #detect-location-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            border-radius: 9999px;
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+
+        #detect-location-btn:hover {
+            background: #f0fdf4;
+            border-color: #10b981;
+            color: #047857;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+            transform: translateY(-0.5px);
+        }
+
+        #detect-location-btn:active {
+            transform: scale(0.97);
+            background: #dcfce7;
+        }
+
+        #detect-location-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            pointer-events: none;
+            transform: none;
+        }
+
+        html.dark #detect-location-btn {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-color: #334155;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        html.dark #detect-location-btn:hover {
+            background: rgba(6, 78, 59, 0.35);
+            border-color: #059669;
+            color: #34d399;
+            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.25);
+        }
+
+        html.dark #detect-location-btn:active {
+            background: rgba(6, 78, 59, 0.55);
+        }
+
+        #detect-location-btn .loc-radar-dot {
+            position: relative;
+            display: flex;
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+        }
+
+        #detect-location-btn .loc-radar-ping {
+            position: absolute;
+            display: inline-flex;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background-color: #34d399;
+            opacity: 0.75;
+            animation: locPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        #detect-location-btn .loc-radar-core {
+            position: relative;
+            display: inline-flex;
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background-color: #10b981;
+        }
+
+        @keyframes locPing {
+            75%, 100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        #detect-location-btn #detect-loc-icon {
+            font-size: 11px;
+            color: #059669;
+            transition: transform 0.25s ease, color 0.2s ease;
+        }
+
+        html.dark #detect-location-btn #detect-loc-icon {
+            color: #34d399;
+        }
+
+        #detect-location-btn:hover #detect-loc-icon {
+            transform: scale(1.15) rotate(15deg);
+            color: #047857;
+        }
+
+        html.dark #detect-location-btn:hover #detect-loc-icon {
+            color: #6ee7b7;
+        }
     </style>
 </head>
 <body class="checkout-page bg-slate-50 text-slate-800 dark:bg-[#031418] dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-700 selection:text-white">
@@ -509,8 +622,72 @@
                 </div>
             </div>
 
+            <!-- Saved Location vs Add New Address Toggle (Intelligently displayed when a saved address exists) -->
+            <div id="address-mode-selector" class="hidden pt-1 pb-1">
+                <div class="flex items-center p-1 bg-slate-100 dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 w-full sm:max-w-md shadow-2xs">
+                    <button type="button" id="btn-mode-saved" onclick="switchAddressMode('saved')" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all duration-200 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-xs border border-slate-200/60 dark:border-slate-700/60 cursor-pointer">
+                        <i class="fas fa-bookmark text-[11px] text-emerald-600 dark:text-emerald-400"></i>
+                        <span data-key="checkout-tab-saved-address">Use Saved Address</span>
+                    </button>
+                    <button type="button" id="btn-mode-new" onclick="switchAddressMode('new')" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                        <i class="fas fa-plus text-[10px]"></i>
+                        <span data-key="checkout-tab-new-address">Add New Address</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Saved Address Minimalist Card View (Displayed when "Use Saved Address" is active) -->
+            <div id="saved-address-view" class="hidden rounded-2xl border-2 border-emerald-600/35 dark:border-emerald-500/35 bg-emerald-50/25 dark:bg-emerald-950/25 p-4 sm:p-4.5 transition-all shadow-2xs">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40">
+                                <i class="fas fa-circle-check text-[9px] text-emerald-600 dark:text-emerald-400"></i> Saved Address
+                            </span>
+                            <span id="saved-addr-name-phone" class="text-xs font-bold text-slate-900 dark:text-white truncate"></span>
+                        </div>
+                        <div class="flex items-start gap-2.5 mt-2 text-xs text-slate-700 dark:text-slate-300">
+                            <div class="w-6 h-6 rounded-lg bg-emerald-100/70 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-map-location-dot text-xs"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 leading-relaxed">
+                                <p id="saved-addr-full-text" class="font-bold text-slate-900 dark:text-white text-xs"></p>
+                                <p id="saved-addr-sub-text" class="text-[11px] text-slate-600 dark:text-slate-400 font-medium mt-0.5"></p>
+                            </div>
+                        </div>
+                        <div id="saved-addr-gps-badge" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10.5px] font-semibold bg-emerald-100/60 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/60">
+                            <i class="fas fa-crosshairs text-[10px] text-emerald-600 dark:text-emerald-400"></i>
+                            <span id="saved-addr-gps-summary">GPS Attached</span>
+                            <a id="saved-addr-maps-link" href="#" target="_blank" class="text-[10px] underline ml-1 font-bold text-emerald-700 dark:text-emerald-300">View Map</a>
+                        </div>
+                    </div>
+                    <button type="button" onclick="editSavedAddress()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500 hover:text-emerald-800 dark:hover:text-emerald-300 transition shadow-2xs hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer shrink-0">
+                        <i class="fas fa-pen-to-square text-[10px]"></i>
+                        <span data-key="checkout-saved-edit-btn">Edit</span>
+                    </button>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-emerald-200/50 dark:border-emerald-800/40 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 flex-wrap gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-medium">
+                        <i class="fas fa-truck-fast text-xs"></i> Delivering to your default location
+                    </span>
+                    <button type="button" onclick="switchAddressMode('new')" class="text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold transition cursor-pointer">
+                        + Deliver to different address
+                    </button>
+                </div>
+            </div>
+
             <!-- Form Input Fields -->
-            <div class="space-y-3 pt-1">
+            <div id="form-input-fields" class="space-y-3 pt-1">
+                <!-- New Address Form Banner (Visible when adding or editing an address while having a saved address) -->
+                <div id="new-address-header" class="hidden flex items-center justify-between pb-1 text-xs">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <i class="fas fa-location-dot text-emerald-600"></i> <span id="new-address-header-title">Enter New Delivery Details:</span>
+                    </span>
+                    <button type="button" onclick="cancelEditSavedAddress()" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer">
+                        ← Use Saved Address
+                    </button>
+                </div>
+
                 <!-- Row 1: Full Name & WhatsApp Mobile -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -567,12 +744,16 @@
 
                 <!-- Row 3: Street Address & Use Current Location -->
                 <div id="address-container">
-                    <div class="flex items-center justify-between mb-1">
+                    <div class="flex items-center justify-between gap-2.5 mb-1.5 flex-wrap sm:flex-nowrap">
                         <label for="order-customer-address" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
                             <span data-key="checkout-address-label">Complete Street Address &amp; Nearest Landmark</span> <span class="text-rose-500">*</span>
                         </label>
-                        <button type="button" id="detect-location-btn" onclick="detectCurrentLocation()" class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 border border-emerald-300 dark:border-emerald-700 px-2.5 py-1 rounded-xl transition active:scale-95 cursor-pointer shadow-2xs">
-                            <i class="fas fa-location-crosshairs text-xs" id="detect-loc-icon"></i>
+                        <button type="button" id="detect-location-btn" onclick="detectCurrentLocation()" title="Auto-detect current GPS location">
+                            <span class="loc-radar-dot" aria-hidden="true">
+                                <span class="loc-radar-ping"></span>
+                                <span class="loc-radar-core"></span>
+                            </span>
+                            <i class="fas fa-location-crosshairs" id="detect-loc-icon"></i>
                             <span id="detect-loc-text" data-key="checkout-detect-loc-btn">Use Current Location</span>
                         </button>
                     </div>
@@ -627,8 +808,16 @@
                     </div>
                 </div>
 
+                <!-- Save New Address As Default Checkbox -->
+                <div id="save-as-default-wrapper" class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="save-as-default-address" checked class="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600 border-slate-300">
+                    <label for="save-as-default-address" class="text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer" data-key="checkout-save-default-label">
+                        Save this delivery address on this device for future orders
+                    </label>
+                </div>
+
                 <!-- Remember Details Checkbox -->
-                <div class="flex items-center gap-2 pt-1">
+                <div class="flex items-center gap-2 pt-0.5">
                     <input type="checkbox" id="remember-customer-details" checked class="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600 border-slate-300">
                     <label for="remember-customer-details" class="text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer" data-key="checkout-remember-label">
                         Remember my contact and address details on this device for future orders
@@ -1494,6 +1683,215 @@
 
         let currentFulfillmentType = 'delivery';
         let userGpsCoordinates = null;
+        let currentAddressMode = 'saved'; // 'saved' or 'new'
+
+        // Check if customer has a saved address
+        function getSavedAddress() {
+            try {
+                const rawSaved = localStorage.getItem('ezone_saved_address');
+                if (rawSaved) {
+                    const parsed = JSON.parse(rawSaved);
+                    if (parsed && (parsed.address || parsed.phone)) {
+                        return parsed;
+                    }
+                }
+                // Intelligent fallback: check past order or customer details
+                const fallbackRaw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
+                if (fallbackRaw) {
+                    const fallback = JSON.parse(fallbackRaw);
+                    if (fallback && fallback.address && fallback.address.trim().length > 3) {
+                        saveDeliveryAddress(fallback, false);
+                        return fallback;
+                    }
+                }
+            } catch(e) {}
+            return null;
+        }
+
+        // Save delivery address to localStorage
+        function saveDeliveryAddress(addressObj, notify = false) {
+            try {
+                if (!addressObj) return;
+                const toSave = {
+                    name: addressObj.name || document.getElementById('order-customer-name')?.value || '',
+                    phone: addressObj.phone || document.getElementById('order-customer-phone')?.value || '',
+                    altphone: addressObj.altphone || document.getElementById('order-customer-altphone')?.value || '',
+                    address: addressObj.address || document.getElementById('order-customer-address')?.value || '',
+                    city: addressObj.city || document.getElementById('order-customer-city')?.value || '',
+                    pincode: addressObj.pincode || document.getElementById('order-customer-pincode')?.value || '',
+                    notes: addressObj.notes || document.getElementById('order-customer-notes')?.value || '',
+                    gps: addressObj.gps || userGpsCoordinates || null,
+                    savedAt: Date.now()
+                };
+                if (toSave.address && toSave.address.trim()) {
+                    localStorage.setItem('ezone_saved_address', JSON.stringify(toSave));
+                    if (notify) showToastMessage("💾 Delivery address saved!");
+                }
+            } catch(e) {}
+        }
+
+        // Synchronize form inputs with a saved address object
+        function syncInputsWithSavedAddress(saved) {
+            if (!saved) return;
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== undefined && val !== null) el.value = val;
+            };
+            if (saved.name) setVal('order-customer-name', saved.name);
+            if (saved.phone) setVal('order-customer-phone', saved.phone);
+            if (saved.altphone) setVal('order-customer-altphone', saved.altphone);
+            if (saved.city) setVal('order-customer-city', saved.city);
+            if (saved.address) setVal('order-customer-address', saved.address);
+            if (saved.pincode) setVal('order-customer-pincode', saved.pincode);
+            if (saved.notes) setVal('order-customer-notes', saved.notes);
+            if (saved.gps && saved.gps.lat) {
+                userGpsCoordinates = saved.gps;
+                window.userGpsCoordinates = saved.gps;
+                const badge = document.getElementById('location-detect-badge');
+                const summary = document.getElementById('location-detect-summary');
+                const mapLink = document.getElementById('location-maps-link');
+                if (badge) badge.classList.remove('hidden');
+                if (summary) summary.innerText = `GPS Location: ${saved.gps.lat.toFixed(4)}, ${saved.gps.lon.toFixed(4)}`;
+                if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${saved.gps.lat},${saved.gps.lon}`;
+            }
+        }
+
+        // Render Address Section (Intelligently toggles between Saved Address and Form Input)
+        function renderAddressSection() {
+            const saved = getSavedAddress();
+            const selectorEl = document.getElementById('address-mode-selector');
+            const savedViewEl = document.getElementById('saved-address-view');
+            const formFieldsEl = document.getElementById('form-input-fields');
+            const newHeaderEl = document.getElementById('new-address-header');
+            const btnSaved = document.getElementById('btn-mode-saved');
+            const btnNew = document.getElementById('btn-mode-new');
+
+            // If fulfillment is pickup, hide saved address card & selector and show standard input fields
+            if (currentFulfillmentType === 'pickup') {
+                if (selectorEl) selectorEl.classList.add('hidden');
+                if (savedViewEl) savedViewEl.classList.add('hidden');
+                if (formFieldsEl) formFieldsEl.classList.remove('hidden');
+                if (newHeaderEl) newHeaderEl.classList.add('hidden');
+                return;
+            }
+
+            // First-time customer: No saved address exists
+            if (!saved) {
+                if (selectorEl) selectorEl.classList.add('hidden');
+                if (savedViewEl) savedViewEl.classList.add('hidden');
+                if (formFieldsEl) formFieldsEl.classList.remove('hidden');
+                if (newHeaderEl) newHeaderEl.classList.add('hidden');
+                return;
+            }
+
+            // Returning customer: Saved address exists!
+            if (selectorEl) selectorEl.classList.remove('hidden');
+
+            if (currentAddressMode === 'saved') {
+                // Tab pill UI
+                if (btnSaved) {
+                    btnSaved.className = "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all duration-200 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-xs border border-slate-200/60 dark:border-slate-700/60 cursor-pointer";
+                }
+                if (btnNew) {
+                    btnNew.className = "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer";
+                }
+
+                // Fill card UI
+                const namePhoneEl = document.getElementById('saved-addr-name-phone');
+                const fullTextEl = document.getElementById('saved-addr-full-text');
+                const subTextEl = document.getElementById('saved-addr-sub-text');
+                const gpsBadge = document.getElementById('saved-addr-gps-badge');
+                const gpsSummary = document.getElementById('saved-addr-gps-summary');
+                const mapsLink = document.getElementById('saved-addr-maps-link');
+
+                if (namePhoneEl) {
+                    namePhoneEl.innerText = `${saved.name || 'Valued Customer'} • +91 ${saved.phone || ''}`;
+                }
+                if (fullTextEl) {
+                    fullTextEl.innerText = saved.address;
+                }
+                if (subTextEl) {
+                    const locParts = [saved.city, saved.pincode ? `PIN: ${saved.pincode}` : ''].filter(Boolean).join(' • ');
+                    subTextEl.innerText = locParts || 'Doorstep Delivery';
+                }
+
+                if (saved.gps && saved.gps.lat) {
+                    if (gpsBadge) gpsBadge.classList.remove('hidden');
+                    if (gpsSummary) gpsSummary.innerText = `GPS: ${saved.gps.lat.toFixed(4)}, ${saved.gps.lon.toFixed(4)}`;
+                    if (mapsLink) mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${saved.gps.lat},${saved.gps.lon}`;
+                } else {
+                    if (gpsBadge) gpsBadge.classList.add('hidden');
+                }
+
+                // Show Saved Card, Hide Form Fields
+                if (savedViewEl) savedViewEl.classList.remove('hidden');
+                if (formFieldsEl) formFieldsEl.classList.add('hidden');
+                if (newHeaderEl) newHeaderEl.classList.add('hidden');
+
+                // Keep inputs synced so confirmOrderOnWhatsApp is 100% valid
+                syncInputsWithSavedAddress(saved);
+            } else {
+                // Mode 'new' (Add New Address)
+                if (btnSaved) {
+                    btnSaved.className = "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer";
+                }
+                if (btnNew) {
+                    btnNew.className = "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all duration-200 bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-xs border border-slate-200/60 dark:border-slate-700/60 cursor-pointer";
+                }
+
+                if (savedViewEl) savedViewEl.classList.add('hidden');
+                if (formFieldsEl) formFieldsEl.classList.remove('hidden');
+                if (newHeaderEl) newHeaderEl.classList.remove('hidden');
+            }
+        }
+
+        // Switch address mode
+        function switchAddressMode(mode) {
+            currentAddressMode = mode;
+            if (mode === 'new') {
+                const addrInput = document.getElementById('order-customer-address');
+                const cityInput = document.getElementById('order-customer-city');
+                const pinInput = document.getElementById('order-customer-pincode');
+                if (addrInput) addrInput.value = '';
+                if (cityInput) cityInput.value = '';
+                if (pinInput) pinInput.value = '';
+                userGpsCoordinates = null;
+                window.userGpsCoordinates = null;
+                const locBadge = document.getElementById('location-detect-badge');
+                if (locBadge) locBadge.classList.add('hidden');
+                const headerTitle = document.getElementById('new-address-header-title');
+                if (headerTitle) headerTitle.innerText = "Enter New Delivery Details:";
+            } else {
+                const saved = getSavedAddress();
+                if (saved) syncInputsWithSavedAddress(saved);
+            }
+            renderAddressSection();
+        }
+
+        // Edit saved address
+        function editSavedAddress() {
+            currentAddressMode = 'new';
+            const saved = getSavedAddress();
+            if (saved) syncInputsWithSavedAddress(saved);
+            renderAddressSection();
+            const headerTitle = document.getElementById('new-address-header-title');
+            if (headerTitle) headerTitle.innerText = "Edit Delivery Details:";
+            setTimeout(() => {
+                const addrInput = document.getElementById('order-customer-address');
+                if (addrInput) {
+                    addrInput.focus();
+                    addrInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 80);
+        }
+
+        // Cancel editing and return to saved address
+        function cancelEditSavedAddress() {
+            currentAddressMode = 'saved';
+            const saved = getSavedAddress();
+            if (saved) syncInputsWithSavedAddress(saved);
+            renderAddressSection();
+        }
 
         // Toggle Fulfillment Mode
         function toggleFulfillmentType(type) {
@@ -1520,6 +1918,7 @@
                 if (addrContainer) addrContainer.classList.add('hidden');
                 if (pickupInfo) pickupInfo.classList.remove('hidden');
             }
+            if (typeof renderAddressSection === 'function') renderAddressSection();
             saveCustomerDetails();
         }
 
@@ -1527,6 +1926,7 @@
         function saveCustomerDetails() {
             try {
                 const remember = document.getElementById('remember-customer-details')?.checked ?? true;
+                const saveDefaultChecked = document.getElementById('save-as-default-address')?.checked ?? true;
                 const details = {
                     name: document.getElementById('order-customer-name')?.value || '',
                     phone: document.getElementById('order-customer-phone')?.value || '',
@@ -1541,6 +1941,11 @@
                 };
                 localStorage.setItem('ezone_checkout_customer', JSON.stringify(details));
                 localStorage.setItem('ezone_customer_details', JSON.stringify(details));
+
+                // Auto-save delivery address for future orders if address is provided and saveDefaultChecked is true
+                if (details.address && details.address.trim().length > 3 && details.phone && saveDefaultChecked) {
+                    saveDeliveryAddress(details, false);
+                }
             } catch(e) {}
         }
 
@@ -1604,6 +2009,9 @@
                         if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${d.gps.lat},${d.gps.lon}`;
                     }
                 }
+
+                // If user has a saved address, render the saved address section
+                renderAddressSection();
             } catch(e) {}
         }
 
@@ -1671,14 +2079,16 @@
                     showToastMessage("📍 Current location detected & attached!");
 
                     if (btn) btn.disabled = false;
-                    if (icon) icon.className = "fas fa-location-crosshairs text-xs";
-                    if (text) text.innerText = "Use Current Location";
+                    if (icon) icon.className = "fas fa-location-crosshairs";
+                    const locDict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
+                    if (text) text.innerText = (locDict && locDict['checkout-detect-loc-btn']) ? locDict['checkout-detect-loc-btn'] : "Use Current Location";
                 },
                 (err) => {
                     showToastMessage("⚠️ Could not detect GPS: " + (err.message || 'Permission denied'));
                     if (btn) btn.disabled = false;
-                    if (icon) icon.className = "fas fa-location-crosshairs text-xs";
-                    if (text) text.innerText = "Use Current Location";
+                    if (icon) icon.className = "fas fa-location-crosshairs";
+                    const locDictErr = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
+                    if (text) text.innerText = (locDictErr && locDictErr['checkout-detect-loc-btn']) ? locDictErr['checkout-detect-loc-btn'] : "Use Current Location";
                 },
                 { enableHighAccuracy: true, timeout: 8000 }
             );
@@ -2343,6 +2753,19 @@
             msg += `🚚 *Delivery Charges:* FREE\n\n`;
             msg += `✅ *Status:* Order details confirmed. Please confirm and pack!`;
 
+            const saveAsDefaultChecked = document.getElementById('save-as-default-address')?.checked ?? true;
+            if (currentFulfillmentType === 'delivery' && address && saveAsDefaultChecked) {
+                saveDeliveryAddress({
+                    name,
+                    phone: cleanPhone,
+                    altphone: altPhone,
+                    address,
+                    city,
+                    pincode,
+                    notes,
+                    gps: userGpsCoordinates
+                }, false);
+            }
             saveCustomerDetails();
 
             // When order is confirmed via WhatsApp:
@@ -2459,6 +2882,7 @@
             'order-customer-address',
             'order-customer-pincode',
             'order-customer-notes',
+            'save-as-default-address',
             'remember-customer-details'
         ];
 

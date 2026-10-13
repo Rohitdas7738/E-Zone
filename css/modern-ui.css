@@ -718,8 +718,8 @@ footer {
   background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
 }
 
-/* Ensure Rox AI floating pill button is positioned nicely above the mobile sticky action bar */
-@media (max-width: 1023px) {
+/* Ensure Rox AI floating pill button is positioned nicely above the mobile sticky action bar on smartphones */
+@media (max-width: 767px) {
   #roxx-ai-widget.roxx-pill-mode {
     display: block !important;
     left: 14px !important;
@@ -994,21 +994,65 @@ footer {
 }
 
 /* =========================================================
-   CONSTANT BOTTOM NAVIGATION DOCK (SMARTPHONES & TABLETS)
+   BOTTOM NAVIGATION DOCK (STRICTLY FOR SMARTPHONES ONLY: max-width: 767px)
    Features: Home, Products, Services, Wishlist, Cart
+   HIDDEN ON DESKTOPS, PCS, LAPTOPS & TABLETS (min-width: 768px)
    ========================================================= */
+
+/* Default rule: Completely hidden on all desktop and PC viewports */
+#mobile-bottom-nav,
 #mobile-bottom-nav:not(.hidden) {
-  display: flex !important;
-  position: fixed !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  z-index: 50 !important;
-  background: rgba(4, 18, 22, 0.96) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border-top: 1px solid rgba(13, 148, 136, 0.6) !important;
-  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.5) !important;
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* Explicitly visible ONLY on smartphones (screen width <= 767px) */
+@media (max-width: 767px) {
+  #mobile-bottom-nav:not(.hidden) {
+    display: flex !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 50 !important;
+    background: rgba(4, 18, 22, 0.96) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(13, 148, 136, 0.6) !important;
+    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  /* Content padding clearance ONLY on smartphones */
+  body:not(.checkout-page) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Content padding clearance & strict dock suppression on Desktops, PCs, and Tablets */
+@media (min-width: 768px) {
+  #mobile-bottom-nav,
+  #mobile-bottom-nav:not(.hidden),
+  [id*="mobile-bottom-nav"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+  }
+
+  body:not(.checkout-page) {
+    padding-bottom: 0 !important;
+  }
 }
 
 #mobile-bottom-nav.hidden,
@@ -1027,7 +1071,7 @@ body.checkout-page [id*="mobile-bottom-nav"] {
   align-items: center;
   justify-content: space-around;
   width: 100%;
-  max-width: 720px;
+  max-width: 540px;
   margin: 0 auto;
 }
 
@@ -1036,95 +1080,72 @@ body.checkout-page [id*="mobile-bottom-nav"] {
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-}
-
-/* On large desktops (1200px and wider), hide the bottom dock */
-@media (min-width: 1200px) {
-  #mobile-bottom-nav {
-    display: none !important;
-  }
-}
-
-/* Content padding clearance on smartphones and tablets */
-@media (max-width: 1199px) {
-  body:not(.checkout-page) {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
-  }
+  min-height: 44px;
 }
 
 /* =========================================================
-   TABLET & IPAD HOMESCREEN HEADER OPTIMIZATION (768px - 1199px)
-   - Hide duplicate items (Home, Products, Services, Wishlist, Cart) from top header
-   - Keep Logo, Search Bar (expanded & comfortable), and Login Button
-   - Strictly active for all tablets and iPads
+   TOP HEADER NAVIGATION (DESKTOPS, PCS, LAPTOPS & TABLETS)
+   Features (Home, Products, Services, Wishlist, Cart, Theme, Login)
+   are all displayed in the top header on screens >= 768px
    ========================================================= */
-@media (min-width: 768px) and (max-width: 1199px) {
-  /* Hide the 5 duplicate top navigation items in header on tablets */
+@media (min-width: 768px) {
   #main-navbar .desktop-nav-link-item {
-    display: none !important;
-  }
-
-  /* Single horizontal row layout on tablets */
-  #main-navbar {
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    gap: 0.75rem !important;
-  }
-
-  /* Search bar expands to take the full available center width without squishing */
-  #main-navbar .header-search-container {
-    flex: 1 1 auto !important;
-    max-width: none !important;
-    margin-left: 0.75rem !important;
-    margin-right: 0.75rem !important;
-  }
-
-  /* Keep the right container visible containing only the Login button */
-  #main-navbar .header-right-nav {
     display: flex !important;
-    align-items: center !important;
-    flex-shrink: 0 !important;
   }
 
-  #main-navbar #nav-login-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.45rem !important;
-    padding: 0.45rem 0.85rem !important;
-    border-radius: 0.75rem !important;
-    background: rgba(4, 47, 46, 0.85) !important;
-    border: 1px solid rgba(13, 148, 136, 0.8) !important;
-    color: #f1f5f9 !important;
-    font-size: 0.8rem !important;
-    font-weight: 700 !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
-    transition: all 0.2s ease !important;
-  }
-
-  #main-navbar #nav-login-btn:hover {
-    background: rgba(15, 118, 110, 0.95) !important;
-    color: #ffffff !important;
-  }
-
-  /* Rox AI Button Clearance above Bottom Dock on Tablets & iPads */
+  /* Rox AI Button in standard bottom-left corner on Desktops & PCs */
   #roxx-ai-launcher,
   #roxx-ai-widget,
   #roxx-ai-widget.roxx-pill-mode {
     left: 20px !important;
-    bottom: calc(82px + var(--safe-bottom, 0px)) !important;
+    bottom: 24px !important;
   }
 
   #roxx-ai-widget.roxx-expanded-mode {
     left: 20px !important;
     right: auto !important;
-    transform: none !important;
-    bottom: calc(76px + var(--safe-bottom, 0px)) !important;
+    bottom: 24px !important;
     padding: 0 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #main-navbar {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+
+  #main-navbar .header-search-container {
+    flex: 1 1 auto !important;
+    max-width: 280px !important;
+    margin-left: 0.35rem !important;
+    margin-right: 0.35rem !important;
+  }
+
+  #main-navbar .header-right-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  #main-navbar .desktop-nav-link-item {
+    font-size: 10px !important;
+    padding: 2px 3px !important;
+  }
+
+  #main-navbar .desktop-nav-link-item i {
+    font-size: 13px !important;
+    margin-bottom: 1px !important;
+  }
+
+  #main-navbar #nav-login-btn {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 11px !important;
   }
 }
 

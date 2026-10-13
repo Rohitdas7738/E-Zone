@@ -434,7 +434,7 @@
                 if (!el) continue;
                 const r = el.getBoundingClientRect();
                 if (r.width > 0 && r.height > 0 && r.bottom >= 0 && r.top <= window.innerHeight) {
-                    if (window.innerWidth < 1280) {
+                    if (window.innerWidth < 768) {
                         if (el.closest('#mobile-bottom-nav')) return el;
                     } else {
                         if (!el.closest('#mobile-bottom-nav')) return el;
