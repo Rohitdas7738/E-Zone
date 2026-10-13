@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <script>
+        try {
+            document.documentElement.classList.remove('ezone-restoring-state');
+        } catch(e) {}
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title id="page-title">Product Details | E-ZONE Electric</title>
@@ -231,16 +236,19 @@
                             <i class="fas fa-chevron-right text-xs"></i>
                         </button>
 
-                        <!-- Slide Counter Badge (Matching Reference Smartphone 1/6 indicator) -->
-                        <div id="gallery-counter-badge" class="absolute bottom-3 left-3 z-10 bg-slate-950/75 backdrop-blur-md text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-500/30 select-none shadow-md hidden">
-                            1/1
-                        </div>
+                        <!-- Bottom Left: Counter Badge & Share Button Container (Dynamic Flex - Perfectly positioned for 1 or multiple images) -->
+                        <div class="absolute bottom-3 left-3 z-10 flex items-center gap-2 pointer-events-none" id="gallery-controls-bottom-left">
+                            <!-- Slide Counter Badge (Visible only when product has > 1 image) -->
+                            <div id="gallery-counter-badge" class="pointer-events-auto bg-slate-950/75 backdrop-blur-md text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-500/30 select-none shadow-md hidden shrink-0">
+                                1/1
+                            </div>
 
-                        <!-- Share Button (Bottom Left next to counter or offset) -->
-                        <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="absolute bottom-3 left-16 z-10 bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share" title="Share this Product" aria-label="Share this Product">
-                            <i class="fas fa-share-alt text-teal-600 group-hover/share:text-white text-xs"></i>
-                            <span class="font-bold">Share</span>
-                        </button>
+                            <!-- Share Button (Smoothly aligns at left-3 when 1 image, or immediately beside counter when multiple images) -->
+                            <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="pointer-events-auto bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share shrink-0" title="Share this Product" aria-label="Share this Product">
+                                <i class="fas fa-share-alt text-teal-600 group-hover/share:text-white text-xs"></i>
+                                <span class="font-bold">Share</span>
+                            </button>
+                        </div>
 
                         <!-- Bottom Right Corner: Wishlist Button (Opposite side of Share) -->
                         <button type="button" 
@@ -730,6 +738,9 @@
         }
 
         function initProductPage() {
+            try {
+                document.documentElement.classList.remove('ezone-restoring-state');
+            } catch(e) {}
             const productId = getQueryProductId();
             currentProduct = (typeof products !== 'undefined' && Array.isArray(products)) 
                 ? (products.find(p => p.id === productId) || products[0])
@@ -2551,7 +2562,19 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             finalRelated.forEach(p => {
                 const card = document.createElement('div');
                 card.className = "product-card bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-3 shadow-sm hover:shadow-md hover:border-teal-500/50 dark:hover:border-teal-500/50 transition-all duration-300 flex flex-col justify-between cursor-pointer group relative";
-                card.onclick = () => { window.location.href = `product.html?id=${encodeURIComponent(p.id)}`; };
+                card.onclick = () => {
+                    try {
+                        const raw = sessionStorage.getItem('ezone_catalog_return_state');
+                        let state = raw ? JSON.parse(raw) : null;
+                        if (state) {
+                            state.productId = p.id;
+                            sessionStorage.setItem('ezone_catalog_return_state', JSON.stringify(state));
+                        }
+                        sessionStorage.setItem('ezone_return_product_id', p.id);
+                        sessionStorage.setItem('ezone_return_from_product', 'true');
+                    } catch(e) {}
+                    window.location.href = `product.html?id=${encodeURIComponent(p.id)}`;
+                };
 
                 const embedded = (typeof getEmbeddedProductImage === 'function') 
                     ? getEmbeddedProductImage(p) 
@@ -2676,17 +2699,71 @@ I have full technical details for this item. Ask me about wire sizing, load comp
         function goBackToStore(categoryOnly = false) {
             const pId = currentProduct ? currentProduct.id : getQueryProductId();
             const cat = currentProduct ? currentProduct.category : '';
+
+            let returnState = null;
             try {
+                const raw = sessionStorage.getItem('ezone_catalog_return_state');
+                if (raw) returnState = JSON.parse(raw);
+            } catch(e) {}
+
+            if (!returnState) {
+                returnState = {
+                    version: 3,
+                    productId: pId,
+                    category: (cat && cat !== 'General' ? cat : 'All'),
+                    brand: (currentProduct && currentProduct.brand ? currentProduct.brand : 'All'),
+                    search: '',
+                    sort: 'default',
+                    page: 1,
+                    scrollY: 0,
+                    fromDirect: true,
+                    timestamp: Date.now()
+                };
+            } else {
+                if (!categoryOnly && pId) {
+                    returnState.productId = pId;
+                }
+                if (categoryOnly && cat) {
+                    returnState.category = cat;
+                }
+            }
+
+            try {
+                sessionStorage.setItem('ezone_catalog_return_state', JSON.stringify(returnState));
                 sessionStorage.setItem('ezone_return_product_id', pId);
                 sessionStorage.setItem('ezone_return_from_product', 'true');
                 if (cat) sessionStorage.setItem('ezone_return_category', cat);
+                if (returnState.brand) sessionStorage.setItem('ezone_return_brand', returnState.brand);
+                if (returnState.search) sessionStorage.setItem('ezone_return_search', returnState.search);
+                if (returnState.scrollY) sessionStorage.setItem('ezone_return_scroll_y', String(returnState.scrollY));
             } catch(e) {}
 
-            if (window.history.length > 1 && document.referrer && (document.referrer.includes('index.html') || document.referrer.endsWith('/'))) {
+            const targetHash = categoryOnly
+                ? '#categories-section'
+                : (pId ? `#product-card-${encodeURIComponent(pId)}` : '#products-section');
+
+            // Determine if browser history back can be safely used
+            let canUseHistoryBack = false;
+            try {
+                if (window.history.length > 1 && document.referrer) {
+                    const refUrl = new URL(document.referrer, window.location.href);
+                    if (refUrl.origin === window.location.origin) {
+                        const path = refUrl.pathname.toLowerCase();
+                        const isOtherSpecialPage = path.includes('product') || path.includes('cart') || path.includes('checkout') || path.includes('login') || path.includes('wishlist');
+                        if (!isOtherSpecialPage) {
+                            canUseHistoryBack = true;
+                        }
+                    }
+                }
+            } catch(e) {}
+
+            if (canUseHistoryBack) {
                 window.history.back();
             } else {
-                const targetHash = categoryOnly ? '#categories-section' : `#product-card-${encodeURIComponent(pId)}`;
-                window.location.href = `index.html${targetHash}`;
+                // Determine clean catalog base URL
+                const isProductHtml = window.location.pathname.toLowerCase().includes('product.html');
+                const catalogPath = (isProductHtml ? 'index.html' : './') + targetHash;
+                window.location.href = catalogPath;
             }
         }
 
@@ -2704,15 +2781,25 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             onScroll();
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function startProductApp() {
             try {
+                document.documentElement.classList.remove('ezone-restoring-state');
                 const saved = localStorage.getItem('ezone_language');
                 if (saved && ['bn', 'en', 'hi'].includes(saved)) currentLang = saved;
             } catch(e) {}
             initFixedNavbarScroll();
             changeLanguage(currentLang || 'en');
             initProductPage();
-        });
+            try {
+                document.documentElement.classList.remove('ezone-restoring-state');
+            } catch(e) {}
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', startProductApp);
+        } else {
+            startProductApp();
+        }
     </script>
     <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
     <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">

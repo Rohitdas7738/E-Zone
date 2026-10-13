@@ -8,6 +8,30 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="shortcut icon" href="images/favicon.webp">
     <link rel="apple-touch-icon" href="images/favicon-192.png">
+    <style id="ezone-early-restore-style">
+        html.ezone-restoring-state body { opacity: 0 !important; pointer-events: none !important; }
+        html.ezone-restoring-state #rox-splash { display: none !important; }
+        body { transition: opacity 0.12s ease-out; }
+    </style>
+    <script>
+        (function(){
+            try {
+                var s = sessionStorage.getItem('ezone_catalog_return_state');
+                var p = sessionStorage.getItem('ezone_return_product_id');
+                var f = sessionStorage.getItem('ezone_return_from_product');
+                var h = (typeof location !== 'undefined' && location.hash) ? (location.hash.startsWith('#product-card-') || location.hash.startsWith('#product-')) : false;
+                if (s || p || (f === 'true') || h) {
+                    document.documentElement.classList.add('ezone-restoring-state', 'ezone-preserve-reload');
+                    if ('scrollRestoration' in history) {
+                        history.scrollRestoration = 'manual';
+                    }
+                }
+            } catch(e) {}
+            setTimeout(function(){
+                document.documentElement.classList.remove('ezone-restoring-state');
+            }, 1200);
+        })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Modular Stylesheets -->
@@ -446,6 +470,7 @@
         </div>
 
         <div id="products-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5"></div>
+        <div id="products-pagination-container"></div>
     </main>
 
 

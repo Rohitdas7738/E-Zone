@@ -240,9 +240,15 @@
       setTimeout(function(){ if(splash && splash.parentNode) splash.remove(); }, 750);
     }
 
-    // Safety fallback: if no splash element exists, immediately mark home page as loaded
+    // Safety fallback: if no splash element exists, immediately mark page as loaded
     if (!splash) {
-      document.body.classList.add('home-loaded');
+      if (document.body) {
+        document.body.classList.add('home-loaded');
+      } else {
+        document.addEventListener('DOMContentLoaded', function(){
+          if (document.body) document.body.classList.add('home-loaded');
+        });
+      }
     } else {
       setTimeout(finishSplash, 1200);
     }

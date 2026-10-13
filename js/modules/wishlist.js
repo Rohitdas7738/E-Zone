@@ -491,7 +491,10 @@
 
     // Toggle item in wishlist (Add/Remove)
     window.toggleWishlistItem = function(id, event) {
-        if (event) event.stopPropagation();
+        if (event) {
+            if (typeof event.stopPropagation === 'function') event.stopPropagation();
+            if (typeof event.preventDefault === 'function') event.preventDefault();
+        }
         const strId = String(id);
         const index = wishlist.indexOf(strId);
 

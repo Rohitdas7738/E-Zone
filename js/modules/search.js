@@ -922,6 +922,7 @@
                 // Ultra-responsive live typing
                 searchInput.addEventListener('input', function() {
                     const val = searchInput.value;
+                    if (typeof window !== 'undefined') window.currentPage = 1;
                     clearTimeout(fastDebounceTimer);
                     clearTimeout(gridDebounceTimer);
 

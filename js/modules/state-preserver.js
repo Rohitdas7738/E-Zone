@@ -1,223 +1,151 @@
 // ================================================================
-// E-ZONE EARLY STATE RELOAD
+// E-ZONE UNIFIED CATALOG STATE & RETURN PRESERVER
 // ================================================================
-    (function(){
-        try{
-            if(sessionStorage.getItem('ezone_view_state_v2') || sessionStorage.getItem('ezone_return_from_product') || sessionStorage.getItem('ezone_return_product_id')){
-                document.documentElement.classList.add('ezone-preserve-reload');
+
+(function(){
+    try {
+        const path = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
+        const isProduct = path.includes('product') || (typeof document !== 'undefined' && document.body && document.body.classList.contains('product-details-page'));
+        if (isProduct) {
+            if (typeof document !== 'undefined' && document.documentElement) {
+                document.documentElement.classList.remove('ezone-restoring-state');
             }
-        }catch(e){}
-    })();
-
-// ================================================================
-// E-ZONE VIEW-SWITCH & PRODUCT RETURN PRESERVER
-// ================================================================
-    (function(){
-        const STATE_KEY = 'ezone_view_state_v2';
-
-        function isStorePage() {
-            const path = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
-            return !path.includes('product.html') && !path.includes('catalogue');
+            return;
         }
 
-        function safeCartSnapshot() {
-            try {
-                const activeCart = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : 
-                                   ((typeof window !== 'undefined' && Array.isArray(window.cart)) ? window.cart : []);
-                if (!Array.isArray(activeCart)) return [];
-                return activeCart.map(function(item){
-                    return {
-                        id: item.id,
-                        name: item.name,
-                        brand: item.brand,
-                        category: item.category,
-                        price: (item.price === '??' || isNaN(Number(item.price))) ? '??' : Number(item.price),
-                        qty: Math.max(1, Number(item.qty) || 1),
-                        selectedVariant: item.selectedVariant || null,
-                        discountPercent: Number(item.discountPercent) || 0,
-                        image: item.image || (item.images && item.images[0]) || '',
-                        images: item.images || [],
-                        emoji: item.emoji || '📦'
-                    };
-                });
-            } catch(e) {
-                return [];
+        const hasReturn = sessionStorage.getItem('ezone_catalog_return_state') || 
+                          sessionStorage.getItem('ezone_view_state_v2') || 
+                          sessionStorage.getItem('ezone_return_from_product') || 
+                          sessionStorage.getItem('ezone_return_product_id');
+        if (hasReturn) {
+            document.documentElement.classList.add('ezone-preserve-reload', 'ezone-restoring-state');
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
             }
         }
-        if (typeof window !== 'undefined') {
-            window.safeCartSnapshot = safeCartSnapshot;
-        }
+    } catch(e) {}
+})();
 
-        function saveViewState() {
-            if (!isStorePage()) return; // Never overwrite store state from product details page
-            try {
-                const modal = document.getElementById('cart-summary-modal');
-                const state = {
-                    version: 2,
-                    scrollX: window.scrollX || 0,
-                    scrollY: window.scrollY || 0,
-                    lang: (typeof currentLang !== 'undefined' ? currentLang : 'en'),
-                    selectedCategory: (typeof selectedCategory !== 'undefined' ? selectedCategory : 'All'),
-                    selectedBrand: (typeof selectedBrand !== 'undefined' ? selectedBrand : 'All'),
-                    search: document.getElementById('search-input')?.value || '',
-                    cart: safeCartSnapshot(),
-                    cartModalOpen: !!(modal && modal.classList.contains('flex')),
-                    savedAt: Date.now()
+(function(){
+    const STATE_KEY = 'ezone_catalog_return_state';
+    const LEGACY_KEY = 'ezone_view_state_v2';
+
+    function isStorePage() {
+        if (typeof window === 'undefined' || !window.location) return false;
+        const path = (window.location.pathname || '').toLowerCase();
+        // Explicitly check for product detail pages (cleanUrls /product or /product.html)
+        if (path.includes('product') || path.includes('cart') || path.includes('checkout') || path.includes('login') || path.includes('wishlist') || path.includes('catalogue')) {
+            return false;
+        }
+        return true;
+    }
+
+    function safeCartSnapshot() {
+        try {
+            const activeCart = (typeof cart !== 'undefined' && Array.isArray(cart)) ? cart : 
+                               ((typeof window !== 'undefined' && Array.isArray(window.cart)) ? window.cart : []);
+            if (!Array.isArray(activeCart)) return [];
+            return activeCart.map(function(item){
+                return {
+                    id: item.id,
+                    name: item.name,
+                    brand: item.brand,
+                    category: item.category,
+                    price: (item.price === '??' || isNaN(Number(item.price))) ? '??' : Number(item.price),
+                    qty: Math.max(1, Number(item.qty) || 1),
+                    selectedVariant: item.selectedVariant || null,
+                    discountPercent: Number(item.discountPercent) || 0,
+                    image: item.image || (item.images && item.images[0]) || '',
+                    images: item.images || [],
+                    emoji: item.emoji || '📦'
                 };
-                sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
-            } catch(e) {}
+            });
+        } catch(e) {
+            return [];
         }
+    }
 
-        function restoreViewState() {
-            if (!isStorePage()) return;
+    function saveCatalogState(targetProductId) {
+        if (!isStorePage()) return;
+        try {
+            const modal = document.getElementById('cart-summary-modal');
+            const searchInput = document.getElementById('search-input');
+            const pId = targetProductId || sessionStorage.getItem('ezone_return_product_id') || null;
 
-            let returnProductId = null;
-            let returnScrollY = null;
-            let returnFromProduct = false;
-            try {
-                returnProductId = sessionStorage.getItem('ezone_return_product_id');
-                returnScrollY = sessionStorage.getItem('ezone_return_scroll_y');
-                returnFromProduct = sessionStorage.getItem('ezone_return_from_product') === 'true';
-            } catch(e) {}
+            const state = {
+                version: 3,
+                url: window.location.href,
+                pathname: window.location.pathname,
+                productId: pId,
+                scrollY: window.scrollY || window.pageYOffset || 0,
+                scrollX: window.scrollX || window.pageXOffset || 0,
+                category: (typeof selectedCategory !== 'undefined' ? selectedCategory : 'All'),
+                brand: (typeof selectedBrand !== 'undefined' ? selectedBrand : 'All'),
+                search: searchInput ? searchInput.value : '',
+                sort: (window.currentSort || 'default'),
+                page: (window.currentPage || 1),
+                pageSize: 36,
+                lang: (typeof currentLang !== 'undefined' ? currentLang : 'en'),
+                cart: safeCartSnapshot(),
+                cartModalOpen: !!(modal && modal.classList.contains('flex')),
+                timestamp: Date.now()
+            };
 
-            const hash = (typeof window !== 'undefined' && window.location && window.location.hash) ? window.location.hash : '';
-            if (hash && hash.startsWith('#product-card-')) {
-                returnProductId = hash.replace('#product-card-', '');
-                returnFromProduct = true;
-            } else if (hash && hash.startsWith('#product-')) {
-                returnProductId = hash.replace('#product-', '');
-                returnFromProduct = true;
-            }
+            sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+            sessionStorage.setItem(LEGACY_KEY, JSON.stringify(state));
 
-            let raw = null;
-            try {
-                raw = sessionStorage.getItem(STATE_KEY);
-                if (raw) sessionStorage.removeItem(STATE_KEY);
-            } catch(e) {}
+            if (pId) sessionStorage.setItem('ezone_return_product_id', pId);
+            sessionStorage.setItem('ezone_return_scroll_y', String(state.scrollY));
+            sessionStorage.setItem('ezone_return_category', state.category);
+            sessionStorage.setItem('ezone_return_brand', state.brand);
+            sessionStorage.setItem('ezone_return_search', state.search);
+        } catch(e) {}
+    }
 
-            let state = null;
-            if (raw) {
-                try { state = JSON.parse(raw); } catch(e) {}
-            }
+    function getCatalogState() {
+        try {
+            const raw = sessionStorage.getItem(STATE_KEY) || sessionStorage.getItem(LEGACY_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch(e) {}
+        return null;
+    }
 
-            try {
-                if (state && state.version === 2) {
-                    if (typeof currentLang !== 'undefined' && ['bn','en','hi'].includes(state.lang)) {
-                        currentLang = state.lang;
-                    }
-                    if (typeof selectedCategory !== 'undefined') {
-                        selectedCategory = state.selectedCategory || 'All';
-                    }
-                    if (typeof selectedBrand !== 'undefined') {
-                        selectedBrand = state.selectedBrand || 'All';
-                    }
+    function clearCatalogState() {
+        try {
+            sessionStorage.removeItem(STATE_KEY);
+            sessionStorage.removeItem(LEGACY_KEY);
+            sessionStorage.removeItem('ezone_return_product_id');
+            sessionStorage.removeItem('ezone_return_scroll_y');
+            sessionStorage.removeItem('ezone_return_from_product');
+            sessionStorage.removeItem('ezone_return_category');
+            sessionStorage.removeItem('ezone_return_brand');
+            sessionStorage.removeItem('ezone_return_search');
+        } catch(e) {}
+    }
 
-                    const search = document.getElementById('search-input');
-                    if (search) search.value = state.search || '';
+    if (typeof window !== 'undefined') {
+        window.safeCartSnapshot = safeCartSnapshot;
+        window.saveCatalogReturnState = saveCatalogState;
+        window.getCatalogReturnState = getCatalogState;
+        window.clearCatalogReturnState = clearCatalogState;
+    }
 
-                    try {
-                        const localRaw = localStorage.getItem('ezone_cart');
-                        if (localRaw) {
-                            const localCart = JSON.parse(localRaw);
-                            if (Array.isArray(localCart)) {
-                                cart = localCart;
-                            }
-                        } else if (Array.isArray(state.cart) && typeof cart !== 'undefined') {
-                            cart = state.cart.map(function(item){
-                                return {
-                                    ...item,
-                                    qty: Math.max(1, Number(item.qty) || 1),
-                                    price: (item.price === '??' || isNaN(Number(item.price))) ? '??' : Number(item.price)
-                                };
-                            });
-                            localStorage.setItem('ezone_cart', JSON.stringify(cart));
-                        }
-                    } catch(e) {}
+    window.addEventListener('beforeunload', () => saveCatalogState(), {capture:true});
+    window.addEventListener('pagehide', () => saveCatalogState(), {capture:true});
 
-                    if (typeof changeLanguage === 'function' && ['bn','en','hi'].includes(state.lang)) {
-                        try {
-                            changeLanguage(state.lang);
-                            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                        } catch(e) {}
-                    } else if (typeof renderProducts === 'function') {
-                        renderProducts();
-                    }
-
-                    if (typeof updateFilterButtonsHighlight === 'function') updateFilterButtonsHighlight();
-                    if (typeof renderCategoryCards === 'function') renderCategoryCards();
-                    if (typeof renderProducts === 'function') renderProducts();
-                    if (typeof updateCartCount === 'function') updateCartCount();
-                }
-
-                // Immediately dismiss splash screen when returning
-                if (returnFromProduct || returnProductId || (state && state.version === 2)) {
-                    const splash = document.getElementById('rox-splash');
-                    if (splash) {
-                        splash.classList.add('rox-splash-hide');
-                        setTimeout(function(){
-                            if (splash && splash.parentNode) splash.remove();
-                        }, 40);
-                    }
-                    document.documentElement.classList.remove('ezone-preserve-reload');
-                }
-
-                const targetX = (state && Number.isFinite(Number(state.scrollX))) ? Number(state.scrollX) : 0;
-                let targetY = (state && Number.isFinite(Number(state.scrollY))) ? Number(state.scrollY) : 0;
-                if (returnScrollY !== null && Number(returnScrollY) > 0) {
-                    targetY = Number(returnScrollY);
-                }
-
-                const performScroll = function() {
-                    const card = returnProductId ? document.getElementById(`product-card-${returnProductId}`) : null;
-                    if (card) {
-                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        card.classList.add('ring-4', 'ring-amber-400', 'shadow-2xl', 'scale-[1.02]');
-                        setTimeout(function(){
-                            card.classList.remove('ring-4', 'ring-amber-400', 'shadow-2xl', 'scale-[1.02]');
-                        }, 2200);
-                    } else if (targetY > 0) {
-                        window.scrollTo({ left: targetX, top: targetY, behavior: 'auto' });
-                    }
-                    if (state && state.cartModalOpen && cart.length && typeof openCartWhatsApp === 'function') {
-                        openCartWhatsApp();
-                    }
-                };
-
-                requestAnimationFrame(function(){
-                    performScroll();
-                    setTimeout(performScroll, 120);
-                    setTimeout(performScroll, 350);
-                });
-
-                try {
-                    sessionStorage.removeItem('ezone_return_product_id');
-                    sessionStorage.removeItem('ezone_return_scroll_y');
-                    sessionStorage.removeItem('ezone_return_from_product');
-                } catch(e) {}
-            } catch(e) {
-                document.documentElement.classList.remove('ezone-preserve-reload');
-            }
-        }
-
-        window.addEventListener('beforeunload', saveViewState, {capture:true});
-        window.addEventListener('pagehide', saveViewState, {capture:true});
-        document.addEventListener('visibilitychange', function(){
-            if (document.visibilityState === 'hidden') {
-                saveViewState();
-            } else if (document.visibilityState === 'visible') {
-                if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
-                if (typeof loadWishlist === 'function') loadWishlist();
-                if (typeof updateCartCount === 'function') updateCartCount();
-            }
-        }, {capture:true});
-
-        window.addEventListener('focus', function(){
+    document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'hidden') {
+            saveCatalogState();
+        } else if (document.visibilityState === 'visible') {
             if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
             if (typeof loadWishlist === 'function') loadWishlist();
             if (typeof updateCartCount === 'function') updateCartCount();
-        });
+        }
+    }, {capture:true});
 
-        window.addEventListener('DOMContentLoaded', function(){
-            setTimeout(restoreViewState, 40);
-        });
-    })();
+    window.addEventListener('focus', function(){
+        if (typeof loadCartFromStorage === 'function') loadCartFromStorage();
+        if (typeof loadWishlist === 'function') loadWishlist();
+        if (typeof updateCartCount === 'function') updateCartCount();
+    });
+})();

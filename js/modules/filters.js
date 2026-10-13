@@ -80,6 +80,7 @@
 
         function selectCategory(catName) {
             selectedCategory = catName;
+            if (typeof window !== 'undefined') window.currentPage = 1;
             updateFilterButtonsHighlight();
             renderCategoryCards();
             renderProducts();
@@ -229,6 +230,7 @@
 
                 btn.onclick = () => {
                     selectedBrand = br;
+                    if (typeof window !== 'undefined') window.currentPage = 1;
                     updateFilterButtonsHighlight();
                     renderProducts();
                 };
@@ -260,6 +262,7 @@
             selectedCategory = "All";
             selectedBrand = "All";
             window.currentSort = "default";
+            if (typeof window !== 'undefined') window.currentPage = 1;
             
             const selectEl = document.getElementById('product-sort-select');
             if (selectEl) selectEl.value = 'default';

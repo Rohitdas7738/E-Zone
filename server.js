@@ -196,6 +196,10 @@ const server = http.createServer((req, res) => {
 
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
+  } else if (reqUrl === '/product') {
+    reqUrl = '/product.html';
+  } else if (reqUrl === '/wishlist') {
+    reqUrl = '/wishlist.html';
   } else if (reqUrl === '/cart') {
     reqUrl = '/cart.html';
   } else if (reqUrl === '/checkout') {
