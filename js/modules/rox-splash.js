@@ -592,6 +592,45 @@
       updateLanguageUI();
     };
 
+    window.toggleRoxxSuggestions = function(e) {
+      if (e) {
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      }
+      const container = document.getElementById('roxx-chat-suggestions');
+      if (!container) return;
+
+      const attachBtns = document.querySelectorAll('.roxx-attach-btn');
+      const isHidden = container.classList.contains('roxx-suggestions-hidden');
+
+      if (isHidden) {
+        // Expand back from the pin button with fluid spring curve
+        container.classList.remove('roxx-suggestions-hidden');
+        attachBtns.forEach(btn => {
+          btn.classList.remove('roxx-pin-folded');
+          btn.setAttribute('title', 'Hide suggestions');
+          btn.setAttribute('aria-label', 'Hide suggestions');
+        });
+        if (container.children.length === 0) {
+          if (typeof window.updateProductSuggestionChips === 'function' && (window.currentProduct || document.getElementById('roxx-active-product-banner'))) {
+            window.updateProductSuggestionChips();
+          } else if (typeof updateLanguageUI === 'function') {
+            updateLanguageUI();
+          }
+        }
+        try { sessionStorage.setItem('ezone_roxx_suggestions_hidden', 'false'); } catch(err) {}
+      } else {
+        // Shrink smoothly towards the pin button on bottom-left
+        container.classList.add('roxx-suggestions-hidden');
+        attachBtns.forEach(btn => {
+          btn.classList.add('roxx-pin-folded');
+          btn.setAttribute('title', 'Show suggestions');
+          btn.setAttribute('aria-label', 'Show suggestions');
+        });
+        try { sessionStorage.setItem('ezone_roxx_suggestions_hidden', 'true'); } catch(err) {}
+      }
+    };
+
     function isHomePage() {
       const p = (window.location.pathname || '').toLowerCase();
       return p === '/' || p === '' || p.endsWith('/index.html') || p.endsWith('/index');
@@ -747,16 +786,41 @@
       if (!textToSpeak) return;
 
       const icon = buttonEl.querySelector('i');
+      const label = buttonEl.querySelector('span');
+      const isSpeakingThis = buttonEl.classList.contains('roxx-listen-active');
+
       if (currentSplashAudio || (window.speechSynthesis && window.speechSynthesis.speaking)) {
         if (currentSplashAudio) { try { currentSplashAudio.pause(); } catch(e){} currentSplashAudio = null; }
         if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} }
-        if (icon) icon.className = 'fas fa-volume-up';
-        return;
+        document.querySelectorAll('.roxx-listen-btn').forEach(btn => {
+          btn.classList.remove('roxx-listen-active');
+          const ic = btn.querySelector('i');
+          if (ic) ic.className = 'fas fa-volume-up';
+          const lb = btn.querySelector('span');
+          if (lb) lb.textContent = 'Listen';
+        });
+        if (isSpeakingThis) return;
       }
 
+      buttonEl.classList.add('roxx-listen-active');
       if (icon) icon.className = 'fas fa-stop';
+      if (label) label.textContent = 'Stop';
+
+      const resetBtn = () => {
+        buttonEl.classList.remove('roxx-listen-active');
+        if (icon) icon.className = 'fas fa-volume-up';
+        if (label) label.textContent = 'Listen';
+      };
+
       const spoke = speakRox(textToSpeak, normalizeLang());
-      if (!spoke && icon) icon.className = 'fas fa-volume-up';
+      if (!spoke) {
+        resetBtn();
+      } else {
+        if (currentSplashAudio) {
+          currentSplashAudio.addEventListener('ended', resetBtn, { once: true });
+          currentSplashAudio.addEventListener('error', resetBtn, { once: true });
+        }
+      }
     };
 
     // Direct Add to Cart from Chat

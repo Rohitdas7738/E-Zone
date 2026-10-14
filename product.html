@@ -2893,12 +2893,10 @@ I have full technical details for this item. Ask me about wire sizing, load comp
     </script>
     <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
     <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
-        <!-- PILL BUTTON TRIGGER (Visible when collapsed) -->
-        <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Ask Rox Ai" class="roxx-pill-btn">
+        <!-- PILL BUTTON TRIGGER (Visible when collapsed, morphs into chatbox) -->
+        <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Open Rox Ai Assistant" title="Open Rox Ai" class="roxx-pill-btn roxx-logo-only-btn">
             <span class="roxx-ai-pill-dot"></span>
             <img src="images/rox-ai-logo.png" alt="Rox Ai" class="roxx-ai-pill-logo">
-            <span class="roxx-ai-pill-text">Ask Rox Ai</span>
-            <span class="roxx-ai-pill-sparkle"><i class="fas fa-sparkles"></i></span>
         </button>
 
         <!-- CHATBOX EXPANDED STATE (Smoothly morphs from the pill button) -->
@@ -2984,7 +2982,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             <!-- Footer Input with Capsule Design, Voice Mic, Paperclip & Glowing Send Button -->
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
                 <div class="roxx-chat-input-wrapper">
-                    <button type="button" class="roxx-attach-btn" title="Attach file or photo" aria-label="Attach file" onclick="document.getElementById('roxx-chat-input-field').focus()">
+                    <button type="button" class="roxx-attach-btn" id="roxx-attach-btn" title="Toggle quick suggestions" aria-label="Toggle quick suggestions" onclick="toggleRoxxSuggestions(event)">
                         <i class="fas fa-paperclip"></i>
                     </button>
                     <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">

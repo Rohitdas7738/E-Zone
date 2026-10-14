@@ -843,7 +843,7 @@
             <!-- Footer Input with Capsule Design, Voice Mic, Paperclip & Glowing Send Button -->
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
                 <div class="roxx-chat-input-wrapper">
-                    <button type="button" class="roxx-attach-btn" title="Attach file or photo" aria-label="Attach file" onclick="document.getElementById('roxx-chat-input-field').focus()">
+                    <button type="button" class="roxx-attach-btn" id="roxx-attach-btn" title="Toggle quick suggestions" aria-label="Toggle quick suggestions" onclick="toggleRoxxSuggestions(event)">
                         <i class="fas fa-paperclip"></i>
                     </button>
                     <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
