@@ -339,10 +339,45 @@
                 msg += `   Item Total: ₹${Math.round(itemTotal)}/-\n\n`;
             });
 
+            let deliveryFee = 0;
+            let deliveryDistText = '';
+            if (deliveryType === 'delivery') {
+                if (window.currentDeliveryCalc && window.currentDeliveryCalc.isAvailable) {
+                    deliveryFee = window.currentDeliveryCalc.fee || 0;
+                    deliveryDistText = `~${window.currentDeliveryCalc.dist} km (${window.currentDeliveryCalc.tierLabel})`;
+                } else if (activeGps && activeGps.lat && activeGps.lon) {
+                    const R = 6371;
+                    const dLat = (Number(activeGps.lat) - 22.9554) * Math.PI / 180;
+                    const dLon = (Number(activeGps.lon) - 88.4344) * Math.PI / 180;
+                    const a = Math.sin(dLat/2)**2 + Math.cos(22.9554*Math.PI/180) * Math.cos(Number(activeGps.lat)*Math.PI/180) * Math.sin(dLon/2)**2;
+                    const d = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 10) / 10;
+                    if (d <= 3) deliveryFee = 0;
+                    else if (d <= 5) deliveryFee = 30;
+                    else if (d <= 10) deliveryFee = 60;
+                    else if (d <= 11) deliveryFee = 80;
+                    else if (d <= 15) deliveryFee = 90;
+                    else if (d <= 20) deliveryFee = 120;
+                    else if (d <= 25) deliveryFee = 150;
+                    else if (d <= 30) deliveryFee = 180;
+                    else if (d <= 35) deliveryFee = 210;
+                    else if (d <= 40) deliveryFee = 240;
+                    else if (d <= 45) deliveryFee = 270;
+                    else if (d <= 50) deliveryFee = 300;
+                    deliveryDistText = `~${d} km`;
+                }
+            }
+
             msg += "----------------------------------\n";
             msg += `Total MRP: ₹${Math.round(mrpGrandTotal)}/-\n`;
             msg += `Total Discount: ₹${Math.round(totalSavings)}/-\n`;
-            msg += `FINAL PAYABLE AMOUNT: ₹${Math.round(grandTotal)}/-\n\n`;
+            if (deliveryType === 'pickup') {
+                msg += `Delivery Option: Self Store Pickup (FREE)\n`;
+            } else {
+                if (deliveryDistText) msg += `Delivery Distance: ${deliveryDistText}\n`;
+                msg += `Delivery Charges: ${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}\n`;
+            }
+            const grandTotalWithDelivery = grandTotal + deliveryFee;
+            msg += `FINAL PAYABLE AMOUNT: ₹${Math.round(grandTotalWithDelivery)}/-\n\n`;
 
             if (method === 'online') {
                 const utrInput = document.getElementById('order-upi-utr');

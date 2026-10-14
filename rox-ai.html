@@ -478,6 +478,618 @@
         .roxx-chip {
             white-space: nowrap;
         }
+
+        /* ============================================================
+           MOBILE RESPONSIVE FIXES — Rox AI Standalone Page
+           Scoped to .rox-standalone-page context only.
+           Desktop styles remain completely untouched.
+           ============================================================ */
+
+        /* --- Tablet & below (≤ 767px) --- */
+        @media (max-width: 767px) {
+            /* Prevent any horizontal overflow on the page */
+            body.rox-standalone-page,
+            body.rox-standalone-page .rox-main-chat-container {
+                max-width: 100vw !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Main chat layout alignment */
+            body.rox-standalone-page .rox-main-chat-container {
+                justify-content: flex-start !important;
+            }
+
+            /* Stream area mobile padding & compact initial state */
+            body.rox-standalone-page .rox-full-stream {
+                padding: 12px 12px 6px;
+            }
+
+            /* Remove Excessive Blank Space: Compact Initial State */
+            body.rox-standalone-page .rox-full-stream:not(:has(.roxx-msg)) {
+                flex: 0 1 auto !important;
+                max-height: calc(100dvh - 210px) !important;
+            }
+
+            body.rox-standalone-page .rox-full-stream:has(.roxx-msg) {
+                flex: 1 1 0% !important;
+            }
+
+            /* Hero intro card — compact margin & light styling */
+            body.rox-standalone-page .rox-hero-intro {
+                gap: 12px;
+                padding: 12px 14px;
+                margin-bottom: 8px !important;
+            }
+
+            /* Safety banner — compact margin */
+            body.rox-standalone-page .rox-safety-banner {
+                padding: 9px 12px;
+                font-size: 11px;
+                margin-bottom: 8px !important;
+            }
+
+            /* Welcome Hero Card — Polished Light Theme */
+            html:not(.dark) body.rox-standalone-page .roxx-welcome-hero-card,
+            :not(html.dark) body.rox-standalone-page .roxx-welcome-hero-card {
+                background: linear-gradient(135deg, #ffffff 0%, var(--rox-light-surface-soft, #effafa) 100%) !important;
+                border: 1.5px solid var(--rox-light-border, #b8e5e1) !important;
+                box-shadow: 0 8px 22px rgba(11, 132, 132, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+                color: var(--rox-light-heading, #12343d) !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding: 16px 14px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+                gap: 10px !important;
+                margin-bottom: 6px !important;
+                min-height: 0 !important;
+                height: auto !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-welcome-hero-card::before,
+            :not(html.dark) body.rox-standalone-page .roxx-welcome-hero-card::before {
+                background: radial-gradient(circle, rgba(57, 207, 197, 0.16) 0%, transparent 70%) !important;
+            }
+
+            /* Robot image container — Pale teal/white frame */
+            html:not(.dark) body.rox-standalone-page .roxx-hero-robot-wrapper,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-robot-wrapper {
+                background: var(--rox-light-surface-teal, #e4f8f7) !important;
+                border: 1.5px solid var(--rox-light-border, #b8e5e1) !important;
+                border-radius: 20px !important;
+                box-shadow: 0 4px 14px rgba(11, 132, 132, 0.10) !important;
+                width: min(105px, 35vw) !important;
+                height: min(105px, 35vw) !important;
+                padding: 4px !important;
+                box-sizing: border-box !important;
+                flex-shrink: 0 !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-robot-glow,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-robot-glow {
+                background: radial-gradient(circle, rgba(57, 207, 197, 0.25) 0%, transparent 70%) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-robot-img,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-robot-img {
+                border-radius: 16px !important;
+                filter: drop-shadow(0 2px 8px rgba(7, 155, 150, 0.2)) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-content,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-content {
+                width: 100% !important;
+                min-width: 0 !important;
+                align-items: center !important;
+            }
+
+            /* Welcome Greeting Typography — High Contrast in EN / BN / HI */
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-title,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-title {
+                color: var(--rox-light-heading, #12343d) !important;
+                font-size: 20px !important;
+                font-weight: 800 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-sub,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-sub {
+                color: var(--rox-light-heading, #12343d) !important;
+                font-size: 18px !important;
+                font-weight: 800 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                justify-content: center !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-sub .roxx-hero-ai,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-sub .roxx-hero-ai {
+                color: var(--rox-light-primary, #079b96) !important;
+                text-shadow: none !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-desc,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-desc {
+                color: #496a73 !important;
+                font-size: 11.5px !important;
+                font-weight: 500 !important;
+                line-height: 1.45 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                max-width: 100% !important;
+            }
+
+            /* Suggestion chips bar wrapper — prevent horizontal scroll, use proper padding */
+            body.rox-standalone-page .rox-main-chat-container > div:has(> .roxx-chat-suggestions),
+            body.rox-standalone-page .rox-main-chat-container > .scrollbar-none,
+            body.rox-standalone-page .rox-main-chat-container > .overflow-x-auto {
+                overflow-x: hidden !important;
+                padding-left: 12px;
+                padding-right: 12px;
+                box-sizing: border-box !important;
+            }
+
+            /* Suggestion chips container — 2-column grid on smartphones */
+            body.rox-standalone-page .roxx-chat-suggestions {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                flex-wrap: wrap;
+            }
+
+            /* Quick Action Chips — Polished Light Theme */
+            html:not(.dark) body.rox-standalone-page .roxx-chip,
+            :not(html.dark) body.rox-standalone-page .roxx-chip {
+                background: var(--rox-light-surface, #ffffff) !important;
+                border: 1.5px solid var(--rox-light-border, #b8e5e1) !important;
+                color: var(--rox-light-heading, #12343d) !important;
+                box-shadow: 0 4px 12px rgba(11, 132, 132, 0.08) !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: unset !important;
+                min-width: 0 !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                padding: 9px 12px !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                border-radius: 14px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip:hover,
+            :not(html.dark) body.rox-standalone-page .roxx-chip:hover {
+                background: var(--rox-light-surface-soft, #effafa) !important;
+                border-color: var(--rox-light-border-bright, #39cfc5) !important;
+                color: var(--rox-light-primary-dark, #08736f) !important;
+                box-shadow: 0 6px 16px rgba(11, 132, 132, 0.16) !important;
+            }
+
+            /* Chip inner layout */
+            body.rox-standalone-page .roxx-chip .roxx-chip-left {
+                display: flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                min-width: 0 !important;
+                flex: 1 1 auto !important;
+                overflow: visible !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip .roxx-chip-label,
+            :not(html.dark) body.rox-standalone-page .roxx-chip .roxx-chip-label {
+                display: block !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: unset !important;
+                font-size: 11.5px !important;
+                line-height: 1.25 !important;
+                color: var(--rox-light-text, #274b55) !important;
+                font-weight: 700 !important;
+                min-width: 0 !important;
+                flex: 1 1 auto !important;
+                overflow-wrap: anywhere;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip .roxx-chip-icon-badge,
+            :not(html.dark) body.rox-standalone-page .roxx-chip .roxx-chip-icon-badge {
+                flex: 0 0 28px !important;
+                width: 28px !important;
+                height: 28px !important;
+                background: var(--rox-light-surface-teal, #e4f8f7) !important;
+                color: var(--rox-light-primary, #079b96) !important;
+                border: 1px solid var(--rox-light-border, #b8e5e1) !important;
+                box-shadow: none !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip .roxx-chip-chevron,
+            :not(html.dark) body.rox-standalone-page .roxx-chip .roxx-chip-chevron {
+                flex: 0 0 auto !important;
+                display: block !important;
+                color: var(--rox-light-primary, #079b96) !important;
+            }
+
+            /* Input bar — Light Theme Layout */
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar {
+                background: var(--rox-light-surface, #ffffff) !important;
+                border-top: 1px solid var(--rox-light-border, #b8e5e1) !important;
+                padding: 8px 10px !important;
+                padding-bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
+                gap: 6px !important;
+            }
+
+            /* Input form layout */
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-footer {
+                gap: 6px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            /* INPUT TYPED TEXT VISIBILITY FIX — High Contrast Readable Dark Teal */
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            body.rox-standalone-page #roxx-chat-input-field {
+                min-width: 0 !important;
+                flex: 1 1 auto !important;
+                font-size: 13.5px !important;
+                font-weight: 600 !important;
+                padding: 10px 14px !important;
+                color: #12343d !important;
+                background: #ffffff !important;
+                caret-color: #078f8a !important;
+                opacity: 1 !important;
+                -webkit-text-fill-color: #12343d !important;
+                border: 1.5px solid var(--rox-light-border, #b8e5e1) !important;
+                border-radius: 14px !important;
+            }
+
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input:focus,
+            body.rox-standalone-page #roxx-chat-input-field:focus {
+                border-color: var(--rox-light-border-bright, #39cfc5) !important;
+                box-shadow: 0 0 0 3px rgba(57, 207, 197, 0.18) !important;
+            }
+
+            /* Input placeholder — clear, readable contrast */
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input::placeholder,
+            body.rox-standalone-page #roxx-chat-input-field::placeholder {
+                color: #78939b !important;
+                -webkit-text-fill-color: #78939b !important;
+                opacity: 1 !important;
+            }
+
+            /* Mic and Send buttons — Light Theme */
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px !important;
+                flex: 0 0 40px !important;
+                border-radius: 12px !important;
+                background: var(--rox-light-surface-teal, #e4f8f7) !important;
+                color: var(--rox-light-primary-dark, #08736f) !important;
+                border: 1px solid var(--rox-light-border, #b8e5e1) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn:hover,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn:hover {
+                background: var(--rox-light-border, #b8e5e1) !important;
+                border-color: var(--rox-light-border-bright, #39cfc5) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px !important;
+                flex: 0 0 40px !important;
+                border-radius: 12px !important;
+                background: linear-gradient(135deg, var(--rox-light-primary, #079b96) 0%, var(--rox-light-primary-dark, #08736f) 100%) !important;
+                color: #ffffff !important;
+                border: 1px solid var(--rox-light-primary-dark, #08736f) !important;
+                box-shadow: 0 4px 14px rgba(7, 155, 150, 0.35) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn:hover,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn:hover {
+                background: linear-gradient(135deg, #08a8a2 0%, #066562 100%) !important;
+                box-shadow: 0 6px 18px rgba(7, 155, 150, 0.45) !important;
+            }
+
+            /* Footer text — compact, muted, no overlap */
+            body.rox-standalone-page .rox-full-input-bar > div:last-child {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                font-size: 9.5px !important;
+                padding: 3px 0 0 !important;
+                text-align: center !important;
+                color: var(--rox-light-muted, #64818a) !important;
+            }
+
+            body.rox-standalone-page .rox-full-input-bar > div:last-child span {
+                white-space: normal !important;
+                text-align: center !important;
+            }
+
+            /* Message Bubbles — Light Theme */
+            html:not(.dark) body.rox-standalone-page .roxx-msg-ai,
+            :not(html.dark) body.rox-standalone-page .roxx-msg-ai {
+                background: var(--rox-light-surface, #ffffff) !important;
+                color: var(--rox-light-text, #274b55) !important;
+                border: 1px solid var(--rox-light-border, #b8e5e1) !important;
+                box-shadow: 0 4px 14px rgba(11, 132, 132, 0.08) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-msg-ai strong,
+            html:not(.dark) body.rox-standalone-page .roxx-msg-ai b,
+            :not(html.dark) body.rox-standalone-page .roxx-msg-ai strong,
+            :not(html.dark) body.rox-standalone-page .roxx-msg-ai b {
+                color: var(--rox-light-primary-dark, #08736f) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-msg-user,
+            :not(html.dark) body.rox-standalone-page .roxx-msg-user {
+                background: linear-gradient(135deg, var(--rox-light-primary, #079b96) 0%, var(--rox-light-primary-dark, #08736f) 100%) !important;
+                color: #ffffff !important;
+                border: 1px solid var(--rox-light-primary-dark, #08736f) !important;
+                box-shadow: 0 4px 14px rgba(7, 155, 150, 0.25) !important;
+            }
+
+            /* Product Cards — Light Theme */
+            html:not(.dark) body.rox-standalone-page .roxx-product-card-preview,
+            :not(html.dark) body.rox-standalone-page .roxx-product-card-preview {
+                background: var(--rox-light-surface, #ffffff) !important;
+                border: 1.5px solid var(--rox-light-border, #b8e5e1) !important;
+                box-shadow: 0 4px 14px rgba(11, 132, 132, 0.08) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-product-card-img,
+            :not(html.dark) body.rox-standalone-page .roxx-product-card-img {
+                background: var(--rox-light-surface-teal, #e4f8f7) !important;
+                border-color: var(--rox-light-border, #b8e5e1) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-product-card-brand,
+            :not(html.dark) body.rox-standalone-page .roxx-product-card-brand {
+                color: var(--rox-light-primary, #079b96) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-product-card-name,
+            :not(html.dark) body.rox-standalone-page .roxx-product-card-name {
+                color: var(--rox-light-heading, #12343d) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-product-card-price,
+            :not(html.dark) body.rox-standalone-page .roxx-product-card-price {
+                color: #059669 !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-price-val,
+            :not(html.dark) body.rox-standalone-page .roxx-price-val {
+                color: #059669 !important;
+            }
+
+            /* Messages — prevent horizontal overflow */
+            body.rox-standalone-page .roxx-msg {
+                max-width: 95% !important;
+                overflow-wrap: anywhere !important;
+                word-break: normal !important;
+                min-width: 0 !important;
+            }
+
+            body.rox-standalone-page .roxx-msg * {
+                max-width: 100% !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            /* Hero message wrapper — full width */
+            body.rox-standalone-page .roxx-hero-msg-wrap {
+                width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Tables inside messages — horizontally scrollable */
+            body.rox-standalone-page .roxx-msg table {
+                display: block !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Product cards responsive */
+            body.rox-standalone-page .roxx-product-card-preview {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            body.rox-standalone-page .roxx-product-card-details {
+                min-width: 0 !important;
+                flex: 1 1 100px !important;
+            }
+
+            body.rox-standalone-page .roxx-product-card-name {
+                overflow-wrap: anywhere !important;
+            }
+        }
+
+        /* --- Small phones (≤ 480px) --- */
+        @media (max-width: 480px) {
+            /* Use dynamic viewport height */
+            html, html body.rox-standalone-page {
+                height: 100dvh !important;
+            }
+
+            /* Stream area tighter padding */
+            body.rox-standalone-page .rox-full-stream {
+                padding: 10px 10px 6px;
+            }
+
+            /* Hero intro card — tighter on small phones */
+            body.rox-standalone-page .rox-hero-intro {
+                gap: 10px;
+                padding: 10px 12px;
+                border-radius: 16px;
+                margin-bottom: 6px !important;
+            }
+
+            body.rox-standalone-page .rox-hero-intro .w-12 {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+            }
+
+            body.rox-standalone-page .rox-hero-intro h2 {
+                font-size: 13px !important;
+            }
+
+            body.rox-standalone-page .rox-hero-intro p {
+                font-size: 11px !important;
+            }
+
+            /* Hero welcome card — compact image */
+            html:not(.dark) body.rox-standalone-page .roxx-hero-robot-wrapper,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-robot-wrapper {
+                width: min(95px, 32vw) !important;
+                height: min(95px, 32vw) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-title,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-title {
+                font-size: 19px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-sub,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-sub {
+                font-size: 17px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-desc,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-desc {
+                font-size: 11px !important;
+            }
+
+            /* Quick-action chips — slightly tighter */
+            body.rox-standalone-page .roxx-chat-suggestions {
+                gap: 7px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip,
+            :not(html.dark) body.rox-standalone-page .roxx-chip {
+                padding: 8px 10px !important;
+                min-height: 46px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip .roxx-chip-label,
+            :not(html.dark) body.rox-standalone-page .roxx-chip .roxx-chip-label {
+                font-size: 11px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-chip .roxx-chip-icon-badge,
+            :not(html.dark) body.rox-standalone-page .roxx-chip .roxx-chip-icon-badge {
+                width: 26px !important;
+                height: 26px !important;
+                flex: 0 0 26px !important;
+                font-size: 10px !important;
+            }
+
+            /* Input — slightly smaller buttons */
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn,
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn {
+                width: 38px !important;
+                height: 38px !important;
+                min-width: 38px !important;
+                flex: 0 0 38px !important;
+                border-radius: 12px !important;
+            }
+
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            body.rox-standalone-page #roxx-chat-input-field {
+                font-size: 13px !important;
+                padding: 9px 12px !important;
+            }
+
+            /* Footer text */
+            body.rox-standalone-page .rox-full-input-bar > div:last-child {
+                font-size: 9px !important;
+            }
+        }
+
+        /* --- Ultra-narrow phones (≤ 340px) --- */
+        @media (max-width: 340px) {
+            /* Quick-action chips — single column */
+            body.rox-standalone-page .roxx-chat-suggestions {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Even tighter hero */
+            html:not(.dark) body.rox-standalone-page .roxx-hero-robot-wrapper,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-robot-wrapper {
+                width: min(85px, 28vw) !important;
+                height: min(85px, 28vw) !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-title,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-title {
+                font-size: 17px !important;
+            }
+
+            html:not(.dark) body.rox-standalone-page .roxx-hero-greeting-sub,
+            :not(html.dark) body.rox-standalone-page .roxx-hero-greeting-sub {
+                font-size: 15px !important;
+            }
+
+            /* Input buttons even smaller */
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-mic-btn,
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn,
+            :not(html.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-send-btn {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+                flex: 0 0 34px !important;
+            }
+
+            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            body.rox-standalone-page #roxx-chat-input-field {
+                font-size: 12.5px !important;
+                padding: 8px 10px !important;
+            }
+        }
+
+        /* --- Landscape mobile (short viewport) --- */
+        @media (max-height: 500px) and (max-width: 767px) {
+            body.rox-standalone-page .roxx-welcome-hero-card {
+                flex-direction: row !important;
+                text-align: left !important;
+                padding: 12px !important;
+            }
+
+            body.rox-standalone-page .roxx-hero-robot-wrapper {
+                width: 70px !important;
+                height: 70px !important;
+            }
+
+            body.rox-standalone-page .roxx-hero-content {
+                align-items: flex-start !important;
+            }
+
+            body.rox-standalone-page .roxx-hero-greeting-title {
+                font-size: 16px !important;
+            }
+
+            body.rox-standalone-page .roxx-hero-greeting-sub {
+                font-size: 14px !important;
+                justify-content: flex-start !important;
+            }
+        }
     </style>
 </head>
 <body class="rox-standalone-page">
