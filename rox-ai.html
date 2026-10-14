@@ -202,6 +202,38 @@
             animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
 
+        .rox-page-header .roxx-dev-top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            background: rgba(255, 255, 255, 0.18) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 9999px;
+            color: #ffffff !important;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+        .rox-page-header .roxx-dev-top-badge .roxx-dev-icon {
+            color: #5eead4 !important;
+            font-size: 8.5px;
+        }
+
+        @media (max-width: 480px) {
+            .rox-page-header .roxx-dev-top-badge {
+                font-size: 8px !important;
+                padding: 1.5px 5px !important;
+                gap: 3px !important;
+            }
+            .rox-page-header .roxx-dev-top-badge .roxx-dev-icon {
+                font-size: 7.5px !important;
+            }
+        }
+
         .rox-hdr-actions {
             display: flex;
             align-items: center;
@@ -494,24 +526,35 @@
                 overflow-x: hidden !important;
             }
 
-            /* Main chat layout alignment */
+            /* Main chat layout alignment — fill full height without gap */
             body.rox-standalone-page .rox-main-chat-container {
-                justify-content: flex-start !important;
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                flex: 1 1 0% !important;
             }
 
-            /* Stream area mobile padding & compact initial state */
-            body.rox-standalone-page .rox-full-stream {
-                padding: 12px 12px 6px;
-            }
-
-            /* Remove Excessive Blank Space: Compact Initial State */
-            body.rox-standalone-page .rox-full-stream:not(:has(.roxx-msg)) {
-                flex: 0 1 auto !important;
-                max-height: calc(100dvh - 210px) !important;
-            }
-
+            /* Stream area mobile padding & full expansion */
+            body.rox-standalone-page .rox-full-stream,
+            body.rox-standalone-page .rox-full-stream:not(:has(.roxx-msg)),
             body.rox-standalone-page .rox-full-stream:has(.roxx-msg) {
                 flex: 1 1 0% !important;
+                min-height: 0 !important;
+                height: auto !important;
+                max-height: none !important;
+                padding: 12px 12px 6px;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            body.rox-standalone-page .roxx-chat-messages {
+                flex: 1 1 auto !important;
+            }
+
+            body.rox-standalone-page .rox-full-input-bar {
+                margin-top: auto !important;
+                flex-shrink: 0 !important;
             }
 
             /* Hero intro card — compact margin & light styling */
@@ -1110,10 +1153,16 @@
                         <span class="rox-hdr-avatar-dot"></span>
                     </div>
                     <div class="rox-hdr-title-wrap">
-                        <h1 class="rox-hdr-title">Rox Ai</h1>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h1 class="rox-hdr-title">Rox <span class="roxx-title-ai">Ai</span></h1>
+                            <span class="roxx-dev-top-badge" title="Developed by Rohit Das">
+                                <i class="fas fa-code roxx-dev-icon"></i>
+                                <span>Developed by Rohit Das</span>
+                            </span>
+                        </div>
                         <p class="rox-hdr-subtitle">
-                            <span class="rox-pulse-dot"></span>
-                            <span>E-ZONE Electrical Assistant</span>
+                            <span class="roxx-online-dot"></span>
+                            <span>Your Electrical Helper • Online</span>
                         </p>
                     </div>
                 </div>
@@ -1123,13 +1172,13 @@
             <div class="rox-hdr-actions">
                 <!-- Language Selector -->
                 <div class="rox-hdr-lang-group" role="group" aria-label="Language Selector">
-                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
+                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাং</button>
                     <button type="button" class="rox-hdr-lang-btn active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">EN</button>
-                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिं</button>
                 </div>
 
                 <!-- Sound toggle -->
-                <button type="button" class="rox-hdr-icon-btn" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                <button type="button" class="rox-hdr-icon-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
                     <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
                 </button>
 
@@ -1176,16 +1225,8 @@
                         E-ZONE Electric • Smart AI Assistant
                     </h2>
                     <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Ask about genuine electrical products (Finolex, Philips, Havells, Polycab), room wire sizing estimates, MCB breaker ratings, discounts, store pickup in Kataganj, or WhatsApp ordering.
+                        Ask about genuine electrical products, room wire sizing estimates, MCB breaker ratings, discounts, or store pickup.
                     </p>
-                </div>
-            </div>
-
-            <!-- Prominent Safety Disclaimer Banner -->
-            <div class="rox-safety-banner">
-                <i class="fas fa-shield-halved text-base flex-shrink-0 text-amber-600"></i>
-                <div>
-                    <strong>Electrical Safety Notice:</strong> All wire sizing and calculation guidance provided by Rox Ai are engineering estimates for planning only. Actual installations must follow local safety regulations (IS 732) and be verified by a licensed electrician.
                 </div>
             </div>
 
@@ -1195,37 +1236,63 @@
             </div>
         </div>
 
-        <!-- Quick Suggestion Chips Bar -->
-        <div class="px-5 py-2.5 bg-slate-50 dark:bg-[#02181d] border-t border-slate-200/80 dark:border-teal-900/40 flex-shrink-0 overflow-x-auto scrollbar-none">
-            <div class="roxx-chat-suggestions flex items-center gap-2" id="roxx-chat-suggestions">
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="House Wiring Sizing">⚡ House Wiring</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="LED Lights">💡 LED Lights</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="BLDC Fan Savings">🌀 BLDC Fans</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="MCB Safety ratings">🔌 MCB & Safety</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="How to order?">📦 How to Order</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="UPI QR Payment">💳 UPI QR Payment</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Shop Timing">🕒 Shop Hours</button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Wire size for AC">❄️ AC Wiring Advice</button>
+        <!-- Quick Suggestion Action Cards (2-Column Grid Matching Reference) -->
+        <div class="px-3 sm:px-5 py-2 flex-shrink-0">
+            <div class="roxx-chat-suggestions" id="roxx-chat-suggestions">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="View Products" aria-label="View Products">
+                    <span class="roxx-chip-left">
+                        <span class="roxx-chip-icon"><i class="fas fa-cube"></i></span>
+                        <span class="roxx-chip-label">View Products</span>
+                    </span>
+                    <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+                </button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Latest Offers" aria-label="Latest Offers">
+                    <span class="roxx-chip-left">
+                        <span class="roxx-chip-icon"><i class="fas fa-tag"></i></span>
+                        <span class="roxx-chip-label">Latest Offers</span>
+                    </span>
+                    <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+                </button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Order / Delivery" aria-label="Order / Delivery">
+                    <span class="roxx-chip-left">
+                        <span class="roxx-chip-icon"><i class="fas fa-truck-fast"></i></span>
+                        <span class="roxx-chip-label">Order / Delivery</span>
+                    </span>
+                    <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+                </button>
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Product Guide" aria-label="Product Guide">
+                    <span class="roxx-chip-left">
+                        <span class="roxx-chip-icon"><i class="fas fa-lightbulb"></i></span>
+                        <span class="roxx-chip-label">Product Guide</span>
+                    </span>
+                    <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+                </button>
             </div>
         </div>
 
-        <!-- Sticky Bottom Chat Input Bar -->
+        <!-- Sticky Bottom Chat Input Bar with Capsule Design -->
         <div class="rox-full-input-bar">
-            <form class="roxx-chat-footer flex items-center gap-2" onsubmit="handleRoxxSubmit(event)">
-                <input type="text" id="roxx-chat-input-field" class="roxx-chat-input flex-1 px-4 py-3 bg-slate-100 dark:bg-[#042f2e]/60 border border-slate-300 dark:border-teal-700/80 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 dark:text-white" placeholder="Ask Rox Ai anything about products & wiring sizing..." autocomplete="off">
-                
-                <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn w-11 h-11 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-300 dark:border-teal-700 flex items-center justify-center transition-all hover:scale-105 flex-shrink-0" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
-                    <i class="fas fa-microphone text-base" id="roxx-mic-icon"></i>
-                </button>
-                
-                <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn w-11 h-11 rounded-2xl bg-gradient-to-r from-teal-700 to-teal-500 hover:from-teal-800 hover:to-teal-600 text-white flex items-center justify-center transition-all hover:scale-105 shadow-md flex-shrink-0" aria-label="Send message">
-                    <i class="fas fa-paper-plane text-base"></i>
-                </button>
+            <form class="roxx-chat-footer flex flex-col gap-2" onsubmit="handleRoxxSubmit(event)">
+                <div class="roxx-chat-input-wrapper">
+                    <button type="button" class="roxx-attach-btn" title="Attach file or photo" aria-label="Attach file" onclick="document.getElementById('roxx-chat-input-field').focus()">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
+                    <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
+                        <i class="fas fa-microphone" id="roxx-mic-icon"></i>
+                    </button>
+                    <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="roxx-bottom-credits-bar">
+                    <div class="roxx-powered-row">
+                        <span class="roxx-credit-line"></span>
+                        <span class="roxx-powered-text">Powered by <strong class="roxx-highlight-ai">Rox Ai</strong></span>
+                        <span class="roxx-credit-line"></span>
+                    </div>
+                </div>
             </form>
-            <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-teal-400/80 px-1">
-                <span>E-ZONE ELECTRIC • Kataganj, Kalyani, Nadia (PIN 741250)</span>
-                <span>Powered by Groq LLM</span>
-            </div>
         </div>
     </main>
 
@@ -1268,6 +1335,16 @@
                     if (banner && title) {
                         title.textContent = prod.name + ' (₹' + prod.price + ')';
                         banner.classList.remove('hidden');
+                    }
+                    if (!query) {
+                        const defaultQuery = prod.name + ' - এর সুবিধা, দাম এবং বিবরণ বিস্তারিত বলুন';
+                        const input = document.getElementById('roxx-chat-input-field');
+                        if (input) input.value = defaultQuery;
+                        setTimeout(() => {
+                            if (typeof processRoxxQuery === 'function') {
+                                processRoxxQuery(defaultQuery);
+                            }
+                        }, 500);
                     }
                 }
             }

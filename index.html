@@ -740,8 +740,8 @@
 
     <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
     <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
-        <!-- PILL BUTTON TRIGGER (Opens dedicated Rox Ai Page on mobile, in-page chatbox on desktop) -->
-        <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Open Rox Ai Assistant" class="roxx-pill-btn">
+        <!-- PILL BUTTON TRIGGER (Opens dedicated Rox Ai Page on first page for all devices) -->
+        <button id="roxx-ai-pill-trigger" type="button" onclick="window.location.href='rox-ai.html'" aria-label="Open Rox Ai Assistant" class="roxx-pill-btn">
             <span class="roxx-ai-pill-dot"></span>
             <img src="images/rox-ai-logo.png" alt="Rox Ai" class="roxx-ai-pill-logo">
             <span class="roxx-ai-pill-text">Rox Ai</span>
@@ -751,35 +751,31 @@
         <!-- CHATBOX EXPANDED STATE (Smoothly morphs from the pill button) -->
         <div id="roxx-ai-chatbox" class="roxx-chat-box" role="dialog" aria-modal="true" aria-label="Rox Ai Chatbox" onclick="event.stopPropagation()">
             <!-- Header -->
+            <!-- Header -->
             <div class="roxx-chat-header">
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
                         <img src="images/rox-ai-logo.png" alt="Rox AI Logo">
-                        <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">
-                        <div class="roxx-chat-header-title">
-                            <h3>Rox <span class="roxx-title-ai">AI</span></h3>
+                        <div class="roxx-chat-header-title-row">
+                            <h3 class="roxx-chat-header-title">Rox <span class="roxx-title-ai">Ai</span></h3>
+                            <span class="roxx-dev-top-badge" title="Developed by Rohit Das">
+                                <i class="fas fa-code roxx-dev-icon"></i>
+                                <span>Developed by Rohit Das</span>
+                            </span>
                         </div>
-                        <p class="roxx-chat-header-subtitle">
+                        <div class="roxx-chat-header-subrow">
                             <span class="roxx-online-dot"></span>
-                            <span id="roxx-header-status-text">Online • Your Smart Shopping Assistant</span>
-                        </p>
+                            <span class="roxx-online-text">Online</span>
+                            <span class="roxx-sub-sep">•</span>
+                            <span class="roxx-chat-header-subtitle">Your Electrical Helper</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="roxx-chat-header-actions">
-                    <button type="button" class="roxx-hdr-btn roxx-lang-btn" id="roxx-lang-toggle-btn" onclick="cycleRoxxLanguage(event)" title="Change Language (বাংলা / English / हिन्दी)" aria-label="Change Language">
-                        <i class="fas fa-globe"></i>
-                        <span id="roxx-current-lang-pill">EN</span>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
-                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
+                    <button type="button" class="roxx-hdr-btn roxx-minimize-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
                         <i class="fas fa-minus"></i>
                     </button>
                     <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Close Rox AI" aria-label="Close Rox AI">
@@ -788,16 +784,22 @@
                 </div>
             </div>
 
-            <!-- Language Quick Switcher Bar -->
-            <div class="roxx-chat-lang-bar" id="roxx-chat-lang-bar">
-                <div class="roxx-lang-chips-group">
-                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
-                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">English</button>
-                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+            <!-- Dedicated Subbar: Language Switcher, Sound Mute/Unmute & Clear Options in a single line -->
+            <div class="roxx-chat-subbar" id="roxx-chat-subbar">
+                <div class="roxx-lang-chips-group" role="group" aria-label="Language Selector">
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)" title="বাংলা">বাং</button>
+                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)" title="English">EN</button>
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)" title="हिन्दी">हिं</button>
                 </div>
-                <div class="roxx-dev-badge" title="Developed by Rohit Das">
-                    <i class="fas fa-award roxx-dev-icon"></i>
-                    <span>Developed by Rohit Das</span>
+                <div class="roxx-subbar-tools">
+                    <button type="button" class="roxx-subbar-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                        <span class="roxx-subbar-btn-text">Voice</span>
+                    </button>
+                    <button type="button" class="roxx-subbar-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                        <span class="roxx-subbar-btn-text">Clear</span>
+                    </button>
                 </div>
             </div>
 
@@ -808,47 +810,56 @@
 
             <!-- Quick Suggestion Action Cards (2-Column Grid Matching Reference) -->
             <div class="roxx-chat-suggestions" id="roxx-chat-suggestions">
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Find electrical products" aria-label="Find Products">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="View Products" aria-label="View Products">
                     <span class="roxx-chip-left">
-                        <span class="roxx-chip-icon-badge"><i class="fas fa-search"></i></span>
-                        <span class="roxx-chip-label">Find Products</span>
+                        <span class="roxx-chip-icon"><i class="fas fa-cube"></i></span>
+                        <span class="roxx-chip-label">View Products</span>
                     </span>
                     <i class="fas fa-chevron-right roxx-chip-chevron"></i>
                 </button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Best Offers and discounts" aria-label="Best Offers">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Latest Offers" aria-label="Latest Offers">
                     <span class="roxx-chip-left">
-                        <span class="roxx-chip-icon-badge"><i class="fas fa-bolt"></i></span>
-                        <span class="roxx-chip-label">Best Offers</span>
+                        <span class="roxx-chip-icon"><i class="fas fa-tag"></i></span>
+                        <span class="roxx-chip-label">Latest Offers</span>
                     </span>
                     <i class="fas fa-chevron-right roxx-chip-chevron"></i>
                 </button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Track Order" aria-label="Track Order">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Order / Delivery" aria-label="Order / Delivery">
                     <span class="roxx-chip-left">
-                        <span class="roxx-chip-icon-badge"><i class="fas fa-box"></i></span>
-                        <span class="roxx-chip-label">Track Order</span>
+                        <span class="roxx-chip-icon"><i class="fas fa-truck-fast"></i></span>
+                        <span class="roxx-chip-label">Order / Delivery</span>
                     </span>
                     <i class="fas fa-chevron-right roxx-chip-chevron"></i>
                 </button>
-                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Any Help?" aria-label="Any Help?">
+                <button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="Product Guide" aria-label="Product Guide">
                     <span class="roxx-chip-left">
-                        <span class="roxx-chip-icon-badge"><i class="fas fa-question-circle"></i></span>
-                        <span class="roxx-chip-label">Any Help?</span>
+                        <span class="roxx-chip-icon"><i class="fas fa-lightbulb"></i></span>
+                        <span class="roxx-chip-label">Product Guide</span>
                     </span>
                     <i class="fas fa-chevron-right roxx-chip-chevron"></i>
                 </button>
             </div>
 
-            <!-- Footer Input with Capsule Design, Voice Mic & Glowing Send Button -->
+            <!-- Footer Input with Capsule Design, Voice Mic, Paperclip & Glowing Send Button -->
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
                 <div class="roxx-chat-input-wrapper">
-                    <span class="roxx-input-sparkle"><i class="fas fa-sparkles"></i></span>
-                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button type="button" class="roxx-attach-btn" title="Attach file or photo" aria-label="Attach file" onclick="document.getElementById('roxx-chat-input-field').focus()">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
                     <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
                         <i class="fas fa-microphone" id="roxx-mic-icon"></i>
                     </button>
                     <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
                         <i class="fas fa-paper-plane"></i>
                     </button>
+                </div>
+                <div class="roxx-bottom-credits-bar">
+                    <div class="roxx-powered-row">
+                        <span class="roxx-credit-line"></span>
+                        <span class="roxx-powered-text">Powered by <strong class="roxx-highlight-ai">Rox Ai</strong></span>
+                        <span class="roxx-credit-line"></span>
+                    </div>
                 </div>
             </form>
         </div>

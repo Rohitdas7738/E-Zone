@@ -284,6 +284,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>
     <script src="js/modules/cart.js"></script>
@@ -622,7 +623,29 @@
             }
         }
 
+        function checkCartAuth() {
+            if (typeof window.isUserLoggedIn === 'function') {
+                return window.isUserLoggedIn();
+            }
+            try {
+                const u = JSON.parse(localStorage.getItem('ezone_auth_user') || 'null');
+                return Boolean(u && (u.uid || u.email || u.name));
+            } catch(e) {
+                return false;
+            }
+        }
+
         function buyOnlyThisItem(index) {
+            if (!checkCartAuth()) {
+                if (typeof showToastMessage === 'function') {
+                    showToastMessage("🔒 Please sign in to proceed to checkout");
+                }
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html?buynow=1');
+                }, 250);
+                return;
+            }
+
             if (typeof loadCartFromStorage === 'function') {
                 loadCartFromStorage();
             }
@@ -665,6 +688,17 @@
                 }
                 return;
             }
+
+            if (!checkCartAuth()) {
+                if (typeof showToastMessage === 'function') {
+                    showToastMessage("🔒 Please sign in to proceed to checkout");
+                }
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=checkout.html';
+                }, 250);
+                return;
+            }
+
             try {
                 sessionStorage.removeItem('ezone_buynow_items');
                 sessionStorage.removeItem('ezone_buynow_mode');

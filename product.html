@@ -2079,6 +2079,24 @@
             } else if (typeof window.saveCartToStorage === 'function') {
                 window.saveCartToStorage();
             }
+
+            const isLogged = (typeof window.isUserLoggedIn === 'function') ? window.isUserLoggedIn() : (function(){
+                try {
+                    const u = JSON.parse(localStorage.getItem('ezone_auth_user') || 'null');
+                    return Boolean(u && (u.uid || u.email || u.name));
+                } catch(e) { return false; }
+            })();
+
+            if (!isLogged) {
+                if (typeof showToastMessage === 'function') {
+                    showToastMessage("🔒 Please sign in to proceed to checkout");
+                }
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html?buynow=1');
+                }, 250);
+                return;
+            }
+
             setTimeout(() => {
                 window.location.href = 'checkout.html?buynow=1';
             }, 60);
@@ -2818,31 +2836,26 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 <div class="roxx-chat-header-left">
                     <div class="roxx-chat-avatar">
                         <img src="images/rox-ai-logo.png" alt="Rox AI Logo">
-                        <span class="roxx-avatar-status"></span>
                     </div>
                     <div class="roxx-chat-header-info">
-                        <div class="roxx-chat-header-title">
-                            <h3>Rox <span class="roxx-title-ai">AI</span></h3>
+                        <div class="roxx-chat-header-title-row">
+                            <h3 class="roxx-chat-header-title">Rox <span class="roxx-title-ai">Ai</span></h3>
+                            <span class="roxx-dev-top-badge" title="Developed by Rohit Das">
+                                <i class="fas fa-code roxx-dev-icon"></i>
+                                <span>Developed by Rohit Das</span>
+                            </span>
                         </div>
-                        <p class="roxx-chat-header-subtitle">
+                        <div class="roxx-chat-header-subrow">
                             <span class="roxx-online-dot"></span>
-                            <span id="roxx-header-status-text">Online • Your Smart Shopping Assistant</span>
-                        </p>
+                            <span class="roxx-online-text">Online</span>
+                            <span class="roxx-sub-sep">•</span>
+                            <span class="roxx-chat-header-subtitle">Your Electrical Helper</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="roxx-chat-header-actions">
-                    <button type="button" class="roxx-hdr-btn roxx-lang-btn" id="roxx-lang-toggle-btn" onclick="cycleRoxxLanguage(event)" title="Change Language (বাংলা / English / हिन्दी)" aria-label="Change Language">
-                        <i class="fas fa-globe"></i>
-                        <span id="roxx-current-lang-pill">EN</span>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
-                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                    <button type="button" class="roxx-hdr-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
+                    <button type="button" class="roxx-hdr-btn roxx-minimize-btn" onclick="toggleRoxxChat(false)" title="Minimize Rox AI" aria-label="Minimize Rox AI">
                         <i class="fas fa-minus"></i>
                     </button>
                     <button type="button" class="roxx-hdr-btn roxx-close-btn" onclick="toggleRoxxChat(false)" title="Close Rox AI" aria-label="Close Rox AI">
@@ -2851,16 +2864,22 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 </div>
             </div>
 
-            <!-- Language Quick Switcher Bar -->
-            <div class="roxx-chat-lang-bar" id="roxx-chat-lang-bar">
-                <div class="roxx-lang-chips-group">
-                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাংলা</button>
-                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">English</button>
-                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिन्दी</button>
+            <!-- Dedicated Subbar: Language Switcher, Sound Mute/Unmute & Clear Options in a single line -->
+            <div class="roxx-chat-subbar" id="roxx-chat-subbar">
+                <div class="roxx-lang-chips-group" role="group" aria-label="Language Selector">
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)" title="বাংলা">বাং</button>
+                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)" title="English">EN</button>
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)" title="हिन्दी">हिं</button>
                 </div>
-                <div class="roxx-dev-badge" title="Developed by Rohit Das">
-                    <i class="fas fa-award roxx-dev-icon"></i>
-                    <span>Developed by Rohit Das</span>
+                <div class="roxx-subbar-tools">
+                    <button type="button" class="roxx-subbar-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                        <span class="roxx-subbar-btn-text">Voice</span>
+                    </button>
+                    <button type="button" class="roxx-subbar-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                        <span class="roxx-subbar-btn-text">Clear</span>
+                    </button>
                 </div>
             </div>
 
@@ -2869,11 +2888,11 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 <div class="flex items-center gap-2 overflow-hidden">
                     <span class="w-6 h-6 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0 text-[10px] font-black shadow-xs">AI</span>
                     <div class="truncate text-left">
-                        <span class="font-bold text-[12px] text-slate-100 block truncate" id="roxx-banner-product-name">Loading Product...</span>
-                        <span class="text-[10px] text-teal-400 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
+                        <span class="font-bold text-[12px] text-slate-800 dark:text-slate-100 block truncate" id="roxx-banner-product-name">Loading Product...</span>
+                        <span class="text-[10px] text-teal-600 dark:text-teal-400 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
                     </div>
                 </div>
-                <span class="text-[11px] font-black bg-teal-900/60 text-teal-300 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-500/30" id="roxx-banner-product-price">₹0/-</span>
+                <span class="text-[11px] font-black bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-500/30" id="roxx-banner-product-price">₹0/-</span>
             </div>
 
             <!-- Messages Area -->
@@ -2886,17 +2905,26 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 <!-- Dynamically injected based on currentProduct -->
             </div>
 
-            <!-- Footer Input with Capsule Design, Voice Mic & Glowing Send Button -->
+            <!-- Footer Input with Capsule Design, Voice Mic, Paperclip & Glowing Send Button -->
             <form class="roxx-chat-footer" onsubmit="handleRoxxSubmit(event)">
                 <div class="roxx-chat-input-wrapper">
-                    <span class="roxx-input-sparkle"><i class="fas fa-sparkles"></i></span>
-                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button type="button" class="roxx-attach-btn" title="Attach file or photo" aria-label="Attach file" onclick="document.getElementById('roxx-chat-input-field').focus()">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
                     <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
                         <i class="fas fa-microphone" id="roxx-mic-icon"></i>
                     </button>
                     <button type="submit" id="roxx-chat-send-btn" class="roxx-chat-send-btn" aria-label="Send message">
                         <i class="fas fa-paper-plane"></i>
                     </button>
+                </div>
+                <div class="roxx-bottom-credits-bar">
+                    <div class="roxx-powered-row">
+                        <span class="roxx-credit-line"></span>
+                        <span class="roxx-powered-text">Powered by <strong class="roxx-highlight-ai">Rox Ai</strong></span>
+                        <span class="roxx-credit-line"></span>
+                    </div>
                 </div>
             </form>
         </div>

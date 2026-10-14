@@ -16,19 +16,56 @@
         'jj-rope-light-25m'
     ];
 
-    function loadWishlist() {
+    function checkWishlistAuth() {
+        if (typeof window.isUserLoggedIn === 'function') {
+            return window.isUserLoggedIn();
+        }
         try {
-            const stored = localStorage.getItem('ezone_wishlist');
+            const u = JSON.parse(localStorage.getItem('ezone_auth_user') || 'null');
+            return Boolean(u && (u.uid || u.email || u.name));
+        } catch(e) {
+            return false;
+        }
+    }
+
+    function getWishlistUserKey() {
+        try {
+            const authUser = (typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : (function() {
+                try { return JSON.parse(localStorage.getItem('ezone_auth_user') || 'null'); } catch(e) { return null; }
+            })();
+            if (authUser && (authUser.uid || authUser.email)) {
+                return 'ezone_user_' + encodeURIComponent(authUser.uid || authUser.email) + '_wishlist';
+            }
+        } catch(e) {}
+        return null;
+    }
+
+    function loadWishlist() {
+        if (!checkWishlistAuth()) {
+            wishlist = [];
+            selectedWishlistItems.clear();
+            updateWishlistCount();
+            syncWishlistHeartButtons();
+            if (typeof renderWishlistPage === 'function') {
+                renderWishlistPage();
+            }
+            return;
+        }
+
+        try {
+            const userKey = getWishlistUserKey();
+            let stored = userKey ? localStorage.getItem(userKey) : null;
+            if (!stored) {
+                stored = localStorage.getItem('ezone_wishlist');
+            }
             if (stored === null) {
-                // First visit - seed with default showcase products
-                wishlist = [...DEFAULT_SEED_WISHLIST];
-                localStorage.setItem('ezone_wishlist', JSON.stringify(wishlist));
+                wishlist = [];
             } else {
                 wishlist = JSON.parse(stored);
                 if (!Array.isArray(wishlist)) wishlist = [];
             }
         } catch(e) {
-            wishlist = [...DEFAULT_SEED_WISHLIST];
+            wishlist = [];
         }
 
         // Initialize selections and quantities
@@ -80,7 +117,12 @@
     }
 
     function saveWishlist() {
+        if (!checkWishlistAuth()) return;
         try {
+            const userKey = getWishlistUserKey();
+            if (userKey) {
+                localStorage.setItem(userKey, JSON.stringify(wishlist));
+            }
             localStorage.setItem('ezone_wishlist', JSON.stringify(wishlist));
         } catch(e) {}
         updateWishlistCount();
@@ -222,6 +264,17 @@
     // Buy Now: Add single item and navigate immediately to checkout
     window.buyWishlistItemNow = function(id, event) {
         if (event) event.stopPropagation();
+
+        if (!checkWishlistAuth()) {
+            if (typeof showToastMessage === 'function') {
+                showToastMessage("🔒 Please sign in to proceed to checkout");
+            }
+            setTimeout(() => {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent('checkout.html?buynow=1');
+            }, 250);
+            return;
+        }
+
         const strId = String(id);
         const qty = wishlistQuantities[strId] || 1;
 
@@ -276,6 +329,16 @@
 
     // Buy Selected items at bottom dock
     window.buySelectedWishlistItems = function() {
+        if (!checkWishlistAuth()) {
+            if (typeof showToastMessage === 'function') {
+                showToastMessage("🔒 Please sign in to proceed to checkout");
+            }
+            setTimeout(() => {
+                window.location.href = 'login.html?redirect=checkout.html';
+            }, 250);
+            return;
+        }
+
         if (selectedWishlistItems.size === 0) {
             showToastMessage("⚠️ Please select at least one item to purchase.");
             return;
@@ -495,6 +558,19 @@
             if (typeof event.stopPropagation === 'function') event.stopPropagation();
             if (typeof event.preventDefault === 'function') event.preventDefault();
         }
+
+        if (!checkWishlistAuth()) {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const redirectTarget = currentPath + window.location.search;
+            if (typeof showToastMessage === 'function') {
+                showToastMessage("🔒 Please sign in to save items to your wishlist");
+            }
+            setTimeout(() => {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent(redirectTarget);
+            }, 250);
+            return;
+        }
+
         const strId = String(id);
         const index = wishlist.indexOf(strId);
 

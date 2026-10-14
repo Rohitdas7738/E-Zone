@@ -178,9 +178,51 @@
         }
     }
 
+    function clearCustomerSessionData() {
+        try {
+            const keysToRemove = [
+                'ezone_checkout_customer',
+                'ezone_customer_details',
+                'ezone_saved_address',
+                'ezone_saved_addresses',
+                'ezone_saved_address_list',
+                'ezone_selected_address_id',
+                'ezone_recent_orders',
+                'ezone_order_history',
+                'ezone_cart',
+                'ezone_wishlist',
+                'ezone_active_coupon',
+                'ezone_checkout_note',
+                'roxx_chat_messages',
+                'roxx_chat_history',
+                'roxx_draft_input',
+                'ezone_buynow_items',
+                'ezone_buynow_mode',
+                'ezone_user_emptied_cart',
+                'ezone_recently_viewed',
+                'ezone_last_accessory_ids'
+            ];
+            keysToRemove.forEach(k => {
+                try { localStorage.removeItem(k); } catch(e) {}
+                try { sessionStorage.removeItem(k); } catch(e) {}
+            });
+        } catch (e) {}
+    }
+
+    function isUserLoggedIn() {
+        const u = getStoredUser();
+        return Boolean(u && (u.uid || u.email || u.name));
+    }
+
     function saveUser(user) {
         try {
             if (user) {
+                const existing = getStoredUser();
+                const existingId = existing ? (existing.uid || existing.email) : null;
+                const newId = user.uid || user.email;
+                if (existingId && newId && existingId !== newId) {
+                    clearCustomerSessionData();
+                }
                 user.avatar = getAccountAvatarUrl(user);
                 localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
             } else {
@@ -895,6 +937,7 @@
         } catch (e) {
             console.warn("Sign out warning:", e);
         }
+        clearCustomerSessionData();
         saveUser(null);
         updateNavLoginUI();
         closeAuthModal();
@@ -903,6 +946,11 @@
             showToast(t.logoutSuccess);
         } else {
             alert(`ℹ️ ${t.logoutSuccess}`);
+        }
+        // Redirect if currently on checkout or wishlist
+        const currentPath = window.location.pathname.split('/').pop();
+        if (currentPath === 'checkout.html' || currentPath === 'wishlist.html') {
+            window.location.replace('login.html?redirect=' + encodeURIComponent(currentPath + window.location.search));
         }
     };
 
@@ -932,6 +980,7 @@
                     if (fbErr.code === 'auth/requires-recent-login') {
                         alert("For security purposes, account deletion requires a recent sign-in. Your session will be signed out. Please sign back in and retry.");
                         await firebase.auth().signOut();
+                        clearCustomerSessionData();
                         saveUser(null);
                         updateNavLoginUI();
                         closeAuthModal();
@@ -940,12 +989,9 @@
                 }
             }
 
-            // Wipe local storage
+            // Wipe customer personal data and session storage
+            clearCustomerSessionData();
             saveUser(null);
-            try {
-                localStorage.removeItem('ezone_customer_details');
-                localStorage.removeItem('ezone_recently_viewed');
-            } catch(e) {}
 
             updateNavLoginUI();
             closeAuthModal();
@@ -956,6 +1002,11 @@
                 notifyUser(`🗑️ ${t.deleteSuccess}`);
             }
             alert(`✅ ${t.deleteSuccess}`);
+
+            const currentPath = window.location.pathname.split('/').pop();
+            if (currentPath === 'checkout.html' || currentPath === 'wishlist.html') {
+                window.location.replace('login.html?redirect=' + encodeURIComponent(currentPath + window.location.search));
+            }
         } catch (err) {
             console.error("Account Deletion Error:", err);
             alert("❌ " + (err.message || "Failed to delete account."));
@@ -968,6 +1019,8 @@
     };
 
     window.getEZoneUser = getStoredUser;
+    window.isUserLoggedIn = isUserLoggedIn;
+    window.clearCustomerSessionData = clearCustomerSessionData;
     window.updateNavLoginUI = updateNavLoginUI;
     window.getAccountAvatarUrl = getAccountAvatarUrl;
     window.getSvgAvatarDataUrl = getSvgAvatarDataUrl;

@@ -312,9 +312,58 @@
 
         let firebaseAuth = null;
 
+        function clearCustomerSessionData() {
+            try {
+                const keysToRemove = [
+                    'ezone_checkout_customer',
+                    'ezone_customer_details',
+                    'ezone_saved_address',
+                    'ezone_saved_addresses',
+                    'ezone_saved_address_list',
+                    'ezone_selected_address_id',
+                    'ezone_recent_orders',
+                    'ezone_order_history',
+                    'ezone_cart',
+                    'ezone_wishlist',
+                    'ezone_active_coupon',
+                    'ezone_checkout_note',
+                    'roxx_chat_messages',
+                    'roxx_chat_history',
+                    'roxx_draft_input',
+                    'ezone_buynow_items',
+                    'ezone_buynow_mode',
+                    'ezone_user_emptied_cart',
+                    'ezone_recently_viewed',
+                    'ezone_last_accessory_ids'
+                ];
+                keysToRemove.forEach(k => {
+                    try { localStorage.removeItem(k); } catch(e) {}
+                    try { sessionStorage.removeItem(k); } catch(e) {}
+                });
+            } catch (e) {}
+        }
+        window.clearCustomerSessionData = clearCustomerSessionData;
+
+        function persistUserSession(userObj) {
+            try {
+                const existing = getStoredUser();
+                const existingId = existing ? (existing.uid || existing.email) : null;
+                const newId = userObj.uid || userObj.email;
+                if (existingId && newId && existingId !== newId) {
+                    clearCustomerSessionData();
+                }
+                userObj.avatar = getAccountAvatarUrl(userObj);
+                localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
+            } catch(e) {}
+        }
+
         function getRedirectTarget() {
             const params = new URLSearchParams(window.location.search);
-            return params.get('redirect') || 'checkout.html';
+            const redirect = params.get('redirect');
+            if (redirect) {
+                return decodeURIComponent(redirect);
+            }
+            return 'index.html';
         }
 
         function showToast(msg) {
@@ -464,6 +513,7 @@
             } catch (e) {
                 console.warn("Sign out warning:", e);
             }
+            clearCustomerSessionData();
             localStorage.removeItem(USER_STORAGE_KEY);
             showToast("ℹ️ Signed out successfully");
             checkAuthState();
@@ -498,6 +548,7 @@
                         if (fbErr.code === 'auth/requires-recent-login') {
                             alert("For security protection, deleting an account requires recent authentication. Please sign in again and then retry deleting your account.");
                             await firebaseAuth.signOut();
+                            clearCustomerSessionData();
                             localStorage.removeItem(USER_STORAGE_KEY);
                             checkAuthState();
                             return;
@@ -505,12 +556,9 @@
                     }
                 }
 
-                // Wipe all user records from localStorage
+                // Wipe all user records and customer session data
+                clearCustomerSessionData();
                 localStorage.removeItem(USER_STORAGE_KEY);
-                try {
-                    localStorage.removeItem('ezone_customer_details');
-                    localStorage.removeItem('ezone_recently_viewed');
-                } catch(e) {}
 
                 alert("✅ Your E-ZONE account and all personal data have been permanently deleted.");
                 showToast("🗑️ Account and personal data deleted successfully");
@@ -546,8 +594,7 @@
                                 emailVerified: fbUser.emailVerified,
                                 loggedInAt: existing.loggedInAt || new Date().toISOString()
                             };
-                            userObj.avatar = getAccountAvatarUrl(userObj);
-                            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
+                            persistUserSession(userObj);
                         }
                         checkAuthState();
                     });
@@ -651,7 +698,7 @@
                     };
                     googleUser.avatar = getAccountAvatarUrl(googleUser);
 
-                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(googleUser));
+                    persistUserSession(googleUser);
                     showToast(`✅ Welcome, ${googleUser.name}!`);
                     
                     setTimeout(() => {
@@ -666,8 +713,7 @@
                         provider: 'google',
                         loggedInAt: new Date().toISOString()
                     };
-                    simulatedUser.avatar = getAccountAvatarUrl(simulatedUser);
-                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(simulatedUser));
+                    persistUserSession(simulatedUser);
                     showToast("✅ Signed in successfully!");
                     setTimeout(() => {
                         window.location.replace(getRedirectTarget());
@@ -727,8 +773,7 @@
                             emailVerified: fbUser.emailVerified,
                             loggedInAt: new Date().toISOString()
                         };
-                        userData.avatar = getAccountAvatarUrl(userData);
-                        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+                        persistUserSession(userData);
                     } else {
                         const userCredential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
                         const fbUser = userCredential.user;
@@ -743,8 +788,7 @@
                             emailVerified: fbUser.emailVerified,
                             loggedInAt: new Date().toISOString()
                         };
-                        userData.avatar = getAccountAvatarUrl(userData);
-                        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userData));
+                        persistUserSession(userData);
                     }
                 } else {
                     // Fallback simulation
@@ -757,8 +801,7 @@
                         provider: 'email',
                         loggedInAt: new Date().toISOString()
                     };
-                    user.avatar = getAccountAvatarUrl(user);
-                    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+                    persistUserSession(user);
                 }
 
                 showToast(isSignIn ? "✅ Signed in successfully!" : "🎉 Account created successfully!");

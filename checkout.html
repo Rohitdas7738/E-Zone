@@ -9,6 +9,22 @@
     <link rel="shortcut icon" href="images/favicon.webp">
     <link rel="apple-touch-icon" href="images/favicon-192.png">
 
+    <!-- Immediate Authentication Guard: Checkout strictly requires Login -->
+    <script>
+        (function() {
+            try {
+                var raw = localStorage.getItem('ezone_auth_user');
+                var u = raw ? JSON.parse(raw) : null;
+                if (!u || (!u.uid && !u.email && !u.name)) {
+                    var current = 'checkout.html' + window.location.search;
+                    window.location.replace('login.html?redirect=' + encodeURIComponent(current));
+                }
+            } catch(e) {
+                window.location.replace('login.html?redirect=checkout.html');
+            }
+        })();
+    </script>
+
     <!-- Tailwind CSS v4 & Font Awesome 6 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1354,6 +1370,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>
     <script src="js/modules/cart.js"></script>
@@ -2115,36 +2132,77 @@
             }
         }
 
-        // Check if customer has a saved address
+        function getCheckoutUser() {
+            try {
+                const raw = localStorage.getItem('ezone_auth_user');
+                return raw ? JSON.parse(raw) : null;
+            } catch(e) {
+                return null;
+            }
+        }
+
+        function getCheckoutUserStorageKey() {
+            const u = getCheckoutUser();
+            return (u && (u.uid || u.email)) ? 'ezone_user_' + encodeURIComponent(u.uid || u.email) : null;
+        }
+
+        // Check if current logged-in customer has a saved address (scoped to customer)
         function getSavedAddress() {
             try {
-                const rawSaved = localStorage.getItem('ezone_saved_address');
+                const user = getCheckoutUser();
+                if (!user || (!user.uid && !user.email && !user.name)) {
+                    return null;
+                }
+                const currentUserId = user.uid || user.email || '';
+                const userKey = getCheckoutUserStorageKey();
+
+                // 1. Try user-scoped address first
+                let rawSaved = userKey ? localStorage.getItem(userKey + '_saved_address') : null;
                 if (rawSaved) {
                     const parsed = JSON.parse(rawSaved);
                     if (parsed && (parsed.address || parsed.phone)) {
                         return parsed;
                     }
                 }
-                // Intelligent fallback: check past order or customer details
-                const fallbackRaw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
+
+                // 2. Fallback to generic saved address ONLY if matching current customer
+                rawSaved = localStorage.getItem('ezone_saved_address');
+                if (rawSaved) {
+                    const parsed = JSON.parse(rawSaved);
+                    if (parsed && (parsed.userId === currentUserId || (!parsed.userId && (!parsed.name || parsed.name === user.name)))) {
+                        if (parsed.address || parsed.phone) {
+                            return parsed;
+                        }
+                    }
+                }
+
+                // 3. Fallback to user-scoped checkout customer details
+                const fallbackRaw = (userKey ? localStorage.getItem(userKey + '_checkout_customer') : null) || localStorage.getItem('ezone_checkout_customer');
                 if (fallbackRaw) {
                     const fallback = JSON.parse(fallbackRaw);
-                    if (fallback && fallback.address && fallback.address.trim().length > 3) {
-                        saveDeliveryAddress(fallback, false);
-                        return fallback;
+                    if (fallback && (fallback.userId === currentUserId || (!fallback.userId && (!fallback.name || fallback.name === user.name)))) {
+                        if (fallback.address && fallback.address.trim().length > 3) {
+                            saveDeliveryAddress(fallback, false);
+                            return fallback;
+                        }
                     }
                 }
             } catch(e) {}
             return null;
         }
 
-        // Save delivery address to localStorage
+        // Save delivery address to localStorage (strictly scoped to current customer)
         function saveDeliveryAddress(addressObj, notify = false) {
             try {
                 if (!addressObj) return;
+                const user = getCheckoutUser();
+                const currentUserId = user ? (user.uid || user.email || '') : '';
+                const userKey = getCheckoutUserStorageKey();
+
                 const toSave = {
-                    name: addressObj.name || document.getElementById('order-customer-name')?.value || '',
-                    phone: addressObj.phone || document.getElementById('order-customer-phone')?.value || '',
+                    userId: currentUserId,
+                    name: addressObj.name || document.getElementById('order-customer-name')?.value || (user?.name || ''),
+                    phone: addressObj.phone || document.getElementById('order-customer-phone')?.value || (user?.phone || ''),
                     altphone: addressObj.altphone || document.getElementById('order-customer-altphone')?.value || '',
                     address: addressObj.address || document.getElementById('order-customer-address')?.value || '',
                     city: addressObj.city || document.getElementById('order-customer-city')?.value || '',
@@ -2154,6 +2212,9 @@
                     savedAt: Date.now()
                 };
                 if (toSave.address && toSave.address.trim()) {
+                    if (userKey) {
+                        localStorage.setItem(userKey + '_saved_address', JSON.stringify(toSave));
+                    }
                     localStorage.setItem('ezone_saved_address', JSON.stringify(toSave));
                     if (notify) showToastMessage("💾 Delivery address saved!");
                 }
@@ -2357,14 +2418,19 @@
             if (typeof updateDeliveryDistanceAndFee === 'function') updateDeliveryDistanceAndFee();
         }
 
-        // Save Customer Details to localStorage
+        // Save Customer Details to localStorage (strictly scoped to current logged-in customer)
         function saveCustomerDetails() {
             try {
+                const authUser = getCheckoutUser();
+                const currentUserId = authUser ? (authUser.uid || authUser.email || '') : '';
+                const userKey = getCheckoutUserStorageKey();
+
                 const remember = document.getElementById('remember-customer-details')?.checked ?? true;
                 const saveDefaultChecked = document.getElementById('save-as-default-address')?.checked ?? true;
                 const details = {
-                    name: document.getElementById('order-customer-name')?.value || '',
-                    phone: document.getElementById('order-customer-phone')?.value || '',
+                    userId: currentUserId,
+                    name: document.getElementById('order-customer-name')?.value || (authUser?.name || ''),
+                    phone: document.getElementById('order-customer-phone')?.value || (authUser?.phone || ''),
                     altphone: document.getElementById('order-customer-altphone')?.value || '',
                     city: document.getElementById('order-customer-city')?.value || '',
                     address: document.getElementById('order-customer-address')?.value || '',
@@ -2374,6 +2440,11 @@
                     gps: userGpsCoordinates,
                     remember: remember
                 };
+
+                if (userKey) {
+                    localStorage.setItem(userKey + '_checkout_customer', JSON.stringify(details));
+                    localStorage.setItem(userKey + '_customer_details', JSON.stringify(details));
+                }
                 localStorage.setItem('ezone_checkout_customer', JSON.stringify(details));
                 localStorage.setItem('ezone_customer_details', JSON.stringify(details));
 
@@ -2384,45 +2455,65 @@
             } catch(e) {}
         }
 
-        // Restore Customer Details from localStorage & Auth
+        // Restore Customer Details from localStorage & Auth (strictly scoped to prevent cross-customer leak)
         function restoreCustomerDetails(force = false) {
             try {
                 // Check if user is logged in
-                const authRaw = localStorage.getItem('ezone_auth_user');
-                let authUser = null;
-                if (authRaw) {
-                    try { authUser = JSON.parse(authRaw); } catch(e) {}
+                const authUser = getCheckoutUser();
+                if (!authUser || (!authUser.uid && !authUser.email && !authUser.name)) {
+                    window.location.replace('login.html?redirect=' + encodeURIComponent('checkout.html' + window.location.search));
+                    return;
                 }
-                if (authUser) {
-                    const badge = document.getElementById('checkout-auth-badge');
-                    const userNameEl = document.getElementById('checkout-auth-user-name');
-                    if (badge && userNameEl) {
-                        badge.classList.remove('hidden');
-                        badge.classList.add('flex');
-                        userNameEl.innerText = authUser.name || authUser.displayName || 'Customer';
-                    }
-                    const nameInput = document.getElementById('order-customer-name');
-                    if (nameInput && (!nameInput.value || force)) {
-                        nameInput.value = authUser.name || authUser.displayName || '';
-                    }
-                    const phoneInput = document.getElementById('order-customer-phone');
-                    if (authUser.phone && phoneInput && (!phoneInput.value || force)) {
-                        phoneInput.value = authUser.phone;
+
+                const currentUserId = authUser.uid || authUser.email || '';
+                const userKey = getCheckoutUserStorageKey();
+
+                const badge = document.getElementById('checkout-auth-badge');
+                const userNameEl = document.getElementById('checkout-auth-user-name');
+                if (badge && userNameEl) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                    userNameEl.innerText = authUser.name || authUser.displayName || 'Customer';
+                }
+                const nameInput = document.getElementById('order-customer-name');
+                if (nameInput && (!nameInput.value || force)) {
+                    nameInput.value = authUser.name || authUser.displayName || '';
+                }
+                const phoneInput = document.getElementById('order-customer-phone');
+                if (authUser.phone && phoneInput && (!phoneInput.value || force)) {
+                    phoneInput.value = authUser.phone;
+                }
+
+                // Restore saved details ONLY if they belong strictly to THIS current customer!
+                let raw = userKey ? localStorage.getItem(userKey + '_checkout_customer') : null;
+                if (!raw) {
+                    const fallbackRaw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
+                    if (fallbackRaw) {
+                        try {
+                            const parsed = JSON.parse(fallbackRaw);
+                            if (parsed && (parsed.userId === currentUserId || (!parsed.userId && (!parsed.name || parsed.name === authUser.name)))) {
+                                raw = fallbackRaw;
+                            }
+                        } catch(e) {}
                     }
                 }
 
-                // Restore saved details from previous order or in-progress session
-                const raw = localStorage.getItem('ezone_checkout_customer') || localStorage.getItem('ezone_customer_details');
                 if (raw) {
                     const d = JSON.parse(raw);
+                    // Check ownership again - never expose customer A to customer B
+                    if (d.userId && d.userId !== currentUserId) {
+                        renderAddressSection();
+                        return;
+                    }
+
                     const setVal = (id, val) => {
                         const el = document.getElementById(id);
                         if (el && (val !== undefined && val !== null && val !== '') && (!el.value || force)) {
                             el.value = val;
                         }
                     };
-                    if (d.name && !authUser) setVal('order-customer-name', d.name);
-                    if (d.phone && !authUser?.phone) setVal('order-customer-phone', d.phone);
+                    if (d.name) setVal('order-customer-name', d.name);
+                    if (d.phone) setVal('order-customer-phone', d.phone);
                     if (d.altphone) setVal('order-customer-altphone', d.altphone);
                     if (d.city) setVal('order-customer-city', d.city);
                     if (d.address) setVal('order-customer-address', d.address);
@@ -3029,6 +3120,16 @@
 
         // Confirm Order & Send directly to WhatsApp
         function confirmOrderOnWhatsApp() {
+            // Strict Authentication Verification
+            const authUser = getCheckoutUser();
+            if (!authUser || (!authUser.uid && !authUser.email && !authUser.name)) {
+                showToastMessage("🔒 Please sign in to proceed with your order", true);
+                setTimeout(() => {
+                    window.location.replace('login.html?redirect=' + encodeURIComponent('checkout.html' + window.location.search));
+                }, 250);
+                return;
+            }
+
             // Cart Empty Check
             if (!cart || cart.length === 0) {
                 const emptyMsg = (window.currentLang === 'bn') 
@@ -3294,8 +3395,40 @@
         // Logout handler for logged in user badge
         function handleCheckoutLogout() {
             if (confirm("Are you sure you want to sign out?")) {
+                if (typeof window.clearCustomerSessionData === 'function') {
+                    window.clearCustomerSessionData();
+                } else {
+                    try {
+                        const keysToRemove = [
+                            'ezone_checkout_customer',
+                            'ezone_customer_details',
+                            'ezone_saved_address',
+                            'ezone_saved_addresses',
+                            'ezone_saved_address_list',
+                            'ezone_selected_address_id',
+                            'ezone_recent_orders',
+                            'ezone_order_history',
+                            'ezone_cart',
+                            'ezone_wishlist',
+                            'ezone_active_coupon',
+                            'ezone_checkout_note',
+                            'roxx_chat_messages',
+                            'roxx_chat_history',
+                            'roxx_draft_input',
+                            'ezone_buynow_items',
+                            'ezone_buynow_mode',
+                            'ezone_user_emptied_cart',
+                            'ezone_recently_viewed',
+                            'ezone_last_accessory_ids'
+                        ];
+                        keysToRemove.forEach(k => {
+                            try { localStorage.removeItem(k); } catch(e) {}
+                            try { sessionStorage.removeItem(k); } catch(e) {}
+                        });
+                    } catch(e) {}
+                }
                 try { localStorage.removeItem('ezone_auth_user'); } catch(e) {}
-                location.reload();
+                window.location.replace('login.html?redirect=checkout.html');
             }
         }
 

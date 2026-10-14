@@ -17,22 +17,22 @@
 
     const suggestionChipsByLang = {
       bn: [
-        { label: "পণ্য খুঁজুন", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
-        { label: "সেরা অফার", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
-        { label: "অর্ডার ট্র্যাক", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
-        { label: "সাহায্য চাই?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
+        { label: "View Products", bnLabel: "পণ্য দেখুন", icon: '<i class="fas fa-cube"></i>', query: "View Products" },
+        { label: "Latest Offers", bnLabel: "সেরা অফার", icon: '<i class="fas fa-tag"></i>', query: "Latest Offers" },
+        { label: "Order / Delivery", bnLabel: "অর্ডার / ডেলিভারি", icon: '<i class="fas fa-truck-fast"></i>', query: "Order / Delivery" },
+        { label: "Product Guide", bnLabel: "পণ্য নির্দেশিকা", icon: '<i class="fas fa-lightbulb"></i>', query: "Product Guide" }
       ],
       hi: [
-        { label: "प्रोडक्ट खोजें", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
-        { label: "बेस्ट ऑफर्स", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
-        { label: "ऑर्डर ट्रैक", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
-        { label: "कोई मदद?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
+        { label: "View Products", hiLabel: "प्रोडक्ट्स देखें", icon: '<i class="fas fa-cube"></i>', query: "View Products" },
+        { label: "Latest Offers", hiLabel: "लेटेस्ट ऑफर्स", icon: '<i class="fas fa-tag"></i>', query: "Latest Offers" },
+        { label: "Order / Delivery", hiLabel: "ऑर्डर / डिलीवरी", icon: '<i class="fas fa-truck-fast"></i>', query: "Order / Delivery" },
+        { label: "Product Guide", hiLabel: "प्रोडक्ट गाइड", icon: '<i class="fas fa-lightbulb"></i>', query: "Product Guide" }
       ],
       en: [
-        { label: "Find Products", icon: '<i class="fas fa-search"></i>', query: "Find electrical products" },
-        { label: "Best Offers", icon: '<i class="fas fa-bolt"></i>', query: "Best Offers and discounts" },
-        { label: "Track Order", icon: '<i class="fas fa-box"></i>', query: "Track Order" },
-        { label: "Any Help?", icon: '<i class="fas fa-question-circle"></i>', query: "Any Help?" }
+        { label: "View Products", icon: '<i class="fas fa-cube"></i>', query: "View Products" },
+        { label: "Latest Offers", icon: '<i class="fas fa-tag"></i>', query: "Latest Offers" },
+        { label: "Order / Delivery", icon: '<i class="fas fa-truck-fast"></i>', query: "Order / Delivery" },
+        { label: "Product Guide", icon: '<i class="fas fa-lightbulb"></i>', query: "Product Guide" }
       ]
     };
 
@@ -330,20 +330,20 @@
 
     function getInitialGreeting(lang) {
       const l = lang || normalizeLang();
-      const robotAsset = 'images/rox-ai-robot.jpg';
       const titles = {
-        bn: { title: 'নমস্কার!', iam: 'আমি', ai: 'Rox AI', desc: 'আমাদের ইলেকট্রিক পণ্য, অফার বা অর্ডার সম্পর্কে যেকোনো প্রশ্ন করুন।' },
-        hi: { title: 'नमस्ते!', iam: 'मैं हूँ', ai: 'Rox AI', desc: 'हमारे इलेक्ट्रिकल प्रोडक्ट्स, ऑफर्स या स्टोर डिटेल्स के बारे में कुछ भी पूछें।' },
-        en: { title: 'Hello!', iam: "I'm", ai: 'Rox AI', desc: 'Ask me anything about our electrical products, offers, or store details.' }
+        bn: { title: 'নমস্কার!', iam: 'আমি', ai: 'Rox Ai', desc: 'আমাদের ইলেকট্রিক পণ্য, অফার বা অর্ডার সম্পর্কে যেকোনো প্রশ্ন করুন।' },
+        hi: { title: 'नमस्ते!', iam: 'मैं हूँ', ai: 'Rox Ai', desc: 'हमारे इलेक्ट्रिकल प्रोडक्ट्स, ऑफर्स या स्टोर डिटेल्स के बारे में कुछ भी पूछें।' },
+        en: { title: 'Hello!', iam: "I'm", ai: 'Rox Ai', desc: 'Ask me anything about our electrical products, offers, stock, orders or more.' }
       };
       const t = titles[l] || titles.en;
       return `<div class="roxx-welcome-hero-card">
         <div class="roxx-hero-robot-wrapper">
           <div class="roxx-hero-robot-glow"></div>
-          <img src="${robotAsset}" alt="Rox AI Robot" class="roxx-hero-robot-img" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+          <img src="images/rox-ai-robot-light.jpg" alt="Rox AI Robot" class="roxx-hero-robot-img roxx-robot-light" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+          <img src="images/rox-ai-robot.jpg" alt="Rox AI Robot" class="roxx-hero-robot-img roxx-robot-dark" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
         </div>
         <div class="roxx-hero-content">
-          <h4 class="roxx-hero-greeting-title">${t.title}</h4>
+          <h4 class="roxx-hero-greeting-title">${t.title} 👋</h4>
           <div class="roxx-hero-greeting-sub">${t.iam} <span class="roxx-hero-ai">${t.ai}</span></div>
           <p class="roxx-hero-desc">${t.desc}</p>
         </div>
@@ -352,20 +352,58 @@
 
     function createMessageElement(text, isUser = false, html = false) {
       const isHero = typeof text === 'string' && text.includes('roxx-welcome-hero-card');
-      const div = document.createElement('div');
-      div.className = isHero ? 'roxx-hero-msg-wrap' : ('roxx-msg ' + (isUser ? 'roxx-msg-user' : 'roxx-msg-ai'));
-      if (html) {
+      if (isHero) {
+        const div = document.createElement('div');
+        div.className = 'roxx-hero-msg-wrap';
         div.innerHTML = text;
-      } else {
-        div.textContent = text;
+        return div;
       }
-      if (!isUser && !isHero && !div.querySelector('.roxx-listen-btn') && !div.querySelector('.roxx-msg-actions')) {
+
+      if (isUser) {
+        const row = document.createElement('div');
+        row.className = 'roxx-msg-row roxx-msg-row-user';
+        const bubble = document.createElement('div');
+        bubble.className = 'roxx-msg roxx-msg-user';
+        if (html) {
+          bubble.innerHTML = text;
+        } else {
+          bubble.textContent = text;
+        }
+        const avatar = document.createElement('div');
+        avatar.className = 'roxx-msg-avatar roxx-msg-avatar-user';
+        avatar.setAttribute('title', 'You');
+        avatar.innerHTML = '<i class="fas fa-user"></i>';
+        row.appendChild(bubble);
+        row.appendChild(avatar);
+        return row;
+      }
+
+      // Assistant message with cute 3D robot avatar
+      const row = document.createElement('div');
+      row.className = 'roxx-msg-row roxx-msg-row-ai';
+      const avatar = document.createElement('div');
+      avatar.className = 'roxx-msg-avatar roxx-msg-avatar-ai';
+      avatar.setAttribute('title', 'Rox AI');
+      avatar.innerHTML = `
+        <img src="images/rox-ai-robot-light.jpg" alt="Rox AI" class="roxx-robot-light" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+        <img src="images/rox-ai-robot.jpg" alt="Rox AI" class="roxx-robot-dark" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+      `;
+      const bubble = document.createElement('div');
+      bubble.className = 'roxx-msg roxx-msg-ai';
+      if (html) {
+        bubble.innerHTML = text;
+      } else {
+        bubble.textContent = text;
+      }
+      if (!bubble.querySelector('.roxx-listen-btn') && !bubble.querySelector('.roxx-msg-actions')) {
         const actionsDiv = document.createElement('div');
         actionsDiv.className = 'roxx-msg-actions';
         actionsDiv.innerHTML = '<button type="button" class="roxx-msg-action-btn roxx-listen-btn" onclick="speakRoxMessage(this, event)" title="Listen to response" aria-label="Listen"><i class="fas fa-volume-up"></i> <span>Listen</span></button>';
-        div.appendChild(actionsDiv);
+        bubble.appendChild(actionsDiv);
       }
-      return div;
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      return row;
     }
 
     function handleRoxxInputTyping() {
@@ -405,7 +443,7 @@
       // Restore messages or initialize initial greeting
       const savedMsgs = getSavedRoxMessages();
       if (savedMsgs && savedMsgs.length > 0) {
-        if (savedMsgs.length === 1 && !savedMsgs[0].isUser && !String(savedMsgs[0].text || '').includes('roxx-welcome-hero-card')) {
+        if (savedMsgs.length === 1 && !savedMsgs[0].isUser && (!String(savedMsgs[0].text || '').includes('roxx-welcome-hero-card') || !String(savedMsgs[0].text || '').includes('roxx-robot-light'))) {
           savedMsgs[0].text = getInitialGreeting();
           savedMsgs[0].html = true;
           saveRoxMessagesToStorage(savedMsgs);
@@ -558,8 +596,7 @@
     }
 
     window.toggleRoxxChat = function(shouldOpen) {
-      const isMobileScreen = (typeof window !== 'undefined' && window.innerWidth < 768);
-      if (isHomePage() && isMobileScreen && shouldOpen !== false) {
+      if (isHomePage() && shouldOpen !== false) {
         window.location.href = 'rox-ai.html';
         return;
       }
@@ -599,8 +636,7 @@
     };
 
     window.openRoxCustomerChat = function() {
-      const isMobileScreen = (typeof window !== 'undefined' && window.innerWidth < 768);
-      if (isHomePage() && isMobileScreen) {
+      if (isHomePage()) {
         window.location.href = 'rox-ai.html';
         return;
       }
@@ -656,13 +692,23 @@
     function showTypingIndicator() {
       const container = document.getElementById('roxx-chat-msg-container');
       if (!container) return null;
-      const ind = document.createElement('div');
-      ind.className = 'roxx-typing-indicator';
-      ind.id = 'roxx-active-typing-indicator';
-      ind.innerHTML = '<span class="roxx-typing-dot"></span><span class="roxx-typing-dot"></span><span class="roxx-typing-dot"></span>';
-      container.appendChild(ind);
+      removeTypingIndicator();
+      const row = document.createElement('div');
+      row.className = 'roxx-msg-row roxx-msg-row-ai roxx-typing-row';
+      row.id = 'roxx-active-typing-indicator';
+      row.innerHTML = `
+        <div class="roxx-msg-avatar roxx-msg-avatar-ai" title="Rox AI">
+          <img src="images/rox-ai-robot-light.jpg" alt="Rox AI" class="roxx-robot-light" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+          <img src="images/rox-ai-robot.jpg" alt="Rox AI" class="roxx-robot-dark" onerror="this.onerror=null; this.src='images/rox-ai-logo.png';">
+        </div>
+        <div class="roxx-typing-bubble">
+          <span class="roxx-typing-dot"></span>
+          <span class="roxx-typing-dot"></span>
+          <span class="roxx-typing-dot"></span>
+        </div>`;
+      container.appendChild(row);
       scrollRoxContainerToBottom();
-      return ind;
+      return row;
     }
 
     function removeTypingIndicator() {
