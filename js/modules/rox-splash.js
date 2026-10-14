@@ -563,7 +563,9 @@
 
       // Update Suggestion Chips (2x2 Grid Matching Reference)
       const suggestionsContainer = document.getElementById('roxx-chat-suggestions');
-      if (suggestionsContainer && suggestionChipsByLang[l]) {
+      if (typeof window.updateProductSuggestionChips === 'function' && (window.currentProduct || document.getElementById('roxx-active-product-banner'))) {
+        window.updateProductSuggestionChips();
+      } else if (suggestionsContainer && suggestionChipsByLang[l]) {
         suggestionsContainer.innerHTML = suggestionChipsByLang[l].map(c => 
           `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}" aria-label="${c.label}">
             <span class="roxx-chip-left">
@@ -674,15 +676,22 @@
       const container = document.getElementById('roxx-chat-msg-container');
       if (container) {
         container.innerHTML = '';
-        const greetingText = getInitialGreeting();
-        const greetDiv = createMessageElement(greetingText, false, true);
-        container.appendChild(greetDiv);
-        saveRoxMessagesToStorage([{
-          text: greetingText,
-          isUser: false,
-          html: true,
-          timestamp: Date.now()
-        }]);
+        if (typeof window.initProductRoxMessages === 'function' && (window.currentProduct || document.getElementById('roxx-active-product-banner'))) {
+          window.initProductRoxMessages();
+        } else {
+          const greetingText = getInitialGreeting();
+          const greetDiv = createMessageElement(greetingText, false, true);
+          container.appendChild(greetDiv);
+          saveRoxMessagesToStorage([{
+            text: greetingText,
+            isUser: false,
+            html: true,
+            timestamp: Date.now()
+          }]);
+        }
+      }
+      if (typeof window.updateProductSuggestionChips === 'function' && (window.currentProduct || document.getElementById('roxx-active-product-banner'))) {
+        window.updateProductSuggestionChips();
       }
       const input = document.getElementById('roxx-chat-input-field');
       if (input) input.value = '';

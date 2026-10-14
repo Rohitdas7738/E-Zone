@@ -1336,6 +1336,9 @@
                 document.getElementById('product-mrp-price').innerText = `MRP: ??`;
                 document.getElementById('detail-subtotal-price').innerText = `?? (${currentQuantity} pcs)`;
                 
+                const bannerPrice = document.getElementById('roxx-banner-product-price');
+                if (bannerPrice) bannerPrice.innerText = `??`;
+                
                 const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
                 const waMsg = `Hi E-ZONE Electric, I want to check pricing & availability for:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\nPlease share quote!`;
                 document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
@@ -1353,6 +1356,9 @@
                 document.getElementById('product-display-price').innerText = `₹${formattedUnit}/-`;
                 document.getElementById('product-mrp-price').innerText = `MRP: ₹${mrpVal}`;
                 document.getElementById('detail-subtotal-price').innerText = `₹${formattedSubtotal}/- (${currentQuantity} pcs)`;
+
+                const bannerPrice = document.getElementById('roxx-banner-product-price');
+                if (bannerPrice) bannerPrice.innerText = `₹${formattedUnit}/-`;
 
                 // Update WhatsApp Link
                 const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
@@ -2399,9 +2405,37 @@
             const nameEl = document.getElementById('roxx-banner-product-name');
             const specEl = document.getElementById('roxx-banner-product-spec');
             const priceEl = document.getElementById('roxx-banner-product-price');
+            const imgEl = document.getElementById('roxx-banner-product-img');
+
             if (nameEl) nameEl.innerText = currentProduct.name;
             if (specEl) specEl.innerText = `${currentProduct.brand || 'E-ZONE'} • ${currentProduct.category || 'Electric'}`;
-            if (priceEl) priceEl.innerText = `₹${currentProduct.price}/-`;
+            
+            const unitPrice = (typeof selectedVariantName !== 'undefined' && selectedVariantName && typeof selectedVariantPrice !== 'undefined') 
+                ? selectedVariantPrice 
+                : currentProduct.price;
+            if (priceEl) priceEl.innerText = (unitPrice === '??' || isNaN(Number(unitPrice))) ? '??' : `₹${unitPrice}/-`;
+
+            if (imgEl) {
+                const mainPageImg = document.getElementById('product-main-image');
+                const mainSrc = (mainPageImg && mainPageImg.src && !mainPageImg.src.includes('data:image/svg')) ? mainPageImg.src : null;
+                const embeddedImage = (typeof getEmbeddedProductImage === 'function') 
+                    ? getEmbeddedProductImage(currentProduct) 
+                    : ((typeof window !== 'undefined' && typeof window.getEmbeddedProductImage === 'function') 
+                        ? window.getEmbeddedProductImage(currentProduct) 
+                        : '');
+                const pImg = mainSrc 
+                    || currentProduct.customImage 
+                    || (Array.isArray(currentProduct.images) && currentProduct.images.length > 0 && currentProduct.images[0]) 
+                    || currentProduct.image 
+                    || embeddedImage 
+                    || 'images/logo.webp';
+                imgEl.src = pImg;
+                imgEl.alt = currentProduct.name || 'Product';
+                imgEl.onerror = function() {
+                    this.onerror = null;
+                    this.src = 'images/logo.webp';
+                };
+            }
 
             // Setup customized message in chat container
             initProductRoxMessages();
@@ -2446,43 +2480,81 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             renderRoxChatAdCards(container, p);
         }
 
+        function getProductSuggestionList(p, l) {
+            const nameLower = (p.name || '').toLowerCase();
+            const catLower = (p.category || '').toLowerCase();
+            const isLightOrDriver = nameLower.includes('rope') || nameLower.includes('strip') || catLower.includes('light');
+
+            if (isLightOrDriver && (nameLower.includes('rope') || nameLower.includes('strip'))) {
+                if (l === 'bn') {
+                    return [
+                        { label: 'ড্রাইভার ও সেটআপ', icon: '<i class="fas fa-plug"></i>', query: `${p.name} চালাতে কোন ড্রাইভার বা অ্যাডাপ্টার প্রয়োজন?` },
+                        { label: 'স্পেক্স ও ওয়াট', icon: '<i class="fas fa-lightbulb"></i>', query: `${p.name} এর স্পেসিফিকেশন ও আলোর ওয়াট কত?` },
+                        { label: 'সেরা দাম ও অফার', icon: '<i class="fas fa-tag"></i>', query: `${p.name} এর সেরা দাম ও ডিসকাউন্ট কত?` },
+                        { label: 'ইনস্টল ও কাটিং', icon: '<i class="fas fa-scissors"></i>', query: `${p.name} কীভাবে কাটবেন এবং ইনস্টল করবেন?` }
+                    ];
+                } else if (l === 'hi') {
+                    return [
+                        { label: 'ड्राइवर व सेटअप', icon: '<i class="fas fa-plug"></i>', query: `${p.name} के लिए कौन सा ड्राइवर या कनेक्टर चाहिए?` },
+                        { label: 'पावर व ब्राइटनेस', icon: '<i class="fas fa-lightbulb"></i>', query: `${p.name} के वाट व स्पेसिफिकेशन बताएं` },
+                        { label: 'बेस्ट प्राइस ऑफर', icon: '<i class="fas fa-tag"></i>', query: `${p.name} पर बेस्ट डिस्काउंट व कीमत क्या है?` },
+                        { label: 'कटिंग व फिटिंग', icon: '<i class="fas fa-scissors"></i>', query: `${p.name} को कैसे कट और इंस्टॉल करें?` }
+                    ];
+                } else {
+                    return [
+                        { label: 'Driver & Setup', icon: '<i class="fas fa-plug"></i>', query: `Which LED driver or connector is needed for ${p.name}?` },
+                        { label: 'Specs & Wattage', icon: '<i class="fas fa-lightbulb"></i>', query: `Tell me detailed specs, wattage and brightness of ${p.name}` },
+                        { label: 'Best Price & Deals', icon: '<i class="fas fa-tag"></i>', query: `What is the best discount and bulk price for ${p.name}?` },
+                        { label: 'Cutting & Setup', icon: '<i class="fas fa-scissors"></i>', query: `How to cut, join and safely install ${p.name}?` }
+                    ];
+                }
+            }
+
+            // General electrical products (switches, MCBs, wires, bulbs, fans, etc.)
+            if (l === 'bn') {
+                return [
+                    { label: 'তার ও লোড সাইজ', icon: '<i class="fas fa-bolt"></i>', query: `${p.name} এর জন্য সঠিক তারের গেজ ও লোড কত লাগবে?` },
+                    { label: 'স্পেক্স ও বিবরণ', icon: '<i class="fas fa-sliders-h"></i>', query: `${p.name} (${p.brand}) এর স্পেসিফিকেশন ও সুবিধা কী?` },
+                    { label: 'সেরা দাম ও অফার', icon: '<i class="fas fa-tag"></i>', query: `${p.name} এর সেরা দাম ও ডিসকাউন্ট কত?` },
+                    { label: 'ইনস্টল গাইড', icon: '<i class="fas fa-wrench"></i>', query: `${p.name} কীভাবে নিরাপদে ইনস্টল এবং কানেক্ট করব?` }
+                ];
+            } else if (l === 'hi') {
+                return [
+                    { label: 'वायर व लोड साइज', icon: '<i class="fas fa-bolt"></i>', query: `${p.name} के लिए सही वायर साइज और लोड रेटिंग क्या है?` },
+                    { label: 'स्पेसिफिकेशन', icon: '<i class="fas fa-sliders-h"></i>', query: `${p.name} (${p.brand}) की तकनीकी जानकारी और फीचर्स बताएं` },
+                    { label: 'बेस्ट प्राइस ऑफर', icon: '<i class="fas fa-tag"></i>', query: `${p.name} पर बेस्ट डिस्काउंट व कीमत क्या है?` },
+                    { label: 'इंस्टॉल गाइड', icon: '<i class="fas fa-wrench"></i>', query: `${p.name} को सुरक्षित कैसे लगाएं और वायरिंग करें?` }
+                ];
+            } else {
+                return [
+                    { label: 'Wire & Load Size', icon: '<i class="fas fa-bolt"></i>', query: `What wire size and MCB rating is recommended for ${p.name}?` },
+                    { label: 'Specs & Features', icon: '<i class="fas fa-sliders-h"></i>', query: `Explain detailed specs, features and benefits of ${p.name} by ${p.brand}` },
+                    { label: 'Best Price & Deals', icon: '<i class="fas fa-tag"></i>', query: `What is the best price, discount or bulk deal for ${p.name}?` },
+                    { label: 'Install Guide', icon: '<i class="fas fa-wrench"></i>', query: `How to safely install and wire ${p.name}?` }
+                ];
+            }
+        }
+
         function updateProductSuggestionChips() {
             const container = document.getElementById('roxx-chat-suggestions');
             if (!container || !currentProduct) return;
             const p = currentProduct;
-            const l = (typeof currentLang !== 'undefined' ? currentLang : 'en');
+            const l = (typeof currentChatLanguage !== 'undefined' ? currentChatLanguage : (localStorage.getItem('ezone_roxx_lang') || (typeof currentLang !== 'undefined' ? currentLang : 'en')));
 
-            let chips = [];
-            if (l === 'bn') {
-                chips = [
-                    { query: `${p.name} তারের সাইজ কত লাগবে?`, label: '⚡ তারের সাইজ ও লোড?' },
-                    { query: `${p.name} এর স্পেসিফিকেশন ও সুবিধা কী?`, label: '💡 বিস্তারিত স্পেক্স' },
-                    { query: `${p.name} এর ওয়ারেন্টি ও কোয়ালিটি কেমন?`, label: '🛡️ ওয়ারেন্টি ও কোয়ালিটি' },
-                    { query: `${p.name} কীভাবে ইনস্টল করব?`, label: '🔧 ইনস্টলেশন গাইড' },
-                    { query: `আমি ${p.name} সরাসরি WhatsApp-এ অর্ডার করতে চাই`, label: '📦 WhatsApp অর্ডার' }
-                ];
-            } else if (l === 'hi') {
-                chips = [
-                    { query: `${p.name} के लिए कौन सा वायर साइज सही है?`, label: '⚡ वायर साइज व लोड?' },
-                    { query: `${p.name} के फीचर्स और डिटेल्स बताएं`, label: '💡 फीचर्स व डिटेल्स' },
-                    { query: `${p.name} की वारंटी और ड्यूरेबिलिटी क्या है?`, label: '🛡️ वारंटी व ब्रांड' },
-                    { query: `${p.name} का सुरक्षित इंस्टॉलेशन कैसे करें?`, label: '🔧 इंस्टॉलेशन सहायता' },
-                    { query: `मैं ${p.name} WhatsApp पर ऑर्डर करना चाहता हूँ`, label: '📦 WhatsApp ऑर्डर' }
-                ];
-            } else {
-                chips = [
-                    { query: `What wire size and MCB rating is recommended for ${p.name}?`, label: '⚡ Wire Size & MCB' },
-                    { query: `Tell me detailed specifications and features of ${p.name}`, label: '💡 Specs & Features' },
-                    { query: `What is the warranty and authenticity of ${p.name}?`, label: '🛡️ Warranty & Brand' },
-                    { query: `How to install ${p.name} safely?`, label: '🔧 Installation Guide' },
-                    { query: `How to order ${p.name} on WhatsApp?`, label: '📦 WhatsApp Order' }
-                ];
-            }
+            const chips = getProductSuggestionList(p, l);
 
             container.innerHTML = chips.map(c => 
-                `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}">${c.label}</button>`
+                `<button type="button" class="roxx-chip" onclick="handleRoxxChipClick(this)" data-query="${c.query}" aria-label="${c.label}">
+                    <span class="roxx-chip-left">
+                        <span class="roxx-chip-icon-badge">${c.icon}</span>
+                        <span class="roxx-chip-label">${c.label}</span>
+                    </span>
+                    <i class="fas fa-chevron-right roxx-chip-chevron"></i>
+                </button>`
             ).join('');
         }
+        window.updateProductSuggestionChips = updateProductSuggestionChips;
+        window.initProductRoxMessages = initProductRoxMessages;
 
         function renderTechSpecs() {
             const table = document.getElementById('tech-specs-table');
@@ -2885,14 +2957,18 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
             <!-- Active Product Context Banner inside Chatbox -->
             <div class="roxx-active-product-banner" id="roxx-active-product-banner">
-                <div class="flex items-center gap-2 overflow-hidden">
-                    <span class="w-6 h-6 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0 text-[10px] font-black shadow-xs">AI</span>
-                    <div class="truncate text-left">
-                        <span class="font-bold text-[12px] text-slate-800 dark:text-slate-100 block truncate" id="roxx-banner-product-name">Loading Product...</span>
-                        <span class="text-[10px] text-teal-600 dark:text-teal-400 font-semibold block truncate" id="roxx-banner-product-spec">Specialized Advisor</span>
+                <div class="roxx-active-product-main">
+                    <div class="roxx-active-product-thumb">
+                        <img id="roxx-banner-product-img" src="images/logo.webp" alt="Product" onerror="this.onerror=null;this.src='images/logo.webp';">
+                    </div>
+                    <div class="roxx-active-product-details">
+                        <span class="roxx-active-product-name" id="roxx-banner-product-name">Loading Product...</span>
+                        <span class="roxx-active-product-spec" id="roxx-banner-product-spec">Specialized Advisor</span>
                     </div>
                 </div>
-                <span class="text-[11px] font-black bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 px-2.5 py-0.5 rounded-full shrink-0 border border-teal-500/30" id="roxx-banner-product-price">₹0/-</span>
+                <div class="roxx-active-product-price-wrap">
+                    <span class="roxx-active-product-price" id="roxx-banner-product-price">₹0/-</span>
+                </div>
             </div>
 
             <!-- Messages Area -->

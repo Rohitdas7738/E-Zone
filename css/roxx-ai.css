@@ -368,7 +368,7 @@ html.dark .roxx-chat-avatar {
   display: flex;
   align-items: center;
   gap: 7px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .roxx-chat-header-title h3 {
@@ -668,6 +668,171 @@ html.dark .roxx-subbar-btn:hover {
 html.dark .roxx-subbar-btn.active-sound {
   color: var(--rox-dark-primary-bright);
   border-color: rgba(0, 240, 220, 0.55);
+}
+
+/* ================================================================
+   4C. ACTIVE PRODUCT CONTEXT BANNER (Inside Chatbox)
+   Minimalist, professional product context line with product image
+   on the left and price aligned cleanly on the right.
+   ================================================================ */
+.roxx-active-product-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 14px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 8 !important;
+  transition: all 0.2s ease !important;
+}
+
+.roxx-active-product-banner.hidden,
+#rox-page-product-context-banner.hidden {
+  display: none !important;
+}
+
+html:not(.dark) .roxx-active-product-banner,
+:not(html.dark) .roxx-active-product-banner {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 210, 196, 0.16);
+  box-shadow: 0 1px 3px rgba(0, 180, 170, 0.04);
+}
+
+html.dark .roxx-active-product-banner {
+  background: rgba(3, 24, 28, 0.95);
+  border-bottom: 1px solid var(--rox-dark-border-soft);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.roxx-active-product-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.roxx-active-product-thumb {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+html:not(.dark) .roxx-active-product-thumb,
+:not(html.dark) .roxx-active-product-thumb {
+  background: #ffffff;
+  border: 1px solid rgba(0, 210, 196, 0.32);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .roxx-active-product-thumb {
+  background: #032025;
+  border: 1px solid rgba(0, 240, 220, 0.38);
+  box-shadow: 0 0 8px rgba(0, 240, 220, 0.14);
+}
+
+.roxx-active-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.roxx-active-product-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+  text-align: left;
+}
+
+.roxx-active-product-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+html:not(.dark) .roxx-active-product-name,
+:not(html.dark) .roxx-active-product-name {
+  color: #0f2942;
+}
+
+html.dark .roxx-active-product-name {
+  color: #f1f5f9;
+}
+
+.roxx-active-product-spec {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+html:not(.dark) .roxx-active-product-spec,
+:not(html.dark) .roxx-active-product-spec {
+  color: #0d9488;
+}
+
+html.dark .roxx-active-product-spec {
+  color: #2dd4bf;
+}
+
+.roxx-active-product-price-wrap {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.roxx-active-product-price {
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--rox-font);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html:not(.dark) .roxx-active-product-price,
+:not(html.dark) .roxx-active-product-price {
+  background: rgba(13, 148, 136, 0.09);
+  color: #0f766e;
+  border: 1px solid rgba(13, 148, 136, 0.24);
+}
+
+html.dark .roxx-active-product-price {
+  background: rgba(0, 240, 220, 0.12);
+  color: #00f0d0;
+  border: 1px solid rgba(0, 240, 220, 0.35);
+  box-shadow: 0 0 10px rgba(0, 240, 220, 0.15);
 }
 
 /* ================================================================
@@ -1073,12 +1238,12 @@ html.dark .roxx-typing-dot {
 .roxx-chip,
 .roxx-action-card {
   border-radius: 9999px !important;
-  padding: 10px 14px !important;
+  padding: 8px 12px !important;
   cursor: pointer;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: 6px !important;
   outline: none;
   text-align: left;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -1154,11 +1319,12 @@ html.dark .roxx-chip-icon-badge {
 }
 
 .roxx-chip-label {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  letter-spacing: -0.01em;
 }
 
 html:not(.dark) .roxx-chip-label,
@@ -1171,9 +1337,10 @@ html.dark .roxx-chip-label {
 }
 
 .roxx-chip-chevron {
-  font-size: 11px;
+  font-size: 9.5px;
   flex-shrink: 0;
   transition: transform 0.2s ease;
+  opacity: 0.75;
 }
 
 html:not(.dark) .roxx-chip-chevron,

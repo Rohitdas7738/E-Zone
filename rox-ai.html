@@ -228,6 +228,9 @@
                 font-size: 8px !important;
                 padding: 1.5px 5px !important;
                 gap: 3px !important;
+                max-width: 135px;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
             .rox-page-header .roxx-dev-top-badge .roxx-dev-icon {
                 font-size: 7.5px !important;
@@ -239,39 +242,36 @@
             align-items: center;
             gap: 6px;
             flex-shrink: 0;
+            margin-left: auto;
         }
 
-        .rox-hdr-lang-group {
+        /* Full Page Subbar Styling (Line below header for languages & sound) */
+        .rox-page-subbar {
+            padding: 5px 12px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        html:not(.dark) .rox-page-subbar {
+            background: rgba(240, 252, 253, 0.95) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+            border-bottom: 1px solid rgba(0, 210, 196, 0.22) !important;
+        }
+
+        html.dark .rox-page-subbar {
+            background: rgba(3, 24, 28, 0.95) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-bottom: 1px solid var(--rox-dark-border-soft) !important;
+        }
+
+        .rox-subbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
             display: flex;
             align-items: center;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 9999px;
-            padding: 2px;
-            flex-shrink: 0;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
-        }
-
-        .rox-hdr-lang-btn {
-            border: none;
-            background: transparent;
-            color: #ffffff;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 3px 7px;
-            border-radius: 9999px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            white-space: nowrap;
-            line-height: 1.2;
-        }
-        .rox-hdr-lang-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
-        }
-        .rox-hdr-lang-btn.active {
-            background: #14b8a6;
-            color: #ffffff;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .rox-hdr-icon-btn {
@@ -353,13 +353,6 @@
             .rox-hdr-actions {
                 gap: 4px;
             }
-            .rox-hdr-lang-group {
-                padding: 1.5px;
-            }
-            .rox-hdr-lang-btn {
-                padding: 2.5px 5.5px;
-                font-size: 9.5px;
-            }
             .rox-hdr-icon-btn {
                 width: 28px;
                 height: 28px;
@@ -385,10 +378,6 @@
             }
             .rox-hdr-title {
                 font-size: 12.5px;
-            }
-            .rox-hdr-lang-btn {
-                padding: 2px 4px;
-                font-size: 9px;
             }
             .rox-hdr-icon-btn {
                 width: 26px;
@@ -1153,7 +1142,7 @@
                         <span class="rox-hdr-avatar-dot"></span>
                     </div>
                     <div class="rox-hdr-title-wrap">
-                        <div class="flex items-center gap-1.5 flex-wrap">
+                        <div class="flex items-center gap-1.5 flex-nowrap">
                             <h1 class="rox-hdr-title">Rox <span class="roxx-title-ai">Ai</span></h1>
                             <span class="roxx-dev-top-badge" title="Developed by Rohit Das">
                                 <i class="fas fa-code roxx-dev-icon"></i>
@@ -1168,30 +1157,33 @@
                 </div>
             </div>
 
-            <!-- Right Actions: Language Switcher, Sound, Clear, Cart (ALWAYS FULLY VISIBLE) -->
+            <!-- Right Actions: Cart Button -->
             <div class="rox-hdr-actions">
-                <!-- Language Selector -->
-                <div class="rox-hdr-lang-group" role="group" aria-label="Language Selector">
-                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)">বাং</button>
-                    <button type="button" class="rox-hdr-lang-btn active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)">EN</button>
-                    <button type="button" class="rox-hdr-lang-btn" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)">हिं</button>
-                </div>
-
-                <!-- Sound toggle -->
-                <button type="button" class="rox-hdr-icon-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
-                    <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
-                </button>
-
-                <!-- Clear Chat -->
-                <button type="button" class="rox-hdr-icon-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
-                    <i class="fas fa-trash-alt"></i>
-                </button>
-
-                <!-- Cart Button -->
                 <a href="cart.html" class="rox-hdr-icon-btn rox-hdr-cart-btn" title="View Cart" aria-label="Cart">
                     <i class="fas fa-shopping-cart"></i>
                     <span id="cart-count" class="rox-hdr-cart-badge">0</span>
                 </a>
+            </div>
+        </div>
+
+        <!-- Dedicated Subbar Toolbar (Cleanly separates Language Switcher & Controls, Zero Overlap) -->
+        <div class="roxx-chat-subbar rox-page-subbar" id="roxx-chat-subbar">
+            <div class="rox-subbar-inner">
+                <div class="roxx-lang-chips-group" role="group" aria-label="Language Selector">
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-bn" onclick="setRoxxLanguage('bn', event)" title="বাংলা">বাং</button>
+                    <button type="button" class="roxx-lang-chip active" id="roxx-chip-en" onclick="setRoxxLanguage('en', event)" title="English">EN</button>
+                    <button type="button" class="roxx-lang-chip" id="roxx-chip-hi" onclick="setRoxxLanguage('hi', event)" title="हिन्दी">हिं</button>
+                </div>
+                <div class="roxx-subbar-tools">
+                    <button type="button" class="roxx-subbar-btn active-sound" id="roxx-sound-toggle-btn" onclick="toggleRoxxSound(event)" title="Toggle Sound" aria-label="Toggle Sound">
+                        <i class="fas fa-volume-up" id="roxx-sound-icon"></i>
+                        <span class="roxx-subbar-btn-text">Voice</span>
+                    </button>
+                    <button type="button" class="roxx-subbar-btn" onclick="clearRoxxChat(event)" title="Clear Chat" aria-label="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                        <span class="roxx-subbar-btn-text">Clear</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
