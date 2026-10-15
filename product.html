@@ -77,6 +77,55 @@
             background: rgba(30, 41, 59, 0.5) !important;
             border-color: rgba(51, 65, 85, 0.7) !important;
         }
+
+        /* Rox AI Assistant Button & Chatbox Position: Right Side on Product Details */
+        body.product-details-page #roxx-ai-widget,
+        #roxx-ai-widget.roxx-right-side {
+            left: auto !important;
+            right: 20px !important;
+            bottom: 24px !important;
+        }
+        body.product-details-page #roxx-ai-widget .roxx-pill-btn,
+        #roxx-ai-widget.roxx-right-side .roxx-pill-btn {
+            transform-origin: bottom right !important;
+        }
+        body.product-details-page #roxx-ai-widget.roxx-pill-mode .roxx-chat-box,
+        #roxx-ai-widget.roxx-right-side.roxx-pill-mode .roxx-chat-box {
+            left: auto !important;
+            right: 0 !important;
+            transform-origin: bottom right !important;
+        }
+        body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+        #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+            left: auto !important;
+            right: 20px !important;
+            bottom: 24px !important;
+        }
+        body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn,
+        #roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-pill-btn {
+            left: auto !important;
+            right: 0 !important;
+        }
+        body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box,
+        #roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-chat-box {
+            left: auto !important;
+            right: 0 !important;
+            transform-origin: bottom right !important;
+        }
+        @media (max-width: 767px) {
+            body.product-details-page #roxx-ai-widget,
+            #roxx-ai-widget.roxx-right-side {
+                left: auto !important;
+                right: 14px !important;
+                bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+            body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+            #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+                left: auto !important;
+                right: 12px !important;
+                bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col justify-between product-details-page">
@@ -2891,8 +2940,8 @@ I have full technical details for this item. Ask me about wire sizing, load comp
             startProductApp();
         }
     </script>
-    <!-- ROX AI MORPHING PILL & CHATBOX WIDGET -->
-    <div id="roxx-ai-widget" class="roxx-pill-mode" aria-label="Rox Ai Assistant">
+    <!-- ROX AI MORPHING PILL & CHATBOX WIDGET (Positioned on the Right Side) -->
+    <div id="roxx-ai-widget" class="roxx-pill-mode roxx-right-side" aria-label="Rox Ai Assistant">
         <!-- PILL BUTTON TRIGGER (Visible when collapsed, morphs into chatbox) -->
         <button id="roxx-ai-pill-trigger" type="button" onclick="toggleRoxxChat(true)" aria-label="Open Rox Ai Assistant" title="Open Rox Ai" class="roxx-pill-btn roxx-logo-only-btn">
             <span class="roxx-ai-pill-dot"></span>

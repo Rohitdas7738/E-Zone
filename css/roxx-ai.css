@@ -294,6 +294,44 @@ html:not(.dark) .roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-dot {
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.38s ease;
 }
 
+/* Right-side alignment support (e.g. for Product Details page or .roxx-right-side) */
+body.product-details-page #roxx-ai-widget,
+#roxx-ai-widget.roxx-right-side {
+  left: auto !important;
+  right: 20px !important;
+}
+
+body.product-details-page #roxx-ai-widget .roxx-pill-btn,
+#roxx-ai-widget.roxx-right-side .roxx-pill-btn {
+  transform-origin: bottom right !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-pill-mode .roxx-chat-box,
+#roxx-ai-widget.roxx-right-side.roxx-pill-mode .roxx-chat-box {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+  left: auto !important;
+  right: 18px !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-pill-btn {
+  left: auto !important;
+  right: 0 !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-chat-box {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
 /* ================================================================
    3. EXPANDED CHATBOX CONTAINER (Img 1 & Img 2 Structure)
    ================================================================ */
@@ -2057,6 +2095,20 @@ html.dark .roxx-product-card-action {
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
     width: min(390px, calc(100vw - 24px)) !important;
     max-width: calc(100vw - 24px) !important;
+  }
+
+  body.product-details-page #roxx-ai-widget,
+  #roxx-ai-widget.roxx-right-side {
+    left: auto !important;
+    right: 14px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+  #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {

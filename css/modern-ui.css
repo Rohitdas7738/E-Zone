@@ -427,6 +427,12 @@ nav:not([aria-label="Breadcrumb"]).nav-scrolled {
   pointer-events: auto !important;
 }
 
+body.product-details-page #roxx-ai-widget,
+#roxx-ai-widget.roxx-right-side {
+  left: auto !important;
+  right: 20px !important;
+}
+
 /* ================= MODALS RESPONSIVENESS ================= */
 #ezone-auth-modal,
 #cart-summary-modal,
@@ -626,6 +632,22 @@ footer {
     padding: 0 !important;
   }
 
+  body.product-details-page #roxx-ai-widget,
+  body.product-details-page #roxx-ai-widget.roxx-pill-mode,
+  #roxx-ai-widget.roxx-right-side,
+  #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(74px + var(--safe-bottom, 0px)) !important;
+  }
+
+  body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+  #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(74px + var(--safe-bottom, 0px)) !important;
+  }
+
   footer {
     padding-bottom: calc(4.5rem + var(--safe-bottom)) !important;
     padding-left: 12px !important;
@@ -725,6 +747,13 @@ footer {
     left: 14px !important;
     bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
     z-index: 9999999 !important;
+  }
+
+  body.product-details-page #roxx-ai-widget.roxx-pill-mode,
+  #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+    left: auto !important;
+    right: 14px !important;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
@@ -1104,6 +1133,25 @@ body.checkout-page [id*="mobile-bottom-nav"] {
   #roxx-ai-widget.roxx-expanded-mode {
     left: 20px !important;
     right: auto !important;
+    bottom: 24px !important;
+    padding: 0 !important;
+  }
+
+  /* Rox AI Button right-side placement on product details page */
+  body.product-details-page #roxx-ai-launcher,
+  body.product-details-page #roxx-ai-widget,
+  body.product-details-page #roxx-ai-widget.roxx-pill-mode,
+  #roxx-ai-widget.roxx-right-side,
+  #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+    left: auto !important;
+    right: 20px !important;
+    bottom: 24px !important;
+  }
+
+  body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+  #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+    left: auto !important;
+    right: 20px !important;
     bottom: 24px !important;
     padding: 0 !important;
   }
