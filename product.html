@@ -186,7 +186,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
         
         <!-- Breadcrumb Navigation -->
-        <nav class="flex items-center text-xs font-semibold text-slate-500 mb-6 gap-2 flex-wrap" aria-label="Breadcrumb">
+        <nav class="flex items-center text-xs font-semibold text-slate-500 mb-2 sm:mb-2.5 gap-1.5 sm:gap-2 flex-wrap" aria-label="Breadcrumb">
             <a href="javascript:void(0)" onclick="goBackToStore()" class="hover:text-teal-700 flex items-center gap-1 cursor-pointer"><i class="fas fa-home"></i> Home</a>
             <span class="text-slate-300">/</span>
             <a href="javascript:void(0)" onclick="goBackToStore(true)" id="bc-category" class="hover:text-teal-700 capitalize cursor-pointer">Category</a>
@@ -194,8 +194,8 @@
             <span id="bc-product-name" class="text-slate-900 font-bold truncate max-w-xs sm:max-w-md">Product Details</span>
         </nav>
 
-        <!-- Product Hero Promo Banner (Compact, Minimalist & Mobile-Optimized) -->
-        <div id="product-hero-promo-banner" class="hidden mb-4 sm:mb-6 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-teal-800/40 shadow-xl bg-gradient-to-r from-[#031519] via-[#05262e] to-[#021418] text-white p-3 sm:p-4 md:p-5 select-none">
+        <!-- Product Hero Promo Banner (Compact, Minimalist & Mobile-Optimized for ALL products) -->
+        <div id="product-hero-promo-banner" class="mb-3.5 sm:mb-5 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-teal-800/40 shadow-xl bg-gradient-to-r from-[#031519] via-[#05262e] to-[#021418] text-white p-3 sm:p-4 md:p-5 select-none">
             <!-- Ambient subtle backdrop glow -->
             <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
             <div class="absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-teal-500/10 blur-2xl pointer-events-none"></div>
@@ -203,8 +203,8 @@
             <div class="relative z-10 flex flex-row items-center gap-3 sm:gap-4 md:gap-6">
                 <!-- LEFT: PICTURE DISPLAY CONTAINER -->
                 <div class="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-36 rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 p-1.5 sm:p-2 shrink-0 flex items-center justify-center relative overflow-hidden group shadow-inner">
-                    <img id="promo-banner-img" src="product-images/jj-rope-light-50m-warm-white.webp" alt="Rope Light Banner" class="max-h-full max-w-full object-contain drop-shadow-[0_4px_12px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
-                    <!-- Length badge positioned on image -->
+                    <img id="promo-banner-img" src="product-images/jj-rope-light-50m-warm-white.webp" alt="Product Banner" class="max-h-full max-w-full object-contain drop-shadow-[0_4px_12px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
+                    <!-- Length / Model badge positioned on image -->
                     <span class="absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 text-[8.5px] sm:text-[10px] font-black tracking-wider text-amber-300 bg-black/85 backdrop-blur-md px-1.5 sm:px-2 py-0.5 rounded-md border border-amber-400/40 shadow-xs" id="promo-banner-length-tag">25 MTR.</span>
                 </div>
 
@@ -212,12 +212,12 @@
                 <div class="flex-1 min-w-0 flex flex-col justify-center space-y-1 sm:space-y-1.5">
                     <!-- Top Category & Brand Bar -->
                     <div class="flex items-center justify-between gap-2">
-                        <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-[8.5px] sm:text-[10px] font-bold tracking-wide uppercase truncate">
+                        <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-[8.5px] sm:text-[10px] font-bold tracking-wide uppercase truncate" id="promo-banner-category-badge">
                             <i class="fas fa-certificate text-amber-400 text-[8px] sm:text-[9px]"></i>
-                            <span class="truncate">Architectural Light</span>
+                            <span class="truncate" id="promo-banner-category">Architectural Light</span>
                         </div>
-                        <div class="text-[9.5px] sm:text-xs font-black tracking-wider text-amber-400 uppercase shrink-0">
-                            JJ <span class="text-white font-bold">ULTRA</span> <span class="text-[8px] text-amber-400/90 hidden sm:inline">GOLD</span>
+                        <div class="text-[9.5px] sm:text-xs font-black tracking-wider text-amber-400 uppercase shrink-0" id="promo-banner-brand-container">
+                            <span id="promo-banner-brand">JJ <span class="text-white font-bold">ULTRA</span></span>
                         </div>
                     </div>
 
@@ -228,7 +228,7 @@
                     </div>
 
                     <!-- Minimalist Features Grid -->
-                    <div class="grid grid-cols-2 gap-x-1.5 sm:gap-x-2 gap-y-0.5 sm:gap-y-1 pt-0.5 text-[8.5px] sm:text-[10.5px] text-slate-200 font-medium">
+                    <div class="grid grid-cols-2 gap-x-1.5 sm:gap-x-2 gap-y-0.5 sm:gap-y-1 pt-0.5 text-[8.5px] sm:text-[10.5px] text-slate-200 font-medium" id="promo-banner-specs-grid">
                         <div class="flex items-center gap-1 sm:gap-1.5 truncate">
                             <i class="fas fa-check-circle text-teal-400 text-[8px] sm:text-[10px] shrink-0"></i>
                             <span class="truncate">50,000h Life</span>
@@ -786,6 +786,206 @@
             return s.replace(/\b\w/g, c => c.toUpperCase());
         }
 
+        function getPromoBannerSpecsList(product) {
+            if (!product) return [];
+            const cat = (product.category || '').toLowerCase();
+            const name = (product.name || '').toLowerCase();
+            const spec = (product.spec || '').toLowerCase();
+            const specsObj = product.specifications || {};
+
+            let list = [];
+
+            // 1. Check for Rope Lights / Strip Lights
+            if (cat.includes('rope') || name.includes('rope') || name.includes('strip') || cat.includes('light and decor')) {
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: '50,000h Life' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: '80% Energy Save' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: (spec.includes('ip65') || spec.includes('waterproof')) ? 'Waterproof IP65' : 'Eco-Friendly LED' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: '100% Copper', isHighlight: true }
+                ];
+            } 
+            // 2. Check for Wires & Cables
+            else if (cat.includes('wire') || cat.includes('cabil') || name.includes('wire') || name.includes('cable')) {
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: '100% Pure Copper' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Flame Retardant (FR)' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'High Conductivity' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: 'ISI / ISO Certified', isHighlight: true }
+                ];
+            } 
+            // 3. Check for Switches, Sockets, Regulators, Plates
+            else if (cat.includes('switch') || cat.includes('socket') || cat.includes('plate') || cat.includes('regulator') || cat.includes('dimmer') || name.includes('switch') || name.includes('socket') || name.includes('plate')) {
+                const mat = specsObj.Material ? specsObj.Material.split('&')[0].trim() : 'Fire-Retardant PC';
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Silver Inlay Contacts' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: mat.length < 24 ? mat : 'Fire-Retardant PC' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: '100,000+ Clicks Life' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: 'ISI Certified Safe', isHighlight: true }
+                ];
+            } 
+            // 4. Check for MCB, Distribution Board, Breakers
+            else if (cat.includes('mcb') || name.includes('mcb') || name.includes('distribution') || name.includes('breaker') || name.includes('spn')) {
+                const way = specsObj.Way ? specsObj.Way.replace('Double Door', '').trim() : '10kA Breaking Cap.';
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: way.length < 22 ? way : '10kA Breaking Cap.' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Bi-Metallic Overload' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: (spec.includes('ip42') || spec.includes('crca')) ? 'CRCA Steel / IP42' : 'Dust & Shock Proof' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: 'IS/IEC Standards', isHighlight: true }
+                ];
+            } 
+            // 5. Check for Fans, Capacitors, Motors
+            else if (cat.includes('fan') || name.includes('fan') || name.includes('capacitor') || name.includes('motor')) {
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: name.includes('capacitor') ? 'Low Loss Technology' : 'High Air Delivery' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: name.includes('capacitor') ? 'Self-Healing Metal' : '100% Copper Motor' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Heavy Duty Endurance' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: 'High Speed Tested', isHighlight: true }
+                ];
+            } 
+            // 6. General / Other Electrical Accessories
+            else {
+                const spec1 = specsObj.Material ? specsObj.Material.split('&')[0].trim() : 'Heavy Duty Build';
+                list = [
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: spec1.length < 22 ? spec1 : 'Industrial Standard' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Heat & Shock Proof' },
+                    { icon: 'fas fa-check-circle', color: 'text-teal-400', label: 'Precision Engineered' },
+                    { icon: 'fas fa-award', color: 'text-amber-400', label: '100% Genuine E-ZONE', isHighlight: true }
+                ];
+            }
+
+            return list;
+        }
+
+        function updateProductHeroBanner(product) {
+            const promoBanner = document.getElementById('product-hero-promo-banner');
+            if (!promoBanner || !product) return;
+
+            // Ensure banner is available and displayed for all products
+            promoBanner.classList.remove('hidden');
+
+            const promoImg = document.getElementById('promo-banner-img');
+            const lengthTag = document.getElementById('promo-banner-length-tag');
+            const catBadge = document.getElementById('promo-banner-category');
+            const brandEl = document.getElementById('promo-banner-brand');
+            const titleEl = document.getElementById('promo-banner-title');
+            const subtitleEl = document.getElementById('promo-banner-subtitle');
+            const specsGrid = document.getElementById('promo-banner-specs-grid');
+
+            // 1. Picture on the left
+            let displayImg = product.image;
+            if (!displayImg && Array.isArray(product.images) && product.images.length > 0) {
+                displayImg = product.images[0];
+            }
+            if (!displayImg && typeof getEmbeddedProductImage === 'function') {
+                displayImg = getEmbeddedProductImage(product);
+            }
+            if (!displayImg) displayImg = 'logo.webp';
+
+            if (promoImg) {
+                promoImg.src = displayImg;
+                promoImg.alt = product.name || 'Product Image';
+                promoImg.onerror = function() {
+                    this.src = 'logo.webp';
+                };
+            }
+
+            // 2. Length / Model / Specification badge over picture
+            if (lengthTag) {
+                let tag = '';
+                const nameUpper = (product.name || '').toUpperCase();
+                const specUpper = (product.spec || '').toUpperCase();
+                const meterMatch = nameUpper.match(/(\d+\.?\d*)\s*(?:MTR|METER|METRE|M)\b/) || specUpper.match(/(\d+\.?\d*)\s*(?:MTR|METER|METRE|M)\b/);
+                const wireMatch = nameUpper.match(/(\d+\.?\d*)\s*(?:SQ\.?\s*MM|MM)\b/) || specUpper.match(/(\d+\.?\d*)\s*(?:SQ\.?\s*MM|MM)\b/);
+                const wayMatch = nameUpper.match(/(\d+)\s*WAY\b/) || specUpper.match(/(\d+)\s*WAY\b/);
+                const moduleMatch = nameUpper.match(/(\d+)\s*(?:MODULE|MOD|M)\b/) || specUpper.match(/(\d+)\s*(?:MODULE|MOD|M)\b/);
+                const ampMatch = nameUpper.match(/(\d+)\s*A(?:MP)?\b/) || specUpper.match(/(\d+)\s*A(?:MP)?\b/);
+                const mfdMatch = nameUpper.match(/(\d+\.?\d*)\s*MFD\b/) || specUpper.match(/(\d+\.?\d*)\s*MFD\b/);
+                const wattMatch = nameUpper.match(/(\d+)\s*W\b/) || specUpper.match(/(\d+)\s*W\b/);
+
+                if (meterMatch && ['25', '50', '90', '100', '10', '5', '1'].includes(meterMatch[1])) {
+                    tag = `${meterMatch[1]} MTR.`;
+                } else if (wireMatch && ['0.75', '1.0', '1.5', '2.5', '4.0', '6.0'].includes(wireMatch[1])) {
+                    tag = `${wireMatch[1]} SQ MM`;
+                } else if (wayMatch) {
+                    tag = `${wayMatch[1]} WAY`;
+                } else if (moduleMatch && Number(moduleMatch[1]) <= 18) {
+                    tag = `${moduleMatch[1]} MOD`;
+                } else if (ampMatch && ['6', '10', '16', '20', '25', '32', '40', '63'].includes(ampMatch[1])) {
+                    tag = `${ampMatch[1]}A RATED`;
+                } else if (mfdMatch) {
+                    tag = `${mfdMatch[1]} MFD`;
+                } else if (wattMatch && Number(wattMatch[1]) >= 3 && Number(wattMatch[1]) <= 100) {
+                    tag = `${wattMatch[1]} WATT`;
+                } else if (product.code) {
+                    tag = `CODE ${product.code}`;
+                } else {
+                    tag = 'ORIGINAL';
+                }
+                lengthTag.textContent = tag;
+            }
+
+            // 3. Category Badge
+            if (catBadge) {
+                const catName = formatCategoryBadge(product.category || 'General');
+                catBadge.textContent = catName;
+            }
+
+            // 4. Brand Name
+            if (brandEl) {
+                const brand = (product.brand || 'E-ZONE').toUpperCase();
+                brandEl.innerHTML = `${brand} <span class="text-white font-bold ml-1">ORIGINAL</span>`;
+            }
+
+            // 5. Title
+            if (titleEl) {
+                titleEl.textContent = (product.name || '').toUpperCase();
+            }
+
+            // 6. Subtitle
+            if (subtitleEl) {
+                const cat = (product.category || '').toLowerCase();
+                let sub = '';
+                if (product.spec && product.spec.length > 10) {
+                    const firstDot = product.spec.indexOf('•');
+                    const firstPeriod = product.spec.indexOf('.');
+                    if (firstDot > 10 && (firstPeriod === -1 || firstDot < firstPeriod)) {
+                        sub = product.spec.slice(0, firstDot).trim();
+                    } else if (firstPeriod > 10) {
+                        sub = product.spec.slice(0, firstPeriod).trim();
+                    } else {
+                        sub = product.spec.slice(0, 95).trim();
+                    }
+                }
+                if (!sub || sub.length < 12) {
+                    if (cat.includes('wire') || cat.includes('cabil')) {
+                        sub = '100% Electrolytic Pure Copper • Flame Retardant Heavy Duty Insulation';
+                    } else if (cat.includes('switch') || cat.includes('socket')) {
+                        sub = 'Silver Inlay Contact • Flame-Retardant Polycarbonate Modular Design';
+                    } else if (cat.includes('mcb') || cat.includes('breaker')) {
+                        sub = 'High Breaking Capacity • Dual Overload & Short Circuit Protection';
+                    } else if (cat.includes('fan')) {
+                        sub = 'High Air Delivery & Copper Winding Motor • Heavy Duty Performance';
+                    } else if (cat.includes('light') || cat.includes('decor')) {
+                        sub = 'High-Efficiency Architectural & Decorative Illumination';
+                    } else {
+                        sub = 'Industrial Grade Durability • Premium Quality & Verified Standards';
+                    }
+                }
+                subtitleEl.textContent = sub;
+            }
+
+            // 7. Minimalist 4 Features Grid
+            if (specsGrid) {
+                const specs = getPromoBannerSpecsList(product);
+                specsGrid.innerHTML = specs.map(s => `
+                    <div class="flex items-center gap-1 sm:gap-1.5 truncate">
+                        <i class="${s.icon} ${s.color} text-[8px] sm:text-[10px] shrink-0"></i>
+                        <span class="${s.isHighlight ? 'text-amber-300 font-bold' : 'text-slate-200'} truncate">${s.label}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
         function initProductPage() {
             try {
                 document.documentElement.classList.remove('ezone-restoring-state');
@@ -810,23 +1010,8 @@
             const bcProd = document.getElementById('bc-product-name');
             if (bcProd) bcProd.innerText = currentProduct.name;
 
-            // Hero Promo Banner Check (Matching Reference Mockup)
-            const promoBanner = document.getElementById('product-hero-promo-banner');
-            if (promoBanner) {
-                if (currentProduct.id && (currentProduct.id.includes('rope') || currentProduct.name.toLowerCase().includes('rope'))) {
-                    promoBanner.classList.remove('hidden');
-                    const lengthTag = document.getElementById('promo-banner-length-tag');
-                    if (lengthTag) {
-                        lengthTag.textContent = currentProduct.name.includes('25') ? '25 MTR.' : (currentProduct.name.includes('50') ? '50 MTR.' : 'PREMIUM');
-                    }
-                    const promoImg = document.getElementById('promo-banner-img');
-                    if (promoImg && currentProduct.image) {
-                        promoImg.src = currentProduct.image;
-                    }
-                } else {
-                    promoBanner.classList.add('hidden');
-                }
-            }
+            // Hero Specification Banner with Product Picture (Active & Dynamic for ALL products)
+            updateProductHeroBanner(currentProduct);
 
             // Core Details
             const titleEl = document.getElementById('product-title');
@@ -962,6 +1147,10 @@
             const mainImg = document.getElementById('product-main-image');
             if (mainImg && targetSrc) {
                 mainImg.src = targetSrc;
+            }
+            const promoImg = document.getElementById('promo-banner-img');
+            if (promoImg && targetSrc) {
+                promoImg.src = targetSrc;
             }
 
             // Update Counter Badge (Matching Reference 1/6 indicator)
@@ -1318,6 +1507,10 @@
                 const mainImg = document.getElementById('product-main-image');
                 if (mainImg) {
                     mainImg.src = targetImg;
+                }
+                const promoImg = document.getElementById('promo-banner-img');
+                if (promoImg) {
+                    promoImg.src = targetImg;
                 }
                 if (currentGalleryImages && currentGalleryImages.length > 0) {
                     const foundIdx = currentGalleryImages.findIndex(src => src.includes(targetImg) || targetImg.includes(src));

@@ -51,16 +51,16 @@
             background: rgba(45, 212, 191, 0.65);
         }
 
-        nav:not([aria-label="Breadcrumb"]),
-        .main-navigation-bar,
+        nav#main-navbar,
+        nav.main-navigation-bar,
         .bg-cyan-950,
         footer {
             width: 100% !important;
             max-width: 100% !important;
         }
 
-        nav:not([aria-label="Breadcrumb"]),
-        .main-navigation-bar {
+        nav#main-navbar,
+        nav.main-navigation-bar {
             position: -webkit-sticky !important;
             position: sticky !important;
             top: 0 !important;

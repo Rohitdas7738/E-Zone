@@ -81,7 +81,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* ================= FIXED NAVIGATION HEADER ================= */
 nav.main-navigation-bar,
-nav:not([aria-label="Breadcrumb"]) {
+nav#main-navbar,
+nav:not([aria-label="Breadcrumb"]):not(.ezone-pagination-nav) {
   position: -webkit-sticky !important;
   position: sticky !important;
   top: 0 !important;
@@ -99,7 +100,8 @@ nav:not([aria-label="Breadcrumb"]) {
 
 /* Scrolled elevation state for smartphones, tablets, and PCs */
 nav.main-navigation-bar.nav-scrolled,
-nav:not([aria-label="Breadcrumb"]).nav-scrolled {
+nav#main-navbar.nav-scrolled,
+nav:not([aria-label="Breadcrumb"]):not(.ezone-pagination-nav).nav-scrolled {
   background: rgba(0, 0, 0, 0.98) !important;
   border-bottom-color: rgba(20, 184, 166, 0.45) !important;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(245, 158, 11, 0.3) !important;
@@ -107,7 +109,8 @@ nav:not([aria-label="Breadcrumb"]).nav-scrolled {
 
 @media (max-width: 767px) {
   nav.main-navigation-bar.nav-scrolled,
-  nav:not([aria-label="Breadcrumb"]).nav-scrolled {
+  nav#main-navbar.nav-scrolled,
+  nav:not([aria-label="Breadcrumb"]):not(.ezone-pagination-nav).nav-scrolled {
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
     gap: 0.35rem !important;

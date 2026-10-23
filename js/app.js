@@ -228,7 +228,7 @@
             let buttonsHtml = '';
 
             // Prev Button
-            buttonsHtml += `<button type="button" class="ezone-page-btn" ${cur <= 1 ? 'disabled' : ''} onclick="goToProductPage(${cur - 1})" aria-label="Previous page"><i class="fas fa-chevron-left text-[11px] mr-1"></i> Prev</button>`;
+            buttonsHtml += `<button type="button" class="ezone-page-btn ezone-page-prev-btn" ${cur <= 1 ? 'disabled' : ''} onclick="goToProductPage(${cur - 1})" aria-label="Previous page"><i class="fas fa-chevron-left text-[10px] mr-1"></i> Prev</button>`;
 
             // Page Numbers with smart ellipsis
             let pages = [];
@@ -256,16 +256,16 @@
             });
 
             // Next Button
-            buttonsHtml += `<button type="button" class="ezone-page-btn" ${cur >= totalPages ? 'disabled' : ''} onclick="goToProductPage(${cur + 1})" aria-label="Next page">Next <i class="fas fa-chevron-right text-[11px] ml-1"></i></button>`;
+            buttonsHtml += `<button type="button" class="ezone-page-btn ezone-page-next-btn" ${cur >= totalPages ? 'disabled' : ''} onclick="goToProductPage(${cur + 1})" aria-label="Next page">Next <i class="fas fa-chevron-right text-[10px] ml-1"></i></button>`;
 
             container.innerHTML = `
                 <div class="ezone-pagination-wrap">
                     <div class="ezone-pagination-info">
                         Showing <strong>${startIndex + 1}–${endIndex}</strong> of <strong>${totalCount}</strong> products (Page ${cur} of ${totalPages})
                     </div>
-                    <nav class="ezone-pagination-nav" aria-label="Product pagination">
+                    <div class="ezone-pagination-nav" role="navigation" aria-label="Product pagination">
                         ${buttonsHtml}
-                    </nav>
+                    </div>
                 </div>
             `;
         }

@@ -7,73 +7,102 @@
         #payment-qr-generator{position:fixed;left:-100000px;top:-100000px;width:280px;height:280px;opacity:0;pointer-events:none;overflow:hidden}
 
         /* E-ZONE CATALOG PAGINATION STYLES */
+        /* E-ZONE CATALOG PAGINATION STYLES (MINIMAL & PROFESSIONAL) */
         .ezone-pagination-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding: 1.25rem 0.5rem;
-            border-top: 1px solid rgba(226, 232, 240, 0.9);
-            user-select: none;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            flex-wrap: wrap !important;
+            padding: 0.875rem 1.25rem !important;
+            margin-top: 1.5rem !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 1rem !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+            user-select: none !important;
         }
         .ezone-pagination-info {
-            font-size: 0.8125rem;
-            color: #64748b;
-            font-weight: 600;
+            font-size: 0.8125rem !important;
+            color: #475569 !important;
+            font-weight: 500 !important;
+            letter-spacing: -0.01em !important;
+        }
+        .ezone-pagination-info strong {
+            color: #0f172a !important;
+            font-weight: 700 !important;
         }
         .ezone-pagination-nav {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.375rem;
-            flex-wrap: wrap;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.35rem !important;
+            background: #f1f5f9 !important;
+            padding: 0.3rem !important;
+            border-radius: 0.75rem !important;
+            border: 1px solid #e2e8f0 !important;
+            position: static !important;
+            width: auto !important;
+            max-width: 100% !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            z-index: auto !important;
         }
         .ezone-page-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 2.25rem;
-            height: 2.25rem;
-            padding: 0 0.625rem;
-            border-radius: 0.625rem;
-            font-size: 0.8125rem;
-            font-weight: 700;
-            background: #ffffff;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-            cursor: pointer;
-            transition: all 0.18s ease;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 2.15rem !important;
+            height: 2.15rem !important;
+            padding: 0 0.625rem !important;
+            border-radius: 0.5rem !important;
+            font-size: 0.8125rem !important;
+            font-weight: 600 !important;
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+            cursor: pointer !important;
+            transition: all 0.16s ease !important;
         }
         .ezone-page-btn:hover:not(:disabled):not(.active) {
-            background: #f0fdfa;
-            color: #0f766e;
-            border-color: #5eead4;
-            transform: translateY(-1px);
+            background: #ffffff !important;
+            color: #0f766e !important;
+            border-color: #0d9488 !important;
+            box-shadow: 0 2px 5px rgba(15, 118, 110, 0.15) !important;
+            transform: translateY(-1px) !important;
         }
         .ezone-page-btn.active {
-            background: #005244;
-            color: #ffffff;
-            border-color: #005244;
-            box-shadow: 0 2px 6px rgba(0, 82, 68, 0.3);
-            pointer-events: none;
+            background: #005244 !important;
+            color: #ffffff !important;
+            border-color: #005244 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 2px 6px rgba(0, 82, 68, 0.3) !important;
+            pointer-events: none !important;
         }
         .ezone-page-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-            background: #f8fafc;
-            border-color: #e2e8f0;
-            color: #94a3b8;
+            opacity: 0.45 !important;
+            cursor: not-allowed !important;
+            background: #f8fafc !important;
+            color: #94a3b8 !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: none !important;
+        }
+        .ezone-page-prev-btn,
+        .ezone-page-next-btn {
+            padding: 0 0.75rem !important;
+            font-weight: 600 !important;
+            color: #0f172a !important;
         }
         .ezone-page-ellipsis {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 1.75rem;
-            height: 2.25rem;
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 0.875rem;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 1.5rem !important;
+            height: 2.15rem !important;
+            color: #64748b !important;
+            font-weight: 700 !important;
+            font-size: 0.875rem !important;
         }
         /* Highlight ring animation for returned product */
         @keyframes ezoneHighlightPulse {

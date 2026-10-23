@@ -1168,3 +1168,65 @@ html.dark .roxx-typing-indicator {
     border-color: #0e3f4a !important;
 }
 
+/* --------------------------------------------------------------------------
+   E-Zone Catalog Pagination Controls (Dark Mode)
+   -------------------------------------------------------------------------- */
+html.dark .ezone-pagination-wrap {
+    background: #062229 !important;
+    border: 1px solid rgba(45, 212, 191, 0.22) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .ezone-pagination-info {
+    color: #94a3b8 !important;
+}
+
+html.dark .ezone-pagination-info strong {
+    color: #2dd4bf !important;
+}
+
+html.dark .ezone-pagination-nav {
+    background: #031418 !important;
+    border: 1px solid rgba(45, 212, 191, 0.18) !important;
+    border-radius: 0.75rem !important;
+}
+
+html.dark .ezone-page-btn {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.dark .ezone-page-btn:hover:not(:disabled):not(.active) {
+    background: #0e3f4a !important;
+    color: #2dd4bf !important;
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+html.dark .ezone-page-btn.active {
+    background: linear-gradient(135deg, #0d9488 0%, #005244 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.4), 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+    font-weight: 700 !important;
+}
+
+html.dark .ezone-page-btn:disabled {
+    background: transparent !important;
+    color: #334e56 !important;
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+html.dark .ezone-page-prev-btn,
+html.dark .ezone-page-next-btn {
+    color: #cbd5e1 !important;
+}
+
+html.dark .ezone-page-ellipsis {
+    color: #557b85 !important;
+}
+
