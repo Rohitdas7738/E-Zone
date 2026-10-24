@@ -6,21 +6,10 @@
         body { transition: opacity 0.12s ease-out; }
         #payment-qr-generator{position:fixed;left:-100000px;top:-100000px;width:280px;height:280px;opacity:0;pointer-events:none;overflow:hidden}
 
-        /* E-ZONE CATALOG PAGINATION STYLES */
-        /* E-ZONE CATALOG PAGINATION STYLES (MINIMAL & PROFESSIONAL) */
+        /* E-ZONE CATALOG PAGINATION - HIDDEN (ALL PRODUCTS DISPLAYED DIRECTLY) */
+        #products-pagination-container,
         .ezone-pagination-wrap {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            gap: 1rem !important;
-            flex-wrap: wrap !important;
-            padding: 0.875rem 1.25rem !important;
-            margin-top: 1.5rem !important;
-            background: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 1rem !important;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
-            user-select: none !important;
+            display: none !important;
         }
         .ezone-pagination-info {
             font-size: 0.8125rem !important;

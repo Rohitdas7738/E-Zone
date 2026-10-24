@@ -8,7 +8,15 @@
             categoriesList.forEach(cat => {
                 const card = document.createElement('div');
                 const isActive = (selectedCategory === cat.name);
-                card.className = `bg-white border-2 rounded-xl p-3 flex flex-col items-center justify-between shadow-sm cursor-pointer transition transform hover:-translate-y-1 ${isActive ? 'border-teal-700 bg-teal-50/50 ring-2 ring-teal-600' : 'border-gray-200 hover:border-teal-500'}`;
+                card.className = `category-card-item bg-white border-2 rounded-xl p-3 flex flex-col items-center justify-between shadow-sm cursor-pointer transition transform hover:-translate-y-1 ${isActive ? 'is-active active category-card-active border-teal-700 bg-teal-50/50 ring-2 ring-teal-600' : 'border-gray-200 hover:border-teal-500'}`;
+                card.setAttribute('data-category', cat.name);
+                if (isActive) {
+                    card.setAttribute('data-active', 'true');
+                    card.setAttribute('aria-selected', 'true');
+                } else {
+                    card.setAttribute('data-active', 'false');
+                    card.setAttribute('aria-selected', 'false');
+                }
                 
                 card.onclick = (e) => {
                     if(e.target.closest('button')) return;

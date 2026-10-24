@@ -702,11 +702,20 @@ html.dark #related-products-grid .bg-teal-50:hover {
     box-shadow: 0 0 12px rgba(45, 212, 191, 0.4) !important;
 }
 
+/* Category section title in Dark Mode */
+html.dark #categories-section h2,
+html.dark [data-key="sec-cat-title"] {
+    color: #2dd4bf !important;
+    text-shadow: 0 0 14px rgba(45, 212, 191, 0.4) !important;
+}
+
 /* Category cards in catalog */
 html.dark #category-cards-grid > div {
     background: #07232a !important;
     border-color: #0e3f4a !important;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4) !important;
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease !important;
+    position: relative;
 }
 
 html.dark #category-cards-grid > div:hover {
@@ -714,13 +723,83 @@ html.dark #category-cards-grid > div:hover {
     box-shadow: 0 10px 25px rgba(13, 148, 136, 0.25) !important;
 }
 
+/* SELECTED / ACTIVE Category card in Dark Mode with Cyber-Teal Glow Highlight */
+@keyframes cyberCategoryGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #2dd4bf,
+                    0 0 16px rgba(45, 212, 191, 0.65),
+                    0 0 32px rgba(20, 184, 166, 0.38),
+                    0 8px 24px rgba(0, 0, 0, 0.6) !important;
+    }
+    50% {
+        box-shadow: 0 0 0 2px #5eead4,
+                    0 0 24px rgba(94, 234, 212, 0.85),
+                    0 0 44px rgba(45, 212, 191, 0.5),
+                    0 8px 28px rgba(0, 0, 0, 0.7) !important;
+    }
+}
+
+html.dark #category-cards-grid > div.is-active,
+html.dark #category-cards-grid > div.active,
+html.dark #category-cards-grid > div.category-card-active,
+html.dark #category-cards-grid > div[data-active="true"],
+html.dark #category-cards-grid > div.border-teal-700,
+html.dark #category-cards-grid > div.ring-teal-600 {
+    background: linear-gradient(180deg, #0d3b45 0%, #06232b 100%) !important;
+    border: 2px solid #2dd4bf !important;
+    border-color: #2dd4bf !important;
+    box-shadow: 0 0 0 2px #2dd4bf,
+                0 0 18px rgba(45, 212, 191, 0.7),
+                0 0 34px rgba(20, 184, 166, 0.4),
+                0 8px 24px rgba(0, 0, 0, 0.6) !important;
+    animation: cyberCategoryGlow 2.8s ease-in-out infinite !important;
+    transform: translateY(-2px);
+}
+
+html.dark #category-cards-grid > div.is-active:hover,
+html.dark #category-cards-grid > div.active:hover,
+html.dark #category-cards-grid > div.category-card-active:hover,
+html.dark #category-cards-grid > div[data-active="true"]:hover,
+html.dark #category-cards-grid > div.border-teal-700:hover,
+html.dark #category-cards-grid > div.ring-teal-600:hover {
+    border-color: #5eead4 !important;
+    animation: none !important;
+    box-shadow: 0 0 0 2.5px #5eead4,
+                0 0 26px rgba(94, 234, 212, 0.9),
+                0 0 48px rgba(45, 212, 191, 0.6),
+                0 12px 30px rgba(0, 0, 0, 0.75) !important;
+    transform: translateY(-4px);
+}
+
 html.dark #category-cards-grid h4 {
     color: #f8fafc !important;
+}
+
+html.dark #category-cards-grid > div.is-active h4,
+html.dark #category-cards-grid > div.active h4,
+html.dark #category-cards-grid > div.category-card-active h4,
+html.dark #category-cards-grid > div[data-active="true"] h4,
+html.dark #category-cards-grid > div.border-teal-700 h4 {
+    color: #5eead4 !important;
+    text-shadow: 0 0 10px rgba(45, 212, 191, 0.7) !important;
+    font-weight: 800 !important;
 }
 
 html.dark #category-cards-grid .bg-teal-50 {
     background: #051d23 !important;
     border-color: #0e3f4a !important;
+}
+
+html.dark #category-cards-grid .bg-gray-100 {
+    background: #051a20 !important;
+}
+
+html.dark #category-cards-grid > div.is-active .bg-gray-100,
+html.dark #category-cards-grid > div[data-active="true"] .bg-gray-100,
+html.dark #category-cards-grid > div.is-active .bg-teal-50,
+html.dark #category-cards-grid > div[data-active="true"] .bg-teal-50 {
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.28) inset !important;
+    border: 1px solid rgba(45, 212, 191, 0.35) !important;
 }
 
 html.dark #category-cards-grid .text-teal-800,
@@ -1169,13 +1248,11 @@ html.dark .roxx-typing-indicator {
 }
 
 /* --------------------------------------------------------------------------
-   E-Zone Catalog Pagination Controls (Dark Mode)
+   E-Zone Catalog Pagination Controls (Dark Mode - Hidden)
    -------------------------------------------------------------------------- */
+html.dark #products-pagination-container,
 html.dark .ezone-pagination-wrap {
-    background: #062229 !important;
-    border: 1px solid rgba(45, 212, 191, 0.22) !important;
-    border-radius: 1rem !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+    display: none !important;
 }
 
 html.dark .ezone-pagination-info {

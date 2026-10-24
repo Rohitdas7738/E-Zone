@@ -215,69 +215,11 @@
 
         function renderPaginationControls(totalPages, totalCount, startIndex, endIndex) {
             const container = document.getElementById('products-pagination-container');
-            if (!container) return;
-
-            if (totalCount === 0 || totalPages <= 1) {
-                container.innerHTML = totalCount > 0 
-                    ? `<div class="ezone-pagination-wrap"><div class="ezone-pagination-info">Showing all <strong>${totalCount}</strong> products</div></div>` 
-                    : "";
-                return;
-            }
-
-            const cur = window.currentPage || 1;
-            let buttonsHtml = '';
-
-            // Prev Button
-            buttonsHtml += `<button type="button" class="ezone-page-btn ezone-page-prev-btn" ${cur <= 1 ? 'disabled' : ''} onclick="goToProductPage(${cur - 1})" aria-label="Previous page"><i class="fas fa-chevron-left text-[10px] mr-1"></i> Prev</button>`;
-
-            // Page Numbers with smart ellipsis
-            let pages = [];
-            if (totalPages <= 7) {
-                for (let i = 1; i <= totalPages; i++) pages.push(i);
-            } else {
-                pages.push(1);
-                if (cur > 3) pages.push('...');
-                const start = Math.max(2, cur - 1);
-                const end = Math.min(totalPages - 1, cur + 1);
-                for (let i = start; i <= end; i++) {
-                    if (!pages.includes(i)) pages.push(i);
-                }
-                if (cur < totalPages - 2) pages.push('...');
-                if (!pages.includes(totalPages)) pages.push(totalPages);
-            }
-
-            pages.forEach(p => {
-                if (p === '...') {
-                    buttonsHtml += `<span class="ezone-page-ellipsis">…</span>`;
-                } else {
-                    const isActive = p === cur;
-                    buttonsHtml += `<button type="button" class="ezone-page-btn ${isActive ? 'active' : ''}" onclick="goToProductPage(${p})" ${isActive ? 'disabled aria-current="page"' : ''}>${p}</button>`;
-                }
-            });
-
-            // Next Button
-            buttonsHtml += `<button type="button" class="ezone-page-btn ezone-page-next-btn" ${cur >= totalPages ? 'disabled' : ''} onclick="goToProductPage(${cur + 1})" aria-label="Next page">Next <i class="fas fa-chevron-right text-[10px] ml-1"></i></button>`;
-
-            container.innerHTML = `
-                <div class="ezone-pagination-wrap">
-                    <div class="ezone-pagination-info">
-                        Showing <strong>${startIndex + 1}–${endIndex}</strong> of <strong>${totalCount}</strong> products (Page ${cur} of ${totalPages})
-                    </div>
-                    <div class="ezone-pagination-nav" role="navigation" aria-label="Product pagination">
-                        ${buttonsHtml}
-                    </div>
-                </div>
-            `;
+            if (container) container.innerHTML = "";
         }
 
         function goToProductPage(page) {
-            const p = Math.max(1, Number(page) || 1);
-            window.currentPage = p;
-            renderProducts();
-            const prodSec = document.getElementById('products-section');
-            if (prodSec) {
-                prodSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            // Deprecated: all products are rendered directly
         }
 
         function renderProducts() {
@@ -343,17 +285,6 @@
             if (totalCountEl) totalCountEl.innerText = prodList.length;
 
             const totalResults = orderedResults.length;
-            const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
-
-            // Auto-align page to target restored product if requested
-            if (window._pendingRestoreProductId) {
-                const foundIdx = orderedResults.findIndex(entry => (entry.product ? entry.product.id : entry.id) === window._pendingRestoreProductId);
-                if (foundIdx !== -1) {
-                    window.currentPage = Math.floor(foundIdx / PAGE_SIZE) + 1;
-                }
-            }
-
-            window.currentPage = Math.min(Math.max(1, window.currentPage || 1), totalPages);
 
             grid.innerHTML = "";
 
@@ -366,10 +297,6 @@
                 renderPaginationControls(0, 0, 0, 0);
                 return;
             }
-
-            const startIndex = (window.currentPage - 1) * PAGE_SIZE;
-            const endIndex = Math.min(startIndex + PAGE_SIZE, totalResults);
-            const visibleResults = orderedResults.slice(startIndex, endIndex);
 
             const activeLang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'bn');
             const locDict = (typeof locales !== 'undefined' && locales[activeLang]) ? locales[activeLang] : (window.locales ? window.locales[activeLang] : {});
@@ -475,15 +402,18 @@
                             </div>
                         </div>
                     </div>`;
-                grid.appendChild(card);
+                return card;
             };
 
+            const fragment = document.createDocumentFragment();
             let renderedIndex = 0;
-            visibleResults.forEach(entry => {
-                renderOneProduct(entry.product, renderedIndex++);
+            orderedResults.forEach(entry => {
+                const card = renderOneProduct(entry.product, renderedIndex++);
+                if (card) fragment.appendChild(card);
             });
+            grid.appendChild(fragment);
 
-            renderPaginationControls(totalPages, totalResults, startIndex, endIndex);
+            renderPaginationControls(1, totalResults, 0, totalResults);
         }
 
         if (typeof window !== "undefined") {
