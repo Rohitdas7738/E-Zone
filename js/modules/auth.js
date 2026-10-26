@@ -582,18 +582,18 @@
                         </div>
 
                         <!-- Consent and Data Collection Disclosure -->
-                        <div class="rounded-xl border border-teal-200/80 bg-teal-50/70 p-2.5 sm:p-3 text-left space-y-1.5 my-2">
-                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-teal-950">
-                                <i class="fas fa-shield-halved text-teal-700 text-xs"></i>
+                        <div class="auth-privacy-consent-box rounded-xl border border-teal-200/80 dark:border-teal-700/60 bg-teal-50/70 dark:bg-[#031d23]/95 p-2.5 sm:p-3 text-left space-y-1.5 my-2">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-teal-950 dark:text-teal-300">
+                                <i class="fas fa-shield-halved text-teal-700 dark:text-teal-400 text-xs"></i>
                                 <span>${t.consentNoticeTitle}</span>
                             </div>
-                            <p class="text-[10px] text-slate-600 leading-relaxed">
+                            <p class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">
                                 ${t.consentNoticeDesc}
                             </p>
-                            <div class="pt-1.5 border-t border-teal-200/60">
+                            <div class="pt-1.5 border-t border-teal-200/60 dark:border-teal-700/50">
                                 <label class="flex items-start gap-2 cursor-pointer select-none">
-                                    <input type="checkbox" id="modal-auth-consent-check" checked required class="mt-0.5 w-3.5 h-3.5 rounded text-teal-700 border-slate-300 focus:ring-teal-600 cursor-pointer">
-                                    <span class="text-[10px] text-slate-700 font-semibold leading-tight">
+                                    <input type="checkbox" id="modal-auth-consent-check" checked required class="mt-0.5 w-3.5 h-3.5 rounded text-teal-700 dark:bg-slate-900 dark:border-teal-600 focus:ring-teal-600 cursor-pointer">
+                                    <span class="text-[10px] text-slate-700 dark:text-slate-200 font-semibold leading-tight">
                                         ${t.consentCheckboxLabel}
                                     </span>
                                 </label>

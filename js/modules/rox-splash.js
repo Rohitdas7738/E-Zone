@@ -637,18 +637,32 @@
     }
 
     window.toggleRoxxChat = function(shouldOpen) {
+      const widget = document.getElementById('roxx-ai-widget');
+      if (widget && widget._justDragged) {
+        return;
+      }
+
       if (isHomePage() && shouldOpen !== false) {
         window.location.href = 'rox-ai.html';
         return;
       }
 
-      const widget = document.getElementById('roxx-ai-widget');
       if (!widget) return;
 
       const isCurrentlyExpanded = widget.classList.contains('roxx-expanded-mode');
       const open = typeof shouldOpen === 'boolean' ? shouldOpen : !isCurrentlyExpanded;
 
       if (open) {
+        // Save custom dragged pill position before expanding to standard docked mode
+        if (widget.style.left && widget.style.left !== 'auto') {
+          widget._savedPillLeft = widget.style.left;
+          widget._savedPillTop = widget.style.top;
+        }
+        widget.style.left = '';
+        widget.style.top = '';
+        widget.style.right = '';
+        widget.style.bottom = '';
+
         initRoxxChatMessages();
         widget.classList.remove('roxx-pill-mode');
         widget.classList.add('roxx-expanded-mode');
@@ -665,6 +679,14 @@
         widget.classList.remove('roxx-expanded-mode');
         widget.classList.add('roxx-pill-mode');
         setRoxWidgetOpenState(false);
+
+        // Restore custom dragged pill position
+        if (widget._savedPillLeft && widget._savedPillTop) {
+          widget.style.left = widget._savedPillLeft;
+          widget.style.top = widget._savedPillTop;
+          widget.style.right = 'auto';
+          widget.style.bottom = 'auto';
+        }
 
         if (currentSplashAudio) {
           try { currentSplashAudio.pause(); } catch(e){}
@@ -839,13 +861,39 @@
       }
     };
 
-    // Open Product specs / modal from chat
+    // Open Product specs / details from chat
     window.openRoxProductFromChat = function(productId, event) {
-      if (event) event.stopPropagation();
-      if (typeof window.openRoxProduct === 'function') {
-        window.openRoxProduct(productId);
+      if (event && event.stopPropagation) event.stopPropagation();
+      if (!productId) return;
+
+      // If we are already on product.html for this exact product, close chat and scroll to specs
+      if (typeof currentProduct !== 'undefined' && currentProduct && currentProduct.id === productId) {
+        if (typeof toggleRoxxChat === 'function') {
+          toggleRoxxChat(false);
+        }
+        const specsEl = document.getElementById('tech-specs-table') || document.getElementById('product-main-image');
+        if (specsEl) {
+          specsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
       }
+
+      // If in-page modal exists and is supported (e.g. index.html with #rox-product-modal)
+      if (document.getElementById('rox-product-modal') && typeof window.openRoxProduct === 'function') {
+        window.openRoxProduct(productId);
+        return;
+      }
+
+      // Universal destination: product.html with specs and details
+      window.location.href = 'product.html?id=' + encodeURIComponent(productId);
     };
+
+    if (typeof window.openRoxProduct !== 'function') {
+      window.openRoxProduct = function(productId) {
+        if (!productId) return;
+        window.location.href = 'product.html?id=' + encodeURIComponent(productId);
+      };
+    }
 
     // Ask about a specific product directly in chat
     window.openRoxChatWithProduct = function(productId) {
@@ -1002,13 +1050,13 @@
 
       return `
         <div class="roxx-product-card-preview">
-          <div class="roxx-product-card-img" style="position:relative;">
+          <div class="roxx-product-card-img" style="position:relative;cursor:pointer;" onclick="openRoxProductFromChat('${safeId}', event)" title="View Specs & Details">
             <span class="roxx-ad-pill-tag"><i class="fas fa-sparkles"></i> ${featuredLabel}</span>
             <img src="${safeImg}" alt="${safeName}" onerror="this.onerror=null; this.src='images/logo.png';">
           </div>
           <div class="roxx-product-card-details">
             <div class="roxx-product-card-brand">${safeBrand} • ${safeCat}</div>
-            <div class="roxx-product-card-name" title="${safeName}">${safeName}</div>
+            <div class="roxx-product-card-name" title="${safeName}" style="cursor:pointer;" onclick="openRoxProductFromChat('${safeId}', event)">${safeName}</div>
             <div class="roxx-product-card-price">
               <span class="roxx-price-val">₹${p.price}</span>
               <span class="roxx-mrp-val">₹${mrp}</span>
@@ -1552,7 +1600,7 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
     document.addEventListener('click', function(e) {
       const widget = document.getElementById('roxx-ai-widget');
       if (!widget || !widget.classList.contains('roxx-expanded-mode')) return;
-      if (e.target.closest('#wishlist-rox-ai-btn') || e.target.closest('[onclick*="toggleRoxxChat"]') || e.target.closest('[onclick*="handleWishlistRoxAIClick"]') || e.target.closest('#roxx-ai-pill-trigger') || e.target.closest('.roxx-open-trigger')) return;
+      if (e.target.closest('#detail-card-rox-ai-btn') || e.target.closest('#wishlist-rox-ai-btn') || e.target.closest('[onclick*="toggleRoxxChat"]') || e.target.closest('[onclick*="handleWishlistRoxAIClick"]') || e.target.closest('#roxx-ai-pill-trigger') || e.target.closest('.roxx-open-trigger')) return;
       if (!widget.contains(e.target) && !e.target.closest('#roxx-ai-widget')) {
         window.toggleRoxxChat(false);
       }
@@ -1568,10 +1616,284 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
       }
     });
 
-    // Initialize messages on page load
-    document.addEventListener('DOMContentLoaded', function() {
+    // Draggable Floating Rox AI Widget Initialization
+    function initDraggableRoxWidget() {
+      const widget = document.getElementById('roxx-ai-widget');
+      if (!widget) return;
+      const trigger = document.getElementById('roxx-ai-pill-trigger') || widget.querySelector('.roxx-pill-btn');
+      if (!trigger) return;
+
+      if (trigger._roxDragInitialized) return;
+      trigger._roxDragInitialized = true;
+
+      // Restore saved customer position from sessionStorage
+      try {
+        const saved = sessionStorage.getItem('ezone_rox_custom_pos');
+        if (saved) {
+          const pos = JSON.parse(saved);
+          if (pos && typeof pos.left === 'number' && typeof pos.top === 'number') {
+            const pad = 10;
+            const maxL = Math.max(pad, window.innerWidth - 62);
+            const maxT = Math.max(pad, window.innerHeight - 62);
+            const clampL = Math.max(pad, Math.min(pos.left, maxL));
+            const clampT = Math.max(pad, Math.min(pos.top, maxT));
+            widget.style.left = clampL + 'px';
+            widget.style.top = clampT + 'px';
+            widget.style.right = 'auto';
+            widget.style.bottom = 'auto';
+            widget._savedPillLeft = clampL + 'px';
+            widget._savedPillTop = clampT + 'px';
+          }
+        }
+      } catch (err) {}
+
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let initialLeft = 0;
+      let initialTop = 0;
+      let hasDragged = false;
+      let activePointerId = null;
+
+      trigger.style.touchAction = 'none';
+
+      trigger.addEventListener('pointerdown', function(e) {
+        if (widget.classList.contains('roxx-expanded-mode')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        isDown = true;
+        hasDragged = false;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        const rect = widget.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        if (trigger.setPointerCapture) {
+          try { trigger.setPointerCapture(e.pointerId); } catch (ex) {}
+        }
+      });
+
+      trigger.addEventListener('pointermove', function(e) {
+        if (!isDown) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!hasDragged && Math.hypot(dx, dy) > 5) {
+          hasDragged = true;
+          widget.classList.add('roxx-is-dragging');
+          widget.style.transition = 'none';
+        }
+
+        if (hasDragged) {
+          const pad = 10;
+          const rect = widget.getBoundingClientRect();
+          const w = rect.width || 52;
+          const h = rect.height || 52;
+          const maxL = Math.max(pad, window.innerWidth - w - pad);
+          const maxT = Math.max(pad, window.innerHeight - h - pad);
+
+          const newLeft = Math.max(pad, Math.min(initialLeft + dx, maxL));
+          const newTop = Math.max(pad, Math.min(initialTop + dy, maxT));
+
+          widget.style.left = newLeft + 'px';
+          widget.style.top = newTop + 'px';
+          widget.style.right = 'auto';
+          widget.style.bottom = 'auto';
+          widget.style.transform = 'none';
+        }
+      });
+
+      function handleDragEnd(e) {
+        if (!isDown) return;
+        isDown = false;
+
+        if (activePointerId !== null && trigger.releasePointerCapture) {
+          try { trigger.releasePointerCapture(activePointerId); } catch (ex) {}
+          activePointerId = null;
+        }
+
+        widget.classList.remove('roxx-is-dragging');
+        widget.style.transition = '';
+
+        if (hasDragged) {
+          widget._justDragged = true;
+          setTimeout(() => {
+            widget._justDragged = false;
+          }, 250);
+
+          const rect = widget.getBoundingClientRect();
+          widget._savedPillLeft = rect.left + 'px';
+          widget._savedPillTop = rect.top + 'px';
+
+          try {
+            sessionStorage.setItem('ezone_rox_custom_pos', JSON.stringify({
+              left: rect.left,
+              top: rect.top
+            }));
+          } catch (err) {}
+        }
+      }
+
+      trigger.addEventListener('pointerup', handleDragEnd);
+      trigger.addEventListener('pointercancel', handleDragEnd);
+
+      trigger.addEventListener('click', function(e) {
+        if (widget._justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      window.addEventListener('resize', function() {
+        if (!widget.classList.contains('roxx-expanded-mode') && widget.style.left && widget.style.left !== 'auto') {
+          const rect = widget.getBoundingClientRect();
+          const pad = 10;
+          const maxL = Math.max(pad, window.innerWidth - (rect.width || 52) - pad);
+          const maxT = Math.max(pad, window.innerHeight - (rect.height || 52) - pad);
+          const currentL = parseFloat(widget.style.left) || rect.left;
+          const currentT = parseFloat(widget.style.top) || rect.top;
+          const clampedL = Math.max(pad, Math.min(currentL, maxL));
+          const clampedT = Math.max(pad, Math.min(currentT, maxT));
+          widget.style.left = clampedL + 'px';
+          widget.style.top = clampedT + 'px';
+          widget._savedPillLeft = clampedL + 'px';
+          widget._savedPillTop = clampedT + 'px';
+        }
+      });
+    }
+    window.initDraggableRoxWidget = initDraggableRoxWidget;
+
+    // Draggable / Movable In-Card Rox AI Button Initialization
+    function initMovableCardRoxBtn() {
+      const btn = document.getElementById('detail-card-rox-ai-btn');
+      if (!btn) return;
+      const container = document.getElementById('main-image-container') || btn.parentElement;
+      if (!container) return;
+
+      if (btn._roxDragInitialized) return;
+      btn._roxDragInitialized = true;
+
+      btn.style.touchAction = 'none';
+
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let initialLeft = 0;
+      let initialTop = 0;
+      let hasMoved = false;
+      let activePointerId = null;
+
+      btn.addEventListener('pointerdown', function(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        isDown = true;
+        hasMoved = false;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        const btnRect = btn.getBoundingClientRect();
+        const contRect = container.getBoundingClientRect();
+        initialLeft = btnRect.left - contRect.left;
+        initialTop = btnRect.top - contRect.top;
+
+        if (btn.setPointerCapture) {
+          try { btn.setPointerCapture(e.pointerId); } catch(err){}
+        }
+      });
+
+      btn.addEventListener('pointermove', function(e) {
+        if (!isDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!hasMoved && Math.hypot(dx, dy) > 5) {
+          hasMoved = true;
+          btn.style.cursor = 'grabbing';
+          btn.classList.add('roxx-is-dragging');
+        }
+
+        if (hasMoved) {
+          const contRect = container.getBoundingClientRect();
+          const pad = 6;
+          const maxL = Math.max(pad, contRect.width - btn.offsetWidth - pad);
+          const maxT = Math.max(pad, contRect.height - btn.offsetHeight - pad);
+          const newL = Math.max(pad, Math.min(initialLeft + dx, maxL));
+          const newT = Math.max(pad, Math.min(initialTop + dy, maxT));
+
+          btn.style.left = newL + 'px';
+          btn.style.top = newT + 'px';
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+        }
+      });
+
+      function handleEnd(e) {
+        if (!isDown) return;
+        isDown = false;
+        btn.style.cursor = 'grab';
+        btn.classList.remove('roxx-is-dragging');
+
+        if (activePointerId !== null && btn.releasePointerCapture) {
+          try { btn.releasePointerCapture(activePointerId); } catch(err){}
+          activePointerId = null;
+        }
+
+        if (hasMoved) {
+          btn._justDragged = true;
+          setTimeout(() => { btn._justDragged = false; }, 250);
+          try {
+            sessionStorage.setItem('ezone_card_rox_btn_pos', JSON.stringify({
+              left: btn.style.left,
+              top: btn.style.top
+            }));
+          } catch(e){}
+        }
+      }
+
+      btn.addEventListener('pointerup', handleEnd);
+      btn.addEventListener('pointercancel', handleEnd);
+
+      btn.addEventListener('click', function(e) {
+        if (btn._justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      // Restore saved position if present
+      try {
+        const saved = sessionStorage.getItem('ezone_card_rox_btn_pos');
+        if (saved) {
+          const pos = JSON.parse(saved);
+          if (pos && pos.left && pos.top) {
+            btn.style.left = pos.left;
+            btn.style.top = pos.top;
+            btn.style.right = 'auto';
+            btn.style.bottom = 'auto';
+          }
+        }
+      } catch(e){}
+    }
+    window.initMovableCardRoxBtn = initMovableCardRoxBtn;
+
+    // Initialize messages and draggable widgets on page load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        initRoxxChatMessages();
+        initDraggableRoxWidget();
+        initMovableCardRoxBtn();
+      });
+    } else {
       initRoxxChatMessages();
-    });
+      initDraggableRoxWidget();
+      initMovableCardRoxBtn();
+    }
 
     // Sync draft and widget state before page unloads (e.g. toggling Desktop site in mobile browsers)
     function handleRoxSaveBeforeUnload() {

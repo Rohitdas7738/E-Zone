@@ -1307,3 +1307,76 @@ html.dark .ezone-page-ellipsis {
     color: #557b85 !important;
 }
 
+/* --------------------------------------------------------------------------
+   Auth & Login Privacy Consent Box (Dark Mode High Contrast & Visibility)
+   -------------------------------------------------------------------------- */
+html.dark .auth-privacy-consent-box,
+html.dark #login-auth-form .rounded-2xl.border-teal-200\/80,
+html.dark #ezone-auth-modal .rounded-xl.border-teal-200\/80,
+html.dark #auth-form-card .border-teal-200\/80 {
+    background: rgba(3, 26, 32, 0.95) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(45, 212, 191, 0.05) !important;
+}
+
+html.dark .auth-privacy-consent-box .text-teal-950,
+html.dark #login-auth-form .text-teal-950,
+html.dark #ezone-auth-modal .text-teal-950,
+html.dark #auth-form-card .text-teal-950 {
+    color: #2dd4bf !important;
+}
+
+html.dark .auth-privacy-consent-box .text-teal-700,
+html.dark #login-auth-form .text-teal-700,
+html.dark #ezone-auth-modal .text-teal-700,
+html.dark #auth-form-card .text-teal-700 {
+    color: #2dd4bf !important;
+}
+
+html.dark .auth-privacy-consent-box p,
+html.dark #login-auth-form .border-teal-200\/80 p,
+html.dark #ezone-auth-modal .border-teal-200\/80 p,
+html.dark #auth-form-card .border-teal-200\/80 p {
+    color: #94a3b8 !important;
+}
+
+html.dark .auth-privacy-consent-box ul,
+html.dark #login-auth-form .border-teal-200\/80 ul,
+html.dark #auth-form-card .border-teal-200\/80 ul {
+    color: #cbd5e1 !important;
+}
+
+html.dark .auth-privacy-consent-box ul li span,
+html.dark #login-auth-form .border-teal-200\/80 ul li span,
+html.dark #auth-form-card .border-teal-200\/80 ul li span {
+    color: #cbd5e1 !important;
+}
+
+html.dark .auth-privacy-consent-box ul li b,
+html.dark #login-auth-form .border-teal-200\/80 ul li b,
+html.dark #auth-form-card .border-teal-200\/80 ul li b {
+    color: #f8fafc !important;
+}
+
+html.dark .auth-privacy-consent-box .border-t,
+html.dark #login-auth-form .border-teal-200\/60,
+html.dark #ezone-auth-modal .border-teal-200\/60,
+html.dark #auth-form-card .border-teal-200\/60 {
+    border-top-color: rgba(45, 212, 191, 0.25) !important;
+}
+
+html.dark .auth-privacy-consent-box label span,
+html.dark #login-auth-form .border-teal-200\/80 label span,
+html.dark #ezone-auth-modal .border-teal-200\/80 label span,
+html.dark #auth-form-card .border-teal-200\/80 label span {
+    color: #f1f5f9 !important;
+}
+
+html.dark .auth-privacy-consent-box input[type="checkbox"],
+html.dark #auth-consent-check,
+html.dark #modal-auth-consent-check {
+    background-color: #03181d !important;
+    border-color: rgba(45, 212, 191, 0.6) !important;
+    accent-color: #0d9488 !important;
+}
+

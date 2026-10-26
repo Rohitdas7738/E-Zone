@@ -651,12 +651,10 @@ footer {
   }
 
   body.product-details-page #roxx-ai-widget,
-  body.product-details-page #roxx-ai-widget.roxx-pill-mode,
-  #roxx-ai-widget.roxx-right-side,
-  #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+  #roxx-ai-widget.roxx-right-side {
     left: auto !important;
     right: 12px !important;
-    bottom: calc(74px + var(--safe-bottom, 0px)) !important;
+    bottom: calc(76px + var(--safe-bottom, 0px)) !important;
   }
 
   body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
@@ -768,10 +766,13 @@ footer {
   }
 
   body.product-details-page #roxx-ai-widget.roxx-pill-mode,
+  body.product-details-page #roxx-ai-pill-trigger,
   #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+    display: block !important;
     left: auto !important;
-    right: 14px !important;
-    bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9999999 !important;
   }
 }
 
@@ -1155,12 +1156,9 @@ body.checkout-page [id*="mobile-bottom-nav"] {
     padding: 0 !important;
   }
 
-  /* Rox AI Button right-side placement on product details page */
-  body.product-details-page #roxx-ai-launcher,
+  /* Rox AI Button: Restored floating widget on right side */
   body.product-details-page #roxx-ai-widget,
-  body.product-details-page #roxx-ai-widget.roxx-pill-mode,
-  #roxx-ai-widget.roxx-right-side,
-  #roxx-ai-widget.roxx-right-side.roxx-pill-mode {
+  #roxx-ai-widget.roxx-right-side {
     left: auto !important;
     right: 20px !important;
     bottom: 24px !important;

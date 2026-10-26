@@ -88,7 +88,9 @@ const sandbox = {
     setTimeout: (cb) => { try { cb(); } catch(e) { console.error('setTimeout error:', e); } },
     clearTimeout: () => {},
     setInterval: () => {},
-    clearInterval: () => {}
+    clearInterval: () => {},
+    localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+    sessionStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} }
 };
 sandbox.globalThis = sandbox;
 

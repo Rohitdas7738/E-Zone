@@ -199,14 +199,19 @@ html.dark .roxx-ai-pill-sparkle,
   justify-content: center !important;
   position: relative !important;
   gap: 0 !important;
+  overflow: hidden !important;
+  border: 2.5px solid #2dd4bf !important;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.5) !important;
 }
 
 .roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-logo,
 .roxx-logo-only-btn .roxx-ai-pill-logo,
 .roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-logo {
-  width: 32px !important;
-  height: 32px !important;
-  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
   border-radius: 50% !important;
   filter: drop-shadow(0 0 6px rgba(0, 240, 220, 0.65)) !important;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -215,7 +220,7 @@ html.dark .roxx-ai-pill-sparkle,
 .roxx-pill-btn.roxx-logo-only-btn:hover .roxx-ai-pill-logo,
 .roxx-logo-only-btn:hover .roxx-ai-pill-logo,
 .roxx-pill-btn:not(:has(.roxx-ai-pill-text)):hover .roxx-ai-pill-logo {
-  transform: scale(1.12) rotate(4deg) !important;
+  transform: scale(1.08) !important;
 }
 
 .roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-dot,
@@ -230,7 +235,7 @@ html.dark .roxx-ai-pill-sparkle,
   background: #10b981 !important;
   border: 2px solid #031216 !important;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.9) !important;
-  z-index: 2 !important;
+  z-index: 5 !important;
 }
 
 html:not(.dark) .roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-dot,
@@ -299,11 +304,28 @@ body.product-details-page #roxx-ai-widget,
 #roxx-ai-widget.roxx-right-side {
   left: auto !important;
   right: 20px !important;
+  bottom: 24px !important;
 }
 
 body.product-details-page #roxx-ai-widget .roxx-pill-btn,
-#roxx-ai-widget.roxx-right-side .roxx-pill-btn {
+#roxx-ai-widget.roxx-right-side .roxx-pill-btn,
+#roxx-ai-widget .roxx-pill-btn {
   transform-origin: bottom right !important;
+  touch-action: none !important;
+  cursor: grab;
+}
+
+#roxx-ai-widget.roxx-is-dragging {
+  user-select: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+  z-index: 10000000 !important;
+}
+
+#roxx-ai-widget.roxx-is-dragging .roxx-pill-btn {
+  cursor: grabbing !important;
+  transform: scale(1.08) !important;
+  box-shadow: 0 16px 36px rgba(0, 240, 220, 0.5), 0 0 25px rgba(6, 182, 212, 0.7) !important;
 }
 
 body.product-details-page #roxx-ai-widget.roxx-pill-mode .roxx-chat-box,
@@ -2100,7 +2122,7 @@ html.dark .roxx-product-card-action {
   body.product-details-page #roxx-ai-widget,
   #roxx-ai-widget.roxx-right-side {
     left: auto !important;
-    right: 14px !important;
+    right: 12px !important;
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 

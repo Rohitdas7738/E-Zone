@@ -33,6 +33,8 @@
     <script>
         function handleProductImageFallback(img) {
             if (!img) return;
+            const src = img.getAttribute('src');
+            if (!src || src.trim() === '' || src === window.location.href || src.startsWith('data:')) return;
             img.style.display = 'none';
             const parent = img.parentElement;
             if (parent && !parent.querySelector('.prod-placeholder-inner')) {
@@ -78,16 +80,20 @@
             border-color: rgba(51, 65, 85, 0.7) !important;
         }
 
-        /* Rox AI Assistant Button & Chatbox Position: Right Side on Product Details */
+        /* Rox AI Assistant Button Position: Exactly matching reference image (Floating right above Buy Now button) */
         body.product-details-page #roxx-ai-widget,
         #roxx-ai-widget.roxx-right-side {
             left: auto !important;
             right: 20px !important;
             bottom: 24px !important;
+            display: block !important;
+            z-index: 9999999 !important;
         }
         body.product-details-page #roxx-ai-widget .roxx-pill-btn,
         #roxx-ai-widget.roxx-right-side .roxx-pill-btn {
             transform-origin: bottom right !important;
+            touch-action: none !important;
+            cursor: grab;
         }
         body.product-details-page #roxx-ai-widget.roxx-pill-mode .roxx-chat-box,
         #roxx-ai-widget.roxx-right-side.roxx-pill-mode .roxx-chat-box {
@@ -95,16 +101,20 @@
             right: 0 !important;
             transform-origin: bottom right !important;
         }
+
+        /* Rox AI Chatbox Expanded State: Open smoothly from the bottom right */
         body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
         #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+            display: block !important;
+            position: fixed !important;
             left: auto !important;
             right: 20px !important;
             bottom: 24px !important;
+            z-index: 9999999 !important;
         }
         body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn,
         #roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-pill-btn {
-            left: auto !important;
-            right: 0 !important;
+            display: none !important;
         }
         body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box,
         #roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-chat-box {
@@ -116,14 +126,14 @@
             body.product-details-page #roxx-ai-widget,
             #roxx-ai-widget.roxx-right-side {
                 left: auto !important;
-                right: 14px !important;
-                bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+                right: 12px !important;
+                bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
             }
             body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
             #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
                 left: auto !important;
                 right: 12px !important;
-                bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+                bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
             }
         }
     </style>
@@ -287,12 +297,12 @@
 
                         <!-- Bottom Left: Counter Badge & Share Button Container (Dynamic Flex - Perfectly positioned for 1 or multiple images) -->
                         <div class="absolute bottom-3 left-3 z-10 flex items-center gap-2 pointer-events-none" id="gallery-controls-bottom-left">
-                            <!-- Slide Counter Badge (Visible only when product has > 1 image) -->
-                            <div id="gallery-counter-badge" class="pointer-events-auto bg-slate-950/75 backdrop-blur-md text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-500/30 select-none shadow-md hidden shrink-0">
+                            <!-- Slide Counter Badge (Visible pictures count) -->
+                            <div id="gallery-counter-badge" class="pointer-events-auto bg-slate-950/75 backdrop-blur-md text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg border border-teal-500/30 select-none shadow-md shrink-0">
                                 1/1
                             </div>
 
-                            <!-- Share Button (Smoothly aligns at left-3 when 1 image, or immediately beside counter when multiple images) -->
+                            <!-- Share Button (Smoothly aligns beside counter) -->
                             <button type="button" id="detail-share-btn-bottom" onclick="event.stopPropagation(); shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="pointer-events-auto bg-white/95 hover:bg-teal-700 text-slate-700 hover:text-white px-3 py-1.5 rounded-full shadow-md border border-slate-200/90 flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer backdrop-blur group/share shrink-0" title="Share this Product" aria-label="Share this Product">
                                 <i class="fas fa-share-alt text-teal-600 group-hover/share:text-white text-xs"></i>
                                 <span class="font-bold">Share</span>
@@ -1130,13 +1140,17 @@
         }
 
         function syncGalleryControls(index) {
+            const prevBtn = document.getElementById('gallery-prev-btn');
+            const nextBtn = document.getElementById('gallery-next-btn');
+            const badge = document.getElementById('gallery-counter-badge');
+
             if (!currentGalleryImages || currentGalleryImages.length <= 1) {
-                const prevBtn = document.getElementById('gallery-prev-btn');
-                const nextBtn = document.getElementById('gallery-next-btn');
-                const badge = document.getElementById('gallery-counter-badge');
                 if (prevBtn) prevBtn.classList.add('hidden');
                 if (nextBtn) nextBtn.classList.add('hidden');
-                if (badge) badge.classList.add('hidden');
+                if (badge) {
+                    badge.textContent = '1/1';
+                    badge.classList.remove('hidden');
+                }
                 return;
             }
 
@@ -1154,15 +1168,12 @@
             }
 
             // Update Counter Badge (Matching Reference 1/6 indicator)
-            const badge = document.getElementById('gallery-counter-badge');
             if (badge) {
                 badge.textContent = `${currentGalleryIndex + 1}/${currentGalleryImages.length}`;
                 badge.classList.remove('hidden');
             }
 
             // Show Navigation Arrows
-            const prevBtn = document.getElementById('gallery-prev-btn');
-            const nextBtn = document.getElementById('gallery-next-btn');
             if (prevBtn) prevBtn.classList.remove('hidden');
             if (nextBtn) nextBtn.classList.remove('hidden');
 
