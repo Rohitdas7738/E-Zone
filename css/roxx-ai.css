@@ -302,9 +302,11 @@ html:not(.dark) .roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-dot {
 /* Right-side alignment support (e.g. for Product Details page or .roxx-right-side) */
 body.product-details-page #roxx-ai-widget,
 #roxx-ai-widget.roxx-right-side {
+  position: fixed !important;
   left: auto !important;
   right: 20px !important;
   bottom: 24px !important;
+  display: block !important;
 }
 
 body.product-details-page #roxx-ai-widget .roxx-pill-btn,
@@ -1482,15 +1484,15 @@ html.dark .roxx-typing-dot {
   position: relative;
   z-index: 5;
   box-sizing: border-box;
-  transform-origin: 24px calc(100% + 20px) !important;
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              max-height 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+  transform-origin: 24px calc(100% + 24px) !important;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              max-height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
               padding 0.35s ease,
               margin 0.35s ease !important;
   max-height: 250px;
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: scale(1) translate(0, 0);
   overflow: hidden;
 }
 
@@ -1499,7 +1501,7 @@ html.dark .roxx-typing-dot {
 .roxx-chat-suggestions.roxx-suggestions-hidden {
   max-height: 0 !important;
   opacity: 0 !important;
-  transform: scale(0.04) translate(-40px, 40px) !important;
+  transform: scale(0.04) translate(-42px, 36px) !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   margin-top: 0 !important;
@@ -1700,26 +1702,68 @@ html:not(.dark) .roxx-attach-btn:hover {
 }
 
 html.dark .roxx-attach-btn {
-  color: var(--rox-dark-muted);
+  color: #ffffff !important;
+  opacity: 0.95;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html.dark .roxx-attach-btn i {
+  color: #ffffff !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 html.dark .roxx-attach-btn:hover {
-  color: var(--rox-dark-primary-bright);
-  transform: scale(1.15) rotate(-12deg);
+  color: #00f0dc !important;
+  transform: scale(1.15) rotate(-10deg);
+}
+
+html.dark .roxx-attach-btn:hover i {
+  color: #00f0dc !important;
 }
 
 .roxx-attach-btn:active {
   transform: scale(0.9);
 }
 
-/* Active folded state when suggestions are tucked into the pin */
+/* Active folded state when suggestions are tucked into the pin - glowing neon animation */
+html.dark .roxx-attach-btn.roxx-pin-folded,
 .roxx-attach-btn.roxx-pin-folded {
-  color: #00f0d0 !important;
-  transform: scale(1.08) rotate(-18deg);
+  color: #00f0dc !important;
+  animation: roxxPinGlowPulse 1.8s infinite ease-in-out !important;
+}
+
+html.dark .roxx-attach-btn.roxx-pin-folded i,
+.roxx-attach-btn.roxx-pin-folded i {
+  color: #00f0dc !important;
 }
 
 html:not(.dark) .roxx-attach-btn.roxx-pin-folded {
   color: var(--rox-light-primary) !important;
+  animation: roxxPinGlowPulseLight 1.8s infinite ease-in-out !important;
+}
+
+@keyframes roxxPinGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px #00f0dc) drop-shadow(0 0 10px rgba(0, 240, 220, 0.85));
+    transform: scale(1.08) rotate(-12deg);
+    color: #00f0dc;
+  }
+  50% {
+    filter: drop-shadow(0 0 9px #00f0dc) drop-shadow(0 0 20px rgba(45, 212, 191, 1)) drop-shadow(0 0 32px rgba(0, 240, 220, 0.65));
+    transform: scale(1.22) rotate(-18deg);
+    color: #5eead4;
+  }
+}
+
+@keyframes roxxPinGlowPulseLight {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(7, 155, 150, 0.7));
+    transform: scale(1.08) rotate(-12deg);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(7, 155, 150, 0.95));
+    transform: scale(1.2) rotate(-18deg);
+  }
 }
 
 /* Glowing indicator dot on pin button when suggestions are folded */
@@ -2121,9 +2165,11 @@ html.dark .roxx-product-card-action {
 
   body.product-details-page #roxx-ai-widget,
   #roxx-ai-widget.roxx-right-side {
+    position: fixed !important;
     left: auto !important;
     right: 12px !important;
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    display: block !important;
   }
 
   body.product-details-page #roxx-ai-widget.roxx-expanded-mode,

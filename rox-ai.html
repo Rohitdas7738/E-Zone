@@ -662,27 +662,55 @@
                 width: 100% !important;
                 min-width: 0 !important;
                 flex-wrap: wrap;
-                transform-origin: 24px calc(100% + 20px) !important;
-                transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-                            opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                            max-height 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                transform-origin: 24px calc(100% + 24px) !important;
+                transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+                            opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                            max-height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
                             padding 0.35s ease,
                             margin 0.35s ease !important;
                 max-height: 250px;
                 opacity: 1;
-                transform: scale(1) translateY(0);
+                transform: scale(1) translate(0, 0);
                 overflow: hidden;
             }
 
             body.rox-standalone-page .roxx-chat-suggestions.roxx-suggestions-hidden {
                 max-height: 0 !important;
                 opacity: 0 !important;
-                transform: scale(0.04) translate(-40px, 40px) !important;
+                transform: scale(0.04) translate(-42px, 36px) !important;
                 padding-top: 0 !important;
                 padding-bottom: 0 !important;
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
                 pointer-events: none !important;
+            }
+
+            /* Pin / Paperclip Button Styling */
+            html.dark body.rox-standalone-page .roxx-attach-btn {
+                color: #ffffff !important;
+                opacity: 0.95;
+                transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            }
+            html.dark body.rox-standalone-page .roxx-attach-btn i {
+                color: #ffffff !important;
+                transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            }
+            html.dark body.rox-standalone-page .roxx-attach-btn:hover {
+                color: #00f0dc !important;
+                transform: scale(1.15) rotate(-10deg);
+            }
+            html.dark body.rox-standalone-page .roxx-attach-btn:hover i {
+                color: #00f0dc !important;
+            }
+            /* Active folded state when suggestions are tucked into pin */
+            html.dark body.rox-standalone-page .roxx-attach-btn.roxx-pin-folded,
+            body.rox-standalone-page .roxx-attach-btn.roxx-pin-folded {
+                color: #00f0dc !important;
+                animation: roxxPinGlowPulse 1.8s infinite ease-in-out !important;
+            }
+            html.dark body.rox-standalone-page .roxx-attach-btn.roxx-pin-folded i,
+            body.rox-standalone-page .roxx-attach-btn.roxx-pin-folded i {
+                color: #00f0dc !important;
             }
 
             /* Quick Action Chips — Polished Light Theme */
@@ -767,9 +795,9 @@
                 min-width: 0 !important;
             }
 
-            /* INPUT TYPED TEXT VISIBILITY FIX — High Contrast Readable Dark Teal */
-            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
-            body.rox-standalone-page #roxx-chat-input-field {
+            /* INPUT TYPED TEXT VISIBILITY FIX — Light Theme Only */
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            html:not(.dark) body.rox-standalone-page #roxx-chat-input-field {
                 min-width: 0 !important;
                 flex: 1 1 auto !important;
                 font-size: 13.5px !important;
@@ -784,17 +812,50 @@
                 border-radius: 14px !important;
             }
 
-            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input:focus,
-            body.rox-standalone-page #roxx-chat-input-field:focus {
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-input:focus,
+            html:not(.dark) body.rox-standalone-page #roxx-chat-input-field:focus {
                 border-color: var(--rox-light-border-bright, #39cfc5) !important;
                 box-shadow: 0 0 0 3px rgba(57, 207, 197, 0.18) !important;
             }
 
-            /* Input placeholder — clear, readable contrast */
-            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input::placeholder,
-            body.rox-standalone-page #roxx-chat-input-field::placeholder {
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-input::placeholder,
+            html:not(.dark) body.rox-standalone-page #roxx-chat-input-field::placeholder {
                 color: #78939b !important;
                 -webkit-text-fill-color: #78939b !important;
+                opacity: 1 !important;
+            }
+
+            /* INPUT DARK MODE STYLING — Clean Transparent Seamless Dark Capsule (No Weird White Box) */
+            html.dark body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            html.dark body.rox-standalone-page #roxx-chat-input-field {
+                min-width: 0 !important;
+                flex: 1 1 auto !important;
+                font-size: 14px !important;
+                font-weight: 500 !important;
+                padding: 8px 10px !important;
+                color: #f8fafc !important;
+                background: transparent !important;
+                caret-color: #00f0dc !important;
+                opacity: 1 !important;
+                -webkit-text-fill-color: #f8fafc !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                outline: none !important;
+            }
+
+            html.dark body.rox-standalone-page .rox-full-input-bar .roxx-chat-input:focus,
+            html.dark body.rox-standalone-page #roxx-chat-input-field:focus {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+            html.dark body.rox-standalone-page .rox-full-input-bar .roxx-chat-input::placeholder,
+            html.dark body.rox-standalone-page #roxx-chat-input-field::placeholder {
+                color: #64748b !important;
+                -webkit-text-fill-color: #64748b !important;
                 opacity: 1 !important;
             }
 
@@ -1024,8 +1085,8 @@
                 border-radius: 12px !important;
             }
 
-            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
-            body.rox-standalone-page #roxx-chat-input-field {
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            html:not(.dark) body.rox-standalone-page #roxx-chat-input-field {
                 font-size: 13px !important;
                 padding: 9px 12px !important;
             }
@@ -1066,8 +1127,8 @@
                 flex: 0 0 34px !important;
             }
 
-            body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
-            body.rox-standalone-page #roxx-chat-input-field {
+            html:not(.dark) body.rox-standalone-page .rox-full-input-bar .roxx-chat-input,
+            html:not(.dark) body.rox-standalone-page #roxx-chat-input-field {
                 font-size: 12.5px !important;
                 padding: 8px 10px !important;
             }
@@ -1246,7 +1307,7 @@
                     <button type="button" class="roxx-attach-btn" id="roxx-attach-btn" title="Toggle quick suggestions" aria-label="Toggle quick suggestions" onclick="toggleRoxxSuggestions(event)">
                         <i class="fas fa-paperclip"></i>
                     </button>
-                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off" oninput="handleRoxxInputTyping()">
                     <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
                         <i class="fas fa-microphone" id="roxx-mic-icon"></i>
                     </button>

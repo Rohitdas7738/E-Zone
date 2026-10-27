@@ -80,9 +80,10 @@
             border-color: rgba(51, 65, 85, 0.7) !important;
         }
 
-        /* Rox AI Assistant Button Position: Exactly matching reference image (Floating right above Buy Now button) */
+        /* Rox AI Assistant Button Position: Fixed floating above Buy Now (Scrolls down with page) */
         body.product-details-page #roxx-ai-widget,
         #roxx-ai-widget.roxx-right-side {
+            position: fixed !important;
             left: auto !important;
             right: 20px !important;
             bottom: 24px !important;
@@ -125,9 +126,12 @@
         @media (max-width: 767px) {
             body.product-details-page #roxx-ai-widget,
             #roxx-ai-widget.roxx-right-side {
+                position: fixed !important;
                 left: auto !important;
                 right: 12px !important;
                 bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+                display: block !important;
+                z-index: 9999999 !important;
             }
             body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
             #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
@@ -309,9 +313,9 @@
                             </button>
                         </div>
 
-                        <!-- Bottom Right Corner: Wishlist Button (Opposite side of Share) -->
+                        <!-- Bottom Right Corner: Wishlist Button (Shifted cleanly to prevent overlap) -->
                         <button type="button" 
-                                class="product-wishlist-btn absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-90 shadow-md bg-white/95 hover:bg-rose-50 border border-slate-200/90 transition backdrop-blur" 
+                                class="product-wishlist-btn absolute bottom-3.5 right-[70px] z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-90 shadow-md bg-white/95 hover:bg-rose-50 border border-slate-200/90 transition backdrop-blur" 
                                 id="detail-wishlist-btn"
                                 onclick="event.stopPropagation(); toggleWishlistItem(currentProduct ? currentProduct.id : getQueryProductId(), event)" 
                                 title="Add to Wishlist" 
@@ -3238,7 +3242,7 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                     <button type="button" class="roxx-attach-btn" id="roxx-attach-btn" title="Toggle quick suggestions" aria-label="Toggle quick suggestions" onclick="toggleRoxxSuggestions(event)">
                         <i class="fas fa-paperclip"></i>
                     </button>
-                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off">
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off" oninput="handleRoxxInputTyping()">
                     <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
                         <i class="fas fa-microphone" id="roxx-mic-icon"></i>
                     </button>

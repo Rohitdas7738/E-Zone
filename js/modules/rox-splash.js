@@ -604,7 +604,7 @@
       const isHidden = container.classList.contains('roxx-suggestions-hidden');
 
       if (isHidden) {
-        // Expand back from the pin button with fluid spring curve
+        // Expand back from the pin button with fluid spring curve; pin turns white again
         container.classList.remove('roxx-suggestions-hidden');
         attachBtns.forEach(btn => {
           btn.classList.remove('roxx-pin-folded');
@@ -620,7 +620,7 @@
         }
         try { sessionStorage.setItem('ezone_roxx_suggestions_hidden', 'false'); } catch(err) {}
       } else {
-        // Shrink smoothly towards the pin button on bottom-left
+        // Shrink smoothly towards the pin button on bottom-left; pin starts glowing
         container.classList.add('roxx-suggestions-hidden');
         attachBtns.forEach(btn => {
           btn.classList.add('roxx-pin-folded');
@@ -630,6 +630,40 @@
         try { sessionStorage.setItem('ezone_roxx_suggestions_hidden', 'true'); } catch(err) {}
       }
     };
+
+    window.handleRoxxInputTyping = function() {
+      const input = document.getElementById('roxx-chat-input-field');
+      const container = document.getElementById('roxx-chat-suggestions');
+      const attachBtns = document.querySelectorAll('.roxx-attach-btn');
+      if (!input || !container) return;
+
+      const hasText = input.value.trim().length > 0;
+      if (hasText) {
+        // Customer started typing: automatically fold suggestions into pin with smooth animation
+        if (!container.classList.contains('roxx-suggestions-hidden')) {
+          container.classList.add('roxx-suggestions-hidden');
+          attachBtns.forEach(btn => {
+            btn.classList.add('roxx-pin-folded');
+            btn.setAttribute('title', 'Show suggestions');
+            btn.setAttribute('aria-label', 'Show suggestions');
+          });
+          try { sessionStorage.setItem('ezone_roxx_suggestions_hidden', 'true'); } catch(err) {}
+        }
+      }
+    };
+
+    function attachRoxxInputListeners() {
+      const input = document.getElementById('roxx-chat-input-field');
+      if (input && !input._roxxTypingBound) {
+        input._roxxTypingBound = true;
+        input.addEventListener('input', function() {
+          if (typeof window.handleRoxxInputTyping === 'function') {
+            window.handleRoxxInputTyping();
+          }
+        });
+      }
+    }
+    window.attachRoxxInputListeners = attachRoxxInputListeners;
 
     function isHomePage() {
       const p = (window.location.pathname || '').toLowerCase();
@@ -1888,11 +1922,13 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
         initRoxxChatMessages();
         initDraggableRoxWidget();
         initMovableCardRoxBtn();
+        attachRoxxInputListeners();
       });
     } else {
       initRoxxChatMessages();
       initDraggableRoxWidget();
       initMovableCardRoxBtn();
+      attachRoxxInputListeners();
     }
 
     // Sync draft and widget state before page unloads (e.g. toggling Desktop site in mobile browsers)

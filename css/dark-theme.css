@@ -1056,10 +1056,29 @@ html.dark .roxx-chat-footer {
     border-color: transparent !important;
 }
 
-html.dark #roxx-chat-input-field {
+html.dark #roxx-chat-input-field,
+html.dark .roxx-chat-input {
     background: transparent !important;
+    border: none !important;
     border-color: transparent !important;
-    color: #f4ffff !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #00f0dc !important;
+}
+
+html.dark .roxx-attach-btn {
+    color: #ffffff !important;
+}
+
+html.dark .roxx-attach-btn i {
+    color: #ffffff !important;
+}
+
+html.dark .roxx-attach-btn.roxx-pin-folded,
+html.dark .roxx-attach-btn.roxx-pin-folded i {
+    color: #00f0dc !important;
 }
 
 /* --------------------------------------------------------------------------
