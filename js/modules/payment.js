@@ -401,6 +401,60 @@
                 msg += "• Note: Please confirm delivery schedule and dispatch my order!";
             }
 
+            // Save order into customer order history
+            try {
+                const currentUser = (typeof getStoredUser === 'function') ? getStoredUser() : ((typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : null);
+                const orderData = {
+                    total: grandTotalWithDelivery,
+                    items: cart.map(it => ({
+                        id: it.id,
+                        name: it.name,
+                        brand: it.brand || 'E-ZONE',
+                        price: it.price,
+                        qty: it.qty || 1,
+                        variant: it.selectedVariant || '',
+                        image: it.image || ''
+                    })),
+                    customerName: customerName,
+                    customerPhone: customerPhone,
+                    customerAddress: customerAddress,
+                    customerCity: customerCity,
+                    customerPin: customerPin,
+                    deliveryType: deliveryType,
+                    fulfillment: deliveryType === 'pickup' ? 'Store Pickup' : 'Doorstep Delivery',
+                    paymentMethod: method === 'online' ? 'Online (UPI/QR)' : 'Cash on Delivery (COD)',
+                    userEmail: (currentUser && currentUser.email) || '',
+                    userId: (currentUser && currentUser.uid) || ''
+                };
+                if (typeof window.recordEZoneOrder === 'function') {
+                    window.recordEZoneOrder(orderData);
+                } else {
+                    const raw = localStorage.getItem('ezone_order_history');
+                    let orders = raw ? JSON.parse(raw) : [];
+                    if (!Array.isArray(orders)) orders = [];
+                    const orderId = 'EZ-' + Math.floor(10000 + Math.random() * 90000);
+                    const now = new Date();
+                    orders.unshift({
+                        id: orderId,
+                        date: now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }),
+                        timestamp: now.getTime(),
+                        status: 'Confirmed on WhatsApp',
+                        fulfillment: orderData.fulfillment,
+                        paymentMethod: orderData.paymentMethod,
+                        customerName: orderData.customerName,
+                        customerPhone: orderData.customerPhone,
+                        customerAddress: orderData.customerAddress,
+                        userEmail: orderData.userEmail,
+                        userId: orderData.userId,
+                        items: orderData.items,
+                        total: Math.round(orderData.total)
+                    });
+                    localStorage.setItem('ezone_order_history', JSON.stringify(orders));
+                }
+            } catch(e) {
+                console.warn('Could not record order history:', e);
+            }
+
             const encoded = encodeURIComponent(msg);
             window.open(`https://api.whatsapp.com/send?phone=919330507738&text=${encoded}`, '_blank');
 

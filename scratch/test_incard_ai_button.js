@@ -22,10 +22,10 @@ assert(containerContent.includes('images/rox-ai-logo.png'), 'FAIL: Rox AI logo i
 assert(containerContent.includes('toggleRoxxChat(true)'), 'FAIL: onclick toggleRoxxChat(true) missing in button');
 console.log('✔ [1/7] Rox AI floating button is positioned inside #main-image-container with cyber-neon pill classes & logo');
 
-// 2. Wishlist button alongside Rox AI button without overlap
+// 2. Wishlist button position at right edge
 assert(containerContent.includes('id="detail-wishlist-btn"'), 'FAIL: detail-wishlist-btn missing in main-image-container');
-assert(containerContent.includes('right-[70px]') || productHtml.includes('#main-image-container #detail-wishlist-btn'), 'FAIL: detail-wishlist-btn position not offset to avoid overlap');
-console.log('✔ [2/7] Wishlist button is cleanly offset to right-[70px] so both buttons are accessible without overlap');
+assert(containerContent.includes('right-3') || productHtml.includes('#main-image-container #detail-wishlist-btn'), 'FAIL: detail-wishlist-btn position not at right edge');
+console.log('✔ [2/7] Wishlist button is positioned at right-3 right edge');
 
 // 3. Absolute positioning inside product card (moves with scrolling)
 assert(productHtml.includes('#main-image-container #roxx-ai-pill-trigger') && productHtml.includes('position: absolute !important'), 'FAIL: CSS for in-card absolute positioning missing');

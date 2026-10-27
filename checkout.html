@@ -1370,6 +1370,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>
@@ -3387,6 +3388,60 @@
                 } catch(e) {}
             }
 
+            // Record order in customer order history
+            try {
+                const currentAuthUser = getCheckoutUser();
+                const orderRecord = {
+                    total: finalPayable,
+                    items: cart.map(it => ({
+                        id: it.id,
+                        name: it.name,
+                        brand: it.brand || 'E-ZONE',
+                        price: it.price,
+                        qty: it.qty || 1,
+                        variant: it.selectedVariant || '',
+                        image: it.image || ''
+                    })),
+                    customerName: name,
+                    customerPhone: cleanPhone,
+                    customerAddress: isDelivery ? address : 'Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)',
+                    customerCity: city,
+                    customerPin: pincode,
+                    deliveryType: currentFulfillmentType,
+                    fulfillment: isDelivery ? 'Doorstep Delivery' : 'Store Pickup',
+                    paymentMethod: currentPaymentMethod === 'online' ? 'Online (Instant UPI/QR)' : 'Cash on Delivery (COD)',
+                    userEmail: (currentAuthUser && currentAuthUser.email) || '',
+                    userId: (currentAuthUser && currentAuthUser.uid) || ''
+                };
+                if (typeof window.recordEZoneOrder === 'function') {
+                    window.recordEZoneOrder(orderRecord);
+                } else {
+                    const raw = localStorage.getItem('ezone_order_history');
+                    let orders = raw ? JSON.parse(raw) : [];
+                    if (!Array.isArray(orders)) orders = [];
+                    const orderId = 'EZ-' + Math.floor(10000 + Math.random() * 90000);
+                    const now = new Date();
+                    orders.unshift({
+                        id: orderId,
+                        date: now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }),
+                        timestamp: now.getTime(),
+                        status: 'Confirmed on WhatsApp',
+                        fulfillment: orderRecord.fulfillment,
+                        paymentMethod: orderRecord.paymentMethod,
+                        customerName: orderRecord.customerName,
+                        customerPhone: orderRecord.customerPhone,
+                        customerAddress: orderRecord.customerAddress,
+                        userEmail: orderRecord.userEmail,
+                        userId: orderRecord.userId,
+                        items: orderRecord.items,
+                        total: Math.round(orderRecord.total)
+                    });
+                    localStorage.setItem('ezone_order_history', JSON.stringify(orders));
+                }
+            } catch(e) {
+                console.warn('Could not record order history in checkout:', e);
+            }
+
             const encoded = encodeURIComponent(msg);
             const waUrl = `https://api.whatsapp.com/send?phone=918276969741&text=${encoded}`;
             window.open(waUrl, '_blank');
@@ -3619,11 +3674,26 @@
 
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
+                if (key === 'nav-login') {
+                    const u = (typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : (function() {
+                        try {
+                            const raw = localStorage.getItem('ezone_auth_user');
+                            return raw ? JSON.parse(raw) : null;
+                        } catch(e) { return null; }
+                    })();
+                    if (u && (u.name || u.email || u.uid || u.phone)) {
+                        return;
+                    }
+                }
                 const dict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
                 if (dict && dict[key]) {
                     el.innerText = dict[key];
                 }
             });
+
+            if (typeof window.updateNavLoginUI === 'function') {
+                window.updateNavLoginUI();
+            }
 
             if (typeof updatePaymentMethodUI === 'function') {
                 updatePaymentMethodUI();

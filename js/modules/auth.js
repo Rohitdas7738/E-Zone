@@ -6,6 +6,7 @@
 (function () {
     const USER_STORAGE_KEY = 'ezone_auth_user';
     let currentAuthTab = 'signin'; // 'signin' or 'signup'
+    let currentAccountView = 'profile'; // 'profile' or 'orders'
 
     const FIREBASE_DEFAULT_CONFIG = {
         apiKey: "AIzaSyDSwbyi1B57KEIZt89yBtXfri4cLYO_6AU",
@@ -178,7 +179,7 @@
         }
     }
 
-    function clearCustomerSessionData() {
+    function clearCustomerSessionData(isPermanentDelete = false) {
         try {
             const keysToRemove = [
                 'ezone_checkout_customer',
@@ -188,7 +189,7 @@
                 'ezone_saved_address_list',
                 'ezone_selected_address_id',
                 'ezone_recent_orders',
-                'ezone_order_history',
+                // 'ezone_order_history' preserved unless permanent delete
                 'ezone_cart',
                 'ezone_wishlist',
                 'ezone_active_coupon',
@@ -202,6 +203,12 @@
                 'ezone_recently_viewed',
                 'ezone_last_accessory_ids'
             ];
+            if (isPermanentDelete) {
+                keysToRemove.push('ezone_order_history');
+                if (typeof window.clearUserEZoneOrders === 'function') {
+                    window.clearUserEZoneOrders(getStoredUser());
+                }
+            }
             keysToRemove.forEach(k => {
                 try { localStorage.removeItem(k); } catch(e) {}
                 try { sessionStorage.removeItem(k); } catch(e) {}
@@ -270,7 +277,19 @@
                 consentNoticeTitle: "সংগৃহীত তথ্যাদি ও গোপনীয়তার সম্মতি",
                 consentNoticeDesc: "অ্যাকাউন্ট অ্যাক্সেস, অর্ডার ট্র্যাকিং ও ডেলিভারি যোগাযোগের জন্য ই-জোন আপনার নাম, ইমেইল ও মোবাইল নম্বর সংগ্রহ করে।",
                 consentCheckboxLabel: "আমি অ্যাকাউন্ট অ্যাক্সেস ও ডেলিভারি যোগাযোগের জন্য এই তথ্য ব্যবহারে সম্মতি জানাচ্ছি।",
-                consentRequired: "এগিয়ে যেতে অনুগ্রহ করে গোপনীয়তার শর্তাবলীতে সম্মতি জানান।"
+                consentRequired: "এগিয়ে যেতে অনুগ্রহ করে গোপনীয়তার শর্তাবলীতে সম্মতি জানান।",
+                myOrders: "আমার অর্ডারসমূহ",
+                ordersCount: "টি অর্ডার",
+                noOrders: "এখনো কোনো অর্ডার নেই",
+                noOrdersSub: "আমাদের লাইট, ফ্যান, সুইচ ও ওয়্যার সামগ্রী থেকে পছন্দ করে আপনার প্রথম অর্ডার দিন!",
+                startShopping: "কেনাকাটা শুরু করুন",
+                backToProfile: "প্রোফাইলে ফিরুন",
+                trackOrder: "WhatsApp-এ ট্র্যাক করুন",
+                reorder: "পুনরায় অর্ডার",
+                editName: "নাম পরিবর্তন করুন",
+                save: "সংরক্ষণ",
+                cancel: "বাতিল",
+                nameUpdated: "অ্যাকাউন্টের নাম সফলভাবে আপডেট করা হয়েছে"
             };
         } else if (lang === 'hi') {
             return {
@@ -309,7 +328,19 @@
                 consentNoticeTitle: "एकत्रित जानकारी और गोपनीयता सहमति",
                 consentNoticeDesc: "खाता लॉगिन, ऑर्डर ट्रैकिंग और डिलीवरी संचार के लिए ई-ज़ोन आपका नाम, ईमेल और मोबाइल नंबर एकत्र करता है।",
                 consentCheckboxLabel: "मैं खाता एक्सेस और डिलीवरी संचार के लिए इस जानकारी के उपयोग से सहमत हूँ।",
-                consentRequired: "आगे बढ़ने के लिए कृपया गोपनीयता सहमति पर टिक करें।"
+                consentRequired: "आगे बढ़ने के लिए कृपया गोपनीयता सहमति पर टिक करें।",
+                myOrders: "मेरे ऑर्डर",
+                ordersCount: "ऑर्डर",
+                noOrders: "अभी कोई ऑर्डर नहीं है",
+                noOrdersSub: "हमारी लाइट, पंखे, स्विच और वायर एक्सेसरीज देखें और अपना पहला ऑर्डर दें!",
+                startShopping: "खरीदारी शुरू करें",
+                backToProfile: "प्रोफ़ाइल पर वापस",
+                trackOrder: "WhatsApp पर ट्रैक करें",
+                reorder: "पुनः ऑर्डर करें",
+                editName: "नाम बदलें",
+                save: "सहेजें",
+                cancel: "रद्द करें",
+                nameUpdated: "खाते का नाम सफलतापूर्वक अपडेट किया गया"
             };
         }
         return {
@@ -348,7 +379,19 @@
             consentNoticeTitle: "Information We Collect & Privacy Consent",
             consentNoticeDesc: "To provide secure access and order fulfillment, E-ZONE collects your Full Name, Email, and WhatsApp number for login authentication & dispatch updates.",
             consentCheckboxLabel: "I agree to the collection and use of this information for account access, order processing & delivery communication.",
-            consentRequired: "Please review and agree to the privacy consent terms to proceed."
+            consentRequired: "Please review and agree to the privacy consent terms to proceed.",
+            myOrders: "My Orders",
+            ordersCount: "Orders",
+            noOrders: "No Orders Placed Yet",
+            noOrdersSub: "Browse our catalogue of lights, fans, switches & wire accessories and place your first order!",
+            startShopping: "Start Shopping",
+            backToProfile: "Back to Profile",
+            trackOrder: "Track on WhatsApp",
+            reorder: "Reorder",
+            editName: "Edit Name",
+            save: "Save",
+            cancel: "Cancel",
+            nameUpdated: "Account name updated successfully"
         };
     }
 
@@ -360,47 +403,114 @@
         const navLoginBtn = document.getElementById('nav-login-btn');
 
         const mobileLoginBtnText = document.getElementById('mobile-nav-login-text');
+        const mobileLoginIcon = document.getElementById('mobile-nav-login-icon') || (mobileLoginBtnText && mobileLoginBtnText.parentElement && typeof mobileLoginBtnText.parentElement.querySelector === 'function' ? mobileLoginBtnText.parentElement.querySelector('i') : null);
+        const mobileNavLoginBtn = document.getElementById('mobile-nav-login-btn') || (mobileLoginBtnText && typeof mobileLoginBtnText.closest === 'function' ? mobileLoginBtnText.closest('button') : (mobileLoginBtnText ? mobileLoginBtnText.parentElement : null));
 
-        if (user && user.name) {
-            const firstName = user.name.trim().split(' ')[0];
-            const shortName = firstName.length > 9 ? firstName.substring(0, 8) + '..' : firstName;
-            if (loginBtnText) loginBtnText.innerText = shortName;
-            if (mobileLoginBtnText) mobileLoginBtnText.innerText = shortName;
+        const isLoggedIn = !!(user && (user.name || user.email || user.uid || user.phone));
 
-            if (loginIcon) {
-                const avatarUrl = getAccountAvatarUrl(user);
-                const fallbackSvg = getSvgAvatarDataUrl(user);
-                loginIcon.className = "hidden";
-                let avatarImg = document.getElementById('nav-login-avatar');
-                if (!avatarImg && navLoginBtn) {
-                    avatarImg = document.createElement('img');
-                    avatarImg.id = 'nav-login-avatar';
-                    avatarImg.className = 'w-5 h-5 rounded-full object-cover border border-amber-400 mr-1 inline-block';
-                    navLoginBtn.prepend(avatarImg);
-                }
-                if (avatarImg) {
-                    avatarImg.referrerPolicy = 'no-referrer';
-                    avatarImg.onerror = function() {
-                        this.onerror = null;
-                        this.src = fallbackSvg;
-                    };
-                    avatarImg.src = avatarUrl;
-                    avatarImg.style.display = 'inline-block';
-                }
+        if (isLoggedIn) {
+            let fullName = (user.name || '').trim();
+            if (!fullName && user.email) {
+                fullName = user.email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
             }
+            if (!fullName) fullName = 'Member';
+
+            const firstName = fullName.split(' ')[0];
+            const shortName = firstName.length > 9 ? firstName.substring(0, 8) + '..' : firstName;
+
+            // Desktop navbar text & remove data-key to prevent language loop wipe
+            if (loginBtnText) {
+                if (typeof loginBtnText.removeAttribute === 'function') loginBtnText.removeAttribute('data-key');
+                loginBtnText.innerText = shortName;
+            }
+            // Mobile navbar text & remove data-key
+            if (mobileLoginBtnText) {
+                if (typeof mobileLoginBtnText.removeAttribute === 'function') mobileLoginBtnText.removeAttribute('data-key');
+                mobileLoginBtnText.innerText = shortName;
+            }
+
+            const avatarUrl = getAccountAvatarUrl(user);
+            const fallbackSvg = getSvgAvatarDataUrl(user);
+
+            // Desktop Icon / Avatar
+            if (loginIcon) {
+                loginIcon.className = "hidden";
+                if (loginIcon.style) loginIcon.style.display = 'none';
+            }
+            let avatarImg = document.getElementById('nav-login-avatar');
+            if (!avatarImg && navLoginBtn) {
+                avatarImg = document.createElement('img');
+                avatarImg.id = 'nav-login-avatar';
+                avatarImg.className = 'w-5 h-5 rounded-full object-cover border border-amber-400 mr-1 inline-block shrink-0';
+                navLoginBtn.prepend(avatarImg);
+            }
+            if (avatarImg) {
+                avatarImg.referrerPolicy = 'no-referrer';
+                avatarImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = fallbackSvg;
+                };
+                avatarImg.src = avatarUrl;
+                if (avatarImg.style) avatarImg.style.display = 'inline-block';
+            }
+
+            // Mobile Icon / Avatar
+            if (mobileLoginIcon) {
+                mobileLoginIcon.className = "hidden";
+                if (mobileLoginIcon.style) mobileLoginIcon.style.display = 'none';
+            }
+            let mobileAvatarImg = document.getElementById('mobile-nav-login-avatar');
+            if (!mobileAvatarImg && mobileNavLoginBtn) {
+                mobileAvatarImg = document.createElement('img');
+                mobileAvatarImg.id = 'mobile-nav-login-avatar';
+                mobileAvatarImg.className = 'w-4 h-4 rounded-full object-cover border border-amber-400 mr-1 inline-block shrink-0';
+                mobileNavLoginBtn.prepend(mobileAvatarImg);
+            }
+            if (mobileAvatarImg) {
+                mobileAvatarImg.referrerPolicy = 'no-referrer';
+                mobileAvatarImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = fallbackSvg;
+                };
+                mobileAvatarImg.src = avatarUrl;
+                if (mobileAvatarImg.style) mobileAvatarImg.style.display = 'inline-block';
+            }
+
             if (navLoginBtn) {
-                navLoginBtn.title = `${user.name} (${user.email || user.phone || 'Member'}) - Click for Account`;
+                navLoginBtn.title = `${fullName} (${user.email || user.phone || 'Member'}) - Click for Account`;
+            }
+            if (mobileNavLoginBtn) {
+                mobileNavLoginBtn.title = `${fullName} - Click for Account`;
             }
         } else {
-            if (loginBtnText) loginBtnText.innerText = t.login;
-            if (mobileLoginBtnText) mobileLoginBtnText.innerText = t.login;
+            if (loginBtnText) {
+                if (typeof loginBtnText.setAttribute === 'function') loginBtnText.setAttribute('data-key', 'nav-login');
+                loginBtnText.innerText = t.login;
+            }
+            if (mobileLoginBtnText) {
+                if (typeof mobileLoginBtnText.setAttribute === 'function') mobileLoginBtnText.setAttribute('data-key', 'nav-login');
+                mobileLoginBtnText.innerText = t.login;
+            }
+
             const avatarImg = document.getElementById('nav-login-avatar');
             if (avatarImg) avatarImg.style.display = 'none';
+
+            const mobileAvatarImg = document.getElementById('mobile-nav-login-avatar');
+            if (mobileAvatarImg) mobileAvatarImg.style.display = 'none';
+
             if (loginIcon) {
-                loginIcon.className = "fas fa-user-circle text-base mb-0.5 text-teal-400 transition-transform";
+                if (loginIcon.style) loginIcon.style.display = '';
+                loginIcon.className = "fas fa-user-circle text-base text-teal-400 transition-transform group-hover:scale-110";
+            }
+            if (mobileLoginIcon) {
+                if (mobileLoginIcon.style) mobileLoginIcon.style.display = '';
+                mobileLoginIcon.className = "fas fa-user-circle text-sm text-teal-400";
             }
             if (navLoginBtn) {
                 navLoginBtn.title = "Account / Login";
+            }
+            if (mobileNavLoginBtn) {
+                mobileNavLoginBtn.title = "Account / Login";
             }
         }
     }
@@ -426,63 +536,145 @@
         const t = getTranslations();
 
         if (user) {
-            // Logged-in profile view
+            // Logged-in profile & order history view
             const initials = getUserInitials(user);
             const avatarUrl = getAccountAvatarUrl(user);
             const fallbackSvg = getSvgAvatarDataUrl(user);
             const authProviderBadge = user.provider === 'google' 
-                ? `<span class="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs"><svg class="w-3 h-3" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Google Account</span>`
-                : `<span class="inline-flex items-center gap-1 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fas fa-shield-alt text-teal-600"></i> Verified Email</span>`;
+                ? `<span class="inline-flex items-center gap-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs"><svg class="w-3 h-3" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg> Google Account</span>`
+                : `<span class="inline-flex items-center gap-1 bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fas fa-shield-alt text-teal-600"></i> Verified Email</span>`;
+
+            // Calculate customer orders
+            const orders = (typeof window.getEZoneOrders === 'function') ? window.getEZoneOrders(user) : (function() {
+                try {
+                    const raw = localStorage.getItem('ezone_order_history');
+                    const list = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(list) ? list : [];
+                } catch(e) { return []; }
+            })();
+            const orderCount = orders.length;
+            const isOrdersView = currentAccountView === 'orders';
 
             modal.innerHTML = `
-                <div class="relative max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 p-6 sm:p-7 text-center animate-scale-up" onclick="event.stopPropagation()">
-                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition" aria-label="Close">
+                <div class="relative max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 dark:border-teal-900/60 p-5 sm:p-6 text-center animate-scale-up text-slate-800 dark:text-slate-100 max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+                    <!-- Close button -->
+                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition z-10" aria-label="Close">
                         <i class="fas fa-times"></i>
                     </button>
 
-                    <div class="relative w-20 h-20 mx-auto mb-3.5">
-                        <img src="${avatarUrl}" alt="${user.name}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackSvg}';" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">
-                        <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
+                    <!-- Header Nav Tabs: Profile vs My Orders -->
+                    <div class="flex rounded-2xl bg-slate-100 dark:bg-slate-800/90 p-1 mb-4 select-none shrink-0 pr-10">
+                        <button type="button" onclick="switchAccountView('profile')" class="flex-1 py-1.5 sm:py-2 text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 ${!isOrdersView ? 'bg-white dark:bg-slate-700 text-teal-900 dark:text-teal-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'}">
+                            <i class="fas fa-user-circle"></i>
+                            <span>${t.account}</span>
+                        </button>
+                        <button type="button" onclick="switchAccountView('orders')" class="flex-1 py-1.5 sm:py-2 text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 ${isOrdersView ? 'bg-white dark:bg-slate-700 text-teal-900 dark:text-teal-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'}">
+                            <i class="fas fa-box-open"></i>
+                            <span>${t.myOrders}</span>
+                            ${orderCount > 0 ? `<span class="bg-teal-700 text-white text-[10px] px-1.5 py-0.2 rounded-full font-black">${orderCount}</span>` : ''}
+                        </button>
                     </div>
 
-                    <h3 class="text-xl font-black text-slate-900">${user.name}</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">${user.email || 'No email set'}</p>
-                    ${user.phone ? `<p class="text-xs text-slate-600 mt-0.5 font-medium"><i class="fas fa-phone-alt text-teal-600 text-[11px] mr-1"></i> ${user.phone}</p>` : ''}
-                    
-                    <div class="mt-2.5 mb-5 flex items-center justify-center gap-2">
-                        ${authProviderBadge}
-                        <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
-                    </div>
+                    <!-- Scrollable Content Body -->
+                    <div class="overflow-y-auto flex-1 pr-0.5">
+                        ${isOrdersView ? `
+                            <!-- MY ORDERS VIEW -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fas fa-receipt text-teal-600"></i>
+                                        <span>${t.myOrders} (${orderCount})</span>
+                                    </h4>
+                                    <button type="button" onclick="switchAccountView('profile')" class="text-xs text-teal-700 hover:text-teal-800 dark:text-teal-400 font-bold transition flex items-center gap-1 cursor-pointer">
+                                        <i class="fas fa-arrow-left text-[10px]"></i>
+                                        <span>${t.backToProfile}</span>
+                                    </button>
+                                </div>
 
-                    <div class="grid grid-cols-2 gap-3 my-4">
-                        <button type="button" onclick="closeAuthModal(); if(typeof openWishlistModal === 'function') openWishlistModal();" class="p-3.5 bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 rounded-2xl transition cursor-pointer text-left group">
-                            <div class="flex items-center gap-2 text-rose-600 font-bold text-xs mb-1">
-                                <i class="fas fa-heart text-sm group-hover:scale-110 transition-transform"></i>
-                                <span>My Wishlist</span>
+                                <!-- Render orders list -->
+                                ${typeof window.renderOrdersHtml === 'function' ? window.renderOrdersHtml(orders) : (orderCount === 0 ? `
+                                    <div class="py-8 px-4 text-center">
+                                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-teal-600 dark:text-teal-400">
+                                            <i class="fas fa-box-open text-2xl"></i>
+                                        </div>
+                                        <h5 class="text-sm font-bold text-slate-800 dark:text-slate-200">${t.noOrders}</h5>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">${t.noOrdersSub}</p>
+                                    </div>
+                                ` : `<div class="text-xs text-slate-500">Orders placed: ${orderCount}</div>`)}
                             </div>
-                            <p class="text-[10.5px] text-slate-500">Saved electrical items</p>
-                        </button>
-                        <button type="button" onclick="closeAuthModal(); if(typeof openCartWhatsApp === 'function') openCartWhatsApp();" class="p-3.5 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
-                            <div class="flex items-center gap-2 text-amber-600 font-bold text-xs mb-1">
-                                <i class="fas fa-shopping-cart text-sm group-hover:scale-110 transition-transform"></i>
-                                <span>Cart</span>
-                            </div>
-                            <p class="text-[10.5px] text-slate-500">View items & checkout</p>
-                        </button>
-                    </div>
+                        ` : `
+                            <!-- PROFILE VIEW -->
+                            <div>
+                                <div class="relative w-20 h-20 mx-auto mb-3">
+                                    <img src="${avatarUrl}" alt="${user.name}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackSvg}';" class="w-full h-full rounded-full object-cover border-3 border-teal-600 shadow-md">
+                                    <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[9px] text-white" title="Active Member"><i class="fas fa-check"></i></span>
+                                </div>
 
-                    <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
-                        <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span>${t.logout}</span>
-                        </button>
-                        <button type="button" id="modal-delete-account-btn" onclick="handleDeleteAccount()" class="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98" title="${t.deleteAccount}">
-                            <i class="fas fa-trash-alt text-red-500"></i>
-                            <span>${t.deleteAccount}</span>
-                        </button>
+                                <!-- User Name & Inline Edit -->
+                                <div id="account-name-display" class="flex items-center justify-center gap-2">
+                                    <h3 class="text-xl font-black text-slate-900 dark:text-white">${user.name}</h3>
+                                    <button type="button" onclick="toggleEditName(true)" class="text-slate-400 hover:text-teal-600 text-xs p-1 cursor-pointer transition" title="${t.editName}">
+                                        <i class="fas fa-pen"></i>
+                                    </button>
+                                </div>
+                                <div id="account-name-edit-box" class="hidden my-2 max-w-xs mx-auto">
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="text" id="account-name-edit-input" value="${user.name || ''}" class="flex-1 px-3 py-1.5 text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-teal-500 rounded-xl focus:outline-none text-slate-800 dark:text-white">
+                                        <button type="button" onclick="saveEditedName()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer shadow-xs">${t.save}</button>
+                                        <button type="button" onclick="toggleEditName(false)" class="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-xl cursor-pointer">${t.cancel}</button>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${user.email || 'No email set'}</p>
+                                ${user.phone ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-medium"><i class="fas fa-phone-alt text-teal-600 text-[11px] mr-1"></i> ${user.phone}</p>` : ''}
+                                
+                                <div class="mt-2.5 mb-4 flex items-center justify-center gap-2">
+                                    ${authProviderBadge}
+                                    <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
+                                </div>
+
+                                <!-- 3 Action Cards (Orders, Wishlist, Cart) -->
+                                <div class="grid grid-cols-3 gap-2.5 my-3.5">
+                                    <button type="button" onclick="switchAccountView('orders')" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-teal-50 dark:hover:bg-teal-950/40 border border-slate-200 dark:border-slate-700 hover:border-teal-400 rounded-2xl transition cursor-pointer text-left group">
+                                        <div class="flex items-center gap-1.5 text-teal-700 dark:text-teal-400 font-bold text-xs mb-1">
+                                            <i class="fas fa-box-open group-hover:scale-110 transition-transform"></i>
+                                            <span class="truncate">${t.myOrders}</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${orderCount} ${t.ordersCount}</p>
+                                    </button>
+                                    <button type="button" onclick="closeAuthModal(); if(typeof openWishlistModal === 'function') openWishlistModal();" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 rounded-2xl transition cursor-pointer text-left group">
+                                        <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-bold text-xs mb-1">
+                                            <i class="fas fa-heart group-hover:scale-110 transition-transform"></i>
+                                            <span class="truncate">Wishlist</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Saved items</p>
+                                    </button>
+                                    <button type="button" onclick="closeAuthModal(); if(typeof openCartWhatsApp === 'function') openCartWhatsApp();" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-slate-200 dark:border-slate-700 hover:border-amber-300 rounded-2xl transition cursor-pointer text-left group">
+                                        <div class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold text-xs mb-1">
+                                            <i class="fas fa-shopping-cart group-hover:scale-110 transition-transform"></i>
+                                            <span class="truncate">Cart</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">View & pay</p>
+                                    </button>
+                                </div>
+
+                                <!-- Account Actions: Sign Out & Delete Account -->
+                                <div class="flex flex-col gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                    <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span>${t.logout}</span>
+                                    </button>
+                                    <button type="button" id="modal-delete-account-btn" onclick="handleDeleteAccount()" class="w-full py-2.5 px-4 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-950/60 border border-red-200 dark:border-red-900/60 hover:border-red-300 text-red-700 dark:text-red-400 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98" title="${t.deleteAccount}">
+                                        <i class="fas fa-trash-alt text-red-500"></i>
+                                        <span>${t.deleteAccount}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `}
                     </div>
                 </div>
             `;
+        
         } else {
             // Professional Login & Sign Up Form View
             const isSignIn = currentAuthTab === 'signin';
@@ -780,8 +972,69 @@
         }
     };
 
-    window.openAuthModal = function (preferredTab) {
+    
+    function switchAccountView(view) {
+        currentAccountView = view;
+        renderModalContent();
+    }
+
+    function toggleEditName(show) {
+        const displayEl = document.getElementById('account-name-display');
+        const editEl = document.getElementById('account-name-edit-box');
+        if (displayEl && editEl) {
+            if (show) {
+                displayEl.classList.add('hidden');
+                editEl.classList.remove('hidden');
+                const inp = document.getElementById('account-name-edit-input');
+                if (inp) inp.focus();
+            } else {
+                displayEl.classList.remove('hidden');
+                editEl.classList.add('hidden');
+            }
+        }
+    }
+
+    function saveEditedName() {
+        const inp = document.getElementById('account-name-edit-input');
+        const user = getStoredUser();
+        const t = getTranslations();
+        if (!inp || !user) return;
+        const newName = inp.value.trim();
+        if (!newName) {
+            alert(t.nameLabel + " cannot be empty.");
+            return;
+        }
+        user.name = newName;
+        saveUser(user);
+        updateNavLoginUI();
+        if (typeof showToast === 'function') {
+            showToast(`✅ ${t.nameUpdated}`);
+        }
+        renderModalContent();
+    }
+
+    function openOrdersModal() {
+        openAuthModal('signin', 'orders');
+    }
+
+    window.switchAccountView = switchAccountView;
+    window.toggleEditName = toggleEditName;
+    window.saveEditedName = saveEditedName;
+    window.openOrdersModal = openOrdersModal;
+
+    // Listen for order history updates
+    try {
+        window.addEventListener('ezone:orders-updated', function () {
+            const modal = document.getElementById('ezone-auth-modal');
+            if (modal && !modal.classList.contains('hidden') && getStoredUser()) {
+                renderModalContent();
+            }
+        });
+    } catch(e) {}
+
+    window.openAuthModal = function (preferredTab, preferredView) {
         if (preferredTab) currentAuthTab = preferredTab;
+        if (preferredView) currentAccountView = preferredView;
         renderModalContent();
         const modal = document.getElementById('ezone-auth-modal');
         if (modal) {
@@ -804,6 +1057,7 @@
         if (roxWidget) roxWidget.style.display = '';
         const tourBtn = document.getElementById('ezone-tour-launcher');
         if (tourBtn) tourBtn.style.display = '';
+        updateNavLoginUI();
     };
 
     // Live Firebase Email/Password Sign-In & Sign-Up Handler
@@ -990,7 +1244,7 @@
             }
 
             // Wipe customer personal data and session storage
-            clearCustomerSessionData();
+            clearCustomerSessionData(true);
             saveUser(null);
 
             updateNavLoginUI();
@@ -1021,13 +1275,17 @@
     window.getEZoneUser = getStoredUser;
     window.isUserLoggedIn = isUserLoggedIn;
     window.clearCustomerSessionData = clearCustomerSessionData;
+    window.switchAccountView = switchAccountView;
+    window.openOrdersModal = openOrdersModal;
+    window.toggleEditName = toggleEditName;
+    window.saveEditedName = saveEditedName;
     window.updateNavLoginUI = updateNavLoginUI;
     window.getAccountAvatarUrl = getAccountAvatarUrl;
     window.getSvgAvatarDataUrl = getSvgAvatarDataUrl;
     window.getUserInitials = getUserInitials;
     window.getEmailColor = getEmailColor;
 
-    // Initialize Firebase & UI on DOMContentLoaded
+    // Initialize Firebase & UI on DOMContentLoaded and Window Load
     function onInit() {
         initFirebase();
         updateNavLoginUI();
@@ -1038,4 +1296,13 @@
     } else {
         onInit();
     }
+
+    try {
+        window.addEventListener('load', updateNavLoginUI);
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'ezone_auth_user') {
+                updateNavLoginUI();
+            }
+        });
+    } catch(e) {}
 })();

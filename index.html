@@ -167,8 +167,8 @@
                 <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[34px] !px-2.5 !py-1 text-xs" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
                     <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
                 </button>
-                <button type="button" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer min-h-[34px]" title="Account / Login" aria-label="Account">
-                    <i class="fas fa-user-circle text-sm text-teal-400"></i>
+                <button type="button" id="mobile-nav-login-btn" onclick="openAuthModal()" class="bg-teal-950/90 border border-teal-700 hover:border-teal-500 text-teal-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer min-h-[34px]" title="Account / Login" aria-label="Account">
+                    <i class="fas fa-user-circle text-sm text-teal-400" id="mobile-nav-login-icon"></i>
                     <span id="mobile-nav-login-text" data-key="nav-login">Login</span>
                 </button>
             </div>
@@ -878,6 +878,7 @@
     <script src="js/modules/state.js"></script>
 
     <!-- Feature Modules -->
+    <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/wishlist.js"></script>

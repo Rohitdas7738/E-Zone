@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/safe-enhancements.css">
     <link rel="stylesheet" href="css/dark-theme.css">
     <script src="js/modules/theme.js"></script>
+    <script src="js/modules/orders.js"></script>
     
     <!-- Firebase Official SDK (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -344,7 +345,7 @@
 
         let firebaseAuth = null;
 
-        function clearCustomerSessionData() {
+        function clearCustomerSessionData(isPermanentDelete = false) {
             try {
                 const keysToRemove = [
                     'ezone_checkout_customer',
@@ -354,7 +355,6 @@
                     'ezone_saved_address_list',
                     'ezone_selected_address_id',
                     'ezone_recent_orders',
-                    'ezone_order_history',
                     'ezone_cart',
                     'ezone_wishlist',
                     'ezone_active_coupon',
@@ -368,6 +368,12 @@
                     'ezone_recently_viewed',
                     'ezone_last_accessory_ids'
                 ];
+                if (isPermanentDelete) {
+                    keysToRemove.push('ezone_order_history');
+                    if (typeof window.clearUserEZoneOrders === 'function') {
+                        window.clearUserEZoneOrders(getStoredUser());
+                    }
+                }
                 keysToRemove.forEach(k => {
                     try { localStorage.removeItem(k); } catch(e) {}
                     try { sessionStorage.removeItem(k); } catch(e) {}
@@ -589,7 +595,7 @@
                 }
 
                 // Wipe all user records and customer session data
-                clearCustomerSessionData();
+                clearCustomerSessionData(true);
                 localStorage.removeItem(USER_STORAGE_KEY);
 
                 alert("✅ Your E-ZONE account and all personal data have been permanently deleted.");

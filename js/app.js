@@ -75,11 +75,26 @@
 
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
+                if (key === 'nav-login') {
+                    const u = (typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : (function() {
+                        try {
+                            const raw = localStorage.getItem('ezone_auth_user');
+                            return raw ? JSON.parse(raw) : null;
+                        } catch(e) { return null; }
+                    })();
+                    if (u && (u.name || u.email || u.uid || u.phone)) {
+                        return; // Preserve authenticated user button state
+                    }
+                }
                 const dict = (typeof locales !== 'undefined' && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
                 if(dict && dict[key]) {
                     el.innerText = dict[key];
                 }
             });
+
+            if (typeof window.updateNavLoginUI === 'function') {
+                window.updateNavLoginUI();
+            }
             
             if (typeof renderCategoryCards === 'function') renderCategoryCards();
             if (!options.skipRender && typeof renderProducts === 'function') renderProducts();

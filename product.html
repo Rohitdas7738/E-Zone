@@ -313,9 +313,9 @@
                             </button>
                         </div>
 
-                        <!-- Bottom Right Corner: Wishlist Button (Shifted cleanly to prevent overlap) -->
+                        <!-- Bottom Right Corner: Wishlist Button (Positioned at right edge) -->
                         <button type="button" 
-                                class="product-wishlist-btn absolute bottom-3.5 right-[70px] z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-90 shadow-md bg-white/95 hover:bg-rose-50 border border-slate-200/90 transition backdrop-blur" 
+                                class="product-wishlist-btn absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-90 shadow-md bg-white/95 hover:bg-rose-50 border border-slate-200/90 transition backdrop-blur" 
                                 id="detail-wishlist-btn"
                                 onclick="event.stopPropagation(); toggleWishlistItem(currentProduct ? currentProduct.id : getQueryProductId(), event)" 
                                 title="Add to Wishlist" 
@@ -744,6 +744,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
     <script src="js/modules/share.js"></script>
     <script src="js/modules/filters.js"></script>
@@ -3024,11 +3025,26 @@ I have full technical details for this item. Ask me about wire sizing, load comp
 
             document.querySelectorAll("[data-key]").forEach(el => {
                 const key = el.getAttribute("data-key");
+                if (key === 'nav-login') {
+                    const u = (typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : (function() {
+                        try {
+                            const raw = localStorage.getItem('ezone_auth_user');
+                            return raw ? JSON.parse(raw) : null;
+                        } catch(e) { return null; }
+                    })();
+                    if (u && (u.name || u.email || u.uid || u.phone)) {
+                        return; // Preserve authenticated user button state
+                    }
+                }
                 const dict = (typeof locales !== "undefined" && locales[currentLang]) ? locales[currentLang] : (window.locales ? window.locales[currentLang] : null);
                 if(dict && dict[key]) {
                     el.innerText = dict[key];
                 }
             });
+
+            if (typeof window.updateNavLoginUI === 'function') {
+                window.updateNavLoginUI();
+            }
 
             if (currentProduct) {
                 document.getElementById("product-title").innerText = getLocalizedProductName(currentProduct.name);
