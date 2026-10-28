@@ -433,9 +433,6 @@
                                 <i class="fas fa-bolt text-base"></i> BUY NOW
                             </button>
                         </div>
-                        <a id="detail-wa-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] transition">
-                            <i class="fab fa-whatsapp text-lg"></i> ORDER ON WHATSAPP
-                        </a>
                         <div class="grid grid-cols-2 gap-2.5">
                             <button type="button" onclick="shareProduct(currentProduct ? currentProduct.id : getQueryProductId(), event)" class="w-full bg-teal-50/80 hover:bg-teal-100 border border-teal-200 text-teal-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer shadow-sm active:scale-95">
                                 <i class="fas fa-share-alt text-teal-700 text-sm"></i> <span>Share Product</span>
@@ -1599,7 +1596,7 @@
                 
                 const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
                 const waMsg = `Hi E-ZONE Electric, I want to check pricing & availability for:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\nPlease share quote!`;
-                document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
+                const detailWaBtn = document.getElementById('detail-wa-btn'); if (detailWaBtn) detailWaBtn.href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
             } else {
                 const numericUnit = Number(unitPrice);
                 const subtotalVal = numericUnit * currentQuantity;
@@ -1621,7 +1618,7 @@
                 // Update WhatsApp Link
                 const variantNote = selectedVariantName ? ` (Option: ${selectedVariantName})` : '';
                 const waMsg = `Hi E-ZONE Electric, I want to order:\n- Item: ${currentProduct.name}${variantNote}\n- Brand: ${currentProduct.brand}\n- Quantity: ${currentQuantity}\n- Total Price: ₹${formattedSubtotal}/-\nPlease confirm availability!`;
-                document.getElementById('detail-wa-btn').href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
+                const detailWaBtn = document.getElementById('detail-wa-btn'); if (detailWaBtn) detailWaBtn.href = `https://wa.me/919330507738?text=${encodeURIComponent(waMsg)}`;
             }
         }
 

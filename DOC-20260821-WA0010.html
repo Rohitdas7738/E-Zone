@@ -4818,9 +4818,6 @@ footer p{line-height:1.7}
                             <button type="button" onclick="event.stopPropagation(); openRoxProduct('${p.id}')" class="rox-product-btn" title="Ask ROX about this product">
                                 <i class="fas fa-robot"></i> ${roxUiText[currentLang === 'bn' ? 'bn' : (currentLang === 'hi' ? 'hi' : 'en')].ask}
                             </button>
-                            <a id="wa-btn-${p.id}" href="${waLink}" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1.5 px-2 rounded-md flex items-center justify-center gap-1 transition shadow-sm">
-                                <i class="fab fa-whatsapp text-xs"></i> ${enqButtonLabel}
-                            </a>
                         </div>
                     </div>`;
                 grid.appendChild(card);
