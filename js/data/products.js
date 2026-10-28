@@ -1,5 +1,55 @@
 const originalProducts = [
     {
+        "id": "pritam-color-series-1way-switch",
+        "name": "1 Way Switch",
+        "brand": "Pritam",
+        "category": "switch and sockets",
+        "price": 17,
+        "originalPrice": 25,
+        "discountPercent": 32,
+        "emoji": "🔘",
+        "isColorBulb": true,
+        "spec": "Pritam Color Series 1 Way Non-Modular Switch • Available in 5 Colors: Orange, Green, Black, Brown, Red • Price: ₹17/piece • Box Pack: 20 Pcs (₹300) • Packaging: 20 pcs",
+        "image": "product-images/pritam-color-series-1way-switch.webp",
+        "images": [
+            "product-images/pritam-color-series-1way-switch.webp",
+            "product-images/pritam-1way-switch-orange.webp",
+            "product-images/pritam-1way-switch-green.webp",
+            "product-images/pritam-1way-switch-black.webp",
+            "product-images/pritam-1way-switch-brown.webp",
+            "product-images/pritam-1way-switch-red.webp"
+        ],
+        "variantImages": {
+            "Orange": "product-images/pritam-1way-switch-orange.webp",
+            "orange": "product-images/pritam-1way-switch-orange.webp",
+            "Green": "product-images/pritam-1way-switch-green.webp",
+            "green": "product-images/pritam-1way-switch-green.webp",
+            "Black": "product-images/pritam-1way-switch-black.webp",
+            "black": "product-images/pritam-1way-switch-black.webp",
+            "Brown": "product-images/pritam-1way-switch-brown.webp",
+            "brown": "product-images/pritam-1way-switch-brown.webp",
+            "Red": "product-images/pritam-1way-switch-red.webp",
+            "red": "product-images/pritam-1way-switch-red.webp"
+        },
+        "subVariantPrices": {
+            "Orange": 17,
+            "Green": 17,
+            "Black": 17,
+            "Brown": 17,
+            "Red": 17
+        },
+        "specifications": {
+            "Brand": "Pritam",
+            "Series": "Color Series (Non-Modular)",
+            "Type": "1 Way Switch",
+            "Available Colors": "Orange, Green, Black, Brown, Red",
+            "Rated Current": "6A / 10A, 240V AC",
+            "Price Per Piece": "₹17.00",
+            "Packaging": "20 Pcs / Box",
+            "Box Price": "₹300.00"
+        }
+    },
+    {
         "id": "jj-rope-light-25m",
         "name": "Rope Light (120 LEDS) 25 METER",
         "category": "lights and decoratives light",

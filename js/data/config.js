@@ -31,6 +31,7 @@ const EZONE_CONFIG = {
 };
 
 const PRODUCT_IMAGES = {
+    "pritam-color-series-1way-switch": "pritam-color-series-1way-switch",
     "aroma-plus-extension-cord-5m": "aroma-flex-2632",
     "aroma-plus-computer-extension-board": "aroma-strip-2647",
     "jj-rope-light-25m": "jj-rope-light-green",

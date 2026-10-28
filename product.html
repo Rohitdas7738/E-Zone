@@ -1366,6 +1366,22 @@
                     checkColor: 'text-white'
                 };
             }
+            if (n.includes('orange')) {
+                return {
+                    bg: 'bg-orange-500',
+                    border: 'border-orange-600',
+                    ring: 'ring-orange-500',
+                    checkColor: 'text-white'
+                };
+            }
+            if (n.includes('brown')) {
+                return {
+                    bg: 'bg-amber-800',
+                    border: 'border-amber-900',
+                    ring: 'ring-amber-800',
+                    checkColor: 'text-white'
+                };
+            }
             if (n.includes('rgb') || n.includes('multi')) {
                 return {
                     bg: 'bg-gradient-to-r from-red-400 via-green-400 to-blue-400',

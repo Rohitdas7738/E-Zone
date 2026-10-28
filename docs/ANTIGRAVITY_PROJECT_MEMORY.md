@@ -204,10 +204,11 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Storage Location:** `js/data/products.js` (defining `const originalProducts = [...]`).
 - **Loading Mechanism:** Included as a `<script>` tag before application modules. `js/modules/state.js` initializes `window.products = [...originalProducts]`.
 - **Product ID Structure:** Lowercase kebab-case strings reflecting brand, model, code, or type:
-  - Examples: `jj-rope-light-25m`, `aroma-spn-doubledoor-2826`, `new-12w-sconce-lamp`, `finolex-wire-series`.
-- **Current Verified Product Count:** Exactly **985** products.
+  - Examples: `pritam-color-series-1way-switch`, `jj-rope-light-25m`, `aroma-spn-doubledoor-2826`, `new-12w-sconce-lamp`, `finolex-wire-series`.
+- **Current Verified Product Count:** Exactly **986** products.
 - **Date Verified:** 2026-10-28.
-- **Unique Product IDs:** 985 unique IDs (0 duplicates).
+- **Unique Product IDs:** 986 unique IDs (0 duplicates).
+- **Product Placement Rule:** Every new product added must be placed at the front (index 0) of `originalProducts` in `js/data/products.js` so it automatically appears first in the "All Products" section.
 - **Data Source Model:** Pure local static JavaScript array. Firebase is **never** used to store or sync product catalog data; it is exclusively used for user auth and analytics.
 - **How Product Cards Find Products:** `js/app.js` renders cards containing `openProductPage('${product.id}')`.
 - **How Product Detail Pages Find Products:** `product.html` retrieves the `id` URL parameter (`getQueryProductId()`) and matches against `products.find(p => p.id === productId)`.
@@ -253,6 +254,15 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 ---
 
 ## 6. Recent Work Completed
+
+- **Date:** 2026-10-28
+  - **Task:** Add new product "1 Way Switch" (Pritam Color Series Non Modular) with 5 color variants.
+  - **Files Changed:** `js/data/products.js`, `js/data/config.js`, `product.html`, `product-images/*`.
+  - **What Changed:** Processed uploaded 5-switch photo by cutting into 5 individual clean images (Orange, Green, Black, Brown, Red) and 1 master square composite with "PRITAM" and "COLOR SERIES NON MODULAR" branding on the top-left corner. Inserted the new product at index 0 (front of all products in `js/data/products.js`) with price ₹17/piece (box of 20 = ₹300), 5 color variants, and updated `product.html` variant swatch color config for Orange and Brown.
+  - **Why It Changed:** User added new product inventory to be highlighted at the front of the catalog.
+  - **How It Was Tested:** Automated test suites (`test_brand_and_avatar_fixes.js`, `test_variant_fix.js`, `test_order_and_auth.js`) executed and passed 100%. Verified 1614 variant combinations with 0 conflicts. Verified catalog count increased from 985 to 986 with 0 duplicate IDs.
+  - **Result:** Successfully added and displayed first in catalog with dynamic color selection.
+  - **Product Data Affected:** Yes (1 new product approved by user added at index 0; all 985 existing products strictly preserved).
 
 - **Date:** 2026-10-28
   - **Task:** Remove "Order on WhatsApp" button from inside product cards.
@@ -371,6 +381,13 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
   - **Files Affected:** `js/modules/auth.js`, `login.html`.
   - **Do not reverse this decision without checking:** Auth module design.
 
+- **Decision:** Front-Placement for New Product Additions
+  - **Date:** 2026-10-28
+  - **Reason:** Per client instruction, all new product inventory is prepended at index 0 in `originalProducts` in `js/data/products.js` so it automatically appears first in the "All Products" storefront grid.
+  - **Alternatives Rejected:** Appending to the end of the array.
+  - **Files Affected:** `js/data/products.js`.
+  - **Do not reverse this decision without checking:** User approval.
+
 ---
 
 ## 9. Current Task State
@@ -379,13 +396,15 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Goal:** Maintain persistent memory, protect product catalog, and implement requested enhancements safely.
 - **Task Status:** Completed.
 - **What Has Already Been Completed:**
-  - Removed "Order on WhatsApp" button from inside product action cards (`product.html` and `DOC-20260821-WA0010.html`).
-  - Added safe null guards for `detail-wa-btn` references in `product.html`.
-  - Verified catalog count (985 products, 0 duplicates).
-  - Executed test suites verifying 100% pass on brand attribution, variants, and order persistence.
+  - Processed uploaded switch picture into 5 color variant images (Orange, Green, Black, Brown, Red) and 1 square master composite with "PRITAM" and "COLOR SERIES NON MODULAR" branding.
+  - Added new product "1 Way Switch" (`pritam-color-series-1way-switch`) at index 0 of `originalProducts` in `js/data/products.js`.
+  - Configured price ₹17/piece (box of 20 = ₹300), 5 color variants, and packaging of 20 pcs.
+  - Updated `js/data/config.js` image dictionary and added Orange and Brown color swatches to `product.html`.
+  - Verified catalog count increased from 985 to 986 with 0 duplicate IDs.
+  - Tested 1,614 variant combinations across the entire catalog with 0 collisions.
 - **What is Currently Being Investigated:** None.
 - **Files Currently Being Edited:** None.
-- **Files That Must Not Be Edited:** `js/data/products.js`, `js/data/config.js`, all product catalog records.
+- **Files That Must Not Be Edited:** All existing 985 product records (preserved intact).
 - **Last Error or Symptom:** None.
 - **Next Exact Step:** Await next user instruction.
 - **Waiting for User Decision:** Yes.
@@ -398,12 +417,12 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Development Server Command:** `node server.js` (starts HTTP server on port 3000).
 - **Automated Test Scripts:**
   - `node scratch/test_brand_and_avatar_fixes.js`: Verifies product brand names and account profile picture fallbacks (Passed).
-  - `node scratch/test_variant_fix.js`: Verifies exact matching on 1,609 variant combinations across 246 products (Passed).
+  - `node scratch/test_variant_fix.js`: Verifies exact matching on 1,614 variant combinations across all products (Passed).
   - `node scratch/test_login_button_persistence.js`: Verifies user name persistence across multi-language re-renders (Passed).
   - `node scratch/test_order_and_auth.js`: Verifies order recording, re-ordering, and auth tab isolation (Passed).
 - **Browser Routes to Verify:**
-  - Storefront: `http://localhost:3000/index.html`
-  - Product Details: `http://localhost:3000/product.html?id=jj-rope-light-25m`
+  - Storefront: `http://localhost:3000/index.html` (verifies "1 Way Switch" appears as card #1)
+  - New Product Details: `http://localhost:3000/product.html?id=pritam-color-series-1way-switch` (verifies 5 color swatches and image switching)
   - Cart: `http://localhost:3000/cart.html`
   - Checkout: `http://localhost:3000/checkout.html`
   - Login: `http://localhost:3000/login.html`
@@ -411,8 +430,8 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
   - Standalone Rox AI: `http://localhost:3000/rox-ai.html`
 - **Product Count Verification:**
   - Before: 985 products.
-  - After: 985 products.
-  - ID comparison: 0 changes, 0 duplicates.
+  - After: 986 products.
+  - ID comparison: Exactly 1 new ID added at index 0 (`pritam-color-series-1way-switch`), 0 duplicates, all 985 previous products strictly preserved.
 - **Console and Network Error Status:** Clean; no uncaught exceptions on verified routes.
 
 ---
