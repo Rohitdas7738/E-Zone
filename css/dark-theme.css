@@ -12,10 +12,24 @@
    1. Root Variables & Base Body Transitions
    -------------------------------------------------------------------------- */
 :root {
-    --theme-transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                        color 0.2s ease,
-                        box-shadow 0.3s ease;
+    --theme-transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Minimal & smooth universal cross-fade applied dynamically during theme switch */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                fill 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-delay: 0s !important;
 }
 
 html.dark {
@@ -29,16 +43,40 @@ html.dark {
     --ez-shadow-hover: 0 16px 40px rgba(13, 148, 136, 0.28);
 }
 
+/* Base body background & gradient transition layer */
+body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
 html.dark body {
-    background:
-        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.14), transparent 32rem),
-        radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.09), transparent 28rem),
-        radial-gradient(circle at 50% 65%, rgba(13, 148, 136, 0.08), transparent 38rem),
-        #031418 !important;
+    background-color: #031418 !important;
     color: #f1f5f9 !important;
 }
 
-/* Smooth theme transition across common elements */
+/* Subtle cyber-teal ambient mesh for dark mode */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.14), transparent 32rem),
+        radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.09), transparent 28rem),
+        radial-gradient(circle at 50% 65%, rgba(13, 148, 136, 0.08), transparent 38rem);
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+}
+
+html.dark body::before {
+    opacity: 1;
+}
+
+/* Base surface transitions */
 body, 
 main,
 nav,
@@ -48,6 +86,29 @@ footer,
 .bg-slate-50,
 .bg-slate-100 {
     transition: var(--theme-transition);
+}
+
+/* Dedicated Circular Ripple Curtain for Theme Switching */
+#ezone-theme-curtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999999;
+    display: none;
+    will-change: clip-path, opacity;
+}
+
+#ezone-theme-curtain.curtain-dark {
+    background: radial-gradient(circle at var(--curtain-x, 80%) var(--curtain-y, 30px), #072a33 0%, #031418 70%);
+    box-shadow: inset 0 0 100px rgba(45, 212, 191, 0.2);
+}
+
+#ezone-theme-curtain.curtain-light {
+    background: radial-gradient(circle at var(--curtain-x, 80%) var(--curtain-y, 30px), #ffffff 0%, #f1f5f9 70%);
+    box-shadow: inset 0 0 100px rgba(13, 148, 136, 0.1);
 }
 
 /* --------------------------------------------------------------------------
@@ -194,47 +255,160 @@ html.dark #lang-menu .lang-check-icon {
 }
 
 /* --------------------------------------------------------------------------
-   3. Navbar Theme Toggle Button (Sun / Moon)
+   3. Navbar Theme Toggle Button (Sun / Moon) & Micro-Interactions
    -------------------------------------------------------------------------- */
 .ezone-theme-toggle-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     min-height: 36px;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.8rem;
     border-radius: 0.75rem;
-    background: #062128;
-    border: 1px solid #0e3f4a;
-    color: #e2e8f0;
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     user-select: none;
     flex-shrink: 0;
+    overflow: visible;
 }
 
-.ezone-theme-toggle-btn:hover {
+/* Light mode button aesthetic */
+html:not(.dark) .ezone-theme-toggle-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f766e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html:not(.dark) .ezone-theme-toggle-btn:hover {
+    background: #ffffff;
+    border-color: #0d9488;
+    color: #0f766e;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.18);
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* Dark mode button aesthetic */
+html.dark .ezone-theme-toggle-btn {
+    background: #07232a;
+    border: 1px solid #0e3f4a;
+    color: #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .ezone-theme-toggle-btn:hover {
+    background: #0a2d36;
     border-color: #2dd4bf;
     color: #ffffff;
-    box-shadow: 0 0 15px rgba(45, 212, 191, 0.35);
-    transform: scale(1.02);
+    box-shadow: 0 0 16px rgba(45, 212, 191, 0.35);
+    transform: translateY(-1px) scale(1.02);
 }
 
 .ezone-theme-toggle-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.92) !important;
 }
 
+/* Ripple halo ring pseudo-element */
+.ezone-theme-toggle-btn::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* Spring bounce and pulse effect upon toggle click */
+.ezone-theme-toggle-btn.btn-pulse {
+    animation: themeBtnSpring 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+html:not(.dark) .ezone-theme-toggle-btn.btn-pulse::after {
+    animation: themeHaloPulseLight 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.dark .ezone-theme-toggle-btn.btn-pulse::after {
+    animation: themeHaloPulseDark 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes themeBtnSpring {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9); }
+    60% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+@keyframes themeHaloPulseLight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5);
+        opacity: 1;
+    }
+    100% {
+        box-shadow: 0 0 0 14px rgba(13, 148, 136, 0);
+        opacity: 0;
+    }
+}
+
+@keyframes themeHaloPulseDark {
+    0% {
+        box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+        opacity: 1;
+    }
+    100% {
+        box-shadow: 0 0 0 14px rgba(45, 212, 191, 0);
+        opacity: 0;
+    }
+}
+
+/* Sun / Moon Icon transition and rotation */
 .ezone-theme-toggle-btn .theme-toggle-icon {
+    display: inline-block;
     font-size: 0.875rem;
-    transition: transform 0.3s ease;
+    transform-origin: center center;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
 }
 
 .ezone-theme-toggle-btn:hover .theme-toggle-icon {
-    transform: rotate(20deg);
+    transform: rotate(25deg) scale(1.1);
+}
+
+.ezone-theme-toggle-btn.btn-pulse .theme-toggle-icon {
+    animation: themeIconSpin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes themeIconSpin {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    45% {
+        transform: rotate(180deg) scale(0.35);
+        opacity: 0.35;
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Accessibility: Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+    #ezone-theme-curtain {
+        display: none !important;
+    }
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    html.theme-transitioning *::before,
+    html.theme-transitioning *::after {
+        transition: none !important;
+    }
+    .ezone-theme-toggle-btn.btn-pulse,
+    .ezone-theme-toggle-btn.btn-pulse::after,
+    .ezone-theme-toggle-btn.btn-pulse .theme-toggle-icon {
+        animation: none !important;
+    }
 }
 
 /* --------------------------------------------------------------------------
