@@ -12,25 +12,36 @@
    1. Root Variables & Base Body Transitions
    -------------------------------------------------------------------------- */
 :root {
-    --theme-transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                        color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --theme-transition: background-color 220ms ease,
+                        border-color 220ms ease,
+                        color 180ms ease,
+                        box-shadow 220ms ease;
 }
 
-/* Smooth theme transition applied exclusively during the 300ms theme toggle window */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                fill 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                stroke 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    transition-delay: 0s !important;
+/* Lightweight targeted surface transitions (strictly avoids animating product card descendants) */
+html.theme-transitioning body,
+html.theme-transitioning nav#main-navbar,
+html.theme-transitioning .main-navigation-bar,
+html.theme-transitioning header,
+html.theme-transitioning main,
+html.theme-transitioning footer,
+html.theme-transitioning #roxx-ai-widget,
+html.theme-transitioning .ezone-theme-toggle-btn {
+    transition: background-color 220ms ease,
+                border-color 220ms ease,
+                color 180ms ease,
+                box-shadow 220ms ease;
+}
+
+html.theme-transitioning body::before {
+    transition: opacity 220ms ease;
+}
+
+/* Progressive enhancement: native View Transition API root cross-fade (220ms) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease;
 }
 
 html.dark {
@@ -372,10 +383,19 @@ html.dark .ezone-theme-toggle-btn.btn-pulse::after {
 
 /* Accessibility: Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-    html.theme-transitioning,
-    html.theme-transitioning *,
-    html.theme-transitioning *::before,
-    html.theme-transitioning *::after {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+    html.theme-transitioning body,
+    html.theme-transitioning nav#main-navbar,
+    html.theme-transitioning .main-navigation-bar,
+    html.theme-transitioning header,
+    html.theme-transitioning main,
+    html.theme-transitioning footer,
+    html.theme-transitioning #roxx-ai-widget,
+    html.theme-transitioning .ezone-theme-toggle-btn,
+    html.theme-transitioning body::before {
         transition: none !important;
     }
     .ezone-theme-toggle-btn.btn-pulse,

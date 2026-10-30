@@ -44,7 +44,7 @@
             themeTransitionTimer = setTimeout(() => {
                 root.classList.remove('theme-transitioning');
                 themeTransitionTimer = null;
-            }, 300);
+            }, 240);
         } else {
             root.classList.remove('theme-transitioning');
             if (themeTransitionTimer) {
@@ -97,7 +97,10 @@
 
     /**
      * Smoothly animate theme switch in both directions (Light -> Dark & Dark -> Light).
-     * Applies theme once immediately with a scoped 300ms CSS transition across theme properties.
+     * Authoritative single-phase execution:
+     * - Uses native View Transition API as progressive enhancement when available.
+     * - Falls back to lightweight targeted CSS surface transition (220ms).
+     * - Strictly applies theme exactly ONCE per toggle.
      */
     function switchThemeAnimated(nextTheme, event) {
         const isCurrentlyDark = document.documentElement.classList.contains('dark');
@@ -120,8 +123,33 @@
 
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Apply theme exactly once
-        applyTheme(nextTheme, !prefersReducedMotion);
+        // Clean up any active CSS transition timer before starting new switch
+        if (themeTransitionTimer) {
+            clearTimeout(themeTransitionTimer);
+            themeTransitionTimer = null;
+            document.documentElement.classList.remove('theme-transitioning');
+        }
+
+        // Reduced motion: apply immediately with zero transition
+        if (prefersReducedMotion) {
+            applyTheme(nextTheme, false);
+            return;
+        }
+
+        // Progressive Enhancement: native View Transitions API (Chromium / Safari 18+)
+        if (typeof document.startViewTransition === 'function') {
+            try {
+                document.startViewTransition(() => {
+                    applyTheme(nextTheme, false);
+                });
+                return;
+            } catch (err) {
+                // If any error in view transition, fall through to targeted CSS transition
+            }
+        }
+
+        // Fallback: Targeted high-level CSS transition (220ms)
+        applyTheme(nextTheme, true);
     }
 
     /**
