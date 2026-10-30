@@ -12,23 +12,24 @@
    1. Root Variables & Base Body Transitions
    -------------------------------------------------------------------------- */
 :root {
-    --theme-transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                        color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --theme-transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Minimal & smooth universal cross-fade applied dynamically during theme switch */
+/* Smooth theme transition applied exclusively during the 300ms theme toggle window */
 html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
-    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                fill 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                stroke 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                fill 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                stroke 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     transition-delay: 0s !important;
 }
 
@@ -47,8 +48,7 @@ html.dark {
 body {
     background-color: #f8fafc;
     color: #0f172a;
-    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: var(--theme-transition);
     position: relative;
 }
 
@@ -68,7 +68,7 @@ body::before {
         radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.09), transparent 28rem),
         radial-gradient(circle at 50% 65%, rgba(13, 148, 136, 0.08), transparent 38rem);
     opacity: 0;
-    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
 }
 
@@ -86,29 +86,6 @@ footer,
 .bg-slate-50,
 .bg-slate-100 {
     transition: var(--theme-transition);
-}
-
-/* Dedicated Circular Ripple Curtain for Theme Switching */
-#ezone-theme-curtain {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 999999;
-    display: none;
-    will-change: clip-path, opacity;
-}
-
-#ezone-theme-curtain.curtain-dark {
-    background: radial-gradient(circle at var(--curtain-x, 80%) var(--curtain-y, 30px), #072a33 0%, #031418 70%);
-    box-shadow: inset 0 0 100px rgba(45, 212, 191, 0.2);
-}
-
-#ezone-theme-curtain.curtain-light {
-    background: radial-gradient(circle at var(--curtain-x, 80%) var(--curtain-y, 30px), #ffffff 0%, #f1f5f9 70%);
-    box-shadow: inset 0 0 100px rgba(13, 148, 136, 0.1);
 }
 
 /* --------------------------------------------------------------------------
@@ -395,9 +372,6 @@ html.dark .ezone-theme-toggle-btn.btn-pulse::after {
 
 /* Accessibility: Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-    #ezone-theme-curtain {
-        display: none !important;
-    }
     html.theme-transitioning,
     html.theme-transitioning *,
     html.theme-transitioning *::before,
