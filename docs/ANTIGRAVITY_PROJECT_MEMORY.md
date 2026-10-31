@@ -29,7 +29,7 @@
 
 - **Overall Status:** Working / Actively Maintained
 - **What is Currently Working:**
-  - **Product Catalog Display:** 985 verified electrical products across diverse categories (Wires & Cables, Switches & Sockets, MCBs & Distribution Boards, Lights & Decoratives, PVC Plastics, Accessories).
+  - **Product Catalog Display:** 989 verified electrical products across diverse categories (Wires & Cables, Switches & Sockets, MCBs & Distribution Boards, Lights & Decoratives, PVC Plastics, Accessories).
   - **Product Detail Pages (`product.html`):** Dynamic product loader via `?id=...`, gallery image carousel with counter, real-time variant selection without price/spec collision, and WhatsApp inquiry buttons.
   - **Search & Filter Engine (`search.js`, `filters.js`):** Text search, category filtering chips, brand filter buttons with dynamic active states, and browser-based voice search via Web Speech API.
   - **Cart & Buy Now Flow (`cart.js`, `cart.html`):** Cart quantity controls, persistent `localStorage` storage (`ezone_cart`), dynamic item subtotal calculation, and instant "Buy Now" session staging.
@@ -204,9 +204,9 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Loading Mechanism:** Included as a `<script>` tag before application modules. `js/modules/state.js` initializes `window.products = [...originalProducts]`.
 - **Product ID Structure:** Lowercase kebab-case strings reflecting brand, model, code, or type:
   - Examples: `pritam-color-series-1way-switch`, `jj-rope-light-25m`, `aroma-spn-doubledoor-2826`, `new-12w-sconce-lamp`, `finolex-wire-series`.
-- **Current Verified Product Count:** Exactly **986** products.
-- **Date Verified:** 2026-10-29.
-- **Unique Product IDs:** 986 unique IDs (0 duplicates).
+- **Current Verified Product Count:** Exactly **989** products.
+- **Date Verified:** 2026-10-31.
+- **Unique Product IDs:** 989 unique IDs (0 duplicates).
 - **Product Placement Rule:** Every new product added must be placed at the front (index 0) of `originalProducts` in `js/data/products.js` so it automatically appears first in the "All Products" section.
 - **Data Source Model:** Pure local static JavaScript array. Firebase is **never** used to store or sync product catalog data; it is exclusively used for user auth and analytics.
 - **How Product Cards Find Products:** `js/app.js` renders cards containing `openProductPage('${product.id}')`.
@@ -253,6 +253,32 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 ---
 
 ## 6. Recent Work Completed
+
+- **Date:** 2026-10-31
+  - **Task:** Update product image for "1 Way Switch PATAYA Non Modular".
+  - **Files Changed:** `product-images/pritam-pataya-series-1way-switch.webp`, `product-images/pritam-pataya-1way-switch.webp`, `docs/ANTIGRAVITY_PROJECT_MEMORY.md`.
+  - **What Changed:** Replaced the Pataya switch showcase and close-up images with the newly uploaded image depicting the Pritam PATAYA 1-way switch alongside the 5-pin socket plate, processed into square padded 1024x1024 and 800x800 WebP assets.
+  - **Why It Changed:** User provided the updated final photography for the PATAYA series switch.
+  - **How It Was Tested:** Automated regression tests executed and passed 100%. Verified asset dimensions and HTTP 200 response on server endpoint.
+  - **Result:** Successfully updated Pataya switch imagery across storefront and detail views.
+  - **Product Data Affected:** No (product metadata, price, and catalog count strictly preserved).
+
+- **Date:** 2026-10-31
+  - **Task:** Add 3 new Pritam Non-Modular Switch products (PC Non Modular, ALFA Non Modular, PATAYA Non Modular) with user uploaded images.
+  - **Files Changed:** `js/data/products.js`, `js/data/config.js`, `product-images/*`, `docs/ANTIGRAVITY_PROJECT_MEMORY.md`.
+  - **What Changed:** 
+    - Processed 3 uploaded images into high-resolution, square padded WebP showcase assets (`pritam-pc-series-1way-switch.webp`, `pritam-alfa-series-1way-switch.webp`, `pritam-pataya-series-1way-switch.webp`) and focused single-switch close-ups (`pritam-pc-1way-switch.webp`, `pritam-alfa-1way-switch.webp`, `pritam-pataya-1way-switch.webp`).
+    - Added 3 new products at index 0, 1, and 2 in `originalProducts` in `js/data/products.js`:
+      1. `pritam-pc-series-1way-switch` ("1 Way Switch PC Non Modular"): Price ₹17/piece, Box Pack: 20 Pcs (₹300).
+      2. `pritam-alfa-series-1way-switch` ("1 Way Switch ALFA Non Modular"): Price ₹15/piece, Box Pack: 20 Pcs (₹250).
+      3. `pritam-pataya-series-1way-switch` ("1 Way Switch PATAYA Non Modular"): Price ₹15/piece, Box Pack: 20 Pcs (₹250).
+    - Registered image mappings in `js/data/config.js` (`PRODUCT_IMAGES`).
+    - Verified catalog count increased from 986 to 989 with 0 duplicate IDs.
+    - Verified all 986 previously existing products remain 100% untouched.
+  - **Why It Changed:** User provided new product photography and specifications for 3 new non-modular Pritam switches to be featured at the front of the catalog.
+  - **How It Was Tested:** Automated catalog verification checked all 989 product IDs. Automated regression test suites (`test_brand_and_avatar_fixes.js`, `test_variant_fix.js`, `test_login_button_persistence.js`, `test_order_and_auth.js`) executed and passed 100%. Development server probed on port 3000, returning HTTP 200 on all pages and image routes.
+  - **Result:** Successfully added and displayed at the front of the catalog grid and available on individual product detail pages.
+  - **Product Data Affected:** Yes (3 new products approved by user added at indices 0-2; all 986 existing products strictly preserved).
 
 - **Date:** 2026-10-30
   - **Task:** Eliminate broad descendant transition (`html.theme-transitioning *`) and implement lightweight high-performance targeted surface transition with View Transition progressive enhancement.
@@ -447,16 +473,14 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Goal:** Maintain persistent memory, protect product catalog, and implement requested enhancements safely.
 - **Task Status:** Completed.
 - **What Has Already Been Completed:**
-  - Diagnosed performance impact of universal descendant selector (`html.theme-transitioning *`).
-  - Replaced wildcard rules with 8 high-level stable surface selectors in `css/dark-theme.css`.
-  - Integrated native `document.startViewTransition` progressive enhancement in `js/modules/theme.js` with fallback to 220ms targeted surface transition.
-  - Confirmed theme applies strictly once per toggle with instant timer cleanup on rapid clicks.
-  - Verified 100% preservation of all 986 products, store colors, theme persistence, and layout.
-  - Verified 100% pass on all regression test suites.
+  - Replaced the imagery for "1 Way Switch PATAYA Non Modular" (`pritam-pataya-series-1way-switch`) with the newly uploaded image.
+  - Generated both the full series showcase WebP (`product-images/pritam-pataya-series-1way-switch.webp`) and switch close-up (`product-images/pritam-pataya-1way-switch.webp`).
+  - Preserved all catalog records, pricing, and specs across all 989 items.
+  - Verified 100% pass on all automated test suites.
   - Verified development server active on `http://localhost:3000/`.
 - **What is Currently Being Investigated:** None.
 - **Files Currently Being Edited:** None.
-- **Files That Must Not Be Edited:** All 986 product records (preserved intact).
+- **Files That Must Not Be Edited:** All 989 product records (preserved intact).
 - **Last Error or Symptom:** None.
 - **Next Exact Step:** Await user feedback or next instruction.
 - **Waiting for User Decision:** Yes.
@@ -473,7 +497,20 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
   - `node scratch/test_login_button_persistence.js`: Verifies user name persistence across multi-language re-renders (Passed).
   - `node scratch/test_order_and_auth.js`: Verifies order recording, re-ordering, and auth tab isolation (Passed).
 - **Browser Routes to Verify:**
-  - Storefront: `http://localhost:3000/index.html` (verifies "1 Way Switch" appears as card #1)
+  - Storefront: `http://localhost:3000/index.html` (verifies the new switches appear as cards #1, #2, and #3)
+  - 1 Way Switch PC Non Modular: `http://localhost:3000/product.html?id=pritam-pc-series-1way-switch`
+  - 1 Way Switch ALFA Non Modular: `http://localhost:3000/product.html?id=pritam-alfa-series-1way-switch`
+  - 1 Way Switch PATAYA Non Modular: `http://localhost:3000/product.html?id=pritam-pataya-series-1way-switch`
+  - Cart: `http://localhost:3000/cart.html`
+  - Checkout: `http://localhost:3000/checkout.html`
+  - Login: `http://localhost:3000/login.html`
+  - Wishlist: `http://localhost:3000/wishlist.html`
+  - Standalone Rox AI: `http://localhost:3000/rox-ai.html`
+- **Product Count Verification:**
+  - Before: 986 products.
+  - After: 989 products.
+  - ID comparison: Exactly 3 new IDs added at indices 0-2 (`pritam-pc-series-1way-switch`, `pritam-alfa-series-1way-switch`, `pritam-pataya-series-1way-switch`), 0 duplicates, all 986 previous products strictly preserved.
+- **Console and Network Error Status:** Clean; HTTP 200 on all verified routes.
   - New Product Details: `http://localhost:3000/product.html?id=pritam-color-series-1way-switch` (verifies 5 color swatches and image switching)
   - Cart: `http://localhost:3000/cart.html`
   - Checkout: `http://localhost:3000/checkout.html`

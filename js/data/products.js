@@ -1,5 +1,83 @@
 const originalProducts = [
     {
+        "id": "pritam-pc-series-1way-switch",
+        "name": "1 Way Switch PC Non Modular",
+        "brand": "Pritam",
+        "category": "switch and sockets",
+        "price": 17,
+        "originalPrice": 25,
+        "discountPercent": 32,
+        "emoji": "🔘",
+        "spec": "Pritam PC Series 1 Way Non-Modular Switch • High-Grade Pure White Polycarbonate Body • Price: ₹17/piece • Box Pack: 20 Pcs (₹300) • Packaging: 20 pcs",
+        "image": "product-images/pritam-pc-series-1way-switch.webp",
+        "images": [
+            "product-images/pritam-pc-series-1way-switch.webp",
+            "product-images/pritam-pc-1way-switch.webp"
+        ],
+        "specifications": {
+            "Brand": "Pritam",
+            "Series": "PC Series (Non-Modular)",
+            "Type": "1 Way Switch",
+            "Color": "White",
+            "Rated Current": "6A / 10A, 240V AC",
+            "Price Per Piece": "₹17.00",
+            "Packaging": "20 Pcs / Box",
+            "Box Price": "₹300.00"
+        }
+    },
+    {
+        "id": "pritam-alfa-series-1way-switch",
+        "name": "1 Way Switch ALFA Non Modular",
+        "brand": "Pritam",
+        "category": "switch and sockets",
+        "price": 15,
+        "originalPrice": 20,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Pritam ALFA Series 1 Way Non-Modular Switch • Durable Glossy Finish with Screws • Heavy Brass Terminals • Price: ₹15/piece • Box Pack: 20 Pcs (₹250) • Packaging: 20 pcs",
+        "image": "product-images/pritam-alfa-series-1way-switch.webp",
+        "images": [
+            "product-images/pritam-alfa-series-1way-switch.webp",
+            "product-images/pritam-alfa-1way-switch.webp"
+        ],
+        "specifications": {
+            "Brand": "Pritam",
+            "Series": "ALFA Series (Non-Modular)",
+            "Type": "1 Way Switch",
+            "Color": "White",
+            "Rated Current": "6A / 10A, 240V AC",
+            "Price Per Piece": "₹15.00",
+            "Packaging": "20 Pcs / Box",
+            "Box Price": "₹250.00"
+        }
+    },
+    {
+        "id": "pritam-pataya-series-1way-switch",
+        "name": "1 Way Switch PATAYA Non Modular",
+        "brand": "Pritam",
+        "category": "switch and sockets",
+        "price": 15,
+        "originalPrice": 20,
+        "discountPercent": 25,
+        "emoji": "🔘",
+        "spec": "Pritam PATAYA Series 1 Way Non-Modular Switch • Classic Flush Design with Screws • Smooth Rocker Action • Price: ₹15/piece • Box Pack: 20 Pcs (₹250) • Packaging: 20 pcs",
+        "image": "product-images/pritam-pataya-series-1way-switch.webp",
+        "images": [
+            "product-images/pritam-pataya-series-1way-switch.webp",
+            "product-images/pritam-pataya-1way-switch.webp"
+        ],
+        "specifications": {
+            "Brand": "Pritam",
+            "Series": "PATAYA Series (Non-Modular)",
+            "Type": "1 Way Switch",
+            "Color": "White",
+            "Rated Current": "6A / 10A, 240V AC",
+            "Price Per Piece": "₹15.00",
+            "Packaging": "20 Pcs / Box",
+            "Box Price": "₹250.00"
+        }
+    },
+    {
         "id": "pritam-color-series-1way-switch",
         "name": "1 Way Switch",
         "brand": "Pritam",
