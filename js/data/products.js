@@ -9,10 +9,11 @@ const originalProducts = [
         "discountPercent": 32,
         "emoji": "🔘",
         "spec": "Pritam PC Series 1 Way Non-Modular Switch • High-Grade Pure White Polycarbonate Body • Price: ₹17/piece • Box Pack: 20 Pcs (₹300) • Packaging: 20 pcs",
-        "image": "product-images/pritam-pc-series-1way-switch.webp",
+        "image": "product-images/pritam-pc-1way-switch.webp",
         "images": [
-            "product-images/pritam-pc-series-1way-switch.webp",
-            "product-images/pritam-pc-1way-switch.webp"
+            "product-images/pritam-pc-1way-switch.webp",
+            "product-images/pritam-pc-oval-switch.webp",
+            "product-images/pritam-pc-series-1way-switch.webp"
         ],
         "specifications": {
             "Brand": "Pritam",
@@ -35,10 +36,10 @@ const originalProducts = [
         "discountPercent": 25,
         "emoji": "🔘",
         "spec": "Pritam ALFA Series 1 Way Non-Modular Switch • Durable Glossy Finish with Screws • Heavy Brass Terminals • Price: ₹15/piece • Box Pack: 20 Pcs (₹250) • Packaging: 20 pcs",
-        "image": "product-images/pritam-alfa-series-1way-switch.webp",
+        "image": "product-images/pritam-alfa-1way-switch.webp",
         "images": [
-            "product-images/pritam-alfa-series-1way-switch.webp",
-            "product-images/pritam-alfa-1way-switch.webp"
+            "product-images/pritam-alfa-1way-switch.webp",
+            "product-images/pritam-alfa-series-1way-switch.webp"
         ],
         "specifications": {
             "Brand": "Pritam",
@@ -61,10 +62,10 @@ const originalProducts = [
         "discountPercent": 25,
         "emoji": "🔘",
         "spec": "Pritam PATAYA Series 1 Way Non-Modular Switch • Classic Flush Design with Screws • Smooth Rocker Action • Price: ₹15/piece • Box Pack: 20 Pcs (₹250) • Packaging: 20 pcs",
-        "image": "product-images/pritam-pataya-series-1way-switch.webp",
+        "image": "product-images/pritam-pataya-1way-switch.webp",
         "images": [
-            "product-images/pritam-pataya-series-1way-switch.webp",
-            "product-images/pritam-pataya-1way-switch.webp"
+            "product-images/pritam-pataya-1way-switch.webp",
+            "product-images/pritam-pataya-series-1way-switch.webp"
         ],
         "specifications": {
             "Brand": "Pritam",

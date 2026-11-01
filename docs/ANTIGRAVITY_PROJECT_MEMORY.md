@@ -254,6 +254,33 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 
 ## 6. Recent Work Completed
 
+- **Date:** 2026-11-01
+  - **Task:** Add single-switch images for ALFA and PATAYA Non Modular switches and place them before the 2-object images.
+  - **Files Changed:** `product-images/pritam-alfa-1way-switch.webp`, `product-images/pritam-pataya-1way-switch.webp`, `js/data/products.js`, `js/data/config.js`, `docs/ANTIGRAVITY_PROJECT_MEMORY.md`.
+  - **What Changed:** 
+    - Cropped single switches from ALFA (`media_1793426630071_65249055.jpg`) and PATAYA (`media_1793429061072_8c242343.jpg`) product images into clean 1000×1000 square WebP assets, excluding the sockets.
+    - Updated `pritam-alfa-series-1way-switch` and `pritam-pataya-series-1way-switch` in `js/data/products.js` to feature the single switch as the primary card `image`, followed by the 2-object series image in `images: [...]`.
+    - Updated `PRODUCT_IMAGES` mappings in `js/data/config.js` to `pritam-alfa-1way-switch` and `pritam-pataya-1way-switch`.
+    - Preserved product prices, specifications, and catalog count (989).
+  - **Why It Changed:** User requested showing single switches (excluding the sockets) on the storefront product cards and ordering them before the 2-object images in the gallery.
+  - **How It Was Tested:** Automated regression tests executed and passed 100%. Development server probed on port 3000, returning HTTP 200 on all image and product detail endpoints.
+  - **Result:** Successfully displays single switches on storefront cards for both ALFA and PATAYA.
+  - **Product Data Affected:** No (product metadata, price, and catalog count strictly preserved).
+
+- **Date:** 2026-11-01
+  - **Task:** Add 2 single-switch images for "1 Way Switch PC Non Modular" and place them before the 3-object series image.
+  - **Files Changed:** `product-images/pritam-pc-1way-switch.webp`, `product-images/pritam-pc-oval-switch.webp`, `js/data/products.js`, `js/data/config.js`, `docs/ANTIGRAVITY_PROJECT_MEMORY.md`.
+  - **What Changed:** 
+    - Cropped the rectangular 1-way switch and oval switch separately from the PC series image (`media_1793426575498_2b533576.jpg`), excluding the socket, and formatted them into 1000×1000 square WebP assets.
+    - Updated `pritam-pc-series-1way-switch` in `js/data/products.js` so `image` points to `product-images/pritam-pc-1way-switch.webp` (featuring the single 1-way switch on the product card).
+    - Updated `images` gallery array to order the single switches first: `[pritam-pc-1way-switch.webp, pritam-pc-oval-switch.webp, pritam-pc-series-1way-switch.webp]`.
+    - Updated `PRODUCT_IMAGES` dictionary in `js/data/config.js` to map to `pritam-pc-1way-switch`.
+    - Preserved product price, specs, catalog count (989), and all existing products.
+  - **Why It Changed:** User requested showing single switches (rectangular and oval, excluding the socket) on the product card and placing them before the 3-object series image.
+  - **How It Was Tested:** Automated regression tests (`test_brand_and_avatar_fixes.js`, `test_variant_fix.js`, `test_login_button_persistence.js`, `test_order_and_auth.js`) executed and passed 100%. Development server probed on port 3000, returning HTTP 200 on all image and product detail endpoints.
+  - **Result:** Successfully features the single switch on the storefront product card with single switches appearing first in the gallery.
+  - **Product Data Affected:** No (product metadata, price, and catalog count strictly preserved).
+
 - **Date:** 2026-10-31
   - **Task:** Update product image for "1 Way Switch PATAYA Non Modular".
   - **Files Changed:** `product-images/pritam-pataya-series-1way-switch.webp`, `product-images/pritam-pataya-1way-switch.webp`, `docs/ANTIGRAVITY_PROJECT_MEMORY.md`.
@@ -473,10 +500,11 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Goal:** Maintain persistent memory, protect product catalog, and implement requested enhancements safely.
 - **Task Status:** Completed.
 - **What Has Already Been Completed:**
-  - Replaced the imagery for "1 Way Switch PATAYA Non Modular" (`pritam-pataya-series-1way-switch`) with the newly uploaded image.
-  - Generated both the full series showcase WebP (`product-images/pritam-pataya-series-1way-switch.webp`) and switch close-up (`product-images/pritam-pataya-1way-switch.webp`).
-  - Preserved all catalog records, pricing, and specs across all 989 items.
-  - Verified 100% pass on all automated test suites.
+  - Cropped single switches for ALFA and PATAYA Non Modular products (excluding sockets) into clean 1000×1000 square WebP assets.
+  - Updated `pritam-alfa-series-1way-switch` and `pritam-pataya-series-1way-switch` in `js/data/products.js` so the single switch is the primary card image.
+  - Placed single-switch images before the 2-object images in the gallery arrays for both products.
+  - Updated `PRODUCT_IMAGES` mappings in `js/data/config.js`.
+  - Verified 100% pass on all regression test suites.
   - Verified development server active on `http://localhost:3000/`.
 - **What is Currently Being Investigated:** None.
 - **Files Currently Being Edited:** None.

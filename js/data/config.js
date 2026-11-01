@@ -31,9 +31,9 @@ const EZONE_CONFIG = {
 };
 
 const PRODUCT_IMAGES = {
-    "pritam-pc-series-1way-switch": "pritam-pc-series-1way-switch",
-    "pritam-alfa-series-1way-switch": "pritam-alfa-series-1way-switch",
-    "pritam-pataya-series-1way-switch": "pritam-pataya-series-1way-switch",
+    "pritam-pc-series-1way-switch": "pritam-pc-1way-switch",
+    "pritam-alfa-series-1way-switch": "pritam-alfa-1way-switch",
+    "pritam-pataya-series-1way-switch": "pritam-pataya-1way-switch",
     "pritam-color-series-1way-switch": "pritam-color-series-1way-switch",
     "aroma-plus-extension-cord-5m": "aroma-flex-2632",
     "aroma-plus-computer-extension-board": "aroma-strip-2647",
