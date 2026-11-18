@@ -496,22 +496,32 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 
 ## 9. Current Task State
 
-- **Current Task:** Standby / Ready for next instruction.
-- **Goal:** Maintain persistent memory, protect product catalog, and implement requested enhancements safely.
-- **Task Status:** Completed.
+- **Current Task:** Eliminate theme toggle lag and freezing on homepage (Light/Dark mode instant switch).
+- **Goal:**
+  - Remove `document.startViewTransition()` to stop full-document snapshotting and heavy repaints across all product cards.
+  - Implement instantaneous, freeze-free theme toggling via `html.ezone-theme-switching` disabling transitions during theme class update.
+  - Remove broad transition blocks from `css/dark-theme.css` (`body, main, nav, footer, .product-card, .bg-white, .bg-slate-50, .bg-slate-100`).
+  - Verify that no listener on `ezonethemechange` triggers `renderProducts()`, image reloads, or DOM replacements.
+  - Maintain theme persistence, button icons/states, accessibility, prefers-reduced-motion, and all 989 products.
+- **Task Status:** Completed & verified.
 - **What Has Already Been Completed:**
-  - Cropped single switches for ALFA and PATAYA Non Modular products (excluding sockets) into clean 1000×1000 square WebP assets.
-  - Updated `pritam-alfa-series-1way-switch` and `pritam-pataya-series-1way-switch` in `js/data/products.js` so the single switch is the primary card image.
-  - Placed single-switch images before the 2-object images in the gallery arrays for both products.
-  - Updated `PRODUCT_IMAGES` mappings in `js/data/config.js`.
-  - Verified 100% pass on all regression test suites.
-  - Verified development server active on `http://localhost:3000/`.
-- **What is Currently Being Investigated:** None.
-- **Files Currently Being Edited:** None.
-- **Files That Must Not Be Edited:** All 989 product records (preserved intact).
-- **Last Error or Symptom:** None.
-- **Next Exact Step:** Await user feedback or next instruction.
-- **Waiting for User Decision:** Yes.
+  - Removed `document.startViewTransition()` completely from `js/modules/theme.js` to eliminate DOM tree snapshotting lag.
+  - Implemented instant synchronous theme swap in `js/modules/theme.js` using temporary `html.ezone-theme-switching` class.
+  - Added double `requestAnimationFrame` (and 50ms fallback) cleanup of `html.ezone-theme-switching`.
+  - Added CSS rule to `css/dark-theme.css` disabling all transitions, animations, and scroll-behavior during switching.
+  - Completely removed the heavy broad transition block (`body, main, nav, footer, .product-card, .bg-white, .bg-slate-50, .bg-slate-100 { transition: var(--theme-transition); }`).
+  - Removed full-viewport background transition on `body` and `body::before` to eliminate repaint stutters.
+  - Preserved button micro-interactions, icons, labels, titles, aria-pressed, and prefers-reduced-motion.
+  - Verified catalog count remains exactly 989 products with 0 duplicates.
+  - All regression and performance test suites passed 100%.
+- **Files Edited:**
+  - `docs/ANTIGRAVITY_PROJECT_MEMORY.md`
+  - `js/modules/theme.js`
+  - `css/dark-theme.css`
+- **Files Preserved Intact:** All 989 product records in `js/data/products.js`.
+- **Last Error or Symptom:** Severe lag, page freeze, and product card image reloading/flicker during theme toggle on homepage (Resolved).
+- **Next Exact Step:** Report completion to user with localhost link.
+- **Waiting for User Decision:** No.
 
 ---
 
@@ -520,6 +530,7 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
 - **Build Command:** Static project — no build step required.
 - **Development Server Command:** `node server.js` (starts HTTP server on port 3000).
 - **Automated Test Scripts:**
+  - `node scratch/test_theme_switch_performance.js`: Verifies instant theme toggling, startViewTransition bypass, aria states, and rapid switching stability (Passed).
   - `node scratch/test_brand_and_avatar_fixes.js`: Verifies product brand names and account profile picture fallbacks (Passed).
   - `node scratch/test_variant_fix.js`: Verifies exact matching on 1,614 variant combinations across all products (Passed).
   - `node scratch/test_login_button_persistence.js`: Verifies user name persistence across multi-language re-renders (Passed).

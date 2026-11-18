@@ -6,7 +6,7 @@
 (function () {
     const THEME_STORAGE_KEY = 'ezone_theme';
     const THEME_INIT_KEY = 'ezone_theme_init_light_v1';
-    let themeTransitionTimer = null;
+    let switchingTimer = null;
 
     /**
      * Get preferred theme: defaults strictly to 'light' mode
@@ -30,28 +30,12 @@
 
     /**
      * Apply theme to <html> element
+     * Modifies only documentElement classes, dataset, style.colorScheme, localStorage, and button UI
      * @param {string} theme - 'dark' or 'light'
-     * @param {boolean} animated - Whether to apply universal CSS cross-fade
      */
-    function applyTheme(theme, animated = false) {
+    function applyTheme(theme) {
         const isDark = theme === 'dark';
         const root = document.documentElement;
-        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (animated && !prefersReducedMotion) {
-            root.classList.add('theme-transitioning');
-            clearTimeout(themeTransitionTimer);
-            themeTransitionTimer = setTimeout(() => {
-                root.classList.remove('theme-transitioning');
-                themeTransitionTimer = null;
-            }, 240);
-        } else {
-            root.classList.remove('theme-transitioning');
-            if (themeTransitionTimer) {
-                clearTimeout(themeTransitionTimer);
-                themeTransitionTimer = null;
-            }
-        }
 
         if (isDark) {
             root.classList.add('dark');
@@ -96,14 +80,15 @@
     }
 
     /**
-     * Smoothly animate theme switch in both directions (Light -> Dark & Dark -> Light).
-     * Authoritative single-phase execution:
-     * - Uses native View Transition API as progressive enhancement when available.
-     * - Falls back to lightweight targeted CSS surface transition (220ms).
-     * - Strictly applies theme exactly ONCE per toggle.
+     * Instant, zero-lag theme switch:
+     * - Bypasses full-document startViewTransition() to avoid heavy snapshotting of catalog DOM.
+     * - Adds temporary html.ezone-theme-switching to disable all broad CSS transitions.
+     * - Synchronously swaps theme classes and color schemes.
+     * - Cleans up the switching class on the next animation frames (or 50ms fallback).
      */
     function switchThemeAnimated(nextTheme, event) {
-        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        const root = document.documentElement;
+        const isCurrentlyDark = root.classList.contains('dark');
         const isNextDark = nextTheme === 'dark';
         if (isCurrentlyDark === isNextDark) return;
 
@@ -118,38 +103,42 @@
             ? (evt.currentTarget || evt.target).closest('.ezone-theme-toggle-btn, .theme-pill-btn')
             : document.querySelector('.ezone-theme-toggle-btn');
 
-        // Micro-interaction on toggle button: spring bounce & halo ripple
-        triggerButtonPulse(triggerEl);
-
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Clean up any active CSS transition timer before starting new switch
-        if (themeTransitionTimer) {
-            clearTimeout(themeTransitionTimer);
-            themeTransitionTimer = null;
-            document.documentElement.classList.remove('theme-transitioning');
+        // Micro-interaction on toggle button: spring bounce & halo ripple
+        if (!prefersReducedMotion) {
+            triggerButtonPulse(triggerEl);
         }
 
-        // Reduced motion: apply immediately with zero transition
-        if (prefersReducedMotion) {
-            applyTheme(nextTheme, false);
-            return;
+        // Cancel previous switching timer if any
+        if (switchingTimer) {
+            clearTimeout(switchingTimer);
+            switchingTimer = null;
         }
 
-        // Progressive Enhancement: native View Transitions API (Chromium / Safari 18+)
-        if (typeof document.startViewTransition === 'function') {
-            try {
-                document.startViewTransition(() => {
-                    applyTheme(nextTheme, false);
-                });
-                return;
-            } catch (err) {
-                // If any error in view transition, fall through to targeted CSS transition
+        // Add temporary fast-switch class to suppress all broad transitions/animations during class swap
+        root.classList.add('ezone-theme-switching');
+
+        // Apply theme synchronously (classList, dataset, colorScheme, localStorage, UI sync)
+        applyTheme(nextTheme);
+
+        // Clean up ezone-theme-switching on the next animation frames or max 50ms fallback
+        const cleanupSwitching = () => {
+            root.classList.remove('ezone-theme-switching');
+            if (switchingTimer) {
+                clearTimeout(switchingTimer);
+                switchingTimer = null;
             }
-        }
+        };
 
-        // Fallback: Targeted high-level CSS transition (220ms)
-        applyTheme(nextTheme, true);
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    cleanupSwitching();
+                });
+            });
+        }
+        switchingTimer = setTimeout(cleanupSwitching, 50);
     }
 
     /**
@@ -162,6 +151,7 @@
         document.querySelectorAll('.ezone-theme-toggle-btn').forEach(btn => {
             btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
             btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
             
             const icon = btn.querySelector('.theme-toggle-icon');
             if (icon) {
