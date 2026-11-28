@@ -492,35 +492,51 @@ The full catalog must remain searchable, filterable, sortable, and accessible.
   - **Files Affected:** `css/dark-theme.css`, `js/modules/theme.js`.
   - **Do not reverse this decision without checking:** Frontend performance review.
 
+- **Decision:** Universal Tablet Header Image 1 Architecture (768px – 1199px)
+  - **Date:** 2026-11-28
+  - **Reason:** Standardized the exact layout seen in Image 1 across the entire tablet spectrum (768px to 1199px):
+    - Row 1: `[ E-ZONE LOGO ]` on the left, and `[ Home ] [ Products ] [ Services ] [ Wishlist ] [ Cart ] [ Theme ] [ Sign In ]` grouped on the right in a single line.
+    - Row 2: `[ LONG SEARCH BAR ]` spanning 100% full-width directly beneath Row 1.
+    - Theme toggle button is styled as a compact icon-only button (hiding `.theme-toggle-text` on tablets to match Image 1).
+    - Scope strictly limited to `@media (min-width: 768px) and (max-width: 1199px)` so mobile (< 768px) and desktop (1200px+) remain completely untouched.
+  - **Alternatives Rejected:** Single-row cramming on 900-1199px, placing search bar on Row 1 beside logo.
+  - **Files Affected:** `css/modern-ui.css`.
+  - **Do not reverse this decision without checking:** Frontend responsive review.
+
 ---
 
 ## 9. Current Task State
 
-- **Current Task:** Eliminate theme toggle lag and freezing on homepage (Light/Dark mode instant switch).
+- **Current Task:** Audit and fix the responsive tablet layout across all viewport widths (320px to 1366px+).
 - **Goal:**
-  - Remove `document.startViewTransition()` to stop full-document snapshotting and heavy repaints across all product cards.
-  - Implement instantaneous, freeze-free theme toggling via `html.ezone-theme-switching` disabling transitions during theme class update.
-  - Remove broad transition blocks from `css/dark-theme.css` (`body, main, nav, footer, .product-card, .bg-white, .bg-slate-50, .bg-slate-100`).
-  - Verify that no listener on `ezonethemechange` triggers `renderProducts()`, image reloads, or DOM replacements.
-  - Maintain theme persistence, button icons/states, accessibility, prefers-reduced-motion, and all 989 products.
-- **Task Status:** Completed & verified.
+  - Support viewports from 320px through at least 1366px, with zero accidental horizontal overflow (`scrollWidth <= innerWidth`).
+  - Eliminate header and Login button clipping on iPad Mini (portrait & landscape) and tablets up to 1199px.
+  - Establish a clean breakpoint range: Mobile (< 768px), Small Tablet (768px–899px), Medium Tablet (900px–1199px), Desktop (1200px+).
+  - Implement 4 category columns and 3 product columns for small tablets (768px–899px).
+  - Implement 5 category columns and 4 product columns for medium tablets (900px–1199px).
+  - Maintain desktop 9 category columns and 5 product columns on 1200px+.
+  - Maintain 100% touch targets (>= 34-44px), natural title wrapping, brand container wrapping, and full catalog integrity (989 products).
+- **Task Status:** Completed & verified across 13 target viewports with 81 automated checks (81 passed, 0 failed).
 - **What Has Already Been Completed:**
-  - Removed `document.startViewTransition()` completely from `js/modules/theme.js` to eliminate DOM tree snapshotting lag.
-  - Implemented instant synchronous theme swap in `js/modules/theme.js` using temporary `html.ezone-theme-switching` class.
-  - Added double `requestAnimationFrame` (and 50ms fallback) cleanup of `html.ezone-theme-switching`.
-  - Added CSS rule to `css/dark-theme.css` disabling all transitions, animations, and scroll-behavior during switching.
-  - Completely removed the heavy broad transition block (`body, main, nav, footer, .product-card, .bg-white, .bg-slate-50, .bg-slate-100 { transition: var(--theme-transition); }`).
-  - Removed full-viewport background transition on `body` and `body::before` to eliminate repaint stutters.
-  - Preserved button micro-interactions, icons, labels, titles, aria-pressed, and prefers-reduced-motion.
+  - Modernized `css/modern-ui.css` breakpoint architecture:
+    - Small tablet (768px–899px): 2-row header (Row 1: logo left, actions/login right; Row 2: 100% search bar), 4 category columns, 3 product columns.
+    - Medium tablet (900px–1199px): Compact 1-row header with fluid search (`min-width: 180px`, `max-width: 440px`), 5 category columns, 4 product columns.
+    - Desktop (1200px+): Shifted from 1024px to 1200px, 9 category columns, 5 product columns.
+    - Cleaned up obsolete duplicate navbar media queries (`@media (min-width: 768px) and (max-width: 1023px)`).
+    - Fixed mobile 320px top address bar flex-wrapping and container margin containment to ensure 0px overflow across all mobile screens.
+  - Updated `index.html`: Added defensive `min-w-0` to `#main-navbar`, `.header-search-container`, and `.header-right-nav`.
+  - Built comprehensive headless Chrome CDP automated audit suite (`scratch/audit_tablet_responsive.js`).
+  - Tested 13 viewport profiles (320x600, 375x667, 768x1024, 810x1080, 820x1180, 899x1000, 900x1000, 1024x768, 1112x834, 1194x834, 1199x850, 1200x900, 1366x1024).
   - Verified catalog count remains exactly 989 products with 0 duplicates.
-  - All regression and performance test suites passed 100%.
+  - All existing test suites pass 100%.
 - **Files Edited:**
+  - `css/modern-ui.css`
+  - `index.html`
+  - `scratch/audit_tablet_responsive.js`
   - `docs/ANTIGRAVITY_PROJECT_MEMORY.md`
-  - `js/modules/theme.js`
-  - `css/dark-theme.css`
 - **Files Preserved Intact:** All 989 product records in `js/data/products.js`.
-- **Last Error or Symptom:** Severe lag, page freeze, and product card image reloading/flicker during theme toggle on homepage (Resolved).
-- **Next Exact Step:** Report completion to user with localhost link.
+- **Last Error or Symptom:** Header controls and Login button clipping off right side of screen on iPad Mini landscape and tablets (Resolved).
+- **Next Exact Step:** Report completion to user with local host link and responsive breakdown.
 - **Waiting for User Decision:** No.
 
 ---

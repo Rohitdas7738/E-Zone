@@ -222,8 +222,8 @@ nav:not([aria-label="Breadcrumb"]):not(.ezone-pagination-nav).nav-scrolled {
   font-weight: 800 !important;
 }
 
-/* Center lower 3 category cards on 9-column grid layout (Desktops, Laptops & PCs >= 1024px) */
-@media (min-width: 1024px) {
+/* Center lower 3 category cards on 9-column grid layout (Desktops, Laptops & PCs >= 1200px) */
+@media (min-width: 1200px) {
   #category-cards-grid {
     grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
   }
@@ -535,18 +535,38 @@ footer {
 
 /* Extra-small to standard smartphones (320px - 480px, ~5" to 6.2" screens) */
 @media (max-width: 480px) {
+  /* Top address bar fluid container & wrap */
+  .relative.z-40.bg-\[\#03222b\],
+  div[class*="bg-[#03222b]"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .relative.z-40.bg-\[\#03222b\] div[class*="justify-between"],
+  div[class*="bg-[#03222b]"] div[class*="justify-between"] {
+    flex-wrap: wrap !important;
+    gap: 4px 8px !important;
+  }
+
   nav {
-    padding: 10px 12px !important;
-    gap: 10px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
   }
 
   .real-logo-e {
-    width: 60px !important;
-    height: 48px !important;
+    width: 48px !important;
+    height: 38px !important;
   }
 
   nav h1 {
-    font-size: 1.45rem !important;
+    font-size: 1.25rem !important;
+  }
+
+  #mobile-nav-login-btn {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 11px !important;
   }
 
   /* Full-width seamless search */
@@ -596,6 +616,10 @@ footer {
   #brands-section {
     margin-left: 8px !important;
     margin-right: 8px !important;
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
     padding: 12px 10px !important;
     border-radius: 14px !important;
   }
@@ -621,11 +645,17 @@ footer {
 
   /* Section margins */
   .mx-4.md\:mx-12,
+  [class*="mx-4"],
   #products-section,
   #categories-section,
-  #services-section {
+  #services-section,
+  #hero-banner-section,
+  #trust-features-section {
     margin-left: 8px !important;
     margin-right: 8px !important;
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+    box-sizing: border-box !important;
   }
 
 
@@ -836,60 +866,373 @@ footer {
 }
 
 /* =========================================================
-   BREAKPOINT 2: TABLETS (768px to 1023px)
+   TABLET BREAKPOINTS ARCHITECTURE (768px to 1199px)
+   - Small Tablet: 768px – 899px
+   - Medium Tablet: 900px – 1199px
+   - Desktop: 1200px and above
    ========================================================= */
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  nav {
-    padding: 14px 24px !important;
+/* ---------------------------------------------------------
+   ALL TABLETS (768px to 1199px): Shared Baseline Rules
+   --------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Fluid container widths with zero accidental margin overflow */
+  .mx-4.md\:mx-12,
+  [class*="md:mx-12"],
+  #hero-banner-section,
+  #trust-features-section,
+  #products-section,
+  #categories-section,
+  #brands-section,
+  #services-section,
+  footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
+  /* Top address bar fluid container */
+  .relative.z-40.bg-\[\#03222b\],
+  div[class*="bg-[#03222b]"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Tablet-Only Header Layout (768px to 1199px):
+     Row 1: [ E-ZONE LOGO ] (left)  ...  [ Home Products Services Wishlist Cart Theme Sign In ] (right)
+     Row 2: [ LONG SEARCH BAR (100% width) ]
+  */
+  #main-navbar {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    grid-template-areas:
+      "brand actions"
+      "search search" !important;
+    align-items: center !important;
+    row-gap: 0.55rem !important;
+    column-gap: 0.75rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0.65rem 1.25rem !important;
+  }
+
+  #main-navbar * {
+    box-sizing: border-box !important;
+  }
+
+  #main-navbar > :first-child {
+    grid-area: brand !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  #main-navbar .header-right-nav {
+    grid-area: actions !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(0.35rem, 1.2vw, 0.85rem) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #main-navbar .header-right-nav > * {
+    flex: 0 0 auto !important;
+  }
+
+  #main-navbar .header-search-container {
+    grid-area: search !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #main-navbar .header-search-container button,
+  #main-navbar .header-search-container input {
+    min-height: 42px !important;
+  }
+
+  #main-navbar .desktop-nav-link-item {
+    font-size: 10.5px !important;
+    padding: 2px 4px !important;
+    min-height: 42px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #main-navbar .desktop-nav-link-item i {
+    font-size: 13.5px !important;
+    margin-bottom: 2px !important;
+  }
+
+  #main-navbar .ezone-theme-toggle-btn {
+    min-height: 40px !important;
+    min-width: 40px !important;
+    padding: 0.35rem 0.55rem !important;
+    font-size: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #main-navbar .ezone-theme-toggle-btn .theme-toggle-text {
+    display: none !important;
+  }
+
+  #main-navbar #nav-login-btn {
+    min-height: 40px !important;
+    padding: 0.35rem 0.75rem !important;
+    font-size: 11.5px !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Category card formatting */
+  .category-card-item {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0.65rem 0.5rem !important;
+  }
+
+  .category-card-item h4 {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    line-height: 1.25 !important;
+    font-size: 11.5px !important;
+    word-break: break-word !important;
+    min-height: 2.5em !important;
+    text-align: center !important;
+  }
+
+  /* Brand filter container wrapping and containment */
+  #brands-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 1rem 1.25rem !important;
+  }
+
+  #brand-filter-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .brand-filter-btn {
+    max-width: 100% !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 11.5px !important;
+    min-height: 38px !important;
+  }
+
+  /* Product card containment and stable sizing */
   #products-grid-container {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 13px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
-  #products-grid-container .product-card-img-box {
-    min-height: 220px;
-    aspect-ratio: 1 / 1;
+  .product-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
   }
-  #products-grid-container img {
+
+  .product-card-img-box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .product-card-img-box img {
     height: 100% !important;
+    width: 100% !important;
     object-fit: contain !important;
   }
 
+  .product-card-title,
+  .product-card h3,
+  .product-card h4 {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  /* Services section fluid formatting */
+  #services-section .services-hotline-card {
+    min-width: 0 !important;
+    max-width: 320px !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #services-section > div {
+    padding: 1.5rem !important;
+    gap: 1.5rem !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   BREAKPOINT 2A: SMALL TABLETS (768px to 899px)
+   --------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 899px) {
+  /* Container margins & padding */
+  .mx-4.md\:mx-12,
+  #hero-banner-section,
+  #trust-features-section,
+  #products-section,
+  #categories-section,
+  #brands-section,
+  #services-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  footer {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  footer > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+
+  /* 4 Category Columns */
   #category-cards-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
 
-  #category-cards-grid > :nth-child(10) {
+  #category-cards-grid > :nth-child(n) {
     grid-column-start: auto !important;
   }
 
+  /* 3 Product Columns */
+  #products-grid-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  #products-grid-container .product-card-img-box {
+    min-height: 180px !important;
+    max-height: 220px !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  /* Narrower Tablet Header Adjustments (768px-899px) */
+  #main-navbar {
+    row-gap: 0.45rem !important;
+    column-gap: 0.5rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  #main-navbar .header-right-nav {
+    gap: clamp(0.25rem, 0.9vw, 0.45rem) !important;
+  }
+
+  #main-navbar .desktop-nav-link-item {
+    font-size: 10px !important;
+    padding-left: 0.2rem !important;
+    padding-right: 0.2rem !important;
+  }
+
+  #main-navbar .desktop-nav-link-item i {
+    font-size: 13px !important;
+  }
+
+  #main-navbar #nav-login-btn {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   BREAKPOINT 2B: MEDIUM TABLETS (900px to 1199px)
+   Includes iPad Mini landscape (1024px), iPad Pro 11 (1112px, 1194px)
+   --------------------------------------------------------- */
+@media (min-width: 900px) and (max-width: 1199px) {
+  /* Container margins & padding */
   .mx-4.md\:mx-12,
+  #hero-banner-section,
+  #trust-features-section,
   #products-section,
   #categories-section,
   #brands-section,
   #services-section {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
   }
 
-  #brand-filter-container {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
+  footer {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
   }
+
+  /* 5 Category Columns */
+  #category-cards-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  #category-cards-grid > :nth-child(n) {
+    grid-column-start: auto !important;
+  }
+
+  /* 4 Product Columns */
+  #products-grid-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #products-grid-container .product-card-img-box {
+    min-height: 190px !important;
+    max-height: 230px !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+
 }
 
 /* =========================================================
-   BREAKPOINT 3: LAPTOPS & STANDARD PCS (1024px to 1599px)
+   BREAKPOINT 3: LAPTOPS & STANDARD PCS (1200px to 1599px)
    ========================================================= */
-@media (min-width: 1024px) and (max-width: 1599px) {
+@media (min-width: 1200px) and (max-width: 1599px) {
   #products-grid-container {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 16px !important;
@@ -914,6 +1257,8 @@ footer {
   }
 
   .mx-4.md\:mx-12,
+  #hero-banner-section,
+  #trust-features-section,
   #products-section,
   #categories-section,
   #brands-section,
@@ -1179,46 +1524,6 @@ body.checkout-page [id*="mobile-bottom-nav"] {
     right: 20px !important;
     bottom: 24px !important;
     padding: 0 !important;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  #main-navbar {
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-    gap: 0.5rem !important;
-  }
-
-  #main-navbar .header-search-container {
-    flex: 1 1 auto !important;
-    max-width: 280px !important;
-    margin-left: 0.35rem !important;
-    margin-right: 0.35rem !important;
-  }
-
-  #main-navbar .header-right-nav {
-    display: flex !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-    flex-shrink: 0 !important;
-  }
-
-  #main-navbar .desktop-nav-link-item {
-    font-size: 10px !important;
-    padding: 2px 3px !important;
-  }
-
-  #main-navbar .desktop-nav-link-item i {
-    font-size: 13px !important;
-    margin-bottom: 1px !important;
-  }
-
-  #main-navbar #nav-login-btn {
-    padding: 0.35rem 0.65rem !important;
-    font-size: 11px !important;
   }
 }
 
@@ -1586,8 +1891,8 @@ body.checkout-page [id*="mobile-bottom-nav"] {
   }
 }
 
-/* Tablets (641px - 1024px, e.g. iPad Mini, iPad Air, Galaxy Tab) */
-@media (min-width: 641px) and (max-width: 1024px) {
+/* Tablets (641px - 1199px, e.g. iPad Mini, iPad Air, Galaxy Tab) */
+@media (min-width: 641px) and (max-width: 1199px) {
   .product-badges-header {
     top: 1rem !important;
     left: 1rem !important;
