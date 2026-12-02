@@ -433,10 +433,10 @@
     <!-- PRODUCTS GRID MAIN SECTION -->
     <main id="products-section" class="mx-4 md:mx-12 my-6">
         <div class="flex flex-wrap justify-between items-center gap-3 mb-4 bg-white p-2.5 rounded-lg border border-gray-200 text-xs shadow-2xs">
-            <div class="text-gray-600 font-semibold flex items-center gap-2">
-                <span>Available: <span id="displayed-count" class="text-teal-700 font-bold">0</span> distinct items</span>
+            <div class="text-gray-600 font-semibold flex items-center gap-2" id="catalog-stats-bar">
+                <span>Available: <span id="displayed-count" class="text-teal-700 font-bold">...</span> distinct items</span>
                 <span class="text-gray-300">|</span>
-                <span class="text-gray-500">Total: <span id="total-count" class="font-bold">313</span></span>
+                <span class="text-gray-500">Total: <span id="total-count" class="font-bold">...</span></span>
             </div>
             
             <div class="flex flex-wrap items-center gap-2">
@@ -469,7 +469,12 @@
             </div>
         </div>
 
-        <div id="products-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5"></div>
+        <div id="products-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">
+            <div class="col-span-full text-center py-10 text-gray-500 bg-white rounded-xl border border-gray-200 text-xs flex flex-col items-center justify-center gap-2">
+                <i class="fas fa-spinner fa-spin text-2xl text-teal-600"></i>
+                <p class="font-bold">Loading product catalog...</p>
+            </div>
+        </div>
         <div id="products-pagination-container"></div>
     </main>
 

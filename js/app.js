@@ -292,7 +292,10 @@
                 if (similarResults.length) similarResults.sort((a, b) => b.product.name.localeCompare(a.product.name, undefined, { numeric: true, sensitivity: 'base' }));
             }
 
-            const orderedResults = [...directResults, ...similarResults];
+            const showingRelatedOnly = Boolean(query && directResults.length === 0 && similarResults.length > 0);
+            const orderedResults = query
+                ? (directResults.length > 0 ? directResults : similarResults)
+                : directResults;
             const dispCountEl = document.getElementById('displayed-count');
             if (dispCountEl) dispCountEl.innerText = orderedResults.length;
 
@@ -302,6 +305,25 @@
             const totalResults = orderedResults.length;
 
             grid.innerHTML = "";
+            if (showingRelatedOnly) {
+                const safeQ = rawQuery.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c]));
+                grid.innerHTML = `<div class="col-span-full bg-amber-50 border border-amber-200 text-amber-800 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+                    <i class="fas fa-circle-info"></i>
+                    <span>No exact matches for &ldquo;${safeQ}&rdquo; &mdash; showing ${totalResults} related/broad result${totalResults === 1 ? '' : 's'}.</span>
+                </div>`;
+            }
+
+            if (prodList.length === 0) {
+                if (dispCountEl) dispCountEl.innerText = '—';
+                if (totalCountEl) totalCountEl.innerText = '—';
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-600 bg-red-50 rounded-xl border border-red-200 text-xs">
+                    <i class="fas fa-triangle-exclamation text-3xl mb-1.5 text-red-400"></i>
+                    <p class="font-bold">Unable to load product catalog right now.</p>
+                    <p class="mt-1 text-[11px] text-red-500">Please refresh the page or try again shortly.</p>
+                </div>`;
+                renderPaginationControls(0, 0, 0, 0);
+                return;
+            }
 
             if (totalResults === 0) {
                 grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 bg-white rounded-xl border border-dashed border-gray-200 text-xs">

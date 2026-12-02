@@ -1,46 +1,58 @@
 {
   "version": 2,
-  "outputDirectory": ".",
   "cleanUrls": true,
-  "routes": [
+  "rewrites": [
     {
-      "src": "/api/rox-chat",
-      "dest": "/api/rox-chat.js"
+      "source": "/api/rox-chat",
+      "destination": "/api/rox-chat.js"
     },
     {
-      "src": "/api/(.*)",
-      "dest": "/api/ezone-api.js"
+      "source": "/api/(.*)",
+      "destination": "/api/ezone-api.js"
     },
     {
-      "src": "/admin",
-      "dest": "/admin.html"
+      "source": "/admin",
+      "destination": "/admin.html"
     },
     {
-      "src": "/admin/dashboard",
-      "dest": "/admin-dashboard.html"
+      "source": "/admin/dashboard",
+      "destination": "/admin-dashboard.html"
     },
     {
-      "src": "/download-pdf",
-      "dest": "/E-Zone_Products_Price_List.pdf",
-      "headers": {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": "attachment; filename=\"E-Zone_Products_Price_List.pdf\""
-      }
+      "source": "/download-pdf",
+      "destination": "/E-Zone_Products_Price_List.pdf"
     },
     {
-      "src": "/download",
-      "dest": "/E-Zone_Products_Price_List.pdf",
-      "headers": {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": "attachment; filename=\"E-Zone_Products_Price_List.pdf\""
-      }
+      "source": "/download",
+      "destination": "/E-Zone_Products_Price_List.pdf"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/download-pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"E-Zone_Products_Price_List.pdf\""
+        }
+      ]
     },
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/download",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"E-Zone_Products_Price_List.pdf\""
+        }
+      ]
     }
   ]
 }

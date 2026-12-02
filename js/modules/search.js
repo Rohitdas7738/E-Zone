@@ -455,15 +455,21 @@
                 }
             }
 
-            // 2. Full Name Matches
+            // 2. Full Name & Product ID Matches
             if (nameNorm === queryNormalized || (locName && locName === queryNormalized)) {
                 score += 48000;
+                direct = true;
+            } else if (idNorm && idNorm === queryNormalized) {
+                score += 42000;
                 direct = true;
             } else if (nameNorm.startsWith(queryNormalized) || (locName && locName.startsWith(queryNormalized))) {
                 score += 34000;
                 direct = true;
             } else if (nameNorm.includes(queryNormalized) || (locName && locName.includes(queryNormalized))) {
                 score += 24000;
+                direct = true;
+            } else if (idNorm && idNorm.includes(queryNormalized)) {
+                score += 20000;
                 direct = true;
             }
 
@@ -492,14 +498,18 @@
                 }
             }
 
-            // 5. Synonym & Intent Expansion
+            // 5. Synonym & Intent Expansion (only mark direct for single-token intent queries)
             for (const qt of qTokens) {
                 const syns = SEARCH_SYNONYMS[qt];
                 if (syns) {
                     for (const syn of syns) {
                         if (catNorm.includes(syn) || nameNorm.includes(syn) || specNorm.includes(syn)) {
-                            score += 15000;
-                            direct = true;
+                            if (qTokens.length === 1) {
+                                score += 15000;
+                                direct = true;
+                            } else {
+                                score += 400;
+                            }
                             break;
                         }
                     }

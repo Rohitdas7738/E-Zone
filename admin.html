@@ -125,9 +125,14 @@
                     credentials: 'same-origin',
                     body: JSON.stringify({ username, password })
                 });
-                const data = await res.json();
+                let data = null;
+                try { data = await res.json(); } catch (_) { data = null; }
                 if (!res.ok) {
-                    loginErr.textContent = data.error || 'Invalid admin credentials. Please try again.';
+                    if (res.status === 404 || res.status >= 500 || !data) {
+                        loginErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
+                    } else {
+                        loginErr.textContent = data.error || 'Invalid admin credentials. Please try again.';
+                    }
                     loginErr.classList.remove('hidden');
                     btn.disabled = false;
                     return;
@@ -142,7 +147,7 @@
                     window.location.replace('/admin/dashboard');
                 }
             } catch (err) {
-                loginErr.textContent = 'Network error. Please try again.';
+                loginErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
                 loginErr.classList.remove('hidden');
                 btn.disabled = false;
             }
@@ -176,15 +181,20 @@
                     credentials: 'same-origin',
                     body: JSON.stringify({ currentPassword, newPassword })
                 });
-                const data = await res.json();
+                let data = null;
+                try { data = await res.json(); } catch (_) { data = null; }
                 if (!res.ok) {
-                    changeErr.textContent = data.error || 'Could not update password.';
+                    if (res.status === 404 || res.status >= 500 || !data) {
+                        changeErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
+                    } else {
+                        changeErr.textContent = data.error || 'Could not update password.';
+                    }
                     changeErr.classList.remove('hidden');
                     return;
                 }
                 window.location.replace('/admin/dashboard');
             } catch (err) {
-                changeErr.textContent = 'Network error. Please try again.';
+                changeErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
                 changeErr.classList.remove('hidden');
             }
         });

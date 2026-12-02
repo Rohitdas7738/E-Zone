@@ -66,6 +66,33 @@ async function readJsonBody(req, maxBytes = 8 * 1024 * 1024) {
   });
 }
 
+function scoreProductSearch(p, q) {
+  const idL = String(p.id || '').toLowerCase();
+  const nameL = String(p.name || '').toLowerCase();
+  const brandL = String(p.brand || '').toLowerCase();
+  const catL = String(p.category || '').toLowerCase();
+
+  if (nameL === q) return 10000;
+  if (idL === q) return 9000;
+  if (nameL.startsWith(q)) return 7500;
+  if (nameL.includes(q)) return 6000;
+  if (idL.startsWith(q)) return 5200;
+  if (idL.includes(q)) return 4600;
+  if (brandL === q) return 4000;
+  if (brandL.includes(q)) return 3200;
+  if (catL === q) return 2600;
+  if (catL.includes(q)) return 2100;
+
+  const tokens = q.split(/\s+/).filter(Boolean);
+  if (tokens.length > 1) {
+    const combined = `${nameL} ${idL} ${brandL} ${catL}`;
+    const hits = tokens.filter(t => combined.includes(t)).length;
+    if (hits === tokens.length) return 1800 + tokens.length * 100;
+    if (hits > 0) return 200 * hits;
+  }
+  return 0;
+}
+
 function queryProducts(list, queryParams, isAdmin = false) {
   const q = String(queryParams.get('q') || '').trim().toLowerCase();
   const brand = String(queryParams.get('brand') || '').trim().toLowerCase();
@@ -77,14 +104,13 @@ function queryProducts(list, queryParams, isAdmin = false) {
   const maxPrice = (maxPriceRaw !== null && maxPriceRaw !== '' && Number.isFinite(Number(maxPriceRaw))) ? Number(maxPriceRaw) : null;
   const sort = String(queryParams.get('sort') || '').trim().toLowerCase();
 
+  const searchScores = new Map();
   let filtered = list.filter(p => {
     if (!isAdmin && p.is_active === false) return false;
     if (q) {
-      const idL = String(p.id || '').toLowerCase();
-      const nameL = String(p.name || '').toLowerCase();
-      const brandL = String(p.brand || '').toLowerCase();
-      const catL = String(p.category || '').toLowerCase();
-      if (!idL.includes(q) && !nameL.includes(q) && !brandL.includes(q) && !catL.includes(q)) return false;
+      const s = scoreProductSearch(p, q);
+      if (s <= 0) return false;
+      searchScores.set(p.id, s);
     }
     if (brand && brand !== 'all') {
       if (String(p.brand || '').toLowerCase() !== brand) return false;
@@ -104,6 +130,16 @@ function queryProducts(list, queryParams, isAdmin = false) {
     if (maxPrice !== null && (!Number.isFinite(price) || price > maxPrice)) return false;
     return true;
   });
+
+  if (q) {
+    const directMatches = filtered.filter(p => (searchScores.get(p.id) || 0) >= 1800);
+    if (directMatches.length > 0) {
+      filtered = directMatches;
+    }
+    if (!sort) {
+      filtered.sort((a, b) => (searchScores.get(b.id) || 0) - (searchScores.get(a.id) || 0));
+    }
+  }
 
   if (sort === 'name_asc' || sort === 'name') {
     filtered.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
@@ -219,7 +255,8 @@ function applyOrderStockRestore(db, order, movementType, actor, reason) {
 }
 
 module.exports = async function handleEzoneApi(req, res) {
-  const parsedUrl = new URL(req.url, 'http://localhost');
+  const rawUrl = req.url || req.headers['x-vercel-original-url'] || '/';
+  const parsedUrl = new URL(rawUrl, 'http://localhost');
   const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
   const method = (req.method || 'GET').toUpperCase();
 
