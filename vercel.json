@@ -3,6 +3,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/rox-chat",
+      "destination": "/api/rox-chat"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/ezone-api"
+    },
+    {
       "source": "/admin/dashboard",
       "destination": "/admin-dashboard.html"
     },
