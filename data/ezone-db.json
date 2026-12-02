@@ -5,9 +5,9 @@
     "username": "admin",
     "password_hash": "eefd72df894813f677159b9eb42cf358:66062b67608a9167f2bdb55ead4b745a3ab1c0026b4d82954e291cddd11ecfd2428c4d5de5f905769513b54eb9ccce03616fd7b58c4f7d41936c4bbce3c334c7",
     "must_change_password": true,
-    "last_login_at": null,
+    "last_login_at": "2026-12-02T08:23:04.365Z",
     "created_at": "2026-12-02T03:50:55.626Z",
-    "updated_at": "2026-12-02T03:50:55.626Z"
+    "updated_at": "2026-12-02T08:23:04.365Z"
   },
   "products": [
     {
