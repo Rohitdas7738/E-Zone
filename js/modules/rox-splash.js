@@ -918,6 +918,18 @@
         addRoxxMessage(oosMsg, false, true);
         return;
       }
+      if (stockMeta.tracked && stockMeta.qty !== null) {
+        try {
+          const rawCart = localStorage.getItem('ezone_cart');
+          const parsedCart = rawCart ? JSON.parse(rawCart) : [];
+          const existing = Array.isArray(parsedCart) ? parsedCart.find(c => c && c.id === productId) : null;
+          const curQty = existing ? (Number(existing.quantity || existing.qty || 1)) : 0;
+          if (curQty >= stockMeta.qty) {
+            addRoxxMessage(`⚠️ Maximum available stock (${stockMeta.qty}) for <strong>${escapeHtml(p ? p.name : 'Product')}</strong> is already in your cart.`, false, true);
+            return;
+          }
+        } catch (e) {}
+      }
       if (typeof window.addToCart === 'function') {
         window.addToCart(productId);
         const pName = p ? escapeHtml(p.name) : 'Product';
@@ -1138,10 +1150,12 @@
     }
 
     function getRoxStockMeta(product) {
-      if (!product) return { tracked: false, qty: null, status: 'unknown', label: 'Unavailable' };
-      const raw = (product.stock !== undefined && product.stock !== null && product.stock !== '')
-        ? product.stock
-        : ((product.quantity !== undefined && product.quantity !== null && product.quantity !== '') ? product.quantity : null);
+      if (!product) return { tracked: false, qty: null, status: 'updating', label: 'Stock availability is being updated' };
+      const raw = (product.available_quantity !== undefined && product.available_quantity !== null && product.available_quantity !== '')
+        ? product.available_quantity
+        : ((product.quantity !== undefined && product.quantity !== null && product.quantity !== '')
+          ? product.quantity
+          : ((product.stock !== undefined && product.stock !== null && product.stock !== '') ? product.stock : null));
 
       if (raw !== null && Number.isFinite(Number(raw))) {
         const qty = Math.max(0, Math.floor(Number(raw)));
@@ -1153,12 +1167,12 @@
             tracked: true,
             qty: qty,
             status: 'low_stock',
-            label: `Only ${qty} ${qty === 1 ? 'piece' : 'pieces'} left`
+            label: `Only ${qty} left`
           };
         }
         return { tracked: true, qty: qty, status: 'available', label: 'Available' };
       }
-      return { tracked: false, qty: null, status: 'available', label: 'Available' };
+      return { tracked: false, qty: null, status: 'updating', label: 'Stock availability is being updated' };
     }
 
     function normalizeRoxSearchTokens(text) {
@@ -1304,11 +1318,12 @@
       const { matches, suggestions } = searchRoxAuthoritativeProducts(queryText, pList);
       const contextItems = (matches.length > 0 ? matches : suggestions).slice(0, 8);
 
-      return contextItems.map(p => {
+      return contextItems.map(rawItem => {
+        const p = (typeof window.normalizeProduct === 'function') ? window.normalizeProduct({ ...rawItem }) : rawItem;
         const stockMeta = getRoxStockMeta(p);
         const stockInfo = stockMeta.tracked
           ? `Stock Qty: ${stockMeta.qty} (${stockMeta.label})`
-          : `Stock Qty: untracked (${stockMeta.label})`;
+          : `Stock Qty: updating (${stockMeta.label})`;
         const hasMrp = Number.isFinite(Number(p.originalPrice)) && Number(p.originalPrice) > Number(p.price);
         const mrpInfo = hasMrp ? ` | MRP: ₹${p.originalPrice}` : '';
         const cleanCat = formatRoxCategoryLabel(p.category);
@@ -1319,11 +1334,12 @@
     /* Safe Render Product Card HTML from Authoritative Product ID (Sanitized against XSS) */
     function renderRoxProductCardHtml(productId) {
       const cleanId = String(productId || '').trim();
-      const p = getRoxProductById(cleanId);
-      if (!p) return '';
+      const rawProd = getRoxProductById(cleanId);
+      if (!rawProd) return '';
+      const p = (typeof window.normalizeProduct === 'function') ? window.normalizeProduct({ ...rawProd }) : rawProd;
 
-      const sellingPrice = Number(p.price) || 0;
-      const rawMrp = Number(p.originalPrice);
+      const sellingPrice = Number(p.selling_price ?? p.price) || 0;
+      const rawMrp = Number(p.mrp_price ?? p.originalPrice);
       const hasMrp = Number.isFinite(rawMrp) && rawMrp > 0 && rawMrp > sellingPrice;
       const mrp = hasMrp ? rawMrp : null;
       const discount = hasMrp ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0;
@@ -1332,21 +1348,30 @@
       const stockMeta = getRoxStockMeta(p);
       const isOutOfStock = stockMeta.status === 'out_of_stock';
       const isLowStock = stockMeta.status === 'low_stock';
-      const stockClass = isOutOfStock ? 'roxx-stock-out' : (isLowStock ? 'roxx-stock-low' : 'roxx-stock-available');
-      const stockBadgeText = isOutOfStock ? 'Out of stock' : (isLowStock ? stockMeta.label : 'Available');
+      const isUpdatingStock = stockMeta.status === 'updating';
+      const stockClass = isOutOfStock ? 'roxx-stock-out' : (isLowStock ? 'roxx-stock-low' : (isUpdatingStock ? 'roxx-stock-updating' : 'roxx-stock-available'));
+      const stockBadgeText = stockMeta.label || 'Available';
 
       const safeId = escapeHtml(p.id);
       const safeName = escapeHtml(p.name);
       const safeBrand = escapeHtml(p.brand || 'E-ZONE');
       const safeCat = escapeHtml(formatRoxCategoryLabel(p.category));
 
-      const rawImg = (typeof window.getEmbeddedProductImage === 'function')
-        ? window.getEmbeddedProductImage(p)
-        : ((Array.isArray(p.images) && p.images[0]) || p.image || p.customImage || '');
+      const isBrandAsset = (val) => (typeof window.isBrandingAssetPath === 'function')
+        ? window.isBrandingAssetPath(val)
+        : /(?:^|\/)(?:logo|favicon)\.(?:png|webp|ico|jpe?g|svg|avif)$/i.test(String(val || '').trim().toLowerCase().split('?')[0]);
+
+      const rawCandidate = [
+        p.image,
+        p.image_url,
+        Array.isArray(p.images) ? p.images[0] : '',
+        (typeof window.getEmbeddedProductImage === 'function') ? window.getEmbeddedProductImage(p) : ''
+      ].find(v => typeof v === 'string' && v.trim() && !isBrandAsset(v)) || '';
+
       const normalizedImg = (typeof window.normalizeProductImagePath === 'function')
-        ? window.normalizeProductImagePath(rawImg)
-        : String(rawImg || '').trim();
-      const cleanImg = String(normalizedImg || '').trim();
+        ? window.normalizeProductImagePath(rawCandidate)
+        : String(rawCandidate || '').trim();
+      const cleanImg = isBrandAsset(normalizedImg) ? '' : String(normalizedImg || '').trim();
       const safeImg = escapeHtml(cleanImg);
 
       if (!cleanImg) {
@@ -1360,6 +1385,9 @@
       const l = normalizeLang();
       const featuredLabel = (l === 'bn') ? 'ফিচার্ড' : ((l === 'hi') ? 'फीचर्ड' : 'Featured');
       const detailUrl = `product.html?id=${encodeURIComponent(p.id)}`;
+      const cartBtnHtml = isOutOfStock
+        ? ''
+        : `<button type="button" class="roxx-product-card-add-btn" onclick="addRoxxProductToCartFromChat('${safeId}', event)" title="Add to Cart"><i class="fas fa-cart-plus"></i> Cart</button>`;
 
       return `
         <div class="roxx-product-card-preview">
@@ -1380,9 +1408,7 @@
             </div>
           </div>
           <div class="roxx-product-card-btns">
-            <button type="button" class="roxx-product-card-add-btn" ${isOutOfStock ? 'disabled aria-disabled="true"' : `onclick="addRoxxProductToCartFromChat('${safeId}', event)"`} title="${isOutOfStock ? 'Out of stock' : 'Add to Cart'}">
-              <i class="fas fa-cart-plus"></i> ${isOutOfStock ? 'Out of Stock' : 'Cart'}
-            </button>
+            ${cartBtnHtml}
             <a href="${detailUrl}" class="roxx-product-card-action" title="View Product">
               <i class="fas fa-external-link-alt"></i> View
             </a>

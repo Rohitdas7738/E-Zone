@@ -1,4 +1,5 @@
 const https = require('https');
+const { readDbSync, sanitizeProductForPublic } = require('../lib/ezone-db');
 
 // ================================================================
 // SECURE BACKEND CONSTANTS
@@ -57,6 +58,65 @@ Store Details:
 - Trusted Brands: Finolex, Philips, GM, Havells, Polycab, Pritam, Anchor, Crompton, Atomberg, Aroma Plus.
 `;
 
+function buildServerCatalogContext(queryText) {
+  try {
+    const db = readDbSync();
+    const list = (Array.isArray(db.products) ? db.products : [])
+      .filter(p => p && p.is_active !== false)
+      .map(sanitizeProductForPublic);
+    if (list.length === 0) return '';
+
+    const q = String(queryText || '').trim().toLowerCase();
+    const isOfferQuery = /\b(offer|offers|discount|discounts|deal|deals|sale)\b/i.test(q);
+    let selected = [];
+
+    if (isOfferQuery) {
+      selected = list
+        .filter(p => p.mrp_price && p.mrp_price > p.selling_price && p.discount_percentage > 0)
+        .sort((a, b) => (b.discount_percentage || 0) - (a.discount_percentage || 0))
+        .slice(0, 8);
+    } else if (q) {
+      const tokens = q.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
+      const scored = list.map(p => {
+        const idL = String(p.id || '').toLowerCase();
+        const nameL = String(p.name || '').toLowerCase();
+        const brandL = String(p.brand || '').toLowerCase();
+        const catL = String(p.category || '').toLowerCase();
+        let score = 0;
+        if (nameL === q || idL === q) score += 1000;
+        else if (nameL.includes(q) || idL.includes(q)) score += 400;
+        for (const t of tokens) {
+          if (idL.includes(t)) score += 60;
+          if (nameL.includes(t)) score += 50;
+          if (brandL.includes(t)) score += 40;
+          if (catL.includes(t)) score += 20;
+        }
+        return { p, score };
+      }).filter(x => x.score > 0);
+      scored.sort((a, b) => b.score - a.score);
+      selected = scored.slice(0, 8).map(x => x.p);
+    }
+
+    if (selected.length === 0) {
+      selected = list.slice(0, 8);
+    }
+
+    return selected.map(p => {
+      const qty = p.available_quantity;
+      let stockInfo = 'Stock Qty: updating (Stock availability is being updated)';
+      if (qty !== null && qty !== undefined && Number.isFinite(Number(qty))) {
+        const n = Math.max(0, Math.floor(Number(qty)));
+        const lbl = n === 0 ? 'Out of stock' : (n <= 10 ? `Only ${n} left` : 'Available');
+        stockInfo = `Stock Qty: ${n} (${lbl})`;
+      }
+      const mrpInfo = (p.mrp_price && p.mrp_price > p.selling_price) ? ` | MRP: ₹${p.mrp_price}` : '';
+      return `- [ID:${p.id}] ${p.name} | Brand: ${p.brand || 'E-ZONE'} | Category: ${p.category || 'Electrical'} | Price: ₹${p.selling_price}${mrpInfo} | ${stockInfo} | Link: product.html?id=${p.id}`;
+    }).join('\n');
+  } catch (e) {
+    return '';
+  }
+}
+
 function buildServerSystemPrompt(language, catalogContext, focusedProductContext) {
   const langNames = { bn: 'Bengali (বাংলা)', en: 'English', hi: 'Hindi (हिन्दी)' };
   const targetLang = langNames[language] || 'Bengali (বাংলা)';
@@ -109,7 +169,7 @@ PRODUCT CARDS & STOCK/PRICE RULES:
   * If Stock Qty > 10: state clearly that the product is available at its current selling price (do not add a low-stock warning).
   * If Stock Qty is between 1 and 10: state the exact remaining quantity, for example: "Only 7 pieces left."
   * If Stock Qty is 0: state "Out of stock." and suggest similar available products from VERIFIED STORE PRODUCTS.
-  * If Stock Qty is listed as "Available (live stock not tracked)" (no numeric quantity): state that the product is available at its current selling price without inventing a piece count.
+  * If Stock Qty is unavailable or missing: say "Stock availability is being updated" and never invent a piece count.
 - Include the product's current selling price, original/MRP price (where available), and product detail link (e.g. product.html?id=...) when answering product inquiries.
 - If a requested product cannot be found in VERIFIED STORE PRODUCTS, clearly say that it could not be found and suggest similar products from VERIFIED STORE PRODUCTS.
 - When recommending a verified product from the catalog above, output its tag in the form: [[PRODUCT:id]] (for example [[PRODUCT:finolex-wire-series]]). ONLY use exact IDs from the verified store products list. Do not create invented tags.
@@ -194,14 +254,20 @@ module.exports = async (req, res) => {
     clientData = clientData || {};
 
     // 1. Sanitize Language
-    let language = String(clientData.language || 'bn').toLowerCase().trim();
+    let language = String(clientData.language || clientData.lang || 'bn').toLowerCase().trim();
     if (!['bn', 'en', 'hi'].includes(language)) {
       language = 'bn';
     }
 
-    // 2. Sanitize Catalog & Focused Product Context (Strict length bounds)
-    let catalogContext = '';
-    if (typeof clientData.catalogContext === 'string') {
+    // 2. Sanitize User Message first so server-side authoritative catalog lookup can run
+    let userMessage = '';
+    if (typeof clientData.message === 'string') {
+      userMessage = clientData.message.trim().slice(0, MAX_USER_MESSAGE_CHARS);
+    }
+
+    // 3. Build Authoritative Catalog & Focused Product Context from Server DB
+    let catalogContext = buildServerCatalogContext(userMessage);
+    if (!catalogContext && typeof clientData.catalogContext === 'string') {
       catalogContext = clientData.catalogContext.slice(0, MAX_CATALOG_CONTEXT_CHARS).trim();
     }
     let focusedProduct = '';
@@ -209,15 +275,10 @@ module.exports = async (req, res) => {
       focusedProduct = clientData.focusedProduct.slice(0, MAX_FOCUSED_PRODUCT_CHARS).trim();
     }
 
-    // 3. Build Server-Side System Prompt (CLIENT CANNOT OVERRIDE THIS)
+    // 4. Build Server-Side System Prompt (CLIENT CANNOT OVERRIDE THIS)
     const serverSystemPrompt = buildServerSystemPrompt(language, catalogContext, focusedProduct);
 
-    // 4. Sanitize User Message & Conversation History
-    // Browser NEVER controls model, temperature, max_tokens, or system messages
-    let userMessage = '';
-    if (typeof clientData.message === 'string') {
-      userMessage = clientData.message.trim().slice(0, MAX_USER_MESSAGE_CHARS);
-    }
+    // 5. Sanitize Conversation History
 
     let inputHistory = [];
     if (Array.isArray(clientData.history)) {

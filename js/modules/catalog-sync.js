@@ -4,18 +4,62 @@
 // ================================================================
 (function() {
   function getStockMeta(p) {
-    if (!p) return { tracked: false, qty: null, status: 'available', label: '' };
-    const raw = (p.available_quantity !== undefined && p.available_quantity !== null)
+    if (!p) return { tracked: false, qty: null, status: 'updating', label: 'Stock availability is being updated' };
+    const raw = (p.available_quantity !== undefined && p.available_quantity !== null && p.available_quantity !== '')
       ? p.available_quantity
-      : ((p.stock !== undefined && p.stock !== null) ? p.stock : null);
+      : ((p.quantity !== undefined && p.quantity !== null && p.quantity !== '')
+        ? p.quantity
+        : ((p.stock !== undefined && p.stock !== null && p.stock !== '') ? p.stock : null));
     if (raw === null || !Number.isFinite(Number(raw))) {
-      return { tracked: false, qty: null, status: 'available', label: '' };
+      return { tracked: false, qty: null, status: 'updating', label: 'Stock availability is being updated' };
     }
     const qty = Math.max(0, Math.floor(Number(raw)));
     if (qty === 0) return { tracked: true, qty: 0, status: 'out_of_stock', label: 'Out of stock' };
     if (qty <= 10) return { tracked: true, qty, status: 'low_stock', label: `Only ${qty} left` };
-    return { tracked: true, qty, status: 'available', label: '' };
+    return { tracked: true, qty, status: 'available', label: 'Available' };
   }
+
+  function normalizeProduct(product) {
+    if (!product || typeof product !== 'object') return product;
+    const rawPrice = Number(product.selling_price ?? product.price);
+    const sellingPrice = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+    const rawMrp = Number(product.mrp_price ?? product.originalPrice);
+    const hasMrp = Number.isFinite(rawMrp) && rawMrp > 0 && rawMrp > sellingPrice;
+    const mrp = hasMrp ? rawMrp : null;
+    const discount = hasMrp ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0;
+
+    const stockMeta = getStockMeta(product);
+    const isBrandImg = (val) => typeof val === 'string' && /(?:^|\/)(?:logo|favicon)\.(?:png|webp|ico|jpe?g|svg|avif)$/i.test(val.trim().toLowerCase().split('?')[0]);
+    const cleanCandidate = [
+      product.image,
+      product.image_url,
+      Array.isArray(product.images) ? product.images[0] : ''
+    ].find(v => typeof v === 'string' && v.trim() && !isBrandImg(v)) || '';
+    const normImg = (typeof window.normalizeProductImagePath === 'function')
+      ? window.normalizeProductImagePath(cleanCandidate)
+      : cleanCandidate.trim();
+
+    product.price = product.price === '??' ? '??' : sellingPrice;
+    product.selling_price = sellingPrice;
+    product.originalPrice = mrp;
+    product.mrp_price = mrp;
+    product.discountPercent = discount;
+    product.discount_percentage = discount;
+    product.available_quantity = stockMeta.qty;
+    product.quantity = stockMeta.qty;
+    product.stock = stockMeta.qty;
+    product.stock_status = stockMeta.status;
+    product.image = normImg;
+    product.image_url = normImg;
+    if (normImg) {
+      product.images = Array.isArray(product.images) && product.images.length > 0
+        ? [normImg, ...product.images.slice(1).filter(x => x && !isBrandImg(x))]
+        : [normImg];
+    }
+    return product;
+  }
+
+  window.normalizeProduct = normalizeProduct;
 
   async function syncAuthoritativeCatalog() {
     try {

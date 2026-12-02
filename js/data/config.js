@@ -302,13 +302,19 @@ const PRODUCT_IMAGES = {
 const PRODUCT_IMAGE_FOLDER = "product-images/";
 const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
 
+function isBrandingAssetPath(rawPath) {
+    if (!rawPath || typeof rawPath !== 'string') return false;
+    const clean = rawPath.trim().toLowerCase().split('?')[0].split('#')[0];
+    return /(?:^|\/)(?:logo|favicon)\.(?:png|webp|ico|jpe?g|svg|avif)$/i.test(clean);
+}
+
 /**
- * Normalize relative and absolute product image paths (prevents double prefixes)
+ * Normalize relative and absolute product image paths (prevents double prefixes and rejects branding assets)
  */
 function normalizeProductImagePath(rawPath) {
     if (!rawPath || typeof rawPath !== 'string') return "";
     let p = rawPath.trim().replace(/\\/g, '/');
-    if (!p) return "";
+    if (!p || isBrandingAssetPath(p)) return "";
     if (/^(data:|https?:|blob:|\.\.\/|\/)/i.test(p)) return p;
     // Collapse accidental duplicate prefixes
     p = p.replace(/^(?:product-images\/)+/i, 'product-images/')
@@ -322,16 +328,22 @@ function normalizeProductImagePath(rawPath) {
 function getEmbeddedProductImage(product) {
     if (!product || !product.id) return "";
 
-    // 1. Direct array in product definition
-    if (Array.isArray(product.images) && product.images.length > 0 && product.images[0]) {
-        return normalizeProductImagePath(product.images[0]);
-    }
-    // 2. Direct string on product
+    // 1. Direct image string on product (priority: image -> image_url -> images[0])
     if (product.image && typeof product.image === 'string' && product.image.trim()) {
-        return normalizeProductImagePath(product.image);
+        const norm = normalizeProductImagePath(product.image);
+        if (norm) return norm;
+    }
+    if (product.image_url && typeof product.image_url === 'string' && product.image_url.trim()) {
+        const norm = normalizeProductImagePath(product.image_url);
+        if (norm) return norm;
+    }
+    if (Array.isArray(product.images) && product.images.length > 0 && product.images[0]) {
+        const norm = normalizeProductImagePath(product.images[0]);
+        if (norm) return norm;
     }
     if (product.customImage && typeof product.customImage === 'string' && product.customImage.trim()) {
-        return normalizeProductImagePath(product.customImage);
+        const norm = normalizeProductImagePath(product.customImage);
+        if (norm) return norm;
     }
     // 3. Variant images
     if (product.variantImages && typeof product.variantImages === 'object') {
@@ -399,6 +411,7 @@ if (typeof window !== 'undefined') {
     window.PRODUCT_IMAGE_EXTENSIONS = PRODUCT_IMAGE_EXTENSIONS;
     window.getEmbeddedProductImage = getEmbeddedProductImage;
     window.normalizeProductImagePath = normalizeProductImagePath;
+    window.isBrandingAssetPath = isBrandingAssetPath;
     window.getComingSoonPlaceholderHtml = getComingSoonPlaceholderHtml;
     window.tryNextProductImage = tryNextProductImage;
 }
