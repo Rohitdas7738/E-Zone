@@ -517,7 +517,7 @@ module.exports = async function handleEzoneApi(req, res) {
         username: result.username,
         mustChangePassword: result.mustChangePassword,
         csrfToken: result.csrfToken,
-        redirectTo: '/admin/dashboard'
+        redirectTo: '/admin-dashboard'
       },
       { 'Set-Cookie': buildSessionCookieHeader(result.token, req, false) }
     );

@@ -104,7 +104,7 @@
                     loginForm.classList.add('hidden');
                     changeForm.classList.remove('hidden');
                 } else {
-                    window.location.replace('/admin/dashboard');
+                    window.location.replace('/admin-dashboard');
                 }
             } catch (e) {}
         }
@@ -144,7 +144,7 @@
                     loginForm.classList.add('hidden');
                     changeForm.classList.remove('hidden');
                 } else {
-                    window.location.replace('/admin/dashboard');
+                    window.location.replace('/admin-dashboard');
                 }
             } catch (err) {
                 loginErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
@@ -192,7 +192,7 @@
                     changeErr.classList.remove('hidden');
                     return;
                 }
-                window.location.replace('/admin/dashboard');
+                window.location.replace('/admin-dashboard');
             } catch (err) {
                 changeErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
                 changeErr.classList.remove('hidden');
