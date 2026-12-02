@@ -303,6 +303,20 @@ const PRODUCT_IMAGE_FOLDER = "product-images/";
 const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
 
 /**
+ * Normalize relative and absolute product image paths (prevents double prefixes)
+ */
+function normalizeProductImagePath(rawPath) {
+    if (!rawPath || typeof rawPath !== 'string') return "";
+    let p = rawPath.trim().replace(/\\/g, '/');
+    if (!p) return "";
+    if (/^(data:|https?:|blob:|\.\.\/|\/)/i.test(p)) return p;
+    // Collapse accidental duplicate prefixes
+    p = p.replace(/^(?:product-images\/)+/i, 'product-images/')
+         .replace(/^(?:images\/)+/i, 'images/');
+    return p;
+}
+
+/**
  * Universal Image Resolver for all products
  */
 function getEmbeddedProductImage(product) {
@@ -310,30 +324,30 @@ function getEmbeddedProductImage(product) {
 
     // 1. Direct array in product definition
     if (Array.isArray(product.images) && product.images.length > 0 && product.images[0]) {
-        return product.images[0];
+        return normalizeProductImagePath(product.images[0]);
     }
     // 2. Direct string on product
     if (product.image && typeof product.image === 'string' && product.image.trim()) {
-        return product.image.trim();
+        return normalizeProductImagePath(product.image);
     }
     if (product.customImage && typeof product.customImage === 'string' && product.customImage.trim()) {
-        return product.customImage.trim();
+        return normalizeProductImagePath(product.customImage);
     }
     // 3. Variant images
     if (product.variantImages && typeof product.variantImages === 'object') {
         const firstVal = Object.values(product.variantImages)[0];
-        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return normalizeProductImagePath(firstVal);
     }
     if (product.subVariantImages && typeof product.subVariantImages === 'object') {
         const firstVal = Object.values(product.subVariantImages)[0];
-        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return firstVal.trim();
+        if (firstVal && typeof firstVal === 'string' && firstVal.trim()) return normalizeProductImagePath(firstVal);
     }
     // 4. Configured in PRODUCT_IMAGES dictionary
     const imgMap = (typeof PRODUCT_IMAGES !== 'undefined') ? PRODUCT_IMAGES : (typeof window !== 'undefined' && window.PRODUCT_IMAGES ? window.PRODUCT_IMAGES : {});
     const configured = imgMap[product.id];
     if (typeof configured === "string" && configured.trim()) {
-        const fileName = configured.trim();
-        if (/^(data:|https?:|blob:|\.\.\/|\/)/i.test(fileName)) return fileName;
+        const fileName = normalizeProductImagePath(configured);
+        if (/^(data:|https?:|blob:|\.\.\/|\/|product-images\/|images\/)/i.test(fileName)) return fileName;
         if (/\.(jpe?g|png|webp|avif|svg)$/i.test(fileName)) return PRODUCT_IMAGE_FOLDER + fileName;
         return PRODUCT_IMAGE_FOLDER + fileName + ".webp";
     }
@@ -384,6 +398,7 @@ if (typeof window !== 'undefined') {
     window.PRODUCT_IMAGE_FOLDER = PRODUCT_IMAGE_FOLDER;
     window.PRODUCT_IMAGE_EXTENSIONS = PRODUCT_IMAGE_EXTENSIONS;
     window.getEmbeddedProductImage = getEmbeddedProductImage;
+    window.normalizeProductImagePath = normalizeProductImagePath;
     window.getComingSoonPlaceholderHtml = getComingSoonPlaceholderHtml;
     window.tryNextProductImage = tryNextProductImage;
 }

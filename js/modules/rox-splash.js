@@ -319,11 +319,20 @@
       raf(() => {
         const container = document.getElementById('roxx-chat-msg-container');
         const fullStream = document.getElementById('rox-full-stream-scroll');
+        const smoothOpt = { behavior: 'smooth' };
         if (fullStream) {
-          fullStream.scrollTop = fullStream.scrollHeight;
+          if (typeof fullStream.scrollTo === 'function') {
+            fullStream.scrollTo({ top: fullStream.scrollHeight, ...smoothOpt });
+          } else {
+            fullStream.scrollTop = fullStream.scrollHeight;
+          }
         }
         if (container) {
-          container.scrollTop = container.scrollHeight;
+          if (typeof container.scrollTo === 'function') {
+            container.scrollTo({ top: container.scrollHeight, ...smoothOpt });
+          } else {
+            container.scrollTop = container.scrollHeight;
+          }
         }
       }, 0);
     }
@@ -362,6 +371,8 @@
       if (isUser) {
         const row = document.createElement('div');
         row.className = 'roxx-msg-row roxx-msg-row-user';
+        row.setAttribute('role', 'article');
+        row.setAttribute('aria-label', 'Your message');
         const bubble = document.createElement('div');
         bubble.className = 'roxx-msg roxx-msg-user';
         if (html) {
@@ -381,6 +392,8 @@
       // Assistant message with cute 3D robot avatar
       const row = document.createElement('div');
       row.className = 'roxx-msg-row roxx-msg-row-ai';
+      row.setAttribute('role', 'article');
+      row.setAttribute('aria-label', 'Rox AI response');
       const avatar = document.createElement('div');
       avatar.className = 'roxx-msg-avatar roxx-msg-avatar-ai';
       avatar.setAttribute('title', 'Rox AI');
@@ -762,6 +775,19 @@
 
     window.clearRoxxChat = function(event) {
       if (event) event.stopPropagation();
+      // Stop any active Listen playback cleanly
+      if (currentSplashAudio) { try { currentSplashAudio.pause(); } catch(e){} currentSplashAudio = null; }
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} }
+      document.querySelectorAll('.roxx-listen-btn').forEach(btn => {
+        btn.classList.remove('roxx-listen-active');
+        const ic = btn.querySelector('i');
+        if (ic) ic.className = 'fas fa-volume-up';
+        const lb = btn.querySelector('span');
+        if (lb) lb.textContent = 'Listen';
+      });
+      roxIsProcessing = false;
+      setRoxSendingState(false);
+      roxViewProductsOffset = 0;
       roxChatHistory = [];
       try {
         localStorage.removeItem(ROX_STORAGE_MSGS);
@@ -774,7 +800,7 @@
         if (typeof window.initProductRoxMessages === 'function' && (window.currentProduct || document.getElementById('roxx-active-product-banner'))) {
           window.initProductRoxMessages();
         } else {
-          const greetingText = getInitialGreeting();
+          const greetingText = getInitialGreeting(currentChatLanguage || normalizeLang());
           const greetDiv = createMessageElement(greetingText, false, true);
           container.appendChild(greetDiv);
           saveRoxMessagesToStorage([{
@@ -882,16 +908,24 @@
     // Direct Add to Cart from Chat
     window.addRoxxProductToCartFromChat = function(productId, event) {
       if (event) event.stopPropagation();
+      const p = getRoxProductById(productId);
+      const stockMeta = getRoxStockMeta(p);
+      if (stockMeta.tracked && stockMeta.qty === 0) {
+        const lang = normalizeLang();
+        const oosMsg = lang === 'bn'
+          ? `⚠️ <strong>${escapeHtml(p ? p.name : 'Product')}</strong> বর্তমানে স্টকে নেই।`
+          : (lang === 'hi' ? `⚠️ <strong>${escapeHtml(p ? p.name : 'Product')}</strong> अभी स्टॉक में नहीं है।` : `⚠️ <strong>${escapeHtml(p ? p.name : 'Product')}</strong> is currently Out of stock.`);
+        addRoxxMessage(oosMsg, false, true);
+        return;
+      }
       if (typeof window.addToCart === 'function') {
         window.addToCart(productId);
-        const p = typeof products !== 'undefined' ? products.find(x => x.id === productId) : null;
-        const pName = p ? p.name : 'Product';
+        const pName = p ? escapeHtml(p.name) : 'Product';
         const lang = normalizeLang();
         const msg = lang === 'bn' 
           ? '✅ <strong>' + pName + '</strong> আপনার শপিং কার্টে যুক্ত হয়েছে!'
           : (lang === 'hi' ? '✅ <strong>' + pName + '</strong> आपके शॉपिंग कार्ट में जोड़ दिया गया है!' : '✅ <strong>' + pName + '</strong> has been added to your shopping cart!');
         addRoxxMessage(msg, false, true);
-        speakRox(lang === 'bn' ? 'পণ্য কার্টে যোগ করা হয়েছে' : (lang === 'hi' ? 'प्रोडक्ट कार्ट में जोड़ दिया गया है' : 'Product added to cart'), lang);
       }
     };
 
@@ -1033,74 +1067,325 @@
         .replace(/'/g, '&#39;');
     }
 
-    /* Build Compact Catalog Summary for Server Context (Reduced Token Footprint) */
-    function buildRoxCatalogSummary(queryText = '') {
-      const pList = (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0)
-        ? products
-        : ((typeof originalProducts !== 'undefined' && Array.isArray(originalProducts)) ? originalProducts : []);
-      if (pList.length === 0) return "";
+    /* ================================================================
+       AUTHORITATIVE PRODUCT & INVENTORY HELPERS (NO STATIC DUPLICATES)
+       ================================================================ */
+    const ROX_SPELLING_SYNONYMS = {
+      cabiles: 'cables', cable: 'cables', taar: 'wire', wires: 'wire',
+      accesories: 'accessories', accessory: 'accessories',
+      swich: 'switch', swiches: 'switch', switches: 'switch',
+      soket: 'socket', sockets: 'socket',
+      bulbs: 'bulb', tubelight: 'tube', tubes: 'tube',
+      pankha: 'fan', fans: 'fan',
+      breaker: 'mcb', breakers: 'mcb', mcbs: 'mcb',
+      gangbox: 'gang', conseal: 'concealed', moduler: 'modular',
+      led: 'light', lights: 'light', lamp: 'light', lamps: 'light'
+    };
 
-      const q = (queryText || '').toLowerCase();
-      const qWords = q.split(/\s+/).filter(w => w.length > 2);
+    const ROX_STOP_WORDS = new Set([
+      'do', 'you', 'have', 'in', 'stock', 'and', 'what', 'is', 'the', 'price',
+      'available', 'availability', 'please', 'show', 'me', 'for', 'of', 'a', 'an',
+      'how', 'much', 'cost', 'rate', 'left', 'piece', 'pieces', 'pcs', 'tell',
+      'about', 'buy', 'want', 'need', 'find', 'get', 'can', 'i', 'check', 'are',
+      'there', 'any', 'with', 'this', 'that', 'currently', 'now', 'your', 'store'
+    ]);
 
-      let matched = [];
-      if (qWords.length > 0) {
-        matched = pList.filter(p => {
-          const name = (p.name || '').toLowerCase();
-          const brand = (p.brand || '').toLowerCase();
-          const cat = (p.category || '').toLowerCase();
-          return qWords.some(w => name.includes(w) || brand.includes(w) || cat.includes(w));
-        }).slice(0, 8);
+    function getRoxLocalStorefrontCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.products) && window.products.length > 0) {
+        return window.products;
       }
-
-      if (matched.length < 5) {
-        const staples = ['finolex-wire-series', 'wr-p15', 'wr-p25', 'new-modular-mcb', 'philips-smart-led-bulb'];
-        const additional = pList.filter(p => staples.includes(p.id) && !matched.some(m => m.id === p.id));
-        matched = [...matched, ...additional].slice(0, 8);
+      if (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0) {
+        return products;
       }
-
-      return matched.map(p => 
-        `- [ID:${p.id}] ${p.name} (${p.brand || 'E-ZONE'}, ${p.category || 'General'}) - ₹${p.price}`
-      ).join('\n');
+      if (typeof window !== 'undefined' && Array.isArray(window.originalProducts) && window.originalProducts.length > 0) {
+        return window.originalProducts;
+      }
+      if (typeof originalProducts !== 'undefined' && Array.isArray(originalProducts) && originalProducts.length > 0) {
+        return originalProducts;
+      }
+      return [];
     }
 
-    /* Safe Render Product Card HTML from Product ID (Sanitized against XSS) */
+    async function fetchRoxAuthoritativeCatalog() {
+      const localList = getRoxLocalStorefrontCatalog();
+      try {
+        const res = await fetch('/api/products', { method: 'GET', cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          const apiList = Array.isArray(payload) ? payload : (Array.isArray(payload && payload.products) ? payload.products : null);
+          if (apiList && apiList.length > 0) {
+            window.__roxLatestCatalogMap = Object.create(null);
+            apiList.forEach(item => { if (item && item.id) window.__roxLatestCatalogMap[item.id] = item; });
+            return apiList;
+          }
+        }
+      } catch (e) {
+        // Static/local storefront mode without /api/products endpoint
+      }
+      window.__roxLatestCatalogMap = Object.create(null);
+      localList.forEach(item => { if (item && item.id) window.__roxLatestCatalogMap[item.id] = item; });
+      return localList;
+    }
+
+    function getRoxProductById(productId) {
+      const cleanId = String(productId || '').trim();
+      if (!cleanId) return null;
+      if (typeof window !== 'undefined' && window.__roxLatestCatalogMap && window.__roxLatestCatalogMap[cleanId]) {
+        return window.__roxLatestCatalogMap[cleanId];
+      }
+      const list = getRoxLocalStorefrontCatalog();
+      return list.find(x => x && x.id === cleanId) || null;
+    }
+
+    function getRoxStockMeta(product) {
+      if (!product) return { tracked: false, qty: null, status: 'unknown', label: 'Unavailable' };
+      const raw = (product.stock !== undefined && product.stock !== null && product.stock !== '')
+        ? product.stock
+        : ((product.quantity !== undefined && product.quantity !== null && product.quantity !== '') ? product.quantity : null);
+
+      if (raw !== null && Number.isFinite(Number(raw))) {
+        const qty = Math.max(0, Math.floor(Number(raw)));
+        if (qty === 0) {
+          return { tracked: true, qty: 0, status: 'out_of_stock', label: 'Out of stock' };
+        }
+        if (qty <= 10) {
+          return {
+            tracked: true,
+            qty: qty,
+            status: 'low_stock',
+            label: `Only ${qty} ${qty === 1 ? 'piece' : 'pieces'} left`
+          };
+        }
+        return { tracked: true, qty: qty, status: 'available', label: 'Available' };
+      }
+      return { tracked: false, qty: null, status: 'available', label: 'Available' };
+    }
+
+    function normalizeRoxSearchTokens(text) {
+      const cleaned = String(text || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ');
+      return cleaned.split(/\s+/).filter(Boolean).map(tok => ROX_SPELLING_SYNONYMS[tok] || tok);
+    }
+
+    function isOneEditOrPrefixMatch(a, b) {
+      if (!a || !b || a.length < 4 || b.length < 4) return false;
+      if (b.startsWith(a) || a.startsWith(b)) return true;
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, diffs = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; }
+        else {
+          diffs++;
+          if (diffs > 1) return false;
+          if (a.length > b.length) i++;
+          else if (b.length > a.length) j++;
+          else { i++; j++; }
+        }
+      }
+      return true;
+    }
+
+    function searchRoxAuthoritativeProducts(queryText, catalogList) {
+      const pList = Array.isArray(catalogList) && catalogList.length > 0 ? catalogList : getRoxLocalStorefrontCatalog();
+      if (pList.length === 0) return { matches: [], suggestions: [] };
+
+      const rawQ = String(queryText || '').trim().toLowerCase();
+      const allTokens = normalizeRoxSearchTokens(rawQ);
+      const qTokens = allTokens.filter(t => t.length >= 2 && !ROX_STOP_WORDS.has(t));
+      const effectiveTokens = qTokens.length > 0 ? qTokens : allTokens.filter(t => t.length >= 2);
+      const cleanPhrase = effectiveTokens.join(' ');
+
+      if (effectiveTokens.length === 0 && !rawQ) {
+        return { matches: [], suggestions: pList.slice(0, 4) };
+      }
+
+      const scored = [];
+      for (let idx = 0; idx < pList.length; idx++) {
+        const p = pList[idx];
+        if (!p) continue;
+        const idL = String(p.id || '').toLowerCase();
+        const nameL = String(p.name || '').toLowerCase();
+        const brandL = String(p.brand || '').toLowerCase();
+        const catL = String(p.category || '').toLowerCase();
+        const specL = String(p.spec || p.details || '').toLowerCase();
+        const haystackTokens = normalizeRoxSearchTokens(`${idL} ${nameL} ${brandL} ${catL}`);
+
+        let score = 0;
+        let matchedTokens = 0;
+
+        if (idL && (rawQ === idL || effectiveTokens.includes(idL))) {
+          score += 1000;
+        }
+        if (cleanPhrase && nameL.includes(cleanPhrase)) {
+          score += 250;
+        }
+        if (cleanPhrase && (brandL === cleanPhrase || catL === cleanPhrase)) {
+          score += 120;
+        }
+
+        for (const tok of effectiveTokens) {
+          if (idL === tok || idL.includes(tok)) { score += 60; matchedTokens++; continue; }
+          if (nameL.includes(tok)) { score += 50; matchedTokens++; continue; }
+          if (brandL.includes(tok)) { score += 40; matchedTokens++; continue; }
+          if (catL.includes(tok)) { score += 30; matchedTokens++; continue; }
+          if (specL.includes(tok)) { score += 15; matchedTokens++; continue; }
+          if (haystackTokens.some(ht => isOneEditOrPrefixMatch(tok, ht))) {
+            score += 20;
+            matchedTokens++;
+          }
+        }
+
+        if (effectiveTokens.length > 1 && matchedTokens === effectiveTokens.length) {
+          score += 150;
+        }
+
+        if (score > 0) {
+          scored.push({ product: p, score, matchedTokens });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.matchedTokens - a.matchedTokens);
+
+      // Require strong match if multi-word query, or return best suggestions
+      const strongThreshold = effectiveTokens.length >= 2 ? 60 : 25;
+      const matches = scored.filter(s => s.score >= strongThreshold).map(s => s.product);
+      const suggestions = scored.length > 0
+        ? scored.slice(0, 4).map(s => s.product)
+        : pList.slice(0, 4);
+
+      return { matches, suggestions };
+    }
+
+    const ROX_CATEGORY_DISPLAY_MAP = {
+      'wires and cabiles': 'Wires and Cables',
+      'lights and decoratives light': 'Decorative Lights',
+      'accesories': 'Accessories',
+      'electrical accessories': 'Electrical Accessories',
+      'switch and sockets': 'Switch & Sockets',
+      'modular plates': 'Modular Plates',
+      'pvc plastic items': 'PVC & Plastic Items',
+      'wiring items': 'Wiring & Tapes',
+      'gi boxes': 'GI Boxes',
+      'zip tie': 'Zip Tie',
+      'screw and nuts': 'Screw & Nuts',
+      'fans': 'Fans',
+      'appliances': 'Appliances'
+    };
+
+    function formatRoxCategoryLabel(rawCat) {
+      const s = String(rawCat || '').trim();
+      if (!s) return 'Electrical';
+      const mapped = ROX_CATEGORY_DISPLAY_MAP[s.toLowerCase()];
+      if (mapped) return mapped;
+      return s;
+    }
+
+    function getRoxNeutralPlaceholderHtml() {
+      return `<div class="roxx-neutral-placeholder" style="width:100%;height:100%;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f1f5f9;color:#64748b;border-radius:10px;padding:8px;text-align:center;">
+        <i class="fas fa-box-open" style="font-size:22px;margin-bottom:4px;opacity:0.7;"></i>
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.02em;">Product Image</span>
+      </div>`;
+    }
+
+    window.handleRoxProductImgError = function(imgEl, productId, failedPath) {
+      console.warn('[Rox AI] Missing product image:', failedPath || (imgEl && imgEl.getAttribute('src')), 'for product:', productId);
+      if (!imgEl || !imgEl.parentElement) return;
+      const parent = imgEl.parentElement;
+      imgEl.remove();
+      if (!parent.querySelector('.roxx-neutral-placeholder')) {
+        parent.insertAdjacentHTML('beforeend', getRoxNeutralPlaceholderHtml());
+      }
+    };
+
+    /* Build Compact Catalog Summary for Server Context from Authoritative Storefront/API Data */
+    function buildRoxCatalogSummary(queryText = '', catalogList = null) {
+      const pList = Array.isArray(catalogList) && catalogList.length > 0 ? catalogList : getRoxLocalStorefrontCatalog();
+      if (pList.length === 0) return "";
+
+      const { matches, suggestions } = searchRoxAuthoritativeProducts(queryText, pList);
+      const contextItems = (matches.length > 0 ? matches : suggestions).slice(0, 8);
+
+      return contextItems.map(p => {
+        const stockMeta = getRoxStockMeta(p);
+        const stockInfo = stockMeta.tracked
+          ? `Stock Qty: ${stockMeta.qty} (${stockMeta.label})`
+          : `Stock Qty: untracked (${stockMeta.label})`;
+        const hasMrp = Number.isFinite(Number(p.originalPrice)) && Number(p.originalPrice) > Number(p.price);
+        const mrpInfo = hasMrp ? ` | MRP: ₹${p.originalPrice}` : '';
+        const cleanCat = formatRoxCategoryLabel(p.category);
+        return `- [ID:${p.id}] ${p.name} | Brand: ${p.brand || 'E-ZONE'} | Category: ${cleanCat} | Price: ₹${p.price}${mrpInfo} | ${stockInfo} | Link: product.html?id=${p.id}`;
+      }).join('\n');
+    }
+
+    /* Safe Render Product Card HTML from Authoritative Product ID (Sanitized against XSS) */
     function renderRoxProductCardHtml(productId) {
       const cleanId = String(productId || '').trim();
-      const p = typeof products !== 'undefined' ? products.find(x => x.id === cleanId) : null;
+      const p = getRoxProductById(cleanId);
       if (!p) return '';
-      const mrp = (p.price * 1.25).toFixed(0);
-      const discount = p.discountPercent || 20;
+
+      const sellingPrice = Number(p.price) || 0;
+      const rawMrp = Number(p.originalPrice);
+      const hasMrp = Number.isFinite(rawMrp) && rawMrp > 0 && rawMrp > sellingPrice;
+      const mrp = hasMrp ? rawMrp : null;
+      const discount = hasMrp ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0;
+      const showDiscount = hasMrp && discount > 0;
+
+      const stockMeta = getRoxStockMeta(p);
+      const isOutOfStock = stockMeta.status === 'out_of_stock';
+      const isLowStock = stockMeta.status === 'low_stock';
+      const stockClass = isOutOfStock ? 'roxx-stock-out' : (isLowStock ? 'roxx-stock-low' : 'roxx-stock-available');
+      const stockBadgeText = isOutOfStock ? 'Out of stock' : (isLowStock ? stockMeta.label : 'Available');
+
       const safeId = escapeHtml(p.id);
       const safeName = escapeHtml(p.name);
       const safeBrand = escapeHtml(p.brand || 'E-ZONE');
-      const safeCat = escapeHtml(p.category || 'Electric');
-      const imgUrl = (typeof window.getEmbeddedProductImage === 'function') 
-        ? window.getEmbeddedProductImage(p) 
-        : (p.image || 'images/logo.webp');
-      const safeImg = escapeHtml(imgUrl);
+      const safeCat = escapeHtml(formatRoxCategoryLabel(p.category));
+
+      const rawImg = (typeof window.getEmbeddedProductImage === 'function')
+        ? window.getEmbeddedProductImage(p)
+        : ((Array.isArray(p.images) && p.images[0]) || p.image || p.customImage || '');
+      const normalizedImg = (typeof window.normalizeProductImagePath === 'function')
+        ? window.normalizeProductImagePath(rawImg)
+        : String(rawImg || '').trim();
+      const cleanImg = String(normalizedImg || '').trim();
+      const safeImg = escapeHtml(cleanImg);
+
+      if (!cleanImg) {
+        console.warn('[Rox AI] Missing product image path on product record:', p.id);
+      }
+
+      const imgHtml = cleanImg
+        ? `<img src="${safeImg}" alt="${safeName}" onerror="window.handleRoxProductImgError(this, '${safeId}', '${safeImg}')">`
+        : getRoxNeutralPlaceholderHtml();
+
       const l = normalizeLang();
       const featuredLabel = (l === 'bn') ? 'ফিচার্ড' : ((l === 'hi') ? 'फीचर्ड' : 'Featured');
+      const detailUrl = `product.html?id=${encodeURIComponent(p.id)}`;
 
       return `
         <div class="roxx-product-card-preview">
-          <div class="roxx-product-card-img" style="position:relative;cursor:pointer;" onclick="openRoxProductFromChat('${safeId}', event)" title="View Specs & Details">
+          <div class="roxx-product-card-img" onclick="openRoxProductFromChat('${safeId}', event)" title="View Specs & Details">
             <span class="roxx-ad-pill-tag"><i class="fas fa-sparkles"></i> ${featuredLabel}</span>
-            <img src="${safeImg}" alt="${safeName}" onerror="this.onerror=null; this.src='images/logo.png';">
+            ${imgHtml}
           </div>
           <div class="roxx-product-card-details">
             <div class="roxx-product-card-brand">${safeBrand} • ${safeCat}</div>
-            <div class="roxx-product-card-name" title="${safeName}" style="cursor:pointer;" onclick="openRoxProductFromChat('${safeId}', event)">${safeName}</div>
-            <div class="roxx-product-card-price">
-              <span class="roxx-price-val">₹${p.price}</span>
-              <span class="roxx-mrp-val">₹${mrp}</span>
-              <span class="roxx-discount-tag">${discount}% OFF</span>
+            <div class="roxx-product-card-name" title="${safeName}" onclick="openRoxProductFromChat('${safeId}', event)">${safeName}</div>
+            <div class="roxx-product-card-pricing">
+              <span class="roxx-product-card-sale-price">₹${sellingPrice}</span>
+              ${mrp !== null ? `<span class="roxx-product-card-mrp">₹${mrp}</span>` : ''}
+              ${showDiscount ? `<span class="roxx-product-card-discount">${discount}% OFF</span>` : ''}
+            </div>
+            <div class="roxx-stock-status-row">
+              <span class="roxx-product-stock-status ${stockClass}">${escapeHtml(stockBadgeText)}</span>
             </div>
           </div>
           <div class="roxx-product-card-btns">
-            <button type="button" class="roxx-product-card-add-btn" onclick="addRoxxProductToCartFromChat('${safeId}', event)" title="Add to Cart">
-              <i class="fas fa-cart-plus"></i> Cart
+            <button type="button" class="roxx-product-card-add-btn" ${isOutOfStock ? 'disabled aria-disabled="true"' : `onclick="addRoxxProductToCartFromChat('${safeId}', event)"`} title="${isOutOfStock ? 'Out of stock' : 'Add to Cart'}">
+              <i class="fas fa-cart-plus"></i> ${isOutOfStock ? 'Out of Stock' : 'Cart'}
             </button>
+            <a href="${detailUrl}" class="roxx-product-card-action" title="View Product">
+              <i class="fas fa-external-link-alt"></i> View
+            </a>
             <button type="button" class="roxx-product-card-action" onclick="openRoxProductFromChat('${safeId}', event)" title="View Specs">
               <i class="fas fa-eye"></i> Specs
             </button>
@@ -1109,7 +1394,7 @@
             </button>
           </div>
         </div>
-      `;
+      `.replace(/>\s+</g, '><').trim();
     }
 
     /* Safe Markdown to Rich HTML Formatter (Sanitized) */
@@ -1181,14 +1466,14 @@
       html = html.replace(/\s\*\s/g, ' ');
       html = html.replace(/(^|\n)\*\s/g, '$1');
 
-      // Step 9: Replace product tags [[PRODUCT:id]] with interactive cards
+      // Step 9: Newlines to line breaks BEFORE expanding product cards
+      html = html.replace(/\n\n+/g, '<div style="height:6px;"></div>');
+      html = html.replace(/\n/g, '<br>');
+
+      // Step 10: Replace product tags [[PRODUCT:id]] with interactive cards
       html = html.replace(/\[\[PRODUCT:(?:ID:)?([^\]]+)\]\]/gi, function(m, pId) {
         return renderRoxProductCardHtml(pId.trim());
       });
-
-      // Step 10: Newlines to line breaks
-      html = html.replace(/\n\n+/g, '<div style="height:6px;"></div>');
-      html = html.replace(/\n/g, '<br>');
 
       return html;
     }
@@ -1324,34 +1609,288 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
       saveRoxHistoryToStorage();
     }
 
+    let roxIsProcessing = false;
+    let lastRoxQueryText = '';
+    let lastRoxQueryAt = 0;
+    let roxViewProductsOffset = 0;
+
+    function setRoxSendingState(isLoading) {
+      const sendBtn = document.getElementById('roxx-chat-send-btn');
+      if (!sendBtn) return;
+      if (isLoading) {
+        sendBtn.disabled = true;
+        sendBtn.classList.add('roxx-sending');
+        sendBtn.setAttribute('aria-busy', 'true');
+        sendBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+      } else {
+        sendBtn.disabled = false;
+        sendBtn.classList.remove('roxx-sending');
+        sendBtn.removeAttribute('aria-busy');
+        sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+      }
+    }
+
+    window.retryLastRoxxQuery = function(btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      if (lastRoxQueryText) {
+        processRoxxQuery(lastRoxQueryText, { isRetry: true });
+      }
+    };
+
+    window.focusRoxSearchOrInput = function() {
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) {
+        searchEl.focus();
+        searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const chatInput = document.getElementById('roxx-chat-input-field');
+      if (chatInput) {
+        chatInput.focus();
+        chatInput.placeholder = 'Type a product name, brand, or ID...';
+      }
+    };
+
+    function buildRoxViewProductsSelection(catalogList, offset = 0, limit = 4) {
+      const seen = new Set();
+      const available = [];
+      for (const p of catalogList) {
+        if (!p || !p.id || seen.has(p.id)) continue;
+        seen.add(p.id);
+        const meta = getRoxStockMeta(p);
+        if (meta.tracked && meta.qty === 0) continue; // Exclude out-of-stock unless none available
+        available.push(p);
+      }
+      // Pick diverse items across categories
+      const picked = [];
+      const usedCats = new Set();
+      for (let i = offset; i < available.length && picked.length < limit; i++) {
+        const cat = String(available[i].category || '').toLowerCase();
+        if (!usedCats.has(cat)) {
+          picked.push(available[i]);
+          usedCats.add(cat);
+        }
+      }
+      for (let i = offset; i < available.length && picked.length < limit; i++) {
+        if (!picked.some(x => x.id === available[i].id)) {
+          picked.push(available[i]);
+        }
+      }
+      return { items: picked, totalAvailable: available.length, nextOffset: offset + picked.length };
+    }
+
+    window.loadMoreRoxViewProducts = async function(btnEl, nextOffset) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Loading...';
+      }
+      const catalog = await fetchRoxAuthoritativeCatalog();
+      const start = Number.isFinite(Number(nextOffset)) ? Number(nextOffset) : roxViewProductsOffset;
+      const { items, totalAvailable, nextOffset: newNext } = buildRoxViewProductsSelection(catalog, start, 4);
+      roxViewProductsOffset = newNext >= totalAvailable ? 0 : newNext;
+
+      if (items.length === 0) {
+        addRoxxMessage('All available products have been shown. You can search for a specific item or browse the full catalog.', false, true);
+        return;
+      }
+      let html = '<div style="font-weight:700;margin-bottom:6px;">Here are more products you may like:</div>';
+      html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+      items.forEach(p => { html += renderRoxProductCardHtml(p.id); });
+      html += '</div>';
+      if (newNext < totalAvailable) {
+        html += `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+          <button type="button" class="roxx-msg-action-btn" onclick="loadMoreRoxViewProducts(this, ${newNext})"><i class="fas fa-plus"></i> Show More</button>
+          <button type="button" class="roxx-msg-action-btn" onclick="focusRoxSearchOrInput()"><i class="fas fa-search"></i> Search Products</button>
+          <a href="index.html#products-section" class="roxx-msg-action-btn" style="text-decoration:none;"><i class="fas fa-th-large"></i> View All Products</a>
+        </div>`;
+      }
+      addRoxxMessage(html, false, true);
+    };
+
+    function buildQuickActionResponse(queryText, catalogList, lang) {
+      const q = String(queryText || '').trim().toLowerCase();
+
+      // 1. View Products
+      if (q === 'view products' || q === 'browse products') {
+        const { items, totalAvailable, nextOffset } = buildRoxViewProductsSelection(catalogList, 0, 4);
+        roxViewProductsOffset = nextOffset;
+        if (items.length === 0) {
+          return 'No in-stock products are currently available to display.';
+        }
+        const heading = lang === 'bn'
+          ? 'এখানে কিছু জনপ্রিয় পণ্য রয়েছে যা আপনার পছন্দ হতে পারে:'
+          : (lang === 'hi' ? 'यहाँ कुछ प्रोडक्ट्स हैं जो आपको पसंद आ सकते हैं:' : 'Here are some products you may like:');
+        let html = `<div style="font-weight:700;margin-bottom:6px;">${heading}</div>`;
+        html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+        items.forEach(p => { html += renderRoxProductCardHtml(p.id); });
+        html += '</div>';
+        html += `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+          ${nextOffset < totalAvailable ? `<button type="button" class="roxx-msg-action-btn" onclick="loadMoreRoxViewProducts(this, ${nextOffset})"><i class="fas fa-plus"></i> Show More</button>` : ''}
+          <button type="button" class="roxx-msg-action-btn" onclick="focusRoxSearchOrInput()"><i class="fas fa-search"></i> Search Products</button>
+          <a href="index.html#products-section" class="roxx-msg-action-btn" style="text-decoration:none;"><i class="fas fa-th-large"></i> View All Products</a>
+        </div>`;
+        return html;
+      }
+
+      // 2. Latest Offers
+      if (q === 'latest offers' || q === 'offers') {
+        const seen = new Set();
+        const discounted = [];
+        for (const p of catalogList) {
+          if (!p || !p.id || seen.has(p.id)) continue;
+          seen.add(p.id);
+          const meta = getRoxStockMeta(p);
+          if (meta.tracked && meta.qty === 0) continue;
+          const price = Number(p.price) || 0;
+          const mrp = Number(p.originalPrice);
+          const hasMrpDisc = Number.isFinite(mrp) && mrp > price;
+          const pct = hasMrpDisc
+            ? Math.round(((mrp - price) / mrp) * 100)
+            : (Number.isFinite(Number(p.discountPercent)) ? Math.round(Number(p.discountPercent)) : 0);
+          if (pct > 0) {
+            discounted.push({ product: p, pct });
+          }
+        }
+        discounted.sort((a, b) => b.pct - a.pct);
+        const topOffers = discounted.slice(0, 4).map(x => x.product);
+        if (topOffers.length === 0) {
+          return 'There are no active promotional discounts right now. You can still browse all available products.';
+        }
+        const heading = lang === 'bn'
+          ? '🏷️ <strong>বর্তমান সেরা ডিসকাউন্ট অফারসমূহ:</strong>'
+          : (lang === 'hi' ? '🏷️ <strong>वर्तमान सक्रिय छूट ऑफर्स:</strong>' : '🏷️ <strong>Active Store Discounts &amp; Offers:</strong>');
+        let html = `<div style="margin-bottom:8px;">${heading}</div>`;
+        html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+        topOffers.forEach(p => { html += renderRoxProductCardHtml(p.id); });
+        html += '</div>';
+        return html;
+      }
+
+      // 3. Order / Delivery (clean info, NO unrelated product cards)
+      if (q === 'order / delivery' || q === 'order/delivery') {
+        const waLink = 'https://wa.me/919330507738?text=' + encodeURIComponent('Hi E-ZONE Electric, I would like to place an order / check delivery.');
+        if (lang === 'bn') {
+          return `🛍️ <strong>অর্ডার ও ডেলিভারি নির্দেশিকা:</strong><br>
+• <strong>কীভাবে অর্ডার করবেন:</strong> পণ্যে <em>Add to Cart</em> চাপুন, তারপর <a href="cart.html" style="color:#0f766e;font-weight:700;text-decoration:underline;">Shopping Cart</a> ও <a href="checkout.html" style="color:#0f766e;font-weight:700;text-decoration:underline;">Checkout</a> পেজে গিয়ে Dynamic UPI QR বা WhatsApp-এ অর্ডার কনফার্ম করুন।<br>
+• <strong>ডেলিভারি এলাকা ও সময়:</strong> কল্যাণী, কাটাহাট, বেদীভবন ও নদীয়া জেলায় সাধারণত একই দিনে বা পরের দিন ডেলিভারি।<br>
+• <strong>স্টোর পিকআপ ঠিকানা:</strong> Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250<br>
+• <strong>সময়সূচি:</strong> সোম–শনি সকাল ৯:০০ – রাত ১০:০০ | রবি সকাল ১০:০০ – দুপুর ২:০০ ও বিকাল ৪:০০ – রাত ১০:০০<br>
+• <strong>যোগাযোগ:</strong> <a href="tel:8276969741" style="color:#0f766e;font-weight:700;">8276969741</a> / <a href="tel:9330507738" style="color:#0f766e;font-weight:700;">9330507738</a> • <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">WhatsApp Order</a><br>
+• <strong>কী তথ্য দেবেন:</strong> আপনার নাম, মোবাইল নম্বর, সম্পূর্ণ ঠিকানা এবং পণ্যের নাম ও পরিমাণ।`;
+        }
+        if (lang === 'hi') {
+          return `🛍️ <strong>ऑर्डर और डिलीवरी गाइड:</strong><br>
+• <strong>ऑर्डर कैसे करें:</strong> प्रोडक्ट पर <em>Add to Cart</em> दबाएं, फिर <a href="cart.html" style="color:#0f766e;font-weight:700;text-decoration:underline;">Shopping Cart</a> और <a href="checkout.html" style="color:#0f766e;font-weight:700;text-decoration:underline;">Checkout</a> में Dynamic UPI QR या WhatsApp से ऑर्डर कन्फर्म करें।<br>
+• <strong>डिलीवरी क्षेत्र व समय:</strong> कल्याणी, कतागंज, बेदीभवन और नदिया जिले में आमतौर पर उसी दिन या अगले दिन लोकल डिलीवरी।<br>
+• <strong>स्टोर पिकअप पता:</strong> Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250<br>
+• <strong>दुकान का समय:</strong> सोम–शनि सुबह 9:00 – रात 10:00 | रवि सुबह 10:00 – दोपहर 2:00 व शाम 4:00 – रात 10:00<br>
+• <strong>संपर्क:</strong> <a href="tel:8276969741" style="color:#0f766e;font-weight:700;">8276969741</a> / <a href="tel:9330507738" style="color:#0f766e;font-weight:700;">9330507738</a> • <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">WhatsApp Order</a><br>
+• <strong>आवश्यक जानकारी:</strong> अपना नाम, मोबाइल नंबर, डिलीवरी पता और प्रोडक्ट का नाम व मात्रा साझा करें।`;
+        }
+        return `🛍️ <strong>How to Order &amp; Delivery Details:</strong><br>
+• <strong>How to Order:</strong> Click <em>Add to Cart</em> on any product, open your <a href="cart.html" style="color:#0f766e;font-weight:700;text-decoration:underline;">Shopping Cart</a>, and complete checkout via Instant Dynamic UPI QR or WhatsApp.<br>
+• <strong>Delivery Locations &amp; Time:</strong> Fast local delivery across Kataganj, Bedibhawan, Kalyani, and Nadia district (typically same-day or next-day).<br>
+• <strong>Store Pickup Address:</strong> Kataganj, Bedibhawan, Kalyani, Nadia, PIN - 741250<br>
+• <strong>Working Hours:</strong> Mon–Sat: 9:00 AM – 10:00 PM | Sun: 10:00 AM – 2:00 PM &amp; 4:00 PM – 10:00 PM<br>
+• <strong>Contact:</strong> <a href="tel:8276969741" style="color:#0f766e;font-weight:700;">8276969741</a> / <a href="tel:9330507738" style="color:#0f766e;font-weight:700;">9330507738</a> • <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">Message on WhatsApp</a><br>
+• <strong>What to Provide:</strong> Your full name, phone number, delivery address, and product names/quantities.`;
+      }
+
+      // 4. Product Guide
+      if (q === 'product guide') {
+        if (lang === 'bn') {
+          return `💡 <strong>ইলেকট্রিক্যাল পণ্য নির্বাচন গাইড:</strong><br>
+• <strong>ওয়্যারিং ও কেবল:</strong> লাইট/ফ্যানের জন্য 1.0 sq mm, 6A সকেটের জন্য 1.5 sq mm, 16A পাওয়ার পয়েন্টের জন্য 2.5 sq mm এবং AC-র জন্য 4.0 sq mm FR কপার তার।<br>
+• <strong>MCB রেটিং:</strong> লাইটিং-এ 6A/10A, পাওয়ার সকেটে 16A/20A এবং AC-তে 25A/32A C-Curve MCB।<br>
+• <strong>ফ্যান ও লাইট:</strong> বিদ্যুৎ সাশ্রয়ের জন্য 28W BLDC ফ্যান ও ISI-সার্টিফাইড LED লাইট বেছে নিন।<br>যেকোনো পণ্যের নাম লিখে জিজ্ঞাসা করুন, আমি স্টক ও দাম জানিয়ে দেব!`;
+        }
+        if (lang === 'hi') {
+          return `💡 <strong>इलेक्ट्रिकल प्रोडक्ट गाइड:</strong><br>
+• <strong>वायर और केबल:</strong> लाइट/फैन के लिए 1.0 sq mm, 6A सॉकेट के लिए 1.5 sq mm, 16A पावर पॉइंट के लिए 2.5 sq mm और AC के लिए 4.0 sq mm FR कॉपर वायर चुनें।<br>
+• <strong>MCB रेटिंग:</strong> लाइटिंग के लिए 6A/10A, पावर सॉकेट के लिए 16A/20A और AC के लिए 25A/32A C-Curve MCB।<br>
+• <strong>पंखे और लाइट:</strong> बिजली बचत के लिए 28W BLDC पंखे और वारंटी वाले LED लाइट्स चुनें।<br>किसी भी प्रोडक्ट का नाम लिखकर कीमत और स्टॉक पूछें!`;
+        }
+        return `💡 <strong>E-ZONE Electrical Product Guide:</strong><br>
+• <strong>Wires &amp; Cables:</strong> Use 1.0 sq mm for lighting/fans, 1.5 sq mm for 6A sockets, 2.5 sq mm for 16A geysers/appliances, and 4.0 sq mm FR copper wire for ACs.<br>
+• <strong>MCB Breakers:</strong> 6A/10A for lighting circuits, 16A/20A for heavy sockets, and 25A/32A C-Curve for ACs.<br>
+• <strong>Fans &amp; Lighting:</strong> 28W BLDC fans cut power usage by up to 65% and run longer on inverters.<br>Ask me about any product name, brand, or ID to check its current price and availability!`;
+      }
+
+      return null;
+    }
+
     /* Core Query Processing Engine (Groq LLM + Fallback) */
-    async function processRoxxQuery(queryText) {
+    async function processRoxxQuery(queryText, opts = {}) {
+      const cleanQuery = String(queryText || '').trim();
+      if (!cleanQuery) return;
+
+      const now = Date.now();
+      if (roxIsProcessing) {
+        return; // Prevent duplicate submissions while processing
+      }
+      if (!opts.isRetry && cleanQuery === lastRoxQueryText && (now - lastRoxQueryAt) < 1200) {
+        return; // Prevent accidental double-click duplicate submissions
+      }
+
+      roxIsProcessing = true;
+      lastRoxQueryText = cleanQuery;
+      lastRoxQueryAt = now;
+      setRoxSendingState(true);
+
       // Intelligently detect query script or respect current language
       let currentL = currentChatLanguage || normalizeLang();
-      if (/[\u0980-\u09FF]/.test(queryText)) {
+      if (/[\u0980-\u09FF]/.test(cleanQuery)) {
         currentL = 'bn';
-      } else if (/[\u0900-\u097F]/.test(queryText)) {
+      } else if (/[\u0900-\u097F]/.test(cleanQuery)) {
         currentL = 'hi';
       }
 
-      addRoxxMessage(queryText, true, false);
+      if (!opts.isRetry) {
+        addRoxxMessage(cleanQuery, true, false);
+      }
       showTypingIndicator();
 
       // Store in conversation history & persist
-      roxChatHistory.push({ role: 'user', content: queryText });
+      roxChatHistory.push({ role: 'user', content: cleanQuery });
       if (roxChatHistory.length > 8) roxChatHistory.shift();
       saveRoxHistoryToStorage();
 
       // Clean up any legacy client-side cached API keys
       try { localStorage.removeItem('ezone_groq_api_key'); } catch(e) {}
 
+      let authoritativeCatalog = [];
       try {
-        const catalogText = buildRoxCatalogSummary(queryText);
+        authoritativeCatalog = await fetchRoxAuthoritativeCatalog();
+      } catch (e) {
+        authoritativeCatalog = getRoxLocalStorefrontCatalog();
+      }
+
+      // Check deterministic quick-action handlers first (View Products, Latest Offers, Order / Delivery, Product Guide)
+      const quickActionHtml = buildQuickActionResponse(cleanQuery, authoritativeCatalog, currentL);
+      if (quickActionHtml) {
+        recordAssistantHistory(quickActionHtml);
+        addRoxxMessage(quickActionHtml, false, true);
+        roxIsProcessing = false;
+        setRoxSendingState(false);
+        return;
+      }
+
+      try {
+        const catalogText = buildRoxCatalogSummary(queryText, authoritativeCatalog);
 
         let focusedProductContext = "";
-        const activeProd = window.currentProduct || (typeof currentProduct !== 'undefined' ? currentProduct : null);
+        const rawActiveProd = window.currentProduct || (typeof currentProduct !== 'undefined' ? currentProduct : null);
+        const activeProd = rawActiveProd && rawActiveProd.id
+          ? (getRoxProductById(rawActiveProd.id) || rawActiveProd)
+          : rawActiveProd;
         if (activeProd) {
-          focusedProductContext = `Product: ${activeProd.name} (ID: ${activeProd.id}, Brand: ${activeProd.brand || 'E-ZONE'}, Price: ₹${activeProd.price}, Spec: ${activeProd.spec || activeProd.details || 'Standard'})`;
+          const stockMeta = getRoxStockMeta(activeProd);
+          const stockInfo = stockMeta.tracked
+            ? `Stock Qty: ${stockMeta.qty} (${stockMeta.label})`
+            : `Stock Qty: untracked (${stockMeta.label})`;
+          const hasMrp = Number.isFinite(Number(activeProd.originalPrice)) && Number(activeProd.originalPrice) > Number(activeProd.price);
+          const mrpInfo = hasMrp ? `, MRP: ₹${activeProd.originalPrice}` : '';
+          focusedProductContext = `Product: ${activeProd.name} (ID: ${activeProd.id}, Brand: ${activeProd.brand || 'E-ZONE'}, Category: ${activeProd.category || 'General'}, Price: ₹${activeProd.price}${mrpInfo}, ${stockInfo}, Link: product.html?id=${activeProd.id}, Spec: ${activeProd.spec || activeProd.details || 'Standard'})`;
         }
 
         const controller = new AbortController();
@@ -1385,35 +1924,38 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
 
             let finalHtml = formatMarkdownToHtml(rawReply);
 
-            // If query was wire related and no card rendered, append matching wire products
+            // If query was wire related and no card rendered, append matching wire products from authoritative catalog
             const lowerQuery = queryText.toLowerCase();
             const isWireTopic = lowerQuery.includes('wire') || lowerQuery.includes('তার') || lowerQuery.includes('वायर') || lowerQuery.includes('wiring') || lowerQuery.includes('কয়েল');
-            if (!finalHtml.includes('roxx-product-card-preview') && typeof products !== 'undefined' && Array.isArray(products)) {
-              let autoMatched = [];
+            if (!finalHtml.includes('roxx-product-card-preview') && authoritativeCatalog.length > 0) {
               if (isWireTopic) {
-                autoMatched = products.filter(p => p.id === 'finolex-wire-series' || p.id === 'wr-p15' || p.id === 'wr-p25' || p.id === 'wr-p10').slice(0, 3);
-              }
-              if (autoMatched.length > 0) {
-                finalHtml += '<div style="margin-top:8px;">';
-                autoMatched.forEach(p => { finalHtml += renderRoxProductCardHtml(p.id); });
-                finalHtml += '</div>';
+                const autoMatched = searchRoxAuthoritativeProducts('wire', authoritativeCatalog).matches.slice(0, 3);
+                if (autoMatched.length > 0) {
+                  finalHtml += '<div style="margin-top:8px;">';
+                  autoMatched.forEach(p => { finalHtml += renderRoxProductCardHtml(p.id); });
+                  finalHtml += '</div>';
+                }
               }
             }
 
             addRoxxMessage(finalHtml, false, true);
-            // NOTE: Automatic voice playback stopped! User can click Listen button on message bubble
+            roxIsProcessing = false;
+            setRoxSendingState(false);
             return;
           }
         }
+        var apiFailed = !response.ok;
       } catch (err) {
         console.warn("Groq AI online inference fallback:", err.message);
+        var apiFailed = true;
       }
 
       // -------------------------------------------------------------
       // High-Performance Built-in Local Knowledge Engine (Fallback)
       // -------------------------------------------------------------
       setTimeout(() => {
-        const lower = queryText.toLowerCase().trim();
+        try {
+        const lower = cleanQuery.toLowerCase().trim();
 
         // 1. Room Wiring Calculation & Sizing Engine (English, Bengali, Hindi)
         const dimMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:x|\*|by|ইনটু|ক্রস|গুণ)\s*(\d+(?:\.\d+)?)/i) || 
@@ -1436,9 +1978,9 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
           let calcHtml = formatMarkdownToHtml(calcText);
           recordAssistantHistory(calcText);
 
-          // Append top wire products
-          if (typeof products !== 'undefined' && Array.isArray(products)) {
-            const wireCards = products.filter(p => p.id === 'finolex-wire-series' || p.id === 'wr-p15' || p.id === 'wr-p25' || p.id === 'wr-bt-1').slice(0, 3);
+          // Append top wire products from authoritative catalog
+          if (authoritativeCatalog.length > 0) {
+            const wireCards = searchRoxAuthoritativeProducts('wire', authoritativeCatalog).matches.slice(0, 3);
             if (wireCards.length > 0) {
               calcHtml += '<div style="margin-top:10px;"><div style="font-weight:700;font-size:12px;margin-bottom:6px;color:#0f766e;">🛒 ' + (currentL === 'bn' ? 'সুপারিশকৃত তার ও অ্যাক্সেসরিজ:' : (currentL === 'hi' ? 'सुझाई गई वायर और सामग्री:' : 'Recommended Wires & Accessories:')) + '</div>';
               wireCards.forEach(p => { calcHtml += renderRoxProductCardHtml(p.id); });
@@ -1448,6 +1990,60 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
 
           addRoxxMessage(calcHtml, false, true);
           // speakRox stopped
+          return;
+        }
+
+        // 1.5 Product, Price & Stock Lookup (runs before generic FAQ tips when user asks about a product/stock/price)
+        const isProductStockIntent = /\b(stock|in stock|available|price|mrp|cost|rate|how much|do you have|left|pieces?|pcs)\b/i.test(lower);
+        const searchOut = searchRoxAuthoritativeProducts(queryText, authoritativeCatalog);
+        const topMatches = searchOut.matches.slice(0, 4);
+
+        function buildSingleStockSummaryText(p) {
+          const stockMeta = getRoxStockMeta(p);
+          const hasMrp = Number.isFinite(Number(p.originalPrice)) && Number(p.originalPrice) > Number(p.price);
+          const mrpText = hasMrp ? ` (MRP ₹${p.originalPrice})` : '';
+          if (stockMeta.tracked) {
+            if (stockMeta.qty === 0) {
+              return `<strong>${escapeHtml(p.name)}</strong> is currently <strong>Out of stock</strong>. I can show you similar products below.`;
+            }
+            if (stockMeta.qty <= 10) {
+              return `Yes, <strong>${escapeHtml(p.name)}</strong> is available for <strong>₹${p.price}</strong>${mrpText}. <strong>Only ${stockMeta.qty} ${stockMeta.qty === 1 ? 'piece is' : 'pieces are'} left.</strong>`;
+            }
+            return `Yes, <strong>${escapeHtml(p.name)}</strong> is available for <strong>₹${p.price}</strong>${mrpText}. You can view the product or add it to your cart.`;
+          }
+          return `Yes, <strong>${escapeHtml(p.name)}</strong> is available for <strong>₹${p.price}</strong>${mrpText}. You can view the product or add it to your cart.`;
+        }
+
+        if (isProductStockIntent && topMatches.length > 0) {
+          const lead = topMatches[0];
+          const leadMeta = getRoxStockMeta(lead);
+          let resHtml = `<div style="margin-bottom:8px;line-height:1.5;">${buildSingleStockSummaryText(lead)}</div>`;
+          resHtml += '<div style="display:flex;flex-direction:column;gap:8px;">';
+          if (leadMeta.tracked && leadMeta.qty === 0) {
+            resHtml += renderRoxProductCardHtml(lead.id);
+            const similar = authoritativeCatalog
+              .filter(item => item && item.id !== lead.id && (item.category === lead.category || item.brand === lead.brand))
+              .slice(0, 2);
+            similar.forEach(s => { resHtml += renderRoxProductCardHtml(s.id); });
+          } else {
+            topMatches.forEach(p => { resHtml += renderRoxProductCardHtml(p.id); });
+          }
+          resHtml += '</div>';
+          recordAssistantHistory(resHtml);
+          addRoxxMessage(resHtml, false, true);
+          return;
+        }
+
+        if (isProductStockIntent && topMatches.length === 0) {
+          const similar = searchOut.suggestions.slice(0, 3);
+          let resHtml = `<div style="margin-bottom:8px;line-height:1.5;">I could not find that exact product in our store catalog.${similar.length > 0 ? ' Here are some similar products you may like:' : ''}</div>`;
+          if (similar.length > 0) {
+            resHtml += '<div style="display:flex;flex-direction:column;gap:8px;">';
+            similar.forEach(s => { resHtml += renderRoxProductCardHtml(s.id); });
+            resHtml += '</div>';
+          }
+          recordAssistantHistory(resHtml);
+          addRoxxMessage(resHtml, false, true);
           return;
         }
 
@@ -1582,18 +2178,8 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
         }
 
         // 12. Search Catalog for Relevant Products & Render Rich Action Cards
-        if (typeof products !== 'undefined' && Array.isArray(products) && products.length > 0) {
-          const matched = products.filter(p => {
-            const name = (p.name || '').toLowerCase();
-            const brand = (p.brand || '').toLowerCase();
-            const cat = (p.category || '').toLowerCase();
-            const spec = (p.spec || '').toLowerCase();
-            const details = (p.details || '').toLowerCase();
-            const words = lower.split(/\s+/).filter(w => w.length > 2);
-            
-            return name.includes(lower) || brand.includes(lower) || cat.includes(lower) ||
-              words.some(w => name.includes(w) || brand.includes(w) || cat.includes(w) || spec.includes(w) || details.includes(w));
-          }).slice(0, 4);
+        if (authoritativeCatalog.length > 0) {
+          const matched = topMatches;
 
           if (matched.length > 0) {
             let resHtml = '<div style="font-weight:700;margin-bottom:6px;">' + (
@@ -1617,15 +2203,27 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
           }
         }
 
-        // 13. Intelligent Conversational Fallback
-        const fallback = currentL === 'bn' 
-          ? 'আমি E-ZONE Electric-এর ক্যাটালগ ও ওয়্যারিং ডাটাবেসে এটি অনুসন্ধান করেছি। আপনি যেকোনো পণ্যের নাম (যেমন <em>Finolex তার, Philips লাইট, BLDC ফ্যান, MCB</em>) অথবা ঘরের সাইজ (যেমন <em>১০x১২ রুমের তার</em>) লিখে প্রশ্ন করতে পারেন!'
-          : (currentL === 'hi'
-            ? 'मैंने E-ZONE Electric कैटलॉग में खोज की है। आप किसी भी प्रोडक्ट (जैसे <em>Finolex वायर, Philips लाइट, BLDC पंखा, MCB</em>) या कमरे की माप (जैसे <em>१०x१२ कमरे का वायर</em>) लिखकर पूछ सकते हैं!'
-            : 'I searched the E-ZONE Electric store catalog and wiring database. You can ask about any product (e.g. <em>Finolex Wires, Philips Lights, BLDC Fans, MCBs</em>) or room dimensions (e.g. <em>10x12 room wire calculation</em>)!');
-        recordAssistantHistory(fallback);
-        addRoxxMessage(fallback, false, true);
-        // speakRox stopped
+        // 13. Error Recovery or Intelligent Conversational Fallback
+        if (apiFailed) {
+          const errHtml = `<div>I’m having trouble checking that right now. Please try again or contact E-ZONE Electric directly (<a href="tel:8276969741" style="color:#0f766e;font-weight:700;">8276969741</a>).</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="roxx-msg-action-btn" onclick="retryLastRoxxQuery(this)"><i class="fas fa-rotate-right"></i> Retry</button>
+            </div>`;
+          recordAssistantHistory(errHtml);
+          addRoxxMessage(errHtml, false, true);
+        } else {
+          const fallback = currentL === 'bn' 
+            ? 'আমি E-ZONE Electric-এর ক্যাটালগ ও ওয়্যারিং ডাটাবেসে এটি অনুসন্ধান করেছি। আপনি যেকোনো পণ্যের নাম (যেমন <em>Finolex তার, Philips লাইট, BLDC ফ্যান, MCB</em>) অথবা ঘরের সাইজ (যেমন <em>১০x১২ রুমের তার</em>) লিখে প্রশ্ন করতে পারেন!'
+            : (currentL === 'hi'
+              ? 'मैंने E-ZONE Electric कैटलॉग में खोज की है। आप किसी भी प्रोडक्ट (जैसे <em>Finolex वायर, Philips लाइट, BLDC पंखा, MCB</em>) या कमरे की माप (जैसे <em>१०x१२ कमरे का वायर</em>) लिखकर पूछ सकते हैं!'
+              : 'I searched the E-ZONE Electric store catalog and wiring database. You can ask about any product (e.g. <em>Finolex Wires, Philips Lights, BLDC Fans, MCBs</em>) or room dimensions (e.g. <em>10x12 room wire calculation</em>)!');
+          recordAssistantHistory(fallback);
+          addRoxxMessage(fallback, false, true);
+        }
+        } finally {
+          roxIsProcessing = false;
+          setRoxSendingState(false);
+        }
       }, 350);
     }
     window.processRoxxQuery = processRoxxQuery;

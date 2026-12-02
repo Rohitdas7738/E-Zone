@@ -224,7 +224,7 @@
             }
         }
 
-        function placeOrderOnWhatsApp(customMethod) {
+        async function placeOrderOnWhatsApp(customMethod) {
             if (!cart || cart.length === 0) {
                 alert("Your cart is empty! Please add products first.");
                 return;
@@ -279,6 +279,47 @@
 
             if (deliveryType === 'pickup' && !customerAddress) {
                 customerAddress = "Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)";
+            }
+
+            // Server-side authoritative price & stock validation + atomic stock decrement
+            try {
+                const idemKey = window.__ezoneCheckoutIdemKey || ('idem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+                window.__ezoneCheckoutIdemKey = idemKey;
+                const serverRes = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        idempotency_key: idemKey,
+                        customer_name: customerName,
+                        customer_phone: customerPhone,
+                        customer_address: customerAddress,
+                        payment_method: method === 'online' ? 'Online (UPI/QR)' : 'Cash on Delivery (COD)',
+                        payment_status: method === 'online' ? 'paid' : 'pending',
+                        confirm: true,
+                        items: cart.map(it => ({
+                            product_id: it.id,
+                            quantity: Math.max(1, Number(it.qty) || 1),
+                            client_price: Number(it.price) || 0
+                        }))
+                    })
+                });
+                if (serverRes.status === 409) {
+                    const errData = await serverRes.json();
+                    alert(errData.error || 'Some items in your cart are out of stock.');
+                    if (typeof window.syncAuthoritativeCatalog === 'function') window.syncAuthoritativeCatalog();
+                    return;
+                }
+                if (serverRes.ok) {
+                    const orderResp = await serverRes.json();
+                    window.__ezoneCheckoutIdemKey = null;
+                    if (orderResp.priceChanged && Array.isArray(orderResp.priceChanges) && orderResp.priceChanges.length > 0) {
+                        const summary = orderResp.priceChanges.map(pc => `${pc.name}: ₹${pc.old_price} → ₹${pc.new_price}`).join('\n');
+                        if (typeof window.syncAuthoritativeCatalog === 'function') await window.syncAuthoritativeCatalog();
+                        alert(`Some product prices were updated to the latest store rates:\n${summary}\n\nYour order total has been updated.`);
+                    }
+                }
+            } catch (e) {
+                // Static/offline fallback continues smoothly
             }
 
             let msg = "Hi E-ZONE Electric, I want to place an order.\n\n";

@@ -391,9 +391,11 @@
             min-height: 0 !important;
             height: 100% !important;
             max-height: none !important;
-            width: 100% !important;
-            max-width: 960px;
-            margin: 0 auto;
+            width: min(100%, 1440px);
+            max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+            box-sizing: border-box;
             display: flex !important;
             flex-direction: column !important;
             position: relative;
@@ -403,12 +405,82 @@
             border-right: 1px solid rgba(226, 232, 240, 0.8);
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 767px) {
             .rox-main-chat-container {
                 max-width: 100% !important;
                 border-left: none !important;
                 border-right: none !important;
                 box-shadow: none !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .rox-hdr-inner {
+                width: calc(100% - 48px);
+                max-width: 1440px;
+                margin-left: auto;
+                margin-right: auto;
+                box-sizing: border-box;
+            }
+
+            .rox-full-stream {
+                flex: 1 1 auto !important;
+                min-height: 320px !important;
+                overflow-y: auto !important;
+            }
+
+            .rox-full-stream,
+            .rox-hero-intro,
+            .roxx-chat-messages,
+            .roxx-chat-suggestions,
+            .rox-full-input-bar,
+            .rox-full-input-bar form,
+            .roxx-chat-input-wrapper {
+                width: 100%;
+                max-width: none;
+                box-sizing: border-box;
+            }
+
+            .roxx-chat-suggestions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .rox-hdr-inner {
+                width: calc(100% - 32px);
+                max-width: none;
+            }
+
+            .rox-main-chat-container {
+                width: calc(100% - 32px) !important;
+                max-width: none !important;
+                margin-left: 16px !important;
+                margin-right: 16px !important;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .rox-main-chat-container {
+                width: calc(100% - 48px) !important;
+                max-width: 1440px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .rox-hdr-inner {
+                width: calc(100% - 64px);
+                max-width: 1600px;
+            }
+
+            .rox-main-chat-container {
+                width: calc(100% - 64px) !important;
+                max-width: 1600px !important;
             }
         }
 
@@ -1261,7 +1333,7 @@
             </div>
 
             <!-- Messages Stream -->
-            <div class="roxx-chat-messages" id="roxx-chat-msg-container">
+            <div class="roxx-chat-messages" id="roxx-chat-msg-container" role="log" aria-live="polite" aria-relevant="additions" aria-label="Rox AI conversation">
                 <!-- Initial welcome message loaded automatically -->
             </div>
         </div>
@@ -1307,7 +1379,7 @@
                     <button type="button" class="roxx-attach-btn" id="roxx-attach-btn" title="Toggle quick suggestions" aria-label="Toggle quick suggestions" onclick="toggleRoxxSuggestions(event)">
                         <i class="fas fa-paperclip"></i>
                     </button>
-                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." autocomplete="off" oninput="handleRoxxInputTyping()">
+                    <input type="text" id="roxx-chat-input-field" class="roxx-chat-input" placeholder="Ask something..." aria-label="Ask Rox AI a question" autocomplete="off" oninput="handleRoxxInputTyping()">
                     <button type="button" id="roxx-chat-mic-btn" class="roxx-chat-mic-btn" onclick="startRoxVoiceInput(event)" title="Speak with Rox AI" aria-label="Voice input">
                         <i class="fas fa-microphone" id="roxx-mic-icon"></i>
                     </button>
@@ -1331,6 +1403,7 @@
     <script src="js/data/products.js"></script>
     <script src="js/data/config.js"></script>
     <script src="js/modules/state.js"></script>
+    <script src="js/modules/catalog-sync.js"></script>
     <script src="js/modules/orders.js"></script>
     <script src="js/modules/auth.js"></script>
     <script src="js/modules/cart.js"></script>

@@ -267,12 +267,36 @@
             return p.id ? `product-images/${p.id}.webp` : '';
         }
 
+        function checkProductStockForCart(p, requestedToAdd) {
+            if (!p) return { allowed: false, message: 'Product not found.' };
+            const raw = (p.available_quantity !== undefined && p.available_quantity !== null)
+                ? p.available_quantity
+                : ((p.stock !== undefined && p.stock !== null) ? p.stock : null);
+            if (raw === null || !Number.isFinite(Number(raw))) return { allowed: true };
+            const avail = Math.max(0, Math.floor(Number(raw)));
+            if (avail === 0) {
+                return { allowed: false, message: `${p.name} is currently out of stock.` };
+            }
+            const existingQty = cart
+                .filter(item => item.id === p.id)
+                .reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+            if (existingQty + requestedToAdd > avail) {
+                return { allowed: false, message: `Only ${avail} units of ${p.name} are currently available. Please reduce the quantity before continuing.` };
+            }
+            return { allowed: true };
+        }
+
         function addToCart(id, event, activeImage) {
             loadCartFromStorage();
             const p = (typeof products !== 'undefined' && products.find(item => item.id === id)) || 
                       (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;
             const currentQty = p.qty || 1;
+            const stockCheck = checkProductStockForCart(p, currentQty);
+            if (!stockCheck.allowed) {
+                alert(stockCheck.message);
+                return;
+            }
             const prodImg = getProductCartImage(p, null, activeImage);
             
             let existing = cart.find(item => item.id === id && !item.selectedVariant);
@@ -294,6 +318,11 @@
                       (typeof originalProducts !== 'undefined' && originalProducts.find(item => item.id === id));
             if(!p) return;
             const currentQty = p.qty || 1;
+            const stockCheck = checkProductStockForCart(p, currentQty);
+            if (!stockCheck.allowed) {
+                alert(stockCheck.message);
+                return;
+            }
             const prodImg = getProductCartImage(p, variantName, activeImage);
             
             let variantLabel = `[Option: ${variantName}]`;

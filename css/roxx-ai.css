@@ -1991,16 +1991,24 @@ html.dark .roxx-dev-text {
    10. PRODUCT PREVIEW CARDS & ACTION BUTTONS
    ================================================================ */
 .roxx-product-card-preview {
-  margin: 8px 0;
+  margin: 10px 0;
   border-radius: 16px;
-  padding: 10px 12px;
+  padding: 14px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 10px;
-  width: 100%;
+  align-self: flex-start;
+  gap: 12px 16px;
+  width: min(100%, 560px);
+  max-width: 560px;
+  height: auto;
+  min-height: 0;
   box-sizing: border-box;
-  transition: all 0.25s ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.roxx-product-card-preview br {
+  display: none;
 }
 
 html:not(.dark) .roxx-product-card-preview {
@@ -2016,46 +2024,57 @@ html.dark .roxx-product-card-preview {
 }
 
 .roxx-product-card-img {
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
   overflow: hidden;
+  cursor: pointer;
   box-sizing: border-box;
 }
 
 html:not(.dark) .roxx-product-card-img {
-  background: var(--rox-light-surface-soft);
-  border: 1px solid var(--rox-light-border);
+  background: rgba(0, 180, 170, 0.04);
+  border: 1px solid rgba(0, 180, 170, 0.16);
 }
 
 html.dark .roxx-product-card-img {
-  background: #021a22;
-  border: 1px solid var(--rox-dark-border-soft);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(45, 212, 191, 0.18);
 }
 
 .roxx-product-card-img img {
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
+  border: none;
+  border-radius: 6px;
+  display: block;
 }
 
 .roxx-product-card-details {
-  flex: 1 1 120px;
-  min-width: 110px;
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 7px;
 }
 
 .roxx-product-card-brand {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
   color: var(--rox-light-primary);
 }
 
@@ -2065,84 +2084,215 @@ html.dark .roxx-product-card-brand {
 
 .roxx-product-card-name {
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.35;
+  margin: 0;
+  cursor: pointer;
   color: var(--rox-light-heading);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 html.dark .roxx-product-card-name {
   color: #ffffff;
 }
 
+.roxx-product-card-pricing,
 .roxx-product-card-price {
-  font-size: 13px;
-  font-weight: 800;
-  color: #059669;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  line-height: 1.2;
 }
 
-html.dark .roxx-product-card-price {
+.roxx-product-card-sale-price,
+.roxx-price-val {
+  font-size: 20px;
+  font-weight: 900;
+  color: #059669;
+}
+
+html.dark .roxx-product-card-sale-price,
+html.dark .roxx-price-val {
   color: #34d399;
 }
 
-.roxx-price-val {
-  font-size: 13.5px;
-  font-weight: 900;
+.roxx-product-card-mrp {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+html.dark .roxx-product-card-mrp {
+  color: #94a3b8;
+}
+
+.roxx-product-card-discount {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+html.dark .roxx-product-card-discount {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+.roxx-stock-status-row {
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.roxx-product-stock-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.roxx-stock-available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+html.dark .roxx-stock-available {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.roxx-stock-low {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+html.dark .roxx-stock-low {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.roxx-stock-out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+html.dark .roxx-stock-out {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
 }
 
 .roxx-product-card-btns {
-  display: flex;
-  gap: 6px;
   width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   border-top: 1px solid rgba(0, 210, 196, 0.2);
-  padding-top: 8px;
-  margin-top: 4px;
+  padding-top: 12px;
+  margin-top: 0;
 }
 
 .roxx-product-card-add-btn {
-  flex: 1.2;
-  height: 32px;
+  min-height: 38px;
+  padding: 6px 8px;
   background: #059669;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  font-size: 11px;
+  border-radius: 9px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  transition: all 0.2s;
+  gap: 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
 }
 
-.roxx-product-card-add-btn:hover {
+.roxx-product-card-add-btn:hover:not(:disabled) {
   background: #047857;
 }
 
+.roxx-product-card-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #64748b;
+  color: #f8fafc;
+}
+
 .roxx-product-card-action {
-  flex: 1;
-  height: 32px;
+  min-height: 38px;
+  padding: 6px 8px;
   background: rgba(0, 210, 196, 0.15);
   color: var(--rox-light-primary-dark);
   border: 1px solid rgba(0, 210, 196, 0.35);
-  border-radius: 8px;
-  font-size: 11px;
+  border-radius: 9px;
+  font-size: 12px;
   font-weight: 800;
+  text-decoration: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  transition: all 0.2s;
+  gap: 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
 }
 
 html.dark .roxx-product-card-action {
   background: rgba(0, 240, 220, 0.15);
   color: var(--rox-dark-primary);
   border-color: rgba(0, 240, 220, 0.35);
+}
+
+@media (max-width: 900px) {
+  .roxx-product-card-img {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 104px;
+  }
+}
+
+@media (max-width: 600px) {
+  .roxx-product-card-preview {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .roxx-product-card-img {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
+    padding: 6px;
+  }
+
+  .roxx-product-card-name {
+    font-size: 14px;
+  }
+
+  .roxx-product-card-sale-price,
+  .roxx-price-val {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .roxx-product-card-btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ================================================================
@@ -2234,6 +2384,93 @@ html.dark .roxx-product-card-action {
 
   .roxx-hero-greeting-sub {
     font-size: 14px !important;
+  }
+}
+
+/* Tablet & PC Expanded Chatbox Safety (≥ 768px) */
+@media (min-width: 768px) {
+  #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {
+    width: min(720px, calc(100vw - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+  }
+}
+
+/* ================================================================
+   ROX AI VISUAL POLISH & ACCESSIBILITY (PRESERVING BRAND IDENTITY)
+   ================================================================ */
+.roxx-msg-avatar-ai {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.28);
+  border: 1.5px solid rgba(45, 212, 191, 0.45);
+}
+
+.roxx-msg-avatar-ai img,
+.roxx-hero-robot-img {
+  object-fit: cover;
+}
+
+.roxx-msg {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.roxx-msg-user {
+  max-width: 80%;
+}
+
+.roxx-msg-ai {
+  box-shadow: 0 4px 14px rgba(2, 44, 43, 0.08);
+}
+
+html.dark .roxx-msg-ai {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.roxx-chip {
+  min-height: 44px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.roxx-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.16);
+}
+
+.roxx-chip:active {
+  transform: translateY(0);
+}
+
+.roxx-chip:focus-visible,
+.roxx-msg-action-btn:focus-visible,
+.roxx-chat-send-btn:focus-visible,
+.roxx-chat-mic-btn:focus-visible,
+.roxx-attach-btn:focus-visible,
+.roxx-product-card-add-btn:focus-visible,
+.roxx-product-card-action:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+.roxx-chat-send-btn.roxx-sending {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roxx-msg,
+  .roxx-product-card-preview,
+  .roxx-product-card-btns > *,
+  .roxx-chip,
+  .roxx-chat-box,
+  .roxx-typing-dot {
+    transition: none !important;
+    animation: none !important;
   }
 }
 

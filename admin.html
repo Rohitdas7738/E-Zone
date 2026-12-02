@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | E-ZONE Electric</title>
+    <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900/95 border border-teal-800/60 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3">
+            <img src="images/logo.webp" alt="E-ZONE Logo" class="w-12 h-12 object-contain" onerror="this.src='images/logo.png'">
+            <div>
+                <h1 class="text-xl font-black tracking-widest text-white">E-Z<span class="text-amber-400">•</span>NE</h1>
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-400">Admin &amp; Inventory Portal</p>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="admin-login-form" class="space-y-4">
+            <div>
+                <label for="admin-username" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Username</label>
+                <input id="admin-username" type="text" value="admin" autocomplete="username" required
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-500 focus:outline-none text-sm text-white">
+            </div>
+            <div>
+                <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
+                <div class="relative">
+                    <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Enter admin password"
+                        class="w-full px-4 py-2.5 pr-10 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-500 focus:outline-none text-sm text-white">
+                    <button type="button" id="toggle-pw-btn" aria-label="Show password"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-300 text-sm cursor-pointer">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="login-error-box" class="hidden rounded-xl bg-red-950/70 border border-red-700/70 text-red-200 px-3.5 py-2.5 text-xs font-semibold"></div>
+
+            <button type="submit" id="login-submit-btn"
+                class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-sm tracking-wide transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fas fa-shield-halved"></i>
+                <span>Sign In to Admin Panel</span>
+            </button>
+        </form>
+
+        <!-- Forced First-Login Password Change -->
+        <form id="force-change-form" class="hidden space-y-4">
+            <div class="rounded-xl bg-amber-950/60 border border-amber-700/70 text-amber-200 px-3.5 py-2.5 text-xs font-semibold">
+                <i class="fas fa-triangle-exclamation mr-1"></i>
+                Temporary setup password detected. Please set a new password (minimum 8 characters) to continue.
+            </div>
+            <div>
+                <label for="current-pw" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Current Password</label>
+                <input id="current-pw" type="password" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-500 focus:outline-none text-sm text-white">
+            </div>
+            <div>
+                <label for="new-pw" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">New Password (min 8 chars)</label>
+                <input id="new-pw" type="password" minlength="8" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-500 focus:outline-none text-sm text-white">
+            </div>
+            <div>
+                <label for="confirm-pw" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Confirm New Password</label>
+                <input id="confirm-pw" type="password" minlength="8" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-500 focus:outline-none text-sm text-white">
+            </div>
+
+            <div id="change-error-box" class="hidden rounded-xl bg-red-950/70 border border-red-700/70 text-red-200 px-3.5 py-2.5 text-xs font-semibold"></div>
+
+            <button type="submit" id="change-submit-btn"
+                class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm tracking-wide transition cursor-pointer">
+                Update Password &amp; Open Dashboard
+            </button>
+        </form>
+
+        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <a href="index.html" class="hover:text-teal-300 transition"><i class="fas fa-arrow-left mr-1"></i> Back to Storefront</a>
+            <span>Protected Area</span>
+        </div>
+    </div>
+
+    <script>
+        let activeCsrfToken = '';
+        let tempCurrentPassword = '';
+
+        const loginForm = document.getElementById('admin-login-form');
+        const changeForm = document.getElementById('force-change-form');
+        const loginErr = document.getElementById('login-error-box');
+        const changeErr = document.getElementById('change-error-box');
+
+        document.getElementById('toggle-pw-btn').addEventListener('click', () => {
+            const pw = document.getElementById('admin-password');
+            pw.type = pw.type === 'password' ? 'text' : 'password';
+        });
+
+        async function checkExistingSession() {
+            try {
+                const res = await fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                activeCsrfToken = data.csrfToken || '';
+                if (data.mustChangePassword) {
+                    loginForm.classList.add('hidden');
+                    changeForm.classList.remove('hidden');
+                } else {
+                    window.location.replace('/admin/dashboard');
+                }
+            } catch (e) {}
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginErr.classList.add('hidden');
+            const btn = document.getElementById('login-submit-btn');
+            btn.disabled = true;
+
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value;
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    loginErr.textContent = data.error || 'Invalid admin credentials. Please try again.';
+                    loginErr.classList.remove('hidden');
+                    btn.disabled = false;
+                    return;
+                }
+                activeCsrfToken = data.csrfToken || '';
+                if (data.mustChangePassword) {
+                    tempCurrentPassword = password;
+                    document.getElementById('current-pw').value = password;
+                    loginForm.classList.add('hidden');
+                    changeForm.classList.remove('hidden');
+                } else {
+                    window.location.replace('/admin/dashboard');
+                }
+            } catch (err) {
+                loginErr.textContent = 'Network error. Please try again.';
+                loginErr.classList.remove('hidden');
+                btn.disabled = false;
+            }
+        });
+
+        changeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            changeErr.classList.add('hidden');
+            const currentPassword = document.getElementById('current-pw').value || tempCurrentPassword;
+            const newPassword = document.getElementById('new-pw').value;
+            const confirmPassword = document.getElementById('confirm-pw').value;
+
+            if (newPassword !== confirmPassword) {
+                changeErr.textContent = 'New password and confirmation do not match.';
+                changeErr.classList.remove('hidden');
+                return;
+            }
+            if (newPassword.length < 8) {
+                changeErr.textContent = 'New password must be at least 8 characters long.';
+                changeErr.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/admin/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': activeCsrfToken
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ currentPassword, newPassword })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    changeErr.textContent = data.error || 'Could not update password.';
+                    changeErr.classList.remove('hidden');
+                    return;
+                }
+                window.location.replace('/admin/dashboard');
+            } catch (err) {
+                changeErr.textContent = 'Network error. Please try again.';
+                changeErr.classList.remove('hidden');
+            }
+        });
+
+        checkExistingSession();
+    </script>
+</body>
+</html>

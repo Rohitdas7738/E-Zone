@@ -4,8 +4,20 @@
   "cleanUrls": true,
   "routes": [
     {
+      "src": "/api/rox-chat",
+      "dest": "/api/rox-chat.js"
+    },
+    {
       "src": "/api/(.*)",
-      "dest": "/api/$1"
+      "dest": "/api/ezone-api.js"
+    },
+    {
+      "src": "/admin",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "/admin/dashboard",
+      "dest": "/admin-dashboard.html"
     },
     {
       "src": "/download-pdf",

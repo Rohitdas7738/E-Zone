@@ -2622,6 +2622,85 @@ i.lang-check-icon:not(.hidden) {
   display: inline-block !important;
 }
 
+/* =========================================================
+   WISHLIST PAGE FLUID WIDTH & BOTTOM DOCK (TABLETS & PC >= 768px)
+   Strictly scoped to wishlist page via body:has(#wishlist-bottom-dock).
+   Mobile (< 768px) remains completely untouched.
+   ========================================================= */
+@media (min-width: 768px) {
+  body:has(#wishlist-bottom-dock) header > div,
+  body:has(#wishlist-bottom-dock) main {
+    width: calc(100% - 48px) !important;
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body:has(#wishlist-bottom-dock) #wishlist-hero-card,
+  body:has(#wishlist-bottom-dock) #wishlist-trust-pills,
+  body:has(#wishlist-bottom-dock) #wishlist-batch-bar,
+  body:has(#wishlist-bottom-dock) #wishlist-page-container,
+  body:has(#wishlist-bottom-dock) .wishlist-product-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  #wishlist-bottom-dock {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  #wishlist-bottom-dock > div {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    gap: 16px !important;
+  }
+
+  #wishlist-bottom-dock > div > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  body:has(#wishlist-bottom-dock) header > div,
+  body:has(#wishlist-bottom-dock) main {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+  }
+
+  #wishlist-bottom-dock {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  #wishlist-bottom-dock > div {
+    max-width: none !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  body:has(#wishlist-bottom-dock) header > div,
+  body:has(#wishlist-bottom-dock) main {
+    width: calc(100% - 64px) !important;
+    max-width: 1600px !important;
+  }
+
+  #wishlist-bottom-dock {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+
+  #wishlist-bottom-dock > div {
+    max-width: 1600px !important;
+  }
+}
+
 
 
 

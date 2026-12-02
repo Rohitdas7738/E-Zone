@@ -46,6 +46,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
@@ -53,6 +54,7 @@ const MIME_TYPES = {
 };
 
 const roxChatHandler = require('./api/rox-chat');
+const ezoneApiHandler = require('./api/ezone-api');
 
 const server = http.createServer((req, res) => {
   let reqUrl = decodeURI(req.url.split('?')[0]);
@@ -60,6 +62,11 @@ const server = http.createServer((req, res) => {
   // Secure Backend Proxy for Groq AI
   if (reqUrl === '/api/rox-chat' || reqUrl === '/api/chat') {
     return roxChatHandler(req, res);
+  }
+
+  // Protected Admin & Authoritative Storefront API
+  if (reqUrl.startsWith('/api/')) {
+    return ezoneApiHandler(req, res);
   }
 
   // Special direct download endpoint for PDF
@@ -129,6 +136,10 @@ const server = http.createServer((req, res) => {
     reqUrl = '/login.html';
   } else if (reqUrl === '/rox-ai' || reqUrl === '/rox' || reqUrl === '/ai') {
     reqUrl = '/rox-ai.html';
+  } else if (reqUrl === '/admin') {
+    reqUrl = '/admin.html';
+  } else if (reqUrl === '/admin/dashboard') {
+    reqUrl = '/admin-dashboard.html';
   }
 
   let filePath = path.join(BASE_DIR, reqUrl);

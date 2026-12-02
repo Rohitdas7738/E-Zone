@@ -377,6 +377,22 @@
                 }
 
                 const isWish = (typeof isProductWishlisted === 'function') ? isProductWishlisted(p.id) : false;
+                const stockMeta = (typeof window.getProductStockMeta === 'function')
+                    ? window.getProductStockMeta(p)
+                    : (Number.isFinite(Number(p.available_quantity ?? p.stock))
+                        ? (() => {
+                            const q = Math.max(0, Math.floor(Number(p.available_quantity ?? p.stock)));
+                            if (q === 0) return { tracked: true, qty: 0, status: 'out_of_stock', label: 'Out of stock' };
+                            if (q <= 10) return { tracked: true, qty: q, status: 'low_stock', label: `Only ${q} left` };
+                            return { tracked: true, qty: q, status: 'available', label: '' };
+                        })()
+                        : { tracked: false, qty: null, status: 'available', label: '' });
+
+                const stockBadgeHtml = (stockMeta.tracked && stockMeta.status === 'out_of_stock')
+                    ? `<span class="product-card-stock-badge inline-block text-[10px] font-black text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">Out of stock</span>`
+                    : ((stockMeta.tracked && stockMeta.status === 'low_stock')
+                        ? `<span class="product-card-stock-badge inline-block text-[10px] font-black text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">${stockMeta.label}</span>`
+                        : '');
 
                 card.innerHTML = `
                     ${deleteBadgeOrButton}
@@ -405,6 +421,7 @@
                                 <h4 class="product-card-title font-bold text-xs sm:text-sm text-slate-900 leading-snug line-clamp-2 mt-0.5 group-hover:text-teal-700 transition-colors">
                                     ${displayName}
                                 </h4>
+                                ${stockBadgeHtml ? `<div class="mt-1">${stockBadgeHtml}</div>` : ''}
                             </div>
                             <div class="pt-2 mt-auto border-t border-slate-100 flex items-baseline justify-between gap-1">
                                 <div class="flex items-baseline gap-1.5 flex-wrap">

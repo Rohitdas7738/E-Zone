@@ -9,8 +9,8 @@ const SAFE_MAX_TOKENS = 700;
 const MAX_USER_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_MESSAGES = 8;
 const MAX_HISTORY_MESSAGE_CHARS = 2000;
-const MAX_CATALOG_CONTEXT_CHARS = 1500;
-const MAX_FOCUSED_PRODUCT_CHARS = 600;
+const MAX_CATALOG_CONTEXT_CHARS = 3500;
+const MAX_FOCUSED_PRODUCT_CHARS = 800;
 
 // Rate limiting: In-memory sliding window
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -103,8 +103,16 @@ ${STORE_DETAILS}
 ${focusedProductContext ? `ACTIVE PRODUCT CONTEXT:\n${focusedProductContext}\n` : ''}
 ${catalogContext ? `VERIFIED STORE PRODUCTS:\n${catalogContext}\n` : ''}
 
-PRODUCT CARDS:
-When recommending a verified product from the catalog above, you may output its tag in the form: [[PRODUCT:id]] (for example [[PRODUCT:finolex-wire-series]]). ONLY use exact IDs from the verified store products list. Do not create invented tags.
+PRODUCT CARDS & STOCK/PRICE RULES:
+- Always answer using ONLY the authoritative product records in VERIFIED STORE PRODUCTS and ACTIVE PRODUCT CONTEXT above. Never invent or estimate prices, MRP, discounts, or stock quantities.
+- Stock availability rules:
+  * If Stock Qty > 10: state clearly that the product is available at its current selling price (do not add a low-stock warning).
+  * If Stock Qty is between 1 and 10: state the exact remaining quantity, for example: "Only 7 pieces left."
+  * If Stock Qty is 0: state "Out of stock." and suggest similar available products from VERIFIED STORE PRODUCTS.
+  * If Stock Qty is listed as "Available (live stock not tracked)" (no numeric quantity): state that the product is available at its current selling price without inventing a piece count.
+- Include the product's current selling price, original/MRP price (where available), and product detail link (e.g. product.html?id=...) when answering product inquiries.
+- If a requested product cannot be found in VERIFIED STORE PRODUCTS, clearly say that it could not be found and suggest similar products from VERIFIED STORE PRODUCTS.
+- When recommending a verified product from the catalog above, output its tag in the form: [[PRODUCT:id]] (for example [[PRODUCT:finolex-wire-series]]). ONLY use exact IDs from the verified store products list. Do not create invented tags.
 
 FORMATTING RULES:
 - Use clean bullet points (•) and bold titles.
