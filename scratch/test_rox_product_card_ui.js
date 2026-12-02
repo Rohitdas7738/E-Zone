@@ -315,8 +315,9 @@ async function run() {
                     btnRows: btnTops.length,
                     minBtnHeight: Math.min(...btnHeights),
                     maxBtnHeight: Math.max(...btnHeights),
+                    hasAddBtn: !!addBtn,
                     addDisabled: addBtn ? addBtn.disabled : false,
-                    otherDisabled: btns.slice(1).some(b => !!b.disabled)
+                    otherDisabled: btns.filter(b => b !== addBtn).some(b => !!b.disabled)
                   };
                 })
               };
@@ -361,9 +362,10 @@ async function run() {
           }
           if (c.name.includes('WhiteBg MCB')) {
             assert(c.stockText === 'Out of stock', `${tag} Qty 0 shows Out of stock`);
-            assert(c.addDisabled === true && c.otherDisabled === false, `${tag} Qty 0 disables Cart only`);
+            assert(!c.hasAddBtn && c.otherDisabled === false, `${tag} Qty 0 omits Cart button and keeps View/Specs/Share enabled`);
           }
-          assert(c.btnCount === 4, `${tag} "${c.name.slice(0, 22)}" has 4 action buttons`);
+          const expectedBtns = c.name.includes('WhiteBg MCB') ? 3 : 4;
+          assert(c.btnCount === expectedBtns, `${tag} "${c.name.slice(0, 22)}" has ${expectedBtns} action buttons`);
           assert(c.btnRows === vp.expectedBtnRows, `${tag} "${c.name.slice(0, 22)}" button rows = ${c.btnRows} (expected ${vp.expectedBtnRows})`);
           assert(c.minBtnHeight >= 38 && (c.maxBtnHeight - c.minBtnHeight) <= 1,
             `${tag} "${c.name.slice(0, 22)}" equal button height >= 38px (${c.minBtnHeight}..${c.maxBtnHeight})`);

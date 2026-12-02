@@ -193,7 +193,7 @@ async function run() {
       const html = document.getElementById('roxx-chat-msg-container').innerHTML;
       return {
         hasLowStockMsg: html.includes('Only 8 pieces are left'),
-        hasBadge: html.includes('Only 8 pieces left'),
+        hasBadge: html.includes('Only 8 left'),
         hasNeutralPlaceholder: html.includes('roxx-neutral-placeholder'),
         hasLogoFallback: html.includes('images/logo.png'),
         loggedMissing: warns.some(w => w.includes('Missing product image') && w.includes('test-no-img-item'))
@@ -240,7 +240,7 @@ async function run() {
       return {
         hasOutOfStock: /out of stock/i.test(html),
         hasSimilarBulb: html.includes('Philips 9W LED Bulb'),
-        hasDisabledBtn: html.includes('disabled')
+        omitsAddCartOnOos: !Array.from(document.querySelectorAll('.roxx-product-card-preview')).some(card => /out of stock/i.test(card.textContent) && card.querySelector('.roxx-product-card-add-btn'))
       };
     })()`,
     awaitPromise: true,
@@ -249,7 +249,7 @@ async function run() {
   const d3 = t3.result.value;
   assert(d3.hasOutOfStock, 'Stock 0 from /api/products reports Out of stock');
   assert(d3.hasSimilarBulb, 'Stock 0 suggests similar products from same category/brand');
-  assert(d3.hasDisabledBtn, 'Stock 0 disables Add to Cart button');
+  assert(d3.omitsAddCartOnOos, 'Stock 0 omits Add to Cart button');
 
   // Test 4: Stock > 10 from /api/products + spelling variation query
   const t4 = await pageClient.send('Runtime.evaluate', {
