@@ -144,6 +144,7 @@
                     loginForm.classList.add('hidden');
                     changeForm.classList.remove('hidden');
                 } else {
+                    try { sessionStorage.setItem('ezone_admin_entered', '1'); } catch (_) {}
                     window.location.replace('/admin-dashboard');
                 }
             } catch (err) {
@@ -192,14 +193,13 @@
                     changeErr.classList.remove('hidden');
                     return;
                 }
+                try { sessionStorage.setItem('ezone_admin_entered', '1'); } catch (_) {}
                 window.location.replace('/admin-dashboard');
             } catch (err) {
                 changeErr.textContent = 'The admin service is temporarily unavailable. Please try again later.';
                 changeErr.classList.remove('hidden');
             }
         });
-
-        checkExistingSession();
     </script>
 </body>
 </html>

@@ -473,6 +473,12 @@
 
         async function initAdminSession() {
             try {
+                try {
+                    if (sessionStorage.getItem('ezone_admin_entered') !== '1') {
+                        window.location.replace('/admin');
+                        return;
+                    }
+                } catch (_) {}
                 const sess = await apiFetch('/api/admin/session');
                 if (sess.mustChangePassword) {
                     window.location.replace('/admin');
@@ -536,6 +542,7 @@
         });
 
         document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+            try { sessionStorage.removeItem('ezone_admin_entered'); } catch (_) {}
             try { await apiFetch('/api/admin/logout', { method: 'POST' }); } catch (e) {}
             window.location.replace('/admin');
         });
