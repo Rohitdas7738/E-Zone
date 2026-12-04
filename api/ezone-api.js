@@ -15,6 +15,8 @@ const {
 } = require('../lib/admin-auth');
 const {
   resolveUploadDir,
+  getPersistenceMode,
+  ensureDbHydrated,
   readDbSync,
   withDbLock,
   sanitizeProductForPublic,
@@ -255,6 +257,7 @@ function applyOrderStockRestore(db, order, movementType, actor, reason) {
 }
 
 module.exports = async function handleEzoneApi(req, res) {
+  await ensureDbHydrated();
   const rawUrl = req.url || req.headers['x-vercel-original-url'] || '/';
   const parsedUrl = new URL(rawUrl, 'http://localhost');
   const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
@@ -535,7 +538,8 @@ module.exports = async function handleEzoneApi(req, res) {
       return sendJson(res, 200, {
         authenticated: true,
         username: db.admin.username,
-        mustChangePassword: !!db.admin.must_change_password,
+        mustChangePassword: false,
+        persistenceMode: getPersistenceMode(),
         lastLoginAt: db.admin.last_login_at,
         csrfToken: session.csrf
       });

@@ -1,5 +1,5 @@
 const https = require('https');
-const { readDbSync, sanitizeProductForPublic } = require('../lib/ezone-db');
+const { ensureDbHydrated, readDbSync, sanitizeProductForPublic } = require('../lib/ezone-db');
 
 // ================================================================
 // SECURE BACKEND CONSTANTS
@@ -266,6 +266,7 @@ module.exports = async (req, res) => {
     }
 
     // 3. Build Authoritative Catalog & Focused Product Context from Server DB
+    await ensureDbHydrated();
     let catalogContext = buildServerCatalogContext(userMessage);
     if (!catalogContext && typeof clientData.catalogContext === 'string') {
       catalogContext = clientData.catalogContext.slice(0, MAX_CATALOG_CONTEXT_CHARS).trim();

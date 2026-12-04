@@ -404,6 +404,16 @@
                 csrfToken = sess.csrfToken || '';
                 document.getElementById('profile-username').textContent = sess.username || 'admin';
                 document.getElementById('profile-last-login').textContent = sess.lastLoginAt ? new Date(sess.lastLoginAt).toLocaleString() : 'Current session';
+                if (sess.persistenceMode === 'ephemeral-tmp') {
+                    const mainEl = document.querySelector('main');
+                    if (mainEl && !document.getElementById('ephemeral-storage-banner')) {
+                        const banner = document.createElement('div');
+                        banner.id = 'ephemeral-storage-banner';
+                        banner.className = 'mb-4 rounded-2xl bg-amber-950/60 border border-amber-600/60 text-amber-200 px-4 py-3 text-xs font-semibold flex items-start gap-2.5';
+                        banner.innerHTML = '<i class="fas fa-database text-amber-400 mt-0.5"></i><span><strong>Temporary Serverless Storage Active:</strong> Stock and price edits are saved in container memory/<code>/tmp</code> until cold start. Connect <strong>Upstash Redis / Vercel KV</strong> (<code>KV_REST_API_URL</code> &amp; <code>KV_REST_API_TOKEN</code>) in Vercel Project Settings to persist edits permanently across all deployments and restarts.</span>';
+                        mainEl.prepend(banner);
+                    }
+                }
                 await loadDashboard();
             } catch (e) {}
         }
