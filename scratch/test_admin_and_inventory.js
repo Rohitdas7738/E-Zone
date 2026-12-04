@@ -83,15 +83,15 @@ async function run() {
     const pub = await req('GET', '/api/products?limit=2');
     assert(pub.status === 200 && pub.json.total === 989, 'Public /api/products returns 989 authoritative products');
     const pubText = JSON.stringify(pub.json);
-    assert(!pubText.includes('password_hash') && !pubText.includes('RohitDas@123'), 'Public API never exposes password hashes or setup secrets');
+    assert(!pubText.includes('password_hash') && !pubText.includes('Rohit@2007'), 'Public API never exposes password hashes or setup secrets');
 
     // 3. Wrong password rejected
     const badLogin = await req('POST', '/api/admin/login', { username: 'admin', password: 'WrongPassword1' });
     assert(badLogin.status === 401 && badLogin.json.error === 'Invalid admin credentials. Please try again.', 'Wrong password rejected with generic error');
 
-    // 4. Login with static password RohitDas@123 (from different IP header so rate limit test can run separately)
-    const loginRes = await req('POST', '/api/admin/login', { username: 'admin', password: 'RohitDas@123' }, { 'X-Forwarded-For': '10.0.0.1' });
-    assert(loginRes.status === 200 && loginRes.json.mustChangePassword === false, 'Static password RohitDas@123 logs directly in without forced password change');
+    // 4. Login with static password Rohit@2007 (from different IP header so rate limit test can run separately)
+    const loginRes = await req('POST', '/api/admin/login', { username: 'admin', password: 'Rohit@2007' }, { 'X-Forwarded-For': '10.0.0.1' });
+    assert(loginRes.status === 200 && loginRes.json.mustChangePassword === false, 'Static password Rohit@2007 logs directly in without forced password change');
     const setCookie = loginRes.headers['set-cookie'][0];
     const cookieVal = setCookie.split(';')[0];
     const csrf = loginRes.json.csrfToken;
@@ -102,11 +102,11 @@ async function run() {
     assert(noCsrf.status === 403, 'Mutating admin request without CSRF token is rejected (403)');
 
     // 6. Force password change
-    const chgRes = await req('POST', '/api/admin/change-password', { currentPassword: 'RohitDas@123', newPassword: 'NewSecurePass#2026' }, { Cookie: cookieVal, 'X-CSRF-Token': csrf });
+    const chgRes = await req('POST', '/api/admin/change-password', { currentPassword: 'Rohit@2007', newPassword: 'NewSecurePass#2026' }, { Cookie: cookieVal, 'X-CSRF-Token': csrf });
     assert(chgRes.status === 200 && chgRes.json.mustChangePassword === false, 'Password changed successfully and cleared mustChangePassword');
 
     // Old password rejected, new password accepted
-    const oldLogin = await req('POST', '/api/admin/login', { username: 'admin', password: 'RohitDas@123' }, { 'X-Forwarded-For': '10.0.0.2' });
+    const oldLogin = await req('POST', '/api/admin/login', { username: 'admin', password: 'Rohit@2007' }, { 'X-Forwarded-For': '10.0.0.2' });
     assert(oldLogin.status === 401, 'Temporary password is rejected after change');
     const newLogin = await req('POST', '/api/admin/login', { username: 'admin', password: 'NewSecurePass#2026' }, { 'X-Forwarded-For': '10.0.0.2' });
     assert(newLogin.status === 200, 'New password logs in cleanly');
