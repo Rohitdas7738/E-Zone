@@ -133,45 +133,23 @@
       const targetLang = lang || normalizeLang();
 
       if (targetLang === 'bn') {
+        if (!('speechSynthesis' in window)) return false;
         const bnVoice = getBengaliVoice();
-        if (bnVoice && ('speechSynthesis' in window)) {
-          try {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(cleanText.substring(0, 250));
-            u.voice = bnVoice;
-            u.lang = 'bn-IN';
-            u.rate = 0.88;
-            u.pitch = 1.0;
-            u.onstart = () => { startupSpeechPending = false; startupSpeechPlayed = true; };
-            window.speechSynthesis.speak(u);
-            return true;
-          } catch(e) {}
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(cleanText.substring(0, 250));
+          if (bnVoice) u.voice = bnVoice;
+          u.lang = 'bn-IN';
+          u.rate = 0.88;
+          u.pitch = 1.0;
+          u.onstart = () => { startupSpeechPending = false; startupSpeechPlayed = true; };
+          u.onerror = () => { startupSpeechPending = true; };
+          window.speechSynthesis.speak(u);
+          return true;
+        } catch(e) {
+          startupSpeechPending = true;
+          return false;
         }
-
-        // Fallback to Google Translate TTS Audio or standard SpeechSynthesis
-        const shortText = cleanText.substring(0, 180);
-        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=' + encodeURIComponent(shortText);
-        const a = new Audio(url);
-        currentSplashAudio = a;
-        const playPromise = a.play();
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            startupSpeechPending = false;
-            startupSpeechPlayed = true;
-          }).catch(() => {
-            startupSpeechPending = false;
-            if ('speechSynthesis' in window) {
-              try {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(cleanText.substring(0, 200));
-                u.lang = 'bn-IN';
-                u.rate = 0.85;
-                window.speechSynthesis.speak(u);
-              } catch(err) {}
-            }
-          });
-        }
-        return true;
       } else {
         if(!('speechSynthesis' in window)) return false;
         try {
@@ -871,7 +849,7 @@
       const label = buttonEl.querySelector('span');
       const isSpeakingThis = buttonEl.classList.contains('roxx-listen-active');
 
-      if (currentSplashAudio || (window.speechSynthesis && window.speechSynthesis.speaking)) {
+      if (isSpeakingThis || currentSplashAudio || (window.speechSynthesis && window.speechSynthesis.speaking)) {
         if (currentSplashAudio) { try { currentSplashAudio.pause(); } catch(e){} currentSplashAudio = null; }
         if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} }
         document.querySelectorAll('.roxx-listen-btn').forEach(btn => {
