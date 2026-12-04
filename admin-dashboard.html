@@ -950,47 +950,6 @@
                         <td class="py-2 text-slate-300">${esc(a.admin_name)}</td>
                     </tr>
                 `).join('');
-            maybeShowLowStockPopup(Number(s.lowStockCount || 0));
-        }
-
-        let lowStockPopupShown = false;
-
-        window.closeLowStockPopup = function() {
-            const box = document.getElementById('low-stock-alert-popup');
-            if (box) box.classList.add('hidden');
-        };
-
-        window.viewLowStockFromPopup = function() {
-            closeLowStockPopup();
-            const navBtn = document.querySelector('#admin-nav .nav-item[data-section="low-stock"]');
-            if (navBtn) {
-                document.querySelectorAll('#admin-nav .nav-item').forEach(b => b.classList.remove('active'));
-                navBtn.classList.add('active');
-            }
-            switchSection('low-stock');
-        };
-
-        async function maybeShowLowStockPopup(lowStockCount) {
-            if (lowStockPopupShown || !lowStockCount || lowStockCount <= 0) return;
-            lowStockPopupShown = true;
-            try {
-                const res = await apiFetch('/api/admin/products?stockStatus=low_stock&page=1&limit=10');
-                const items = Array.isArray(res.products) ? res.products : [];
-                if (items.length === 0) return;
-                document.getElementById('low-stock-popup-title').textContent = `Low Stock Alert (${lowStockCount} item${lowStockCount === 1 ? '' : 's'})`;
-                const listHtml = items.map(p => {
-                    const qty = Math.max(0, Math.floor(Number(p.available_quantity ?? p.stock ?? 0)));
-                    return `<div class="py-2 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="font-bold text-white truncate">${esc(p.name)}</div>
-                            <div class="text-[11px] text-slate-400 truncate">${esc(p.brand || 'E-ZONE')}</div>
-                        </div>
-                        <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-950 border border-amber-700/70 text-amber-300 font-extrabold text-[11px]">Only ${qty} left</span>
-                    </div>`;
-                }).join('') + (lowStockCount > items.length ? `<div class="py-2 text-center text-[11px] text-slate-400 font-semibold">+ ${lowStockCount - items.length} more low-stock product(s)</div>` : '');
-                document.getElementById('low-stock-popup-list').innerHTML = listHtml;
-                document.getElementById('low-stock-alert-popup').classList.remove('hidden');
-            } catch (e) {}
         }
 
         function renderProfileAvatar(url) {
