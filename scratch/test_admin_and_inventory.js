@@ -89,9 +89,9 @@ async function run() {
     const badLogin = await req('POST', '/api/admin/login', { username: 'admin', password: 'WrongPassword1' });
     assert(badLogin.status === 401 && badLogin.json.error === 'Invalid admin credentials. Please try again.', 'Wrong password rejected with generic error');
 
-    // 4. Login with initial password RohitDas@123 (from different IP header so rate limit test can run separately)
+    // 4. Login with static password RohitDas@123 (from different IP header so rate limit test can run separately)
     const loginRes = await req('POST', '/api/admin/login', { username: 'admin', password: 'RohitDas@123' }, { 'X-Forwarded-For': '10.0.0.1' });
-    assert(loginRes.status === 200 && loginRes.json.mustChangePassword === true, 'Initial password RohitDas@123 logs in and requires password change');
+    assert(loginRes.status === 200 && loginRes.json.mustChangePassword === false, 'Static password RohitDas@123 logs directly in without forced password change');
     const setCookie = loginRes.headers['set-cookie'][0];
     const cookieVal = setCookie.split(';')[0];
     const csrf = loginRes.json.csrfToken;
