@@ -77,8 +77,10 @@
         : (Array.isArray(window.products) ? window.products : null);
 
       if (targetArr) {
+        const existingIds = new Set();
         for (let i = 0; i < targetArr.length; i++) {
           const cur = targetArr[i];
+          if (cur && cur.id) existingIds.add(cur.id);
           const fresh = cur && byId[cur.id];
           if (fresh) {
             cur.price = fresh.price;
@@ -97,6 +99,12 @@
             cur.available_quantity = fresh.available_quantity;
             cur.stock_status = fresh.stock_status;
           }
+        }
+        const newlyAdded = apiProducts.filter(p => p && p.id && !existingIds.has(p.id));
+        if (newlyAdded.length > 0) {
+          targetArr.unshift(...newlyAdded);
+          if (typeof window.initFilters === 'function') window.initFilters();
+          if (typeof window.renderCategoryCards === 'function') window.renderCategoryCards();
         }
       } else {
         window.products = apiProducts;

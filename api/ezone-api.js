@@ -126,6 +126,7 @@ function queryProducts(list, queryParams, isAdmin = false) {
     if (stockStatus && stockStatus !== 'all') {
       if (stockStatus === 'out_of_stock' && qty !== 0) return false;
       if (stockStatus === 'low_stock' && (qty === 0 || qty > 10)) return false;
+      if (stockStatus === 'lte10' && qty > 10) return false;
       if (stockStatus === 'available' && qty <= 10) return false;
       if (stockStatus === 'in_stock' && qty === 0) return false;
     }
@@ -712,6 +713,7 @@ module.exports = async function handleEzoneApi(req, res) {
           activeProducts,
           outOfStockCount,
           lowStockCount,
+          lte10Count: lowStockCount + outOfStockCount,
           totalInventoryQty,
           totalOrders: db.orders.length,
           pendingOrders,
@@ -739,6 +741,114 @@ module.exports = async function handleEzoneApi(req, res) {
         totalPages: Math.max(1, Math.ceil(filtered.length / limit)),
         products: filtered.slice(start, start + limit)
       });
+    }
+
+    // Create New Product (prepended first in catalog)
+    if (method === 'POST' && pathname === '/api/admin/products') {
+      let body;
+      try { body = await readJsonBody(req); } catch (e) {
+        return sendJson(res, e.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400, { error: 'Invalid request body or image exceeds 5 MB.' });
+      }
+
+      const brand = String(body.brand || '').trim();
+      const name = String(body.name || '').trim();
+      const category = String(body.category || '').trim();
+      const rawPrice = String(body.price ?? '').trim();
+      const rawDiscount = String(body.discountPercent ?? body.discount_percentage ?? '0').trim();
+      const rawQty = String(body.quantity ?? body.available_quantity ?? '25').trim();
+
+      if (!brand || !name || !category) {
+        return sendJson(res, 400, { error: 'Brand name, product name, and category are required.' });
+      }
+      if (!rawPrice || !/^\d+(?:\.\d{1,2})?$/.test(rawPrice) || Number(rawPrice) <= 0) {
+        return sendJson(res, 400, { error: 'Price must be a valid positive number.' });
+      }
+      const basePrice = Number(rawPrice);
+      const discountPct = /^\d+(?:\.\d{1,2})?$/.test(rawDiscount) ? Math.min(95, Math.max(0, Math.round(Number(rawDiscount)))) : 0;
+      const qty = /^\d+$/.test(rawQty) ? Math.max(0, parseInt(rawQty, 10)) : 25;
+
+      let sellingPrice = basePrice;
+      let mrpPrice = null;
+      if (discountPct > 0) {
+        mrpPrice = basePrice;
+        sellingPrice = Math.max(1, Math.round(basePrice * (1 - discountPct / 100)));
+      }
+
+      let publicImgUrl = '';
+      if (body.imageFile && body.imageFile.base64) {
+        const filename = String(body.imageFile.filename || 'product.webp');
+        const mimeType = String(body.imageFile.mimeType || '');
+        const base64Raw = String(body.imageFile.base64 || '').replace(/^data:[^;]+;base64,/, '');
+        let buf;
+        try { buf = Buffer.from(base64Raw, 'base64'); } catch (e) {
+          return sendJson(res, 400, { error: 'Invalid base64 image payload.' });
+        }
+        const check = validateImageBuffer(buf, mimeType, filename);
+        if (!check.valid) return sendJson(res, 400, { error: check.error });
+        const { dir, publicPrefix } = resolveUploadDir();
+        const slug = `${brand}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'product';
+        const outFilename = `${slug}-${Date.now()}${check.safeExt}`;
+        const outPath = path.join(dir, outFilename);
+        try {
+          fs.writeFileSync(outPath, buf);
+          await saveUploadedAssetToKv(outFilename, mimeType, buf);
+          publicImgUrl = `${publicPrefix}${outFilename}`;
+        } catch (e) {
+          return sendJson(res, 500, { error: 'Failed to store product image.' });
+        }
+      }
+
+      const ip = getClientIp(req);
+      const out = await withDbLock((db, writeDb) => {
+        const baseSlug = `${brand}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'product';
+        let id = baseSlug;
+        if (db.products.some(p => p.id === id)) {
+          id = `${baseSlug}-${Date.now().toString(36).slice(-4)}`;
+        }
+        const now = new Date().toISOString();
+        const newProd = {
+          id,
+          name,
+          brand,
+          category,
+          price: sellingPrice,
+          selling_price: sellingPrice,
+          originalPrice: mrpPrice,
+          mrp_price: mrpPrice,
+          discountPercent: discountPct,
+          discount_percentage: discountPct,
+          image: publicImgUrl,
+          image_url: publicImgUrl,
+          images: publicImgUrl ? [publicImgUrl] : [],
+          available_quantity: qty,
+          quantity: qty,
+          stock: qty,
+          stock_status: qty === 0 ? 'out_of_stock' : (qty <= 10 ? 'low_stock' : 'available'),
+          is_active: true,
+          created_at: now,
+          updated_at: now
+        };
+        db.products.unshift(newProd);
+        db.audit_logs.unshift({
+          id: newId('audit'),
+          action: 'product_create',
+          admin_id: session.uid,
+          admin_name: session.username,
+          product_id: newProd.id,
+          product_name: newProd.name,
+          previous_price: 0,
+          new_price: sellingPrice,
+          previous_quantity: 0,
+          new_quantity: qty,
+          reason: 'Admin added new product',
+          ip,
+          timestamp: now
+        });
+        writeDb(db);
+        return { status: 201, body: { product: sanitizeProductForPublic(newProd) } };
+      });
+
+      return sendJson(res, out.status, out.body);
     }
 
     // Edit Product (ONLY selling_price, available_quantity, image_url)
@@ -794,6 +904,28 @@ module.exports = async function handleEzoneApi(req, res) {
           } else {
             prod.discount_percentage = 0;
             prod.discountPercent = 0;
+          }
+        }
+        if (body.discount_percentage !== undefined && /^\d+(?:\.\d{1,2})?$/.test(String(body.discount_percentage).trim())) {
+          const pct = Math.min(95, Math.max(0, Math.round(Number(body.discount_percentage))));
+          if (pct === 0) {
+            prod.mrp_price = null;
+            prod.originalPrice = null;
+            prod.discount_percentage = 0;
+            prod.discountPercent = 0;
+          } else {
+            const baseForDisc = Number(prod.mrp_price ?? prod.originalPrice) > Number(prod.selling_price ?? prod.price)
+              ? Number(prod.mrp_price ?? prod.originalPrice)
+              : Number(prod.selling_price ?? prod.price);
+            if (baseForDisc > 0) {
+              prod.mrp_price = baseForDisc;
+              prod.originalPrice = baseForDisc;
+              const discPrice = Math.max(1, Math.round(baseForDisc * (1 - pct / 100)));
+              prod.selling_price = discPrice;
+              prod.price = discPrice;
+              prod.discount_percentage = pct;
+              prod.discountPercent = pct;
+            }
           }
         }
 
