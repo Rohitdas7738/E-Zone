@@ -201,9 +201,7 @@
         anchor.prepend(badge);
       }
       if (badge) {
-        const bg = isOos ? '#fee2e2' : '#fef3c7';
-        const col = isOos ? '#b91c1c' : '#b45309';
-        badge.innerHTML = `<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:${bg};color:${col};">${meta.label}</span>`;
+        badge.innerHTML = `<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;">${meta.label}</span>`;
       }
     } else {
       const badge = document.getElementById('ezone-detail-stock-badge');
