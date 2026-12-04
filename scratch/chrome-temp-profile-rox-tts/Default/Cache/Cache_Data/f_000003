@@ -1,0 +1,2492 @@
+/* ================================================================
+   ROX AI CHATBOX DESIGN SYSTEM — 2026 HIGH-END DUAL THEME ENGINE
+   Exact reference match for Light Mode (Img 1) & Dark Mode (Img 2)
+   Optimized for PC Desktop & Smartphones with seamless responsiveness.
+   ================================================================ */
+
+:root {
+  /* Common Fonts & Tokens */
+  --rox-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Light Theme Palette (Img 1 Reference) */
+  --rox-light-bg: #f5fbfc;
+  --rox-light-surface: #ffffff;
+  --rox-light-surface-soft: #eaf8f9;
+  --rox-light-surface-teal: #e0f6f7;
+  --rox-light-border: #00d2c4;
+  --rox-light-border-soft: rgba(0, 210, 196, 0.4);
+  --rox-light-border-bright: #00e5d5;
+  --rox-light-primary: #00c2cb;
+  --rox-light-primary-dark: #008f96;
+  --rox-light-heading: #0a2540;
+  --rox-light-text: #0f2942;
+  --rox-light-muted: #64748b;
+  --rox-light-placeholder: #78939b;
+  --rox-light-shadow: rgba(0, 180, 170, 0.16);
+  --rox-light-user-bg: #a8f5f8;
+  --rox-light-user-text: #044b4e;
+  --rox-light-ai-bg: #e8f8f9;
+
+  /* Dark Theme Cyber-Cyan Palette (Img 2 Reference) */
+  --rox-dark-bg: rgba(4, 22, 24, 0.94);
+  --rox-dark-surface: #031e21;
+  --rox-dark-surface-soft: rgba(4, 38, 41, 0.88);
+  --rox-dark-border: rgba(0, 240, 220, 0.55);
+  --rox-dark-border-soft: rgba(0, 230, 210, 0.28);
+  --rox-dark-primary: #00f0d0;
+  --rox-dark-primary-bright: #00f5d4;
+  --rox-dark-heading: #ffffff;
+  --rox-dark-text: #cdeeed;
+  --rox-dark-muted: #94a3b8;
+  --rox-dark-user-bg: rgba(6, 76, 72, 0.92);
+  --rox-dark-user-text: #e2fbf9;
+  --rox-dark-ai-bg: rgba(4, 38, 41, 0.9);
+  --rox-dark-shadow: rgba(0, 240, 220, 0.25);
+  --rox-online-green: #10b981;
+}
+
+/* ================================================================
+   1. BASE FLOATING WIDGET WRAPPER
+   ================================================================ */
+#roxx-ai-widget {
+  position: fixed !important;
+  left: 20px !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 9999999 !important;
+  font-family: var(--rox-font);
+  user-select: none;
+  display: block !important;
+  pointer-events: auto !important;
+}
+
+/* ================================================================
+   2. PILL BUTTON TRIGGER (Morphing Floating Launcher)
+   Matches bottom-right launcher in Dark Mode (Img 2) & Light Mode
+   ================================================================ */
+.roxx-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #0891b2 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(45, 212, 191, 0.75);
+  border-radius: 9999px;
+  padding: 11px 20px;
+  font-family: var(--rox-font);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px -3px rgba(15, 118, 110, 0.5),
+    0 0 20px rgba(6, 182, 212, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform-origin: bottom left;
+  outline: none;
+}
+
+.roxx-pill-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 16px 36px -4px rgba(15, 118, 110, 0.65),
+    0 0 26px rgba(6, 182, 212, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.roxx-pill-btn:active {
+  transform: scale(0.97);
+}
+
+/* Light Theme Pill Launcher */
+html:not(.dark) .roxx-pill-btn {
+  background: linear-gradient(135deg, #ffffff 0%, #edfafa 100%) !important;
+  color: var(--rox-light-heading) !important;
+  border: 2px solid var(--rox-light-border) !important;
+  box-shadow:
+    0 0 0 3px rgba(0, 210, 196, 0.18),
+    0 10px 28px rgba(0, 180, 170, 0.22),
+    0 0 16px rgba(0, 210, 196, 0.25) !important;
+}
+
+html:not(.dark) .roxx-ai-pill-text {
+  color: var(--rox-light-heading) !important;
+  text-shadow: none !important;
+}
+
+/* Dark Theme Neon Aura Pill Launcher (Img 2 Bottom-Right) */
+html.dark .roxx-pill-btn,
+[data-theme="dark"] .roxx-pill-btn,
+.dark .roxx-pill-btn {
+  background: radial-gradient(circle at center, #021a20 0%, #031216 100%) !important;
+  border: 2px solid var(--rox-dark-primary) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 0 0 4px rgba(0, 240, 220, 0.25),
+    0 0 0 8px rgba(0, 240, 220, 0.12),
+    0 0 25px rgba(0, 240, 220, 0.65),
+    inset 0 0 12px rgba(0, 240, 220, 0.35) !important;
+}
+
+html.dark .roxx-ai-pill-text,
+[data-theme="dark"] .roxx-ai-pill-text,
+.dark .roxx-ai-pill-text {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(0, 240, 220, 0.75), 0 0 20px rgba(0, 240, 220, 0.35) !important;
+  font-weight: 800 !important;
+}
+
+html.dark .roxx-ai-pill-sparkle,
+[data-theme="dark"] .roxx-ai-pill-sparkle,
+.dark .roxx-ai-pill-sparkle {
+  color: #00f0d0 !important;
+  text-shadow: 0 0 8px rgba(0, 240, 220, 0.8) !important;
+}
+
+.roxx-ai-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: roxxDotPulse 1.8s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes roxxDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.roxx-ai-pill-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.75));
+  flex-shrink: 0;
+}
+
+.roxx-ai-pill-text {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.roxx-ai-pill-sparkle {
+  color: #5eead4;
+  font-size: 11px;
+}
+
+/* ================================================================
+   2B. LOGO-ONLY LAUNCHER BUTTON (Product Detail View)
+   Circular neon cyber button displaying the Rox AI Logo
+   Smoothly morphs into the expanded chatbox
+   ================================================================ */
+.roxx-pill-btn.roxx-logo-only-btn,
+.roxx-logo-only-btn,
+.roxx-pill-btn:not(:has(.roxx-ai-pill-text)) {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 2.5px solid #2dd4bf !important;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.5) !important;
+}
+
+.roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-logo,
+.roxx-logo-only-btn .roxx-ai-pill-logo,
+.roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-logo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 220, 0.65)) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.roxx-pill-btn.roxx-logo-only-btn:hover .roxx-ai-pill-logo,
+.roxx-logo-only-btn:hover .roxx-ai-pill-logo,
+.roxx-pill-btn:not(:has(.roxx-ai-pill-text)):hover .roxx-ai-pill-logo {
+  transform: scale(1.08) !important;
+}
+
+.roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-dot,
+.roxx-logo-only-btn .roxx-ai-pill-dot,
+.roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-dot {
+  position: absolute !important;
+  top: 3px !important;
+  right: 3px !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #10b981 !important;
+  border: 2px solid #031216 !important;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9) !important;
+  z-index: 5 !important;
+}
+
+html:not(.dark) .roxx-pill-btn.roxx-logo-only-btn .roxx-ai-pill-dot,
+html:not(.dark) .roxx-logo-only-btn .roxx-ai-pill-dot,
+html:not(.dark) .roxx-pill-btn:not(:has(.roxx-ai-pill-text)) .roxx-ai-pill-dot {
+  border-color: #ffffff !important;
+}
+
+/* Morphing States */
+#roxx-ai-widget.roxx-pill-mode .roxx-pill-btn {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  display: inline-flex;
+}
+
+#roxx-ai-widget.roxx-pill-mode .roxx-chat-box {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.7) translateY(40px);
+  max-height: 0;
+  width: 0;
+  overflow: hidden;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+#roxx-ai-widget.roxx-expanded-mode {
+  left: 18px !important;
+  right: auto !important;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: none !important;
+  display: block !important;
+  padding: 0 !important;
+}
+
+#roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.6) translateY(20px);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+#roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+  transform-origin: bottom left;
+  width: min(400px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(570px, calc(100vh - 90px));
+  position: relative;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.38s ease;
+}
+
+/* Right-side alignment support (e.g. for Product Details page or .roxx-right-side) */
+body.product-details-page #roxx-ai-widget,
+#roxx-ai-widget.roxx-right-side {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  bottom: 24px !important;
+  display: block !important;
+}
+
+body.product-details-page #roxx-ai-widget .roxx-pill-btn,
+#roxx-ai-widget.roxx-right-side .roxx-pill-btn,
+#roxx-ai-widget .roxx-pill-btn {
+  transform-origin: bottom right !important;
+  touch-action: none !important;
+  cursor: grab;
+}
+
+#roxx-ai-widget.roxx-is-dragging {
+  user-select: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+  z-index: 10000000 !important;
+}
+
+#roxx-ai-widget.roxx-is-dragging .roxx-pill-btn {
+  cursor: grabbing !important;
+  transform: scale(1.08) !important;
+  box-shadow: 0 16px 36px rgba(0, 240, 220, 0.5), 0 0 25px rgba(6, 182, 212, 0.7) !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-pill-mode .roxx-chat-box,
+#roxx-ai-widget.roxx-right-side.roxx-pill-mode .roxx-chat-box {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+  left: auto !important;
+  right: 18px !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-pill-btn,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-pill-btn {
+  left: auto !important;
+  right: 0 !important;
+}
+
+body.product-details-page #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box,
+#roxx-ai-widget.roxx-right-side.roxx-expanded-mode .roxx-chat-box {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
+/* ================================================================
+   3. EXPANDED CHATBOX CONTAINER (Img 1 & Img 2 Structure)
+   ================================================================ */
+#roxx-ai-chatbox,
+.roxx-chat-box {
+  border-radius: 28px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  font-family: var(--rox-font);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Light Theme Container (Img 1 Reference) */
+html:not(.dark) #roxx-ai-chatbox,
+html:not(.dark) .roxx-chat-box {
+  background: linear-gradient(180deg, #ffffff 0%, var(--rox-light-bg) 100%) !important;
+  border: 1.5px solid var(--rox-light-border) !important;
+  box-shadow:
+    0 24px 60px -10px rgba(0, 180, 170, 0.22),
+    0 0 25px rgba(0, 210, 196, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  color: var(--rox-light-text) !important;
+}
+
+/* Dark Theme Cyber Glass Container (Img 2 Reference) */
+html.dark #roxx-ai-chatbox,
+html.dark .roxx-chat-box {
+  background: var(--rox-dark-bg) !important;
+  border: 1.5px solid var(--rox-dark-border) !important;
+  box-shadow:
+    0 25px 70px -10px rgba(0, 0, 0, 0.85),
+    0 0 35px var(--rox-dark-shadow),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+  color: var(--rox-dark-text) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* Dark Mode Glowing Neon Wave Swoosh along Bottom Right (Img 2 Exact Match) */
+html.dark #roxx-ai-chatbox::after,
+html.dark .roxx-chat-box::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 110px;
+  background: radial-gradient(ellipse 70% 100% at bottom right, rgba(0, 245, 215, 0.42) 0%, rgba(0, 200, 180, 0.16) 42%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+  border-bottom-right-radius: 28px;
+  border-bottom-left-radius: 28px;
+}
+
+/* ================================================================
+   4. CHATBOX HEADER (Img 1 & Img 2)
+   ================================================================ */
+#roxx-ai-chatbox .roxx-chat-header,
+.roxx-chat-header {
+  padding: 12px 14px 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+/* Light Theme Header */
+html:not(.dark) #roxx-ai-chatbox .roxx-chat-header,
+html:not(.dark) .roxx-chat-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(0, 210, 196, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+/* Dark Theme Header */
+html.dark #roxx-ai-chatbox .roxx-chat-header,
+html.dark .roxx-chat-header {
+  background: rgba(4, 26, 29, 0.92);
+  border-bottom: 1px solid var(--rox-dark-border-soft);
+  backdrop-filter: blur(14px);
+}
+
+.roxx-chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Rox Glowing Avatar Badge */
+.roxx-chat-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 2.5px;
+  box-sizing: border-box;
+}
+
+html:not(.dark) .roxx-chat-avatar {
+  background: radial-gradient(circle, #021a22 0%, #03141a 100%);
+  border: 2px solid var(--rox-light-border);
+  box-shadow: 0 0 14px rgba(0, 210, 196, 0.4);
+}
+
+html.dark .roxx-chat-avatar {
+  background: radial-gradient(circle, #021a22 0%, #020f13 100%);
+  border: 2px solid var(--rox-dark-primary-bright);
+  box-shadow: 0 0 16px rgba(0, 240, 220, 0.55);
+}
+
+.roxx-chat-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.roxx-chat-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Top title row with Rox Ai and Developed by Rohit Das badge */
+.roxx-chat-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+
+.roxx-chat-header-title h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+html:not(.dark) .roxx-chat-header-title,
+html:not(.dark) .roxx-chat-header-title h3 {
+  color: var(--rox-light-heading);
+}
+
+html.dark .roxx-chat-header-title,
+html.dark .roxx-chat-header-title h3,
+[data-theme="dark"] .roxx-chat-header-title,
+[data-theme="dark"] .roxx-chat-header-title h3,
+.dark .roxx-chat-header-title,
+.dark .roxx-chat-header-title h3 {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(0, 240, 220, 0.4) !important;
+}
+
+.roxx-title-ai {
+  font-weight: 800;
+}
+
+html:not(.dark) .roxx-title-ai {
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-title-ai,
+[data-theme="dark"] .roxx-title-ai,
+.dark .roxx-title-ai {
+  color: var(--rox-dark-primary-bright) !important;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.75) !important;
+}
+
+/* Developer Credit Badge beside Rox Ai on top */
+.roxx-dev-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1.5px 7px;
+  border-radius: 9999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.25;
+  transition: all 0.2s ease;
+}
+
+html:not(.dark) .roxx-dev-top-badge {
+  background: rgba(0, 194, 203, 0.12);
+  border: 1px solid rgba(0, 194, 203, 0.35);
+  color: #00878e;
+}
+
+html.dark .roxx-dev-top-badge {
+  background: rgba(0, 240, 220, 0.12);
+  border: 1px solid rgba(0, 240, 220, 0.35);
+  color: var(--rox-dark-primary);
+}
+
+.roxx-dev-top-badge .roxx-dev-icon {
+  font-size: 9px;
+  color: inherit;
+}
+
+/* Sub-row with Online indicator and electrical helper text */
+.roxx-chat-header-subrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+html:not(.dark) .roxx-chat-header-subrow {
+  color: var(--rox-light-muted);
+}
+
+html.dark .roxx-chat-header-subrow {
+  color: var(--rox-dark-muted);
+}
+
+.roxx-online-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--rox-online-green);
+  box-shadow: 0 0 7px var(--rox-online-green);
+  flex-shrink: 0;
+}
+
+.roxx-online-text {
+  font-weight: 700;
+}
+
+.roxx-sub-sep {
+  opacity: 0.45;
+  font-size: 9px;
+}
+
+.roxx-chat-header-subtitle {
+  font-size: 11px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Header Controls (Minimize & Close only) */
+.roxx-chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.roxx-hdr-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 11px;
+  outline: none;
+}
+
+/* Light Theme Header Buttons */
+html:not(.dark) .roxx-hdr-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html:not(.dark) .roxx-hdr-btn:hover {
+  background: var(--rox-light-surface-soft);
+  border-color: var(--rox-light-border);
+  color: var(--rox-light-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Dark Theme Header Buttons (Matching circular - and x in Img 2) */
+html.dark .roxx-hdr-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--rox-dark-border-soft);
+  color: #cbd5e1;
+}
+
+html.dark .roxx-hdr-btn:hover {
+  background: rgba(0, 240, 220, 0.16);
+  border-color: var(--rox-dark-primary-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.roxx-close-btn:hover {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+/* ================================================================
+   4B. DEDICATED SUBBAR TOOLBAR (Line below header)
+   Holds Language Switcher, Sound Mute/Unmute, and Clear Options
+   ================================================================ */
+.roxx-chat-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 9;
+}
+
+html:not(.dark) .roxx-chat-subbar {
+  background: rgba(240, 252, 253, 0.92);
+  border-bottom: 1px solid rgba(0, 210, 196, 0.18);
+}
+
+html.dark .roxx-chat-subbar {
+  background: rgba(3, 22, 26, 0.92);
+  border-bottom: 1px solid var(--rox-dark-border-soft);
+}
+
+/* Language Chips Group */
+.roxx-lang-chips-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 210, 196, 0.25);
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+html.dark .roxx-lang-chips-group {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--rox-dark-border-soft);
+}
+
+.roxx-lang-chip {
+  border: none;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+html:not(.dark) .roxx-lang-chip {
+  color: var(--rox-light-heading);
+}
+
+html.dark .roxx-lang-chip {
+  color: #cbd5e1;
+}
+
+.roxx-lang-chip.active {
+  background: var(--rox-light-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+html.dark .roxx-lang-chip.active {
+  background: var(--rox-dark-primary) !important;
+  color: #032025 !important;
+  box-shadow: 0 0 10px rgba(0, 240, 220, 0.5);
+}
+
+/* Subbar Tools (Mute / Unmute & Clear) */
+.roxx-subbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.roxx-subbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  line-height: 1;
+}
+
+html:not(.dark) .roxx-subbar-btn {
+  background: #ffffff;
+  border: 1px solid rgba(0, 210, 196, 0.28);
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html:not(.dark) .roxx-subbar-btn:hover {
+  background: var(--rox-light-surface-soft);
+  color: var(--rox-light-primary-dark);
+  border-color: var(--rox-light-border);
+}
+
+html.dark .roxx-subbar-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--rox-dark-border-soft);
+  color: #cbd5e1;
+}
+
+html.dark .roxx-subbar-btn:hover {
+  background: rgba(0, 240, 220, 0.16);
+  color: #ffffff;
+  border-color: var(--rox-dark-primary-bright);
+}
+
+.roxx-subbar-btn.active-sound {
+  color: var(--rox-light-primary-dark);
+  border-color: rgba(0, 210, 196, 0.55);
+}
+
+html.dark .roxx-subbar-btn.active-sound {
+  color: var(--rox-dark-primary-bright);
+  border-color: rgba(0, 240, 220, 0.55);
+}
+
+/* ================================================================
+   4C. ACTIVE PRODUCT CONTEXT BANNER (Inside Chatbox)
+   Minimalist, professional product context line with product image
+   on the left and price aligned cleanly on the right.
+   ================================================================ */
+.roxx-active-product-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 14px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 8 !important;
+  transition: all 0.2s ease !important;
+}
+
+.roxx-active-product-banner.hidden,
+#rox-page-product-context-banner.hidden {
+  display: none !important;
+}
+
+html:not(.dark) .roxx-active-product-banner {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 210, 196, 0.16);
+  box-shadow: 0 1px 3px rgba(0, 180, 170, 0.04);
+}
+
+html.dark .roxx-active-product-banner {
+  background: rgba(3, 24, 28, 0.95);
+  border-bottom: 1px solid var(--rox-dark-border-soft);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+.roxx-active-product-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.roxx-active-product-thumb {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+html:not(.dark) .roxx-active-product-thumb {
+  background: #ffffff;
+  border: 1px solid rgba(0, 210, 196, 0.32);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .roxx-active-product-thumb {
+  background: #032025;
+  border: 1px solid rgba(0, 240, 220, 0.38);
+  box-shadow: 0 0 8px rgba(0, 240, 220, 0.14);
+}
+
+.roxx-active-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.roxx-active-product-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+  text-align: left;
+}
+
+.roxx-active-product-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+html:not(.dark) .roxx-active-product-name {
+  color: #0f2942;
+}
+
+html.dark .roxx-active-product-name {
+  color: #f1f5f9;
+}
+
+.roxx-active-product-spec {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+html:not(.dark) .roxx-active-product-spec {
+  color: #0d9488;
+}
+
+html.dark .roxx-active-product-spec {
+  color: #2dd4bf;
+}
+
+.roxx-active-product-price-wrap {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.roxx-active-product-price {
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--rox-font);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html:not(.dark) .roxx-active-product-price {
+  background: rgba(13, 148, 136, 0.09);
+  color: #0f766e;
+  border: 1px solid rgba(13, 148, 136, 0.24);
+}
+
+html.dark .roxx-active-product-price {
+  background: rgba(0, 240, 220, 0.12);
+  color: #00f0d0;
+  border: 1px solid rgba(0, 240, 220, 0.35);
+  box-shadow: 0 0 10px rgba(0, 240, 220, 0.15);
+}
+
+/* ================================================================
+   5. MESSAGES STREAM AREA & CONVERSATION BUBBLES
+   Exact match for Img 1 (Light) & Img 2 (Dark)
+   ================================================================ */
+#roxx-ai-chatbox .roxx-chat-messages,
+.roxx-chat-messages {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 16px 18px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 5;
+}
+
+#roxx-ai-chatbox .roxx-chat-messages::-webkit-scrollbar,
+.roxx-chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+#roxx-ai-chatbox .roxx-chat-messages::-webkit-scrollbar-thumb,
+.roxx-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(0, 210, 196, 0.35);
+  border-radius: 4px;
+}
+
+/* Empty Space Compression */
+#roxx-ai-widget .roxx-chat-messages:not(:has(.roxx-msg)) {
+  flex: 0 1 auto !important;
+}
+
+#roxx-ai-widget .roxx-chat-messages:has(.roxx-msg) {
+  flex: 1 1 0% !important;
+}
+
+/* Robot Image Light / Dark Theme Visibility Control */
+html:not(.dark) .roxx-robot-dark {
+  display: none !important;
+}
+
+html:not(.dark) .roxx-robot-light {
+  display: block !important;
+}
+
+html.dark .roxx-robot-light {
+  display: none !important;
+}
+
+html.dark .roxx-robot-dark {
+  display: block !important;
+}
+
+/* Hero Card & Selectors Scoped */
+#roxx-ai-widget .roxx-welcome-hero-card,
+.roxx-welcome-hero-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#roxx-ai-widget .roxx-hero-robot-wrapper,
+.roxx-hero-robot-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 210, 196, 0.25);
+  border: 1.5px solid var(--rox-light-border);
+}
+
+#roxx-ai-widget .roxx-chip,
+.roxx-chip {
+  /* Styled in Section 8 */
+}
+
+html.dark .roxx-hero-robot-wrapper {
+  box-shadow: 0 0 18px rgba(0, 240, 220, 0.35);
+  border-color: var(--rox-dark-border);
+}
+
+.roxx-hero-robot-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.roxx-hero-robot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.roxx-hero-content {
+  flex: 1;
+  border-radius: 22px;
+  border-top-left-radius: 6px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-sizing: border-box;
+}
+
+/* Light Theme Hero Speech Bubble (Img 1) */
+html:not(.dark) .roxx-hero-content {
+  background: var(--rox-light-ai-bg);
+  border: 1px solid var(--rox-light-border-soft);
+  box-shadow: 0 4px 16px rgba(0, 180, 170, 0.08);
+}
+
+/* Dark Theme Hero Speech Bubble (Img 2) */
+html.dark .roxx-hero-content {
+  background: var(--rox-dark-ai-bg);
+  border: 1.5px solid var(--rox-dark-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.roxx-hero-greeting-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+html:not(.dark) .roxx-hero-greeting-title {
+  color: var(--rox-light-heading);
+}
+
+html.dark .roxx-hero-greeting-title {
+  color: #ffffff;
+}
+
+.roxx-hero-greeting-sub {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+html:not(.dark) .roxx-hero-greeting-sub {
+  color: var(--rox-light-heading);
+}
+
+html.dark .roxx-hero-greeting-sub {
+  color: #ffffff;
+}
+
+.roxx-hero-greeting-sub .roxx-hero-ai {
+  font-weight: 800;
+}
+
+html:not(.dark) .roxx-hero-greeting-sub .roxx-hero-ai {
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-hero-greeting-sub .roxx-hero-ai {
+  color: var(--rox-dark-primary-bright);
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+}
+
+.roxx-hero-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+}
+
+html:not(.dark) .roxx-hero-desc {
+  color: #334155;
+}
+
+html.dark .roxx-hero-desc {
+  color: var(--rox-dark-text);
+}
+
+/* ================================================================
+   7. CHAT MESSAGE ROWS (AI Avatar on Left, User Avatar on Right)
+   ================================================================ */
+.roxx-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+  animation: roxxMsgSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes roxxMsgSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.roxx-msg-row-ai {
+  justify-content: flex-start;
+}
+
+.roxx-msg-row-user {
+  justify-content: flex-end;
+}
+
+/* Avatars */
+.roxx-msg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.roxx-msg-avatar-ai {
+  border: 1.5px solid var(--rox-light-border);
+  box-shadow: 0 2px 8px rgba(0, 210, 196, 0.25);
+}
+
+html.dark .roxx-msg-avatar-ai {
+  border-color: var(--rox-dark-border);
+  box-shadow: 0 0 10px rgba(0, 240, 220, 0.35);
+}
+
+.roxx-msg-avatar-ai img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.roxx-msg-avatar-user {
+  font-size: 13px;
+}
+
+html:not(.dark) .roxx-msg-avatar-user {
+  background: var(--rox-light-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 194, 203, 0.35);
+}
+
+html.dark .roxx-msg-avatar-user {
+  background: #045550;
+  border: 1.5px solid var(--rox-dark-primary);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 240, 220, 0.4);
+}
+
+/* Bubbles */
+.roxx-msg {
+  max-width: 82%;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+/* AI Message Bubble (Matching Img 1 & 2) */
+.roxx-msg-ai {
+  border-radius: 20px;
+  border-top-left-radius: 6px;
+}
+
+html:not(.dark) .roxx-msg-ai {
+  background: var(--rox-light-ai-bg);
+  border: 1px solid var(--rox-light-border-soft);
+  color: var(--rox-light-text);
+  box-shadow: 0 4px 14px rgba(0, 180, 170, 0.08);
+}
+
+html:not(.dark) .roxx-msg-ai strong,
+html:not(.dark) .roxx-msg-ai b {
+  color: var(--rox-light-primary-dark);
+}
+
+html.dark .roxx-msg-ai {
+  background: var(--rox-dark-ai-bg);
+  border: 1.5px solid var(--rox-dark-border);
+  color: var(--rox-dark-text);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .roxx-msg-ai strong,
+html.dark .roxx-msg-ai b {
+  color: var(--rox-dark-primary-bright);
+}
+
+/* User Message Bubble (Matching "Fan er price koto?" in Img 1 & 2) */
+.roxx-msg-user {
+  border-radius: 20px;
+  border-top-right-radius: 6px;
+  font-weight: 600;
+}
+
+html:not(.dark) .roxx-msg-user {
+  background: var(--rox-light-user-bg);
+  color: var(--rox-light-user-text);
+  border: 1px solid rgba(0, 200, 190, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 200, 190, 0.15);
+}
+
+html.dark .roxx-msg-user {
+  background: var(--rox-dark-user-bg);
+  color: var(--rox-dark-user-text);
+  border: 1px solid rgba(0, 220, 190, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ================================================================
+   7B. AI MESSAGE ACTIONS & GLOWING LISTEN BUTTON
+   Highlighted audio reader capsule with radiant neon aura
+   ================================================================ */
+.roxx-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(0, 210, 196, 0.22);
+}
+
+html.dark .roxx-msg-actions {
+  border-top: 1px dashed rgba(0, 240, 220, 0.25);
+}
+
+.roxx-listen-btn,
+.roxx-msg-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6.5px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 9999px;
+  font-family: var(--rox-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  border: 1.5px solid transparent;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.roxx-listen-btn i,
+.roxx-msg-action-btn i {
+  font-size: 11.5px;
+  transition: transform 0.2s ease;
+}
+
+/* Light Mode Highlighted Glow */
+html:not(.dark) .roxx-listen-btn,
+html:not(.dark) .roxx-msg-action-btn {
+  background: linear-gradient(135deg, #e0f8f7 0%, #ccfbf1 100%) !important;
+  color: #045e63 !important;
+  border: 1.5px solid #00d2c4 !important;
+  box-shadow:
+    0 2px 8px rgba(0, 180, 170, 0.22),
+    0 0 14px rgba(0, 210, 196, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+html:not(.dark) .roxx-listen-btn:hover,
+html:not(.dark) .roxx-msg-action-btn:hover {
+  background: linear-gradient(135deg, #00c2cb 0%, #008f96 100%) !important;
+  color: #ffffff !important;
+  border-color: #00e5d5 !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 6px 18px rgba(0, 180, 170, 0.35),
+    0 0 22px rgba(0, 229, 213, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+html:not(.dark) .roxx-listen-btn:hover i,
+html:not(.dark) .roxx-msg-action-btn:hover i {
+  color: #ffffff !important;
+  transform: scale(1.15);
+}
+
+/* Dark Mode Neon Glow */
+html.dark .roxx-listen-btn,
+html.dark .roxx-msg-action-btn,
+[data-theme="dark"] .roxx-listen-btn,
+.dark .roxx-listen-btn {
+  background: linear-gradient(135deg, rgba(2, 38, 43, 0.95) 0%, rgba(4, 58, 64, 0.95) 100%) !important;
+  color: #e2fbf9 !important;
+  border: 1.5px solid #00f0d0 !important;
+  box-shadow:
+    0 0 14px rgba(0, 240, 220, 0.45),
+    0 0 24px rgba(0, 240, 220, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    inset 0 0 8px rgba(0, 240, 220, 0.25) !important;
+}
+
+html.dark .roxx-listen-btn i,
+html.dark .roxx-msg-action-btn i,
+[data-theme="dark"] .roxx-listen-btn i,
+.dark .roxx-listen-btn i {
+  color: #00f5d4 !important;
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.7);
+}
+
+html.dark .roxx-listen-btn:hover,
+html.dark .roxx-msg-action-btn:hover,
+[data-theme="dark"] .roxx-listen-btn:hover,
+.dark .roxx-listen-btn:hover {
+  background: linear-gradient(135deg, #00f0d0 0%, #0891b2 100%) !important;
+  color: #021a20 !important;
+  border-color: #00f5d4 !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 0 22px rgba(0, 240, 220, 0.75),
+    0 0 35px rgba(0, 240, 220, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+}
+
+html.dark .roxx-listen-btn:hover i,
+html.dark .roxx-msg-action-btn:hover i,
+[data-theme="dark"] .roxx-listen-btn:hover i,
+.dark .roxx-listen-btn:hover i {
+  color: #021a20 !important;
+  text-shadow: none !important;
+  transform: scale(1.15);
+}
+
+/* Active Audio Playing Pulsing Glow */
+.roxx-listen-btn.roxx-listen-active,
+.roxx-listen-btn.speaking {
+  animation: roxxListenGlowPulse 1.6s infinite alternate !important;
+}
+
+@keyframes roxxListenGlowPulse {
+  0% {
+    box-shadow:
+      0 0 12px rgba(0, 240, 220, 0.45),
+      0 0 20px rgba(0, 240, 220, 0.25);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow:
+      0 0 22px rgba(0, 240, 220, 0.8),
+      0 0 38px rgba(0, 240, 220, 0.45);
+    transform: scale(1.04);
+  }
+}
+
+/* Typing Indicator (Matching 3 cyan dots bubble in Img 1 & 2) */
+.roxx-typing-indicator,
+.roxx-typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  border-top-left-radius: 6px;
+  width: fit-content;
+}
+
+html:not(.dark) .roxx-typing-indicator,
+html:not(.dark) .roxx-typing-bubble {
+  background: var(--rox-light-ai-bg);
+  border: 1px solid var(--rox-light-border-soft);
+  box-shadow: 0 2px 8px rgba(0, 180, 170, 0.1);
+}
+
+html.dark .roxx-typing-indicator,
+html.dark .roxx-typing-bubble {
+  background: var(--rox-dark-ai-bg);
+  border: 1.5px solid var(--rox-dark-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.roxx-typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: roxxTypingBounce 1.4s infinite ease-in-out both;
+}
+
+html:not(.dark) .roxx-typing-dot {
+  background: var(--rox-light-primary);
+  box-shadow: 0 0 6px var(--rox-light-primary);
+}
+
+html.dark .roxx-typing-dot {
+  background: var(--rox-dark-primary-bright);
+  box-shadow: 0 0 8px var(--rox-dark-primary-bright);
+}
+
+.roxx-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.roxx-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes roxxTypingBounce {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ================================================================
+   8. QUICK SUGGESTION CHIPS (Exact 2x2 Grid Matching Img 1 & 2)
+   1. View Products  2. Latest Offers  3. Order / Delivery  4. Product Guide
+   ================================================================ */
+#roxx-ai-chatbox .roxx-chat-suggestions,
+.roxx-chat-suggestions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 8px 18px 10px 18px !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  transform-origin: 24px calc(100% + 24px) !important;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              max-height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              padding 0.35s ease,
+              margin 0.35s ease !important;
+  max-height: 250px;
+  opacity: 1;
+  transform: scale(1) translate(0, 0);
+  overflow: hidden;
+}
+
+/* Beautiful Shrink Animation towards the Pin Button */
+#roxx-ai-chatbox .roxx-chat-suggestions.roxx-suggestions-hidden,
+.roxx-chat-suggestions.roxx-suggestions-hidden {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: scale(0.04) translate(-42px, 36px) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  pointer-events: none !important;
+}
+
+.roxx-chip,
+.roxx-action-card {
+  border-radius: 9999px !important;
+  padding: 8px 12px !important;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  outline: none;
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Light Theme Suggestion Chips (Img 1) */
+html:not(.dark) .roxx-chip,
+html:not(.dark) .roxx-action-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--rox-light-border) !important;
+  color: var(--rox-light-heading) !important;
+  box-shadow: 0 2px 8px rgba(0, 210, 196, 0.1) !important;
+}
+
+html:not(.dark) .roxx-chip:hover,
+html:not(.dark) .roxx-action-card:hover {
+  background: #f0fdfc !important;
+  border-color: var(--rox-light-border-bright) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 210, 196, 0.25) !important;
+}
+
+/* Dark Theme Suggestion Chips (Img 2) */
+html.dark .roxx-chip,
+html.dark .roxx-action-card {
+  background: rgba(4, 38, 41, 0.65) !important;
+  border: 1.5px solid var(--rox-dark-border-soft) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .roxx-chip:hover,
+html.dark .roxx-action-card:hover {
+  background: rgba(6, 52, 57, 0.85) !important;
+  border-color: var(--rox-dark-primary-bright) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0, 240, 220, 0.35) !important;
+}
+
+.roxx-chip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.roxx-chip-icon,
+.roxx-chip-icon-badge {
+  font-size: 13px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html:not(.dark) .roxx-chip-icon,
+html:not(.dark) .roxx-chip-icon-badge {
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-chip-icon,
+html.dark .roxx-chip-icon-badge {
+  color: var(--rox-dark-primary-bright);
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.4);
+}
+
+.roxx-chip-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+html:not(.dark) .roxx-chip-label {
+  color: var(--rox-light-heading);
+}
+
+html.dark .roxx-chip-label {
+  color: #ffffff;
+}
+
+.roxx-chip-chevron {
+  font-size: 9.5px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  opacity: 0.75;
+}
+
+html:not(.dark) .roxx-chip-chevron {
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-chip-chevron {
+  color: var(--rox-dark-primary-bright);
+}
+
+.roxx-chip:hover .roxx-chip-chevron {
+  transform: translateX(2px);
+}
+
+/* ================================================================
+   9. INPUT AREA & BOTTOM FOOTER (Capsule Design Matching Img 1 & 2)
+   Paperclip + Input + Mic + Glowing Send Circle + "Powered by Rox Ai"
+   ================================================================ */
+#roxx-ai-chatbox .roxx-chat-footer,
+.roxx-chat-footer {
+  padding: 8px 18px 14px 18px !important;
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.roxx-chat-input-wrapper {
+  width: 100%;
+  border-radius: 9999px;
+  padding: 6px 8px 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+/* Light Theme Input Capsule (Img 1) */
+html:not(.dark) .roxx-chat-input-wrapper {
+  background: #ffffff;
+  border: 1.5px solid #5de4eb;
+  box-shadow: 0 2px 10px rgba(0, 210, 196, 0.08);
+}
+
+html:not(.dark) .roxx-chat-input-wrapper:focus-within {
+  border-color: var(--rox-light-border);
+  box-shadow: 0 0 0 3px rgba(0, 210, 196, 0.18), 0 4px 16px rgba(0, 180, 170, 0.12);
+}
+
+/* Dark Theme Input Capsule (Img 2) */
+html.dark .roxx-chat-input-wrapper {
+  background: rgba(3, 27, 30, 0.88);
+  border: 1.5px solid var(--rox-dark-border);
+  box-shadow: 0 0 16px rgba(0, 240, 220, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+html.dark .roxx-chat-input-wrapper:focus-within {
+  border-color: var(--rox-dark-primary-bright);
+  box-shadow: 0 0 22px rgba(0, 240, 220, 0.35);
+}
+
+/* Attachment Paperclip / Pin Button */
+.roxx-attach-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px 6px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+  flex-shrink: 0;
+  border-radius: 10px;
+  position: relative;
+  outline: none;
+}
+
+html:not(.dark) .roxx-attach-btn {
+  color: #64748b;
+}
+
+html:not(.dark) .roxx-attach-btn:hover {
+  color: var(--rox-light-primary);
+  transform: scale(1.15) rotate(-12deg);
+}
+
+html.dark .roxx-attach-btn {
+  color: #ffffff !important;
+  opacity: 0.95;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html.dark .roxx-attach-btn i {
+  color: #ffffff !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html.dark .roxx-attach-btn:hover {
+  color: #00f0dc !important;
+  transform: scale(1.15) rotate(-10deg);
+}
+
+html.dark .roxx-attach-btn:hover i {
+  color: #00f0dc !important;
+}
+
+.roxx-attach-btn:active {
+  transform: scale(0.9);
+}
+
+/* Active folded state when suggestions are tucked into the pin - glowing neon animation */
+html.dark .roxx-attach-btn.roxx-pin-folded,
+.roxx-attach-btn.roxx-pin-folded {
+  color: #00f0dc !important;
+  animation: roxxPinGlowPulse 1.8s infinite ease-in-out !important;
+}
+
+html.dark .roxx-attach-btn.roxx-pin-folded i,
+.roxx-attach-btn.roxx-pin-folded i {
+  color: #00f0dc !important;
+}
+
+html:not(.dark) .roxx-attach-btn.roxx-pin-folded {
+  color: var(--rox-light-primary) !important;
+  animation: roxxPinGlowPulseLight 1.8s infinite ease-in-out !important;
+}
+
+@keyframes roxxPinGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px #00f0dc) drop-shadow(0 0 10px rgba(0, 240, 220, 0.85));
+    transform: scale(1.08) rotate(-12deg);
+    color: #00f0dc;
+  }
+  50% {
+    filter: drop-shadow(0 0 9px #00f0dc) drop-shadow(0 0 20px rgba(45, 212, 191, 1)) drop-shadow(0 0 32px rgba(0, 240, 220, 0.65));
+    transform: scale(1.22) rotate(-18deg);
+    color: #5eead4;
+  }
+}
+
+@keyframes roxxPinGlowPulseLight {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(7, 155, 150, 0.7));
+    transform: scale(1.08) rotate(-12deg);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(7, 155, 150, 0.95));
+    transform: scale(1.2) rotate(-18deg);
+  }
+}
+
+/* Glowing indicator dot on pin button when suggestions are folded */
+.roxx-attach-btn.roxx-pin-folded::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00f0d0;
+  box-shadow: 0 0 8px rgba(0, 240, 220, 0.95);
+  animation: roxxDotPulse 2s infinite;
+}
+
+html:not(.dark) .roxx-attach-btn.roxx-pin-folded::after {
+  background: var(--rox-light-primary);
+  box-shadow: 0 0 6px var(--rox-light-primary);
+}
+
+/* Input textfield styling (Guaranteed readability in all modes) */
+#roxx-ai-widget input,
+#roxx-ai-widget .roxx-chat-input,
+.roxx-chat-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  padding: 8px 4px;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  font-family: inherit;
+  min-width: 0;
+  caret-color: #078f8a !important;
+}
+
+html:not(.dark) #roxx-ai-widget input,
+html:not(.dark) .roxx-chat-input {
+  color: #12343d !important;
+  -webkit-text-fill-color: #12343d !important;
+}
+
+html:not(.dark) #roxx-ai-widget input::placeholder,
+html:not(.dark) .roxx-chat-input::placeholder {
+  color: #78939b !important;
+  -webkit-text-fill-color: #78939b !important;
+}
+
+html.dark #roxx-ai-widget input,
+html.dark .roxx-chat-input {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: var(--rox-dark-primary) !important;
+}
+
+html.dark #roxx-ai-widget input::placeholder,
+html.dark .roxx-chat-input::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
+/* Voice Mic Button */
+.roxx-chat-mic-btn {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  outline: none;
+}
+
+html:not(.dark) .roxx-chat-mic-btn {
+  color: var(--rox-light-primary);
+}
+
+html:not(.dark) .roxx-chat-mic-btn:hover {
+  background: var(--rox-light-surface-teal);
+  transform: scale(1.08);
+}
+
+html.dark .roxx-chat-mic-btn {
+  color: var(--rox-dark-primary);
+}
+
+html.dark .roxx-chat-mic-btn:hover {
+  background: rgba(0, 240, 220, 0.16);
+  transform: scale(1.08);
+}
+
+.roxx-chat-mic-btn.listening {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  animation: roxxMicPulse 1.2s infinite;
+}
+
+@keyframes roxxMicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Glowing Circular Send Button (Img 1 & Img 2 Exact Circle) */
+.roxx-chat-send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  outline: none;
+}
+
+html:not(.dark) .roxx-chat-send-btn {
+  background: #00d2c4;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 210, 196, 0.4);
+}
+
+html:not(.dark) .roxx-chat-send-btn:hover {
+  background: #00e0d2;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 210, 196, 0.55);
+}
+
+html.dark .roxx-chat-send-btn {
+  background: var(--rox-dark-primary);
+  color: #032025;
+  box-shadow: 0 0 20px rgba(0, 240, 220, 0.65);
+}
+
+html.dark .roxx-chat-send-btn:hover {
+  background: var(--rox-dark-primary-bright);
+  transform: scale(1.08);
+  box-shadow: 0 0 26px rgba(0, 240, 220, 0.85);
+}
+
+.roxx-chat-send-btn:active {
+  transform: scale(0.94);
+}
+
+/* Bottom Footer (Powered by Rox Ai & Developed by Rohit Das) */
+.roxx-bottom-credits-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.roxx-powered-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.roxx-credit-line {
+  height: 1px;
+  width: 32px;
+  border-radius: 1px;
+}
+
+html:not(.dark) .roxx-credit-line {
+  background: #cbd5e1;
+}
+
+html.dark .roxx-credit-line {
+  background: rgba(0, 240, 220, 0.25);
+}
+
+.roxx-powered-text {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+html:not(.dark) .roxx-powered-text {
+  color: #64748b;
+}
+
+html.dark .roxx-powered-text {
+  color: #94a3b8;
+}
+
+.roxx-highlight-ai {
+  font-weight: 800;
+}
+
+html:not(.dark) .roxx-highlight-ai {
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-highlight-ai {
+  color: var(--rox-dark-primary-bright);
+}
+
+.roxx-dev-text {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html:not(.dark) .roxx-dev-text {
+  color: #94a3b8;
+}
+
+html.dark .roxx-dev-text {
+  color: #64748b;
+}
+
+/* ================================================================
+   10. PRODUCT PREVIEW CARDS & ACTION BUTTONS
+   ================================================================ */
+.roxx-product-card-preview {
+  margin: 10px 0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: 12px 16px;
+  width: min(100%, 560px);
+  max-width: 560px;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.roxx-product-card-preview br {
+  display: none;
+}
+
+html:not(.dark) .roxx-product-card-preview {
+  background: #ffffff;
+  border: 1.5px solid var(--rox-light-border);
+  box-shadow: 0 4px 14px rgba(0, 180, 170, 0.08);
+}
+
+html.dark .roxx-product-card-preview {
+  background: rgba(4, 38, 41, 0.85);
+  border: 1.5px solid var(--rox-dark-border-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.roxx-product-card-img {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+html:not(.dark) .roxx-product-card-img {
+  background: rgba(0, 180, 170, 0.04);
+  border: 1px solid rgba(0, 180, 170, 0.16);
+}
+
+html.dark .roxx-product-card-img {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(45, 212, 191, 0.18);
+}
+
+.roxx-product-card-img img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: none;
+  border-radius: 6px;
+  display: block;
+}
+
+.roxx-product-card-details {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.roxx-product-card-brand {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  color: var(--rox-light-primary);
+}
+
+html.dark .roxx-product-card-brand {
+  color: var(--rox-dark-primary-bright);
+}
+
+.roxx-product-card-name {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0;
+  cursor: pointer;
+  color: var(--rox-light-heading);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+html.dark .roxx-product-card-name {
+  color: #ffffff;
+}
+
+.roxx-product-card-pricing,
+.roxx-product-card-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  line-height: 1.2;
+}
+
+.roxx-product-card-sale-price,
+.roxx-price-val {
+  font-size: 20px;
+  font-weight: 900;
+  color: #059669;
+}
+
+html.dark .roxx-product-card-sale-price,
+html.dark .roxx-price-val {
+  color: #34d399;
+}
+
+.roxx-product-card-mrp {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+html.dark .roxx-product-card-mrp {
+  color: #94a3b8;
+}
+
+.roxx-product-card-discount {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+html.dark .roxx-product-card-discount {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+.roxx-stock-status-row {
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.roxx-product-stock-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.roxx-stock-available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+html.dark .roxx-stock-available {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.roxx-stock-low {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+html.dark .roxx-stock-low {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.roxx-stock-out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+html.dark .roxx-stock-out {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.roxx-product-card-btns {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid rgba(0, 210, 196, 0.2);
+  padding-top: 12px;
+  margin-top: 0;
+}
+
+.roxx-product-card-add-btn {
+  min-height: 38px;
+  padding: 6px 8px;
+  background: #059669;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
+}
+
+.roxx-product-card-add-btn:hover:not(:disabled) {
+  background: #047857;
+}
+
+.roxx-product-card-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #64748b;
+  color: #f8fafc;
+}
+
+.roxx-product-card-action {
+  min-height: 38px;
+  padding: 6px 8px;
+  background: rgba(0, 210, 196, 0.15);
+  color: var(--rox-light-primary-dark);
+  border: 1px solid rgba(0, 210, 196, 0.35);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
+}
+
+html.dark .roxx-product-card-action {
+  background: rgba(0, 240, 220, 0.15);
+  color: var(--rox-dark-primary);
+  border-color: rgba(0, 240, 220, 0.35);
+}
+
+@media (max-width: 900px) {
+  .roxx-product-card-img {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 104px;
+  }
+}
+
+@media (max-width: 600px) {
+  .roxx-product-card-preview {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .roxx-product-card-img {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
+    padding: 6px;
+  }
+
+  .roxx-product-card-name {
+    font-size: 14px;
+  }
+
+  .roxx-product-card-sale-price,
+  .roxx-price-val {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .roxx-product-card-btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================================================
+   11. MOBILE & SMARTPHONE RESPONSIVENESS (≤ 768px & ≤ 340px)
+   Fully optimized for high-end touch experience
+   ================================================================ */
+@media (max-width: 768px) {
+  #roxx-ai-widget {
+    left: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #roxx-ai-widget.roxx-expanded-mode {
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(390px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  body.product-details-page #roxx-ai-widget,
+  #roxx-ai-widget.roxx-right-side {
+    position: fixed !important;
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    display: block !important;
+  }
+
+  body.product-details-page #roxx-ai-widget.roxx-expanded-mode,
+  #roxx-ai-widget.roxx-right-side.roxx-expanded-mode {
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(530px, calc(100dvh - 120px)) !important;
+    max-height: min(530px, calc(100dvh - 120px)) !important;
+    border-radius: 22px !important;
+  }
+
+  .roxx-msg {
+    max-width: 88% !important;
+    padding: 10px 14px !important;
+  }
+}
+
+/* Ultra-Narrow Screen Support (≤ 340px) */
+@media (max-width: 340px) {
+  #roxx-ai-chatbox .roxx-chat-suggestions,
+  .roxx-chat-suggestions {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+
+  .roxx-chat-header {
+    padding: 10px 12px !important;
+  }
+
+  .roxx-chat-header-title h3 {
+    font-size: 15px !important;
+  }
+
+  .roxx-chat-header-subtitle {
+    font-size: 10px !important;
+  }
+
+  .roxx-online-status-badge {
+    display: none !important;
+  }
+
+  .roxx-hdr-btn {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 11px !important;
+  }
+
+  .roxx-hero-robot-wrapper {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .roxx-hero-greeting-title {
+    font-size: 15px !important;
+  }
+
+  .roxx-hero-greeting-sub {
+    font-size: 14px !important;
+  }
+}
+
+/* Tablet & PC Expanded Chatbox Safety (≥ 768px) */
+@media (min-width: 768px) {
+  #roxx-ai-widget.roxx-expanded-mode .roxx-chat-box {
+    width: min(720px, calc(100vw - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+  }
+}
+
+/* ================================================================
+   ROX AI VISUAL POLISH & ACCESSIBILITY (PRESERVING BRAND IDENTITY)
+   ================================================================ */
+.roxx-msg-avatar-ai {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.28);
+  border: 1.5px solid rgba(45, 212, 191, 0.45);
+}
+
+.roxx-msg-avatar-ai img,
+.roxx-hero-robot-img {
+  object-fit: cover;
+}
+
+.roxx-msg {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.roxx-msg-user {
+  max-width: 80%;
+}
+
+.roxx-msg-ai {
+  box-shadow: 0 4px 14px rgba(2, 44, 43, 0.08);
+}
+
+html.dark .roxx-msg-ai {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.roxx-chip {
+  min-height: 44px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.roxx-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.16);
+}
+
+.roxx-chip:active {
+  transform: translateY(0);
+}
+
+.roxx-chip:focus-visible,
+.roxx-msg-action-btn:focus-visible,
+.roxx-chat-send-btn:focus-visible,
+.roxx-chat-mic-btn:focus-visible,
+.roxx-attach-btn:focus-visible,
+.roxx-product-card-add-btn:focus-visible,
+.roxx-product-card-action:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+.roxx-chat-send-btn.roxx-sending {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roxx-msg,
+  .roxx-product-card-preview,
+  .roxx-product-card-btns > *,
+  .roxx-chip,
+  .roxx-chat-box,
+  .roxx-typing-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Active Modal Suppression - Hide floating widget when major modals are open */
+#rox-splash:not(.rox-splash-hide) ~ #roxx-ai-widget,
+body:not(.home-loaded) #roxx-ai-widget,
+#ezone-auth-modal:not(.hidden) ~ #roxx-ai-widget,
+#cart-summary-modal:not(.hidden) ~ #roxx-ai-widget,
+#wishlist-modal:not(.hidden) ~ #roxx-ai-widget,
+#fullscreen-image-modal:not(.hidden) ~ #roxx-ai-widget,
+#image-popup-modal:not(.hidden) ~ #roxx-ai-widget,
+#subitem-modal:not(.hidden) ~ #roxx-ai-widget,
+#rox-product-modal.rox-open ~ #roxx-ai-widget,
+body.modal-open #roxx-ai-widget {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: scale(0.85) !important;
+}
