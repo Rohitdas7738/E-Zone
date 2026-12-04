@@ -17,6 +17,8 @@ const {
   resolveUploadDir,
   getPersistenceMode,
   ensureDbHydrated,
+  saveUploadedAssetToKv,
+  getUploadedAssetFromKv,
   readDbSync,
   withDbLock,
   sanitizeProductForPublic,
@@ -263,19 +265,26 @@ module.exports = async function handleEzoneApi(req, res) {
   const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
   const method = (req.method || 'GET').toUpperCase();
 
-  // Serve uploaded images from fallback directory if needed
+  // Serve uploaded images from fallback directory or KV if needed
   if (method === 'GET' && pathname.startsWith('/api/uploads/')) {
     const fname = path.basename(pathname);
     const { dir } = resolveUploadDir();
     const target = path.join(dir, fname);
-    if (!target.startsWith(dir) || !fs.existsSync(target)) {
-      return sendJson(res, 404, { error: 'Not Found' });
-    }
     const ext = path.extname(fname).toLowerCase();
     const mimeMap = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif' };
-    res.statusCode = 200;
-    res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
-    return fs.createReadStream(target).pipe(res);
+    if (target.startsWith(dir) && fs.existsSync(target)) {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
+      return fs.createReadStream(target).pipe(res);
+    }
+    const kvAsset = await getUploadedAssetFromKv(fname);
+    if (kvAsset && kvAsset.buffer) {
+      try { if (target.startsWith(dir)) fs.writeFileSync(target, kvAsset.buffer); } catch (_) {}
+      res.statusCode = 200;
+      res.setHeader('Content-Type', kvAsset.mimeType || mimeMap[ext] || 'application/octet-stream');
+      return res.end(kvAsset.buffer);
+    }
+    return sendJson(res, 404, { error: 'Not Found' });
   }
 
   // ================================================================
@@ -800,6 +809,7 @@ module.exports = async function handleEzoneApi(req, res) {
 
       try {
         fs.writeFileSync(outPath, buf);
+        await saveUploadedAssetToKv(outFilename, mimeType, buf);
       } catch (e) {
         return sendJson(res, 500, { error: 'Failed to store uploaded image.' });
       }
