@@ -413,7 +413,7 @@
                 const stockBadgeHtml = (stockMeta.tracked && stockMeta.status === 'out_of_stock')
                     ? `<span class="product-card-stock-badge inline-block text-[10px] font-black text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">Out of stock</span>`
                     : ((stockMeta.tracked && stockMeta.status === 'low_stock')
-                        ? `<span class="product-card-stock-badge inline-block text-[10px] font-black text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">${stockMeta.label}</span>`
+                        ? `<span class="product-card-stock-badge inline-block text-[10px] font-black px-2 py-0.5 rounded-full border" style="color:#b91c1c !important;background:#fee2e2 !important;border-color:#fca5a5 !important;">${stockMeta.label}</span>`
                         : '');
 
                 card.innerHTML = `
