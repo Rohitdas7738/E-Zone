@@ -47,9 +47,6 @@
             <button type="button" data-section="audit" class="nav-item border border-transparent rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-2.5 whitespace-nowrap cursor-pointer hover:bg-slate-800">
                 <i class="fas fa-clipboard-list w-4"></i> Audit Log
             </button>
-            <button type="button" data-section="settings" class="nav-item border border-transparent rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-2.5 whitespace-nowrap cursor-pointer hover:bg-slate-800">
-                <i class="fas fa-cog w-4"></i> Settings
-            </button>
             <button type="button" data-section="profile" class="nav-item border border-transparent rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-2.5 whitespace-nowrap cursor-pointer hover:bg-slate-800">
                 <i class="fas fa-user-shield w-4"></i> Admin Profile
             </button>
@@ -242,18 +239,42 @@
             </div>
         </section>
 
-        <!-- SECTION: SETTINGS & PROFILE -->
-        <section id="sec-settings" class="hidden space-y-6">
-            <h2 class="text-xl font-black text-white">Settings &amp; Admin Profile</h2>
+        <!-- SECTION: ADMIN PROFILE -->
+        <section id="sec-profile" class="hidden space-y-6">
+            <h2 class="text-xl font-black text-white">Admin Profile</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
-                    <h3 class="text-sm font-bold text-teal-300">Admin Profile</h3>
-                    <div><span class="text-slate-400">Username:</span> <strong id="profile-username" class="text-white">-</strong></div>
-                    <div><span class="text-slate-400">Last Login:</span> <strong id="profile-last-login" class="text-white">-</strong></div>
-                    <div><span class="text-slate-400">Persistence Layer:</span> <strong class="text-emerald-400">Central Server API (/api/products)</strong></div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5 text-xs">
+                    <div class="flex items-center gap-4">
+                        <div id="profile-avatar-preview" class="w-16 h-16 rounded-full bg-slate-950 border-2 border-teal-500/60 flex items-center justify-center overflow-hidden shrink-0 text-teal-400 text-2xl">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-sm font-bold text-teal-300">Profile Picture &amp; Identity</h3>
+                            <div><span class="text-slate-400">Active Username:</span> <strong id="profile-username" class="text-white">-</strong></div>
+                            <div><span class="text-slate-400">Last Login:</span> <strong id="profile-last-login" class="text-white">-</strong></div>
+                            <div><span class="text-slate-400">Persistence:</span> <strong id="profile-persistence" class="text-emerald-400">Central Server API</strong></div>
+                        </div>
+                    </div>
+
+                    <form id="profile-avatar-form" class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <label for="profile-avatar-file" class="block font-bold text-slate-300">Update Profile Picture (JPEG, PNG, WEBP, AVIF, max 5MB)</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="profile-avatar-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="flex-1 min-w-0 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-700 file:text-white file:font-bold">
+                            <button type="submit" id="profile-avatar-upload-btn" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold cursor-pointer whitespace-nowrap">Upload Picture</button>
+                        </div>
+                    </form>
+
+                    <form id="profile-username-form" class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <label for="profile-username-input" class="block font-bold text-slate-300">Edit Admin Username</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="profile-username-input" type="text" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]{3,32}" placeholder="Enter username" required class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                            <button type="submit" id="profile-username-save-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold cursor-pointer whitespace-nowrap">Save Username</button>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Allowed: 3–32 characters (letters, numbers, <code>.</code>, <code>_</code>, <code>-</code>).</p>
+                    </form>
                 </div>
 
-                <form id="settings-change-pw-form" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
+                <form id="settings-change-pw-form" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs self-start">
                     <h3 class="text-sm font-bold text-amber-300">Change Admin Password</h3>
                     <input id="set-cur-pw" type="password" placeholder="Current password" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
                     <input id="set-new-pw" type="password" minlength="8" placeholder="New password (min 8 chars)" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
@@ -402,7 +423,17 @@
                     return;
                 }
                 csrfToken = sess.csrfToken || '';
-                document.getElementById('profile-username').textContent = sess.username || 'admin';
+                const uname = sess.username || 'admin';
+                document.getElementById('profile-username').textContent = uname;
+                const uInput = document.getElementById('profile-username-input');
+                if (uInput) uInput.value = uname;
+                renderProfileAvatar(sess.avatarUrl || '');
+                const pEl = document.getElementById('profile-persistence');
+                if (pEl) {
+                    pEl.textContent = sess.persistenceMode === 'kv'
+                        ? 'Upstash Redis (KV)'
+                        : (sess.persistenceMode === 'file' ? 'Local File DB' : 'Temporary Serverless Storage');
+                }
                 document.getElementById('profile-last-login').textContent = sess.lastLoginAt ? new Date(sess.lastLoginAt).toLocaleString() : 'Current session';
                 if (sess.persistenceMode === 'ephemeral-tmp') {
                     const mainEl = document.querySelector('main');
@@ -425,7 +456,7 @@
             document.getElementById('sec-products').classList.toggle('hidden', !['products', 'inventory', 'low-stock'].includes(sec));
             document.getElementById('sec-orders').classList.toggle('hidden', sec !== 'orders');
             document.getElementById('sec-audit').classList.toggle('hidden', sec !== 'audit');
-            document.getElementById('sec-settings').classList.toggle('hidden', !['settings', 'profile'].includes(sec));
+            document.getElementById('sec-profile').classList.toggle('hidden', sec !== 'profile');
 
             if (sec === 'dashboard') loadDashboard();
             else if (sec === 'products') {
@@ -861,6 +892,73 @@
                     </tr>
                 `).join('');
         }
+
+        function renderProfileAvatar(url) {
+            const box = document.getElementById('profile-avatar-preview');
+            if (!box) return;
+            if (url) {
+                const safe = esc(url) + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+                box.innerHTML = `<img src="${safe}" alt="Admin Profile Picture" class="w-full h-full object-cover">`;
+            } else {
+                box.innerHTML = '<i class="fas fa-user-shield"></i>';
+            }
+        }
+
+        document.getElementById('profile-avatar-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('profile-avatar-file');
+            const file = fileInput && fileInput.files && fileInput.files[0];
+            if (!file) { showToast('Please select an image file first.', true); return; }
+            const btn = document.getElementById('profile-avatar-upload-btn');
+            btn.disabled = true;
+            try {
+                const base64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || ''));
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                const res = await apiFetch('/api/admin/profile/avatar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename: file.name, mimeType: file.type, base64 })
+                });
+                renderProfileAvatar(res.avatarUrl || '');
+                fileInput.value = '';
+                showToast('Profile picture updated successfully.');
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('profile-username-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('profile-username-input');
+            const newUsername = (input ? input.value : '').trim();
+            if (!/^[a-zA-Z0-9._-]{3,32}$/.test(newUsername)) {
+                showToast('Username must be 3-32 characters (letters, numbers, ., _, -).', true);
+                return;
+            }
+            const btn = document.getElementById('profile-username-save-btn');
+            btn.disabled = true;
+            try {
+                const res = await apiFetch('/api/admin/profile', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: newUsername })
+                });
+                if (res.csrfToken) csrfToken = res.csrfToken;
+                document.getElementById('profile-username').textContent = res.username || newUsername;
+                if (input) input.value = res.username || newUsername;
+                showToast('Admin username updated successfully.');
+            } catch (err) {
+                showToast(err.message, true);
+            } finally {
+                btn.disabled = false;
+            }
+        });
 
         document.getElementById('settings-change-pw-form').addEventListener('submit', async (e) => {
             e.preventDefault();

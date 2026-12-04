@@ -547,6 +547,7 @@ module.exports = async function handleEzoneApi(req, res) {
       return sendJson(res, 200, {
         authenticated: true,
         username: db.admin.username,
+        avatarUrl: db.admin.avatar_url || '',
         mustChangePassword: false,
         persistenceMode: getPersistenceMode(),
         lastLoginAt: db.admin.last_login_at,
@@ -561,6 +562,84 @@ module.exports = async function handleEzoneApi(req, res) {
 
     if (method === 'POST' && pathname === '/api/admin/logout') {
       return sendJson(res, 200, { ok: true }, { 'Set-Cookie': buildSessionCookieHeader('', req, true) });
+    }
+
+    if (method === 'PATCH' && pathname === '/api/admin/profile') {
+      let body;
+      try { body = await readJsonBody(req); } catch (e) { return sendJson(res, 400, { error: 'Invalid request body.' }); }
+
+      const newUsername = String(body.username || '').trim();
+      if (!/^[a-zA-Z0-9._-]{3,32}$/.test(newUsername)) {
+        return sendJson(res, 400, { error: 'Username must be 3-32 characters (letters, numbers, ., _, -).' });
+      }
+
+      const out = await withDbLock((db, writeDb) => {
+        const now = new Date().toISOString();
+        db.admin.username = newUsername;
+        db.admin.updated_at = now;
+        writeDb(db);
+        const refreshed = createAdminSessionToken(db.admin);
+        return {
+          status: 200,
+          token: refreshed.token,
+          body: {
+            ok: true,
+            username: db.admin.username,
+            avatarUrl: db.admin.avatar_url || '',
+            csrfToken: refreshed.csrfToken
+          }
+        };
+      });
+
+      return sendJson(
+        res,
+        out.status,
+        out.body,
+        out.token ? { 'Set-Cookie': buildSessionCookieHeader(out.token, req, false) } : {}
+      );
+    }
+
+    if (method === 'POST' && pathname === '/api/admin/profile/avatar') {
+      let body;
+      try { body = await readJsonBody(req); } catch (e) {
+        return sendJson(res, e.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400, { error: 'Avatar upload failed or exceeds 5 MB.' });
+      }
+
+      const filename = String(body.filename || 'avatar.webp');
+      const mimeType = String(body.mimeType || '');
+      const base64Raw = String(body.base64 || '').replace(/^data:[^;]+;base64,/, '');
+      let buf;
+      try {
+        buf = Buffer.from(base64Raw, 'base64');
+      } catch (e) {
+        return sendJson(res, 400, { error: 'Invalid base64 image payload.' });
+      }
+
+      const check = validateImageBuffer(buf, mimeType, filename);
+      if (!check.valid) {
+        return sendJson(res, 400, { error: check.error });
+      }
+
+      const { dir, publicPrefix } = resolveUploadDir();
+      const outFilename = `admin-avatar-${Date.now()}${check.safeExt}`;
+      const outPath = path.join(dir, outFilename);
+      const newAvatarUrl = `${publicPrefix}${outFilename}`;
+
+      try {
+        fs.writeFileSync(outPath, buf);
+        await saveUploadedAssetToKv(outFilename, mimeType, buf);
+      } catch (e) {
+        return sendJson(res, 500, { error: 'Failed to store profile picture.' });
+      }
+
+      const out = await withDbLock((db, writeDb) => {
+        db.admin.avatar_url = newAvatarUrl;
+        db.admin.updated_at = new Date().toISOString();
+        writeDb(db);
+        return { status: 200, body: { ok: true, avatarUrl: newAvatarUrl } };
+      });
+
+      return sendJson(res, out.status, out.body);
     }
 
     if (method === 'POST' && pathname === '/api/admin/change-password') {
