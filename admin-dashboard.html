@@ -377,6 +377,24 @@
         </div>
     </div>
 
+    <!-- LOW STOCK POPUP NOTIFICATION -->
+    <div id="low-stock-alert-popup" class="hidden fixed bottom-5 right-5 z-50 w-[min(92vw,380px)] bg-slate-900 border border-amber-500/60 rounded-2xl shadow-2xl overflow-hidden text-xs">
+        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-amber-950/70 border-b border-amber-700/50">
+            <div class="flex items-center gap-2 font-black text-amber-300">
+                <i class="fas fa-triangle-exclamation text-amber-400"></i>
+                <span id="low-stock-popup-title">Low Stock Alert</span>
+            </div>
+            <button type="button" onclick="closeLowStockPopup()" aria-label="Dismiss low stock alert" class="text-slate-400 hover:text-white cursor-pointer px-1">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="low-stock-popup-list" class="max-h-56 overflow-y-auto divide-y divide-slate-800 px-4 py-1"></div>
+        <div class="flex items-center justify-end gap-2 px-4 py-2.5 bg-slate-950/70 border-t border-slate-800">
+            <button type="button" onclick="closeLowStockPopup()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">Dismiss</button>
+            <button type="button" onclick="viewLowStockFromPopup()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black cursor-pointer">View Low Stock</button>
+        </div>
+    </div>
+
     <script>
         let csrfToken = '';
         let currentPage = 1;
@@ -527,6 +545,47 @@
                         <td class="py-2 text-slate-400">${esc(new Date(o.created_at).toLocaleString())}</td>
                     </tr>
                 `).join('');
+            maybeShowLowStockPopup(Number(s.lowStockCount || 0));
+        }
+
+        let lowStockPopupShown = false;
+
+        window.closeLowStockPopup = function() {
+            const box = document.getElementById('low-stock-alert-popup');
+            if (box) box.classList.add('hidden');
+        };
+
+        window.viewLowStockFromPopup = function() {
+            closeLowStockPopup();
+            const navBtn = document.querySelector('#admin-nav .nav-item[data-section="low-stock"]');
+            if (navBtn) {
+                document.querySelectorAll('#admin-nav .nav-item').forEach(b => b.classList.remove('active'));
+                navBtn.classList.add('active');
+            }
+            switchSection('low-stock');
+        };
+
+        async function maybeShowLowStockPopup(lowStockCount) {
+            if (lowStockPopupShown || !lowStockCount || lowStockCount <= 0) return;
+            lowStockPopupShown = true;
+            try {
+                const res = await apiFetch('/api/admin/products?stockStatus=low_stock&page=1&limit=10');
+                const items = Array.isArray(res.products) ? res.products : [];
+                if (items.length === 0) return;
+                document.getElementById('low-stock-popup-title').textContent = `Low Stock Alert (${lowStockCount} item${lowStockCount === 1 ? '' : 's'})`;
+                const listHtml = items.map(p => {
+                    const qty = Math.max(0, Math.floor(Number(p.available_quantity ?? p.stock ?? 0)));
+                    return `<div class="py-2 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="font-bold text-white truncate">${esc(p.name)}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${esc(p.brand || 'E-ZONE')}</div>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-950 border border-amber-700/70 text-amber-300 font-extrabold text-[11px]">Only ${qty} left</span>
+                    </div>`;
+                }).join('') + (lowStockCount > items.length ? `<div class="py-2 text-center text-[11px] text-slate-400 font-semibold">+ ${lowStockCount - items.length} more low-stock product(s)</div>` : '');
+                document.getElementById('low-stock-popup-list').innerHTML = listHtml;
+                document.getElementById('low-stock-alert-popup').classList.remove('hidden');
+            } catch (e) {}
         }
 
         function stockBadgeHtml(qty) {
@@ -891,6 +950,47 @@
                         <td class="py-2 text-slate-300">${esc(a.admin_name)}</td>
                     </tr>
                 `).join('');
+            maybeShowLowStockPopup(Number(s.lowStockCount || 0));
+        }
+
+        let lowStockPopupShown = false;
+
+        window.closeLowStockPopup = function() {
+            const box = document.getElementById('low-stock-alert-popup');
+            if (box) box.classList.add('hidden');
+        };
+
+        window.viewLowStockFromPopup = function() {
+            closeLowStockPopup();
+            const navBtn = document.querySelector('#admin-nav .nav-item[data-section="low-stock"]');
+            if (navBtn) {
+                document.querySelectorAll('#admin-nav .nav-item').forEach(b => b.classList.remove('active'));
+                navBtn.classList.add('active');
+            }
+            switchSection('low-stock');
+        };
+
+        async function maybeShowLowStockPopup(lowStockCount) {
+            if (lowStockPopupShown || !lowStockCount || lowStockCount <= 0) return;
+            lowStockPopupShown = true;
+            try {
+                const res = await apiFetch('/api/admin/products?stockStatus=low_stock&page=1&limit=10');
+                const items = Array.isArray(res.products) ? res.products : [];
+                if (items.length === 0) return;
+                document.getElementById('low-stock-popup-title').textContent = `Low Stock Alert (${lowStockCount} item${lowStockCount === 1 ? '' : 's'})`;
+                const listHtml = items.map(p => {
+                    const qty = Math.max(0, Math.floor(Number(p.available_quantity ?? p.stock ?? 0)));
+                    return `<div class="py-2 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="font-bold text-white truncate">${esc(p.name)}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${esc(p.brand || 'E-ZONE')}</div>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-950 border border-amber-700/70 text-amber-300 font-extrabold text-[11px]">Only ${qty} left</span>
+                    </div>`;
+                }).join('') + (lowStockCount > items.length ? `<div class="py-2 text-center text-[11px] text-slate-400 font-semibold">+ ${lowStockCount - items.length} more low-stock product(s)</div>` : '');
+                document.getElementById('low-stock-popup-list').innerHTML = listHtml;
+                document.getElementById('low-stock-alert-popup').classList.remove('hidden');
+            } catch (e) {}
         }
 
         function renderProfileAvatar(url) {
