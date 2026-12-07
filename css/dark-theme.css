@@ -333,6 +333,10 @@ html.dark .ezone-theme-toggle-btn.btn-pulse::after {
 }
 
 /* Sun / Moon Icon transition and rotation */
+.ezone-theme-toggle-btn .theme-toggle-text {
+  display: none !important;
+}
+
 .ezone-theme-toggle-btn .theme-toggle-icon {
     display: inline-block;
     font-size: 0.875rem;

@@ -159,7 +159,8 @@
             }
             const label = btn.querySelector('.theme-toggle-text');
             if (label) {
-                label.textContent = isDark ? 'Light' : 'Dark';
+                label.textContent = '';
+                label.style.display = 'none';
             }
         });
 

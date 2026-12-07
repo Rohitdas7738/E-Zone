@@ -421,12 +421,12 @@
             // Desktop navbar text & remove data-key to prevent language loop wipe
             if (loginBtnText) {
                 if (typeof loginBtnText.removeAttribute === 'function') loginBtnText.removeAttribute('data-key');
-                loginBtnText.innerText = shortName;
+                loginBtnText.innerText = 'My Account';
             }
             // Mobile navbar text & remove data-key
             if (mobileLoginBtnText) {
                 if (typeof mobileLoginBtnText.removeAttribute === 'function') mobileLoginBtnText.removeAttribute('data-key');
-                mobileLoginBtnText.innerText = shortName;
+                mobileLoginBtnText.innerText = 'My Account';
             }
 
             const avatarUrl = getAccountAvatarUrl(user);
