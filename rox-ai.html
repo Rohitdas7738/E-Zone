@@ -271,6 +271,13 @@
             position: relative;
             box-shadow: 0 1px 4px rgba(0,0,0,0.15);
         }
+        .rox-hdr-icon-btn.ezone-theme-toggle-btn {
+            min-width: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+        }
+
         .rox-hdr-icon-btn:hover {
             background: rgba(255, 255, 255, 0.3);
             transform: translateY(-1px);
@@ -1246,8 +1253,15 @@
                 </div>
             </div>
 
-            <!-- Right Actions: Cart Button -->
+            <!-- Right Actions: Wishlist, Theme Toggle & Cart -->
             <div class="rox-hdr-actions">
+                <a href="wishlist.html" class="rox-hdr-icon-btn" title="View Wishlist" aria-label="Wishlist">
+                    <i class="fas fa-heart text-pink-400"></i>
+                    <span id="nav-wishlist-count" class="rox-hdr-cart-badge">0</span>
+                </a>
+                <button type="button" onclick="toggleEzoneTheme()" class="rox-hdr-icon-btn ezone-theme-toggle-btn" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+                    <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
+                </button>
                 <a href="cart.html" class="rox-hdr-icon-btn rox-hdr-cart-btn" title="View Cart" aria-label="Cart">
                     <i class="fas fa-shopping-cart"></i>
                     <span id="cart-count" class="rox-hdr-cart-badge">0</span>
