@@ -8,7 +8,7 @@
             categoriesList.forEach(cat => {
                 const card = document.createElement('div');
                 const isActive = (selectedCategory === cat.name);
-                card.className = `category-card-item bg-white border-2 rounded-xl p-3 flex flex-col items-center justify-between shadow-sm cursor-pointer transition transform hover:-translate-y-1 ${isActive ? 'is-active active category-card-active border-teal-700 bg-teal-50/50 ring-2 ring-teal-600' : 'border-gray-200 hover:border-teal-500'}`;
+                card.className = `category-card-item bg-white border rounded-2xl p-2.5 flex flex-col items-center justify-between shadow-xs cursor-pointer transition-all duration-200 hover:-translate-y-0.5 ${isActive ? 'is-active active category-card-active border-teal-600 bg-teal-50/40 ring-2 ring-teal-500/80' : 'border-slate-200/80 hover:border-teal-500/70'}`;
                 card.setAttribute('data-category', cat.name);
                 if (isActive) {
                     card.setAttribute('data-active', 'true');
@@ -26,14 +26,14 @@
                 let imgContent = "";
                 const customImg = (savedCategoryImages && savedCategoryImages[cat.name]) || cat.image;
                 if(customImg) {
-                    imgContent = `<div class="w-full h-20 bg-gray-100 rounded-lg overflow-hidden relative group">
-                        <img src="${customImg}" alt="${cat.label || cat.name}" class="w-full h-full object-cover">
+                    imgContent = `<div class="category-card-img-frame w-full aspect-[4/3] bg-slate-50/70 border border-slate-100 rounded-xl p-1.5 flex items-center justify-center overflow-hidden relative group">
+                        <img src="${customImg}" alt="${cat.label || cat.name}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
                         ${!isPermanentlySaved ? `<div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center">
                             <button onclick="triggerUpload('category', '${cat.name}')" class="bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow">Change Image</button>
                         </div>` : ''}
                     </div>`;
                 } else {
-                    imgContent = `<div class="w-full h-20 bg-teal-50 border border-teal-100 rounded-lg flex flex-col items-center justify-center relative group">
+                    imgContent = `<div class="category-card-img-frame w-full aspect-[4/3] bg-teal-50/60 border border-teal-100 rounded-xl flex flex-col items-center justify-center relative group">
                         <i class="${cat.icon} text-teal-800 text-xl mb-1"></i>
                         <span class="text-[9px] text-teal-900 font-bold">No Image</span>
                         ${!isPermanentlySaved ? `<div class="absolute inset-0 bg-teal-950/70 opacity-0 group-hover:opacity-100 flex items-center justify-center">
@@ -44,8 +44,8 @@
 
                 card.innerHTML = `
                     ${imgContent}
-                    <div class="mt-2 text-center w-full">
-                        <h4 class="font-bold text-xs text-cyan-950 capitalize truncate">${(typeof categoryLabels !== "undefined" && categoryLabels[cat.name] && categoryLabels[cat.name][currentLang]) ? categoryLabels[cat.name][currentLang] : cat.label}</h4>
+                    <div class="mt-2 text-center w-full px-0.5">
+                        <h4 class="font-semibold text-[11.5px] tracking-tight text-slate-800 capitalize truncate">${(typeof categoryLabels !== "undefined" && categoryLabels[cat.name] && categoryLabels[cat.name][currentLang]) ? categoryLabels[cat.name][currentLang] : cat.label}</h4>
                     </div>
                 `;
                 container.appendChild(card);
@@ -171,7 +171,7 @@
                 "pahadi": `<img src="images/brands/pahadi.svg" alt="Pahadi" class="h-6.5 max-h-[26px] max-w-[115px] object-contain select-none pointer-events-none mx-auto">`,
                 "finolex": `<span style="color:#0072ce; font-weight:900; font-size:14px; letter-spacing:0.3px; font-family:'Segoe UI',Roboto,sans-serif;">Finolex</span>`,
                 "polycab": `<span style="color:#c8102e; font-weight:900; font-size:14px; letter-spacing:1px; font-family:'Segoe UI',Roboto,sans-serif;">POLYCAB</span>`,
-                "havells": `<img src="images/brands/havells.svg" alt="Havells" class="h-6.5 max-h-[26px] max-w-[110px] object-contain select-none pointer-events-none mx-auto">`,
+                "havells": `<img src="images/brands/havells.png" alt="Havells" class="h-6.5 max-h-[26px] max-w-[115px] object-contain mix-blend-multiply select-none pointer-events-none mx-auto">`,
                 "crompton": `<span style="color:#0057b8; font-weight:900; font-size:14px; font-family:'Segoe UI',Roboto,sans-serif;">Crompton</span>`,
                 "bajaj": `<img src="images/brands/bajaj.svg" alt="Bajaj" class="h-6.5 max-h-[26px] max-w-[115px] object-contain select-none pointer-events-none mx-auto">`,
                 "atomberg": `<img src="images/brands/atomberg.svg" alt="Atomberg" class="h-6.5 max-h-[26px] max-w-[120px] object-contain select-none pointer-events-none mx-auto">`,

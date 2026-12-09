@@ -860,6 +860,11 @@ html.dark #category-cards-grid > div {
     position: relative;
 }
 
+html.dark #category-cards-grid .category-card-img-frame {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(45, 212, 191, 0.14) !important;
+}
+
 html.dark #category-cards-grid > div:hover {
     border-color: rgba(45, 212, 191, 0.5) !important;
     box-shadow: 0 10px 25px rgba(13, 148, 136, 0.25) !important;
