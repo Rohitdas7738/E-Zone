@@ -919,6 +919,13 @@ footer {
     padding: 0.65rem 1.25rem !important;
   }
 
+  /* Product detail page has no search bar: keep right-side controls aligned to the right edge */
+  body.product-details-page #main-navbar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
   #main-navbar * {
     box-sizing: border-box !important;
   }
