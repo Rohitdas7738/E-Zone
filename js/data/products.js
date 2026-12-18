@@ -818,22 +818,48 @@ const originalProducts = [
     },
     {
         "id": "rgb-tube-light",
-        "name": "RGB Tube Light",
+        "name": "Colorful Tube Light",
         "category": "lights and decoratives light",
         "brand": "Generic",
         "price": 199,
         "originalPrice": 349,
         "discountPercent": 43,
         "emoji": "💡",
-        "spec": "RGB Tube Light linear batten fixture with multicolor ambient glow, sleek profile, energy saving decorative illumination.",
+        "isColorBulb": true,
+        "spec": "Colorful Tube Light linear batten fixture available in 7 colors (White, Warm White, Yellow, Red, Green, Pink, Blue), sleek profile, energy saving decorative illumination.",
         "image": "product-images/rgb-tube-light.webp",
         "images": [
-            "product-images/rgb-tube-light.webp"
+            "product-images/rgb-tube-light.webp",
+            "product-images/colorful-tube-light-white.webp",
+            "product-images/colorful-tube-light-warm-white.webp",
+            "product-images/colorful-tube-light-yellow.webp",
+            "product-images/colorful-tube-light-red.webp",
+            "product-images/colorful-tube-light-green.webp",
+            "product-images/colorful-tube-light-pink.webp",
+            "product-images/colorful-tube-light-blue.webp"
         ],
+        "subVariantPrices": {
+            "White": 199,
+            "Warm White": 199,
+            "Yellow": 199,
+            "Red": 199,
+            "Green": 199,
+            "Pink": 199,
+            "Blue": 199
+        },
+        "variantImages": {
+            "White": "product-images/colorful-tube-light-white.webp",
+            "Warm White": "product-images/colorful-tube-light-warm-white.webp",
+            "Yellow": "product-images/colorful-tube-light-yellow.webp",
+            "Red": "product-images/colorful-tube-light-red.webp",
+            "Green": "product-images/colorful-tube-light-green.webp",
+            "Pink": "product-images/colorful-tube-light-pink.webp",
+            "Blue": "product-images/colorful-tube-light-blue.webp"
+        },
         "specifications": {
             "Brand": "Generic",
-            "Model": "RGB Tube Light",
-            "Lighting Type": "Multicolor Linear Batten Light",
+            "Model": "Colorful Tube Light",
+            "Lighting Type": "Colorful Linear Batten Light",
             "Category": "Decoratives & Lights"
         }
     },
