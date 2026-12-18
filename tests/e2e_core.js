@@ -158,6 +158,23 @@ async function run() {
         })()`
       });
       extra = r.result.value;
+    } else if (p === 'product.html?id=rgb-tube-light') {
+      const r = await send('Runtime.evaluate', {
+        returnByValue: true,
+        expression: `(() => {
+          const title = document.querySelector('#prod-name, #product-title, h1')?.textContent?.trim() || document.title;
+          const btns = Array.from(document.querySelectorAll('#variants-buttons-grid button'));
+          const wBtn = document.querySelector('button[data-variant-name="White"]');
+          const lightBg = wBtn ? getComputedStyle(wBtn).backgroundColor : null;
+          const hasBorder2 = wBtn ? wBtn.className.includes('border-2') : false;
+          document.documentElement.classList.add('dark');
+          const darkBg = wBtn ? getComputedStyle(wBtn).backgroundColor : null;
+          const darkBorder = wBtn ? getComputedStyle(wBtn).borderColor : null;
+          document.documentElement.classList.remove('dark');
+          return { title, variantCount: btns.length, lightBg, darkBg, darkBorder, hasBorder2 };
+        })()`
+      });
+      extra = r.result.value;
     } else if (p.startsWith('product.html')) {
       const r = await send('Runtime.evaluate', {
         returnByValue: true,

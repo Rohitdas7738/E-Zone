@@ -1456,7 +1456,7 @@
                         // Minimal circular color swatch
                         const activeClasses = `ring-2 ring-offset-2 ring-slate-800 shadow-sm opacity-100 ${colorCfg.border}`;
                         const inactiveClasses = `${colorCfg.border} opacity-80 hover:opacity-100 hover:scale-105`;
-                        btn.className = `w-7 h-7 rounded-full cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
+                        btn.className = `w-7 h-7 rounded-full border-2 cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
                         btn.innerHTML = isSelected ? `<i class="fas fa-check ${colorCfg.checkColor} text-[10px]"></i>` : '';
                     } else {
                         // Minimal pill option button
@@ -1581,7 +1581,7 @@
                     if (colorCfg) {
                         const activeClasses = `ring-2 ring-offset-2 ring-slate-800 shadow-sm opacity-100 ${colorCfg.border}`;
                         const inactiveClasses = `${colorCfg.border} opacity-80 hover:opacity-100 hover:scale-105`;
-                        btn.className = `w-7 h-7 rounded-full cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
+                        btn.className = `w-7 h-7 rounded-full border-2 cursor-pointer transition-all duration-150 flex items-center justify-center relative select-none ${colorCfg.bg} ${isSelected ? activeClasses : inactiveClasses}`;
                         btn.innerHTML = isSelected ? `<i class="fas fa-check ${colorCfg.checkColor} text-[10px]"></i>` : '';
                     } else {
                         const activeClasses = `bg-teal-700 text-white border-teal-700 shadow-sm`;

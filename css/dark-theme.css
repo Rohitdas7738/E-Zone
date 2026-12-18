@@ -551,6 +551,16 @@ html.dark #variants-buttons-grid button.ring-2.ring-offset-2 {
     box-shadow: 0 0 14px rgba(45, 212, 191, 0.5) !important;
 }
 
+/* Keep White color swatch crisp white in Dark Mode */
+html.dark #variants-buttons-grid button.bg-white {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+}
+
+html.dark #variants-buttons-grid button.bg-white .fa-check {
+    color: #0f172a !important;
+}
+
 /* --------------------------------------------------------------------------
    8. Core Action Buttons (Add to Cart, Buy Now, WhatsApp)
    -------------------------------------------------------------------------- */
