@@ -260,6 +260,15 @@ function applyOrderStockRestore(db, order, movementType, actor, reason) {
 }
 
 module.exports = async function handleEzoneApi(req, res) {
+  try {
+    return await handleEzoneApiInner(req, res);
+  } catch (err) {
+    const status = Number(err && err.statusCode) || 503;
+    return sendJson(res, status, { error: (err && err.message) || 'Persistent database error' });
+  }
+};
+
+async function handleEzoneApiInner(req, res) {
   await ensureDbHydrated();
   const rawUrl = req.url || req.headers['x-vercel-original-url'] || '/';
   const parsedUrl = new URL(rawUrl, 'http://localhost');

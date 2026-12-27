@@ -180,3 +180,136 @@ test('API handler: /api/products & /api/admin/* security gates', async () => {
   const badLogin = await invoke('POST', '/api/admin/login', { username: 'admin', password: 'wrong-password-123' });
   assert.equal(badLogin.status, 401);
 });
+
+test('Persistence: fail-closed 503 in production when KV is unconfigured', async () => {
+  const prevVercel = process.env.VERCEL;
+  const prevUrl = process.env.KV_REST_API_URL;
+  const prevToken = process.env.KV_REST_API_TOKEN;
+  const prevUpstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const prevUpstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const prevStorageUrl = process.env.STORAGE_REST_API_URL;
+  const prevStorageToken = process.env.STORAGE_REST_API_TOKEN;
+
+  try {
+    process.env.VERCEL = '1';
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    delete process.env.STORAGE_REST_API_URL;
+    delete process.env.STORAGE_REST_API_TOKEN;
+
+    delete require.cache[require.resolve('../lib/ezone-db')];
+    delete require.cache[require.resolve('../api/ezone-api')];
+    const ezoneApi = require('../api/ezone-api');
+
+    const res503 = await new Promise((resolve) => {
+      const server = http.createServer((req, res) => ezoneApi(req, res));
+      server.listen(0, '127.0.0.1', async () => {
+        const port = server.address().port;
+        try {
+          const r = await fetch(`http://127.0.0.1:${port}/api/products?all=1`);
+          resolve({ status: r.status, json: await r.json() });
+        } finally {
+          server.close();
+        }
+      });
+    });
+
+    assert.equal(res503.status, 503);
+    assert.match(res503.json.error, /Persistent database is not configured/i);
+  } finally {
+    if (prevVercel !== undefined) process.env.VERCEL = prevVercel; else delete process.env.VERCEL;
+    if (prevUrl !== undefined) process.env.KV_REST_API_URL = prevUrl;
+    if (prevToken !== undefined) process.env.KV_REST_API_TOKEN = prevToken;
+    if (prevUpstashUrl !== undefined) process.env.UPSTASH_REDIS_REST_URL = prevUpstashUrl;
+    if (prevUpstashToken !== undefined) process.env.UPSTASH_REDIS_REST_TOKEN = prevUpstashToken;
+    if (prevStorageUrl !== undefined) process.env.STORAGE_REST_API_URL = prevStorageUrl;
+    if (prevStorageToken !== undefined) process.env.STORAGE_REST_API_TOKEN = prevStorageToken;
+    delete require.cache[require.resolve('../lib/ezone-db')];
+    delete require.cache[require.resolve('../api/ezone-api')];
+  }
+});
+
+test('Persistence: KV write, cold-start reload, and failed KV write rejection', async () => {
+  const kvStore = new Map();
+  let failNextSet = false;
+
+  const kvServer = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      const url = req.url || '/';
+      if (req.method === 'GET' && url.startsWith('/get/')) {
+        const key = decodeURIComponent(url.slice('/get/'.length));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ result: kvStore.has(key) ? kvStore.get(key) : null }));
+        return;
+      }
+      if (req.method === 'POST') {
+        if (failNextSet) {
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Simulated KV outage' }));
+          return;
+        }
+        const cmd = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (Array.isArray(cmd) && cmd[0] === 'SET') {
+          kvStore.set(cmd[1], cmd[2]);
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ result: 'OK' }));
+          return;
+        }
+      }
+      res.writeHead(400);
+      res.end();
+    });
+  });
+
+  await new Promise(r => kvServer.listen(0, '127.0.0.1', r));
+  const kvPort = kvServer.address().port;
+
+  const prevUrl = process.env.KV_REST_API_URL;
+  const prevToken = process.env.KV_REST_API_TOKEN;
+  process.env.KV_REST_API_URL = `http://127.0.0.1:${kvPort}`;
+  process.env.KV_REST_API_TOKEN = 'test-kv-token';
+
+  try {
+    delete require.cache[require.resolve('../lib/ezone-db')];
+    let dbMod = require('../lib/ezone-db');
+    assert.equal(dbMod.getPersistenceMode(), 'kv');
+
+    // Write price & stock change via withDbWrite
+    await dbMod.withDbWrite((db, writeDb) => {
+      const target = db.products.find(p => p.id === 'philips-smart-led-bulb');
+      target.selling_price = 555;
+      target.price = 555;
+      target.available_quantity = 7;
+      writeDb(db);
+    });
+
+    // Simulate cold start: clear module cache and reload from KV
+    delete require.cache[require.resolve('../lib/ezone-db')];
+    dbMod = require('../lib/ezone-db');
+    const hydrated = await dbMod.ensureDbHydrated();
+    const bulb = hydrated.products.find(p => p.id === 'philips-smart-led-bulb');
+    assert.equal(bulb.selling_price, 555);
+    assert.equal(bulb.available_quantity, 7);
+    assert.ok(hydrated.revision >= 2);
+
+    // Simulate KV failure on write: must reject (never succeed silently)
+    failNextSet = true;
+    await assert.rejects(
+      () => dbMod.withDbWrite((db, writeDb) => {
+        const target = db.products.find(p => p.id === 'philips-smart-led-bulb');
+        target.selling_price = 999;
+        writeDb(db);
+      }),
+      /Persistent database write failed/
+    );
+  } finally {
+    kvServer.close();
+    if (prevUrl !== undefined) process.env.KV_REST_API_URL = prevUrl; else delete process.env.KV_REST_API_URL;
+    if (prevToken !== undefined) process.env.KV_REST_API_TOKEN = prevToken; else delete process.env.KV_REST_API_TOKEN;
+    delete require.cache[require.resolve('../lib/ezone-db')];
+  }
+});

@@ -493,11 +493,11 @@
                 const pEl = document.getElementById('profile-persistence');
                 if (pEl) {
                     pEl.textContent = sess.persistenceMode === 'kv'
-                        ? 'Upstash Redis (KV)'
-                        : (sess.persistenceMode === 'file' ? 'Local File DB' : 'Temporary Serverless Storage');
+                        ? 'Upstash Redis / Vercel KV'
+                        : (sess.persistenceMode === 'file' ? 'Local File DB' : 'Persistent Database Not Configured');
                 }
                 document.getElementById('profile-last-login').textContent = sess.lastLoginAt ? new Date(sess.lastLoginAt).toLocaleString() : 'Current session';
-                if (sess.persistenceMode === 'ephemeral-tmp') {
+                if (sess.persistenceMode === 'ephemeral-tmp' || sess.persistenceMode === 'unconfigured') {
                     const mainEl = document.querySelector('main');
                     if (mainEl && !document.getElementById('ephemeral-storage-banner')) {
                         const banner = document.createElement('div');
