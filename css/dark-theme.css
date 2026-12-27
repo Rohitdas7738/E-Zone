@@ -816,6 +816,15 @@ html.dark #related-products-grid .text-teal-800 {
     font-weight: 900;
 }
 
+/* Low-stock & Out-of-stock alert badges stay alert-red in Dark Mode */
+html.dark .product-card .product-card-stock-badge,
+html.dark #products-grid-container .product-card-stock-badge {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #f87171 !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+    text-shadow: none !important;
+}
+
 /* Original MRP Strikethrough */
 html.dark .product-card .product-card-mrp,
 html.dark .product-card .text-slate-400.line-through,

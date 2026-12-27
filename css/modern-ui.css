@@ -212,6 +212,12 @@ nav:not([aria-label="Breadcrumb"]):not(.ezone-pagination-nav).nav-scrolled {
   object-fit: contain;
 }
 
+.product-card-stock-badge {
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
 #category-cards-grid > *:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14) !important;

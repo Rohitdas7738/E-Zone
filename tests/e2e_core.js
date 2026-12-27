@@ -154,7 +154,17 @@ async function run() {
           const cats = document.querySelectorAll('#category-cards-grid .category-card-item').length;
           const brands = document.querySelectorAll('#brand-filter-container button').length;
           const prods = document.querySelectorAll('#products-grid-container > div').length;
-          return { cats, brands, prods };
+          if (Array.isArray(window.products) && window.products[0]) {
+            window.products[0].available_quantity = 0;
+            window.products[0].stock = 0;
+            if (typeof window.renderProducts === 'function') window.renderProducts();
+          }
+          const badge = document.querySelector('.product-card-stock-badge');
+          const light = badge ? { text: badge.textContent, color: getComputedStyle(badge).color, bg: getComputedStyle(badge).backgroundColor } : null;
+          document.documentElement.classList.add('dark');
+          const dark = badge ? { text: badge.textContent, color: getComputedStyle(badge).color, bg: getComputedStyle(badge).backgroundColor } : null;
+          document.documentElement.classList.remove('dark');
+          return { cats, brands, prods, stockBadgeLight: light, stockBadgeDark: dark };
         })()`
       });
       extra = r.result.value;
