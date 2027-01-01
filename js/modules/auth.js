@@ -606,11 +606,11 @@
                             <i class="fas fa-user-circle"></i>
                             <span>${t.account}</span>
                         </button>
-                        <button type="button" onclick="switchAccountView('orders')" class="flex-1 py-1.5 sm:py-2 text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 ${isOrdersView ? 'bg-white dark:bg-slate-700 text-teal-900 dark:text-teal-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'}">
+                        <a href="orders.html" onclick="if(typeof closeAuthModal==='function') closeAuthModal();" class="flex-1 py-1.5 sm:py-2 text-xs font-bold rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
                             <i class="fas fa-box-open"></i>
                             <span>${t.myOrders}</span>
                             ${orderCount > 0 ? `<span class="bg-teal-700 text-white text-[10px] px-1.5 py-0.2 rounded-full font-black">${orderCount}</span>` : ''}
-                        </button>
+                        </a>
                     </div>
 
                     <!-- Scrollable Content Body -->
@@ -672,26 +672,20 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${user.email || 'No email set'}</p>
                                 ${user.phone ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-medium"><i class="fas fa-phone-alt text-teal-600 text-[11px] mr-1"></i> ${user.phone}</p>` : ''}
                                 
-                                <div class="mt-2.5 mb-3 flex items-center justify-center gap-2">
+                                <div class="mt-2.5 mb-4 flex items-center justify-center gap-2">
                                     ${authProviderBadge}
                                     <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
-                                </div>
-                                <div class="mb-3 flex justify-center">
-                                    <a href="orders.html" onclick="if(typeof closeAuthModal==='function') closeAuthModal();" class="inline-flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition">
-                                        <i class="fas fa-box-open"></i>
-                                        <span>${t.myOrders} (${orderCount})</span>
-                                    </a>
                                 </div>
 
                                 <!-- 3 Action Cards (Orders, Wishlist, Cart) -->
                                 <div class="grid grid-cols-3 gap-2.5 my-3.5">
-                                    <button type="button" onclick="switchAccountView('orders')" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-teal-50 dark:hover:bg-teal-950/40 border border-slate-200 dark:border-slate-700 hover:border-teal-400 rounded-2xl transition cursor-pointer text-left group">
+                                    <a href="orders.html" onclick="if(typeof closeAuthModal==='function') closeAuthModal();" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-teal-50 dark:hover:bg-teal-950/40 border border-slate-200 dark:border-slate-700 hover:border-teal-400 rounded-2xl transition cursor-pointer text-left group block">
                                         <div class="flex items-center gap-1.5 text-teal-700 dark:text-teal-400 font-bold text-xs mb-1">
                                             <i class="fas fa-box-open group-hover:scale-110 transition-transform"></i>
                                             <span class="truncate">${t.myOrders}</span>
                                         </div>
                                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${orderCount} ${t.ordersCount}</p>
-                                    </button>
+                                    </a>
                                     <button type="button" onclick="closeAuthModal(); if(typeof openWishlistModal === 'function') openWishlistModal();" class="p-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-slate-700 hover:border-rose-300 rounded-2xl transition cursor-pointer text-left group">
                                         <div class="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-bold text-xs mb-1">
                                             <i class="fas fa-heart group-hover:scale-110 transition-transform"></i>
