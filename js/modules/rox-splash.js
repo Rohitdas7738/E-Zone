@@ -171,6 +171,7 @@
     };
 
     const NEW_YEAR_OVERLAY_ENABLED = true;
+    const NEW_YEAR_SHOW_EVERY_LOAD = true;
     const NEW_YEAR_OVERLAY_SESSION_KEY = 'ezone_new_year_2027_seen';
     const NEW_YEAR_LOCALES = {
       en: {
@@ -267,7 +268,7 @@
       }
     } else {
       const isRestoring = document.documentElement.classList.contains('ezone-restoring-state');
-      const alreadySeenNy = Boolean(safeSessionGet(NEW_YEAR_OVERLAY_SESSION_KEY));
+      const alreadySeenNy = !NEW_YEAR_SHOW_EVERY_LOAD && Boolean(safeSessionGet(NEW_YEAR_OVERLAY_SESSION_KEY));
       const nyLayer = document.getElementById('ny-splash-layer');
       const shouldShowNy = NEW_YEAR_OVERLAY_ENABLED && !isRestoring && !alreadySeenNy && Boolean(nyLayer);
 
