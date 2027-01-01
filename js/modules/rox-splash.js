@@ -170,13 +170,63 @@
       if(status) status.textContent = lang === 'bn' ? 'ROX AI ACTIVE • স্বাগতম' : (lang === 'hi' ? 'ROX AI ACTIVE • स्वागत है' : 'ROX AI ACTIVE • WELCOME');
     };
 
+    const NEW_YEAR_OVERLAY_ENABLED = true;
+    const NEW_YEAR_OVERLAY_SESSION_KEY = 'ezone_new_year_2027_seen';
+    const NEW_YEAR_LOCALES = {
+      en: {
+        subtitle: 'Happy New Year',
+        message: 'A brighter year begins here. Thank you for choosing E-ZONE Electric.',
+        badge: 'Powering brighter beginnings',
+        skip: 'Enter store'
+      },
+      bn: {
+        subtitle: 'শুভ নববর্ষ',
+        message: 'এখান থেকেই শুরু হোক আরও উজ্জ্বল একটি বছর। E-ZONE Electric বেছে নেওয়ার জন্য ধন্যবাদ।',
+        badge: 'আরও উজ্জ্বল সূচনার শক্তি',
+        skip: 'স্টোরে প্রবেশ করুন'
+      },
+      hi: {
+        subtitle: 'नव वर्ष की शुभकामनाएँ',
+        message: 'एक उज्जवल वर्ष की शुरुआत यहाँ से होती है। E-ZONE Electric चुनने के लिए धन्यवाद।',
+        badge: 'उज्जवल शुरुआत को शक्ति',
+        skip: 'स्टोर में प्रवेश करें'
+      }
+    };
+
+    let splashFinished = false;
+    let splashAutoTimer = null;
+    let nyEscHandler = null;
+
+    function safeSessionGet(key) {
+      try { return sessionStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSessionSet(key, val) {
+      try { sessionStorage.setItem(key, val); } catch (e) {}
+    }
+
     function finishSplash(){
+      if (splashFinished) return;
+      splashFinished = true;
+      if (splashAutoTimer) {
+        clearTimeout(splashAutoTimer);
+        splashAutoTimer = null;
+      }
+      if (nyEscHandler) {
+        document.removeEventListener('keydown', nyEscHandler);
+        nyEscHandler = null;
+      }
       if(!splash) {
         document.body.classList.add('home-loaded');
         return;
       }
+      if (splash.classList.contains('ny-mode')) {
+        safeSessionSet(NEW_YEAR_OVERLAY_SESSION_KEY, '1');
+      }
       splash.classList.add('rox-splash-hide');
+      splash.style.pointerEvents = 'none';
       document.body.classList.add('home-loaded');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
 
       // Seamlessly fade in the cart button and floating actions on the home page
       const cartEl = document.getElementById('cart-icon-container');
@@ -198,7 +248,12 @@
         widget.style.pointerEvents = 'auto';
       }
 
-      setTimeout(function(){ if(splash && splash.parentNode) splash.remove(); }, 750);
+      setTimeout(function(){
+        if (splash) {
+          splash.style.display = 'none';
+          if (splash.parentNode) splash.remove();
+        }
+      }, 750);
     }
 
     // Safety fallback: if no splash element exists, immediately mark page as loaded
@@ -211,7 +266,50 @@
         });
       }
     } else {
-      setTimeout(finishSplash, 1200);
+      const isRestoring = document.documentElement.classList.contains('ezone-restoring-state');
+      const alreadySeenNy = Boolean(safeSessionGet(NEW_YEAR_OVERLAY_SESSION_KEY));
+      const nyLayer = document.getElementById('ny-splash-layer');
+      const shouldShowNy = NEW_YEAR_OVERLAY_ENABLED && !isRestoring && !alreadySeenNy && Boolean(nyLayer);
+
+      if (shouldShowNy) {
+        const lang = normalizeLang();
+        const copy = NEW_YEAR_LOCALES[lang] || NEW_YEAR_LOCALES.en;
+        const subEl = document.getElementById('ny-subtitle');
+        const msgEl = document.getElementById('ny-message');
+        const badgeEl = document.getElementById('ny-badge');
+        const skipBtn = document.getElementById('ny-skip-btn');
+        if (subEl) subEl.textContent = copy.subtitle;
+        if (msgEl) msgEl.textContent = copy.message;
+        if (badgeEl) badgeEl.textContent = copy.badge;
+        if (skipBtn) skipBtn.textContent = copy.skip;
+
+        splash.classList.add('ny-mode');
+        splash.setAttribute('role', 'dialog');
+        splash.setAttribute('aria-modal', 'true');
+        splash.setAttribute('aria-label', 'E-ZONE New Year 2027 celebration');
+        nyLayer.setAttribute('aria-hidden', 'false');
+
+        if (skipBtn) {
+          skipBtn.addEventListener('click', function() {
+            safeSessionSet(NEW_YEAR_OVERLAY_SESSION_KEY, '1');
+            finishSplash();
+          }, { once: true });
+        }
+        nyEscHandler = function(e) {
+          if (e.key === 'Escape') {
+            safeSessionSet(NEW_YEAR_OVERLAY_SESSION_KEY, '1');
+            finishSplash();
+          }
+        };
+        document.addEventListener('keydown', nyEscHandler);
+
+        splashAutoTimer = setTimeout(function() {
+          safeSessionSet(NEW_YEAR_OVERLAY_SESSION_KEY, '1');
+          finishSplash();
+        }, 7000);
+      } else {
+        splashAutoTimer = setTimeout(finishSplash, 1200);
+      }
     }
 
     /* ================= ROX AI CHATBOX & GROQ LLM INTEGRATION ================= */

@@ -99,8 +99,31 @@
 </head>
 <body class="bg-gray-50 font-sans text-gray-800">
 
-    <!-- ROX AI PROFESSIONAL APP STARTUP SPLASH -->
+    <!-- ROX AI PROFESSIONAL APP STARTUP SPLASH (Integrated New Year 2027 Overlay) -->
     <div id="rox-splash" aria-label="E-ZONE ELECTRIC powered by Rox AI">
+        <div id="ny-splash-layer" aria-hidden="true">
+            <div class="ny-glow"></div>
+            <div class="ny-stars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ny-firework ny-f1"></div>
+            <div class="ny-firework ny-f2"></div>
+            <div class="ny-firework ny-f3"></div>
+            <div class="ny-firework ny-f4"></div>
+            <div class="ny-content">
+                <div class="ny-overline">E-ZONE ELECTRIC</div>
+                <h1 class="ny-year">2027</h1>
+                <h2 class="ny-subtitle" id="ny-subtitle">Happy New Year</h2>
+                <p class="ny-message" id="ny-message">A brighter year begins here. Thank you for choosing E-ZONE Electric.</p>
+                <div class="ny-badge" id="ny-badge">Powering brighter beginnings</div>
+            </div>
+            <button type="button" class="ny-skip" id="ny-skip-btn">Enter store</button>
+        </div>
+        <script>
+            try {
+                if (!document.documentElement.classList.contains('ezone-restoring-state') && !sessionStorage.getItem('ezone_new_year_2027_seen')) {
+                    document.getElementById('rox-splash').classList.add('ny-mode');
+                }
+            } catch (e) {}
+        </script>
         <div class="rox-orb a"></div>
         <div class="rox-orb b"></div>
         <div class="rox-splash-card">
