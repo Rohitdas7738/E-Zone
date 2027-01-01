@@ -174,6 +174,29 @@
                 <i class="fas fa-boxes text-sm"></i> <span>Categories</span>
             </button>
 
+            <!-- Language Switcher (beside Categories) -->
+            <div class="relative inline-block text-left shrink-0 lang-dropdown-container" id="product-lang-container">
+                <button type="button" id="product-lang-btn" onclick="toggleLangMenu(event, 'product-lang-menu')" class="bg-[#0b5c54] hover:bg-[#0e746a] border border-teal-700 text-white px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer text-xs font-bold leading-none active:scale-95 min-h-[36px]" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
+                    <i class="fas fa-globe text-xs text-teal-300"></i>
+                    <span class="current-lang-label hidden sm:inline normal-case tracking-normal">English</span>
+                    <i class="fas fa-chevron-down text-[9px] text-teal-300"></i>
+                </button>
+                <div id="product-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-40 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 rounded-xl shadow-2xl border border-gray-200 dark:border-teal-800 z-[999999] overflow-hidden text-xs normal-case tracking-normal">
+                    <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 border-b border-gray-100 dark:border-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                        <span>English</span>
+                        <span class="text-[10px] text-teal-600 dark:text-teal-400">EN</span>
+                    </button>
+                    <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 border-b border-gray-100 dark:border-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                        <span>বাংলা</span>
+                        <span class="text-[10px] text-teal-600 dark:text-teal-400">BN</span>
+                    </button>
+                    <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                        <span>हिन्दी</span>
+                        <span class="text-[10px] text-teal-600 dark:text-teal-400">HI</span>
+                    </button>
+                </div>
+            </div>
+
 
             <!-- Login / Sign In Button (Centered text, no letter overflow) -->
             <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer bg-teal-950/90 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]" title="Account / Sign In" aria-label="Sign In">
@@ -3074,6 +3097,12 @@ I have full technical details for this item. Ask me about wire sizing, load comp
                 renderRelatedProducts();
             }
         }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lang-dropdown-container')) {
+                document.querySelectorAll('.lang-dropdown-menu, #product-lang-menu, #lang-menu').forEach(m => m.classList.add('hidden'));
+            }
+        });
 
         window.addEventListener('storage', (e) => {
             if (e.key === 'ezone_language' && e.newValue && e.newValue !== currentLang) {
