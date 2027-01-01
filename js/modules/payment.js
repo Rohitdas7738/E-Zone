@@ -331,13 +331,18 @@
                 // Static/offline fallback continues smoothly
             }
 
-            let msg = "Hi E-ZONE Electric, I want to place an order.\n\n";
-            msg += "👤 CUSTOMER & DELIVERY DETAILS:\n";
-            msg += `• Name: ${customerName}\n`;
-            msg += `• Phone: ${customerPhone}\n`;
-            if (customerAltPhone) msg += `• Alt Contact: ${customerAltPhone}\n`;
-            msg += `• Delivery Option: ${deliveryType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
-            msg += `• Address / Location: ${customerAddress}\n`;
+            const ordersUrl = (window.location && /^https?:/i.test(window.location.origin) && !window.location.hostname.includes('127.0.0.1') && !window.location.hostname.includes('localhost'))
+                ? `${window.location.origin}/orders.html`
+                : 'https://e-zone-electrosphere.vercel.app/orders.html';
+
+            let msg = "⚡ *E-ZONE ELECTRIC — NEW ORDER REQUEST*\n";
+            msg += "━━━━━━━━━━━━━━━━━━━━━━\n\n";
+            msg += "👤 *CUSTOMER & DELIVERY DETAILS*\n";
+            msg += `• *Name:* ${customerName}\n`;
+            msg += `• *Phone:* ${customerPhone}\n`;
+            if (customerAltPhone) msg += `• *Alt Contact:* ${customerAltPhone}\n`;
+            msg += `• *Delivery Option:* ${deliveryType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
+            msg += `• *Address:* ${customerAddress}\n`;
             if (customerCity) msg += `• City / Town: ${customerCity}\n`;
             if (customerPin) msg += `• PIN Code: ${customerPin}\n`;
             const activeGps = window.userGpsCoordinates || (function(){
@@ -450,6 +455,7 @@
                 msg += "• Advance Paid: ₹0 (No advance payment needed)\n";
                 msg += "• Note: Please confirm delivery schedule and dispatch my order!";
             }
+            msg += `\n\n🔗 *Track / View My Orders:*\n${ordersUrl}`;
 
             // Save order into customer order history
             try {

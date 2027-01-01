@@ -3317,24 +3317,30 @@
                 mapPinUrl = `https://maps.google.com/?q=${encodeURIComponent(locQuery)}`;
             }
 
-            let msg = `Hi E-ZONE Electric, I want to place an order.\n\n`;
-            msg += `👤 CUSTOMER & DELIVERY DETAILS:\n`;
-            msg += `• Name: ${name}\n`;
-            msg += `• Phone: ${cleanPhone}\n`;
-            if (altPhone) msg += `• Alt Contact: ${altPhone}\n`;
-            msg += `• Delivery Option: ${currentFulfillmentType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
-            if (currentFulfillmentType === 'pickup') {
-                msg += `• Address / Location: Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)\n`;
-            } else {
-                msg += `• Address / Location: ${address || 'Near Kataganj / Kalyani'}\n`;
-                if (city) msg += `• City / Town: ${city}\n`;
-                if (pincode) msg += `• PIN Code: ${pincode}\n`;
-            }
-            msg += `• 📍 Live GPS Map Pin: ${mapPinUrl}\n`;
-            if (notes) msg += `• Special Notes: ${notes}\n`;
+            const ordersUrl = (window.location && /^https?:/i.test(window.location.origin) && !window.location.hostname.includes('127.0.0.1') && !window.location.hostname.includes('localhost'))
+                ? `${window.location.origin}/orders.html`
+                : 'https://e-zone-electrosphere.vercel.app/orders.html';
 
-            msg += `\n📦 *ORDERED ITEMS (${cart.length}):*\n`;
-            msg += itemsTextList.join('\n') + '\n\n';
+            let msg = `⚡ *E-ZONE ELECTRIC — NEW ORDER REQUEST*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            msg += `👤 *CUSTOMER & DELIVERY DETAILS*\n`;
+            msg += `• *Name:* ${name}\n`;
+            msg += `• *Phone:* ${cleanPhone}\n`;
+            if (altPhone) msg += `• *Alt Contact:* ${altPhone}\n`;
+            msg += `• *Delivery Option:* ${currentFulfillmentType === 'pickup' ? '🏬 Self Store Pickup (Kataganj Hub)' : '🚚 Doorstep Delivery'}\n`;
+            if (currentFulfillmentType === 'pickup') {
+                msg += `• *Pickup Address:* E-ZONE Shop (Bedibhawan, Kataganj)\n`;
+            } else {
+                msg += `• *Address:* ${address || 'Near Kataganj / Kalyani'}\n`;
+                if (city) msg += `• *City / Town:* ${city}\n`;
+                if (pincode) msg += `• *PIN Code:* ${pincode}\n`;
+            }
+            msg += `• *GPS Location:* ${mapPinUrl}\n`;
+            if (notes) msg += `• *Special Notes:* ${notes}\n`;
+
+            msg += `\n📦 *ORDERED ITEMS (${cart.length})*\n`;
+            msg += itemsTextList.join('\n') + '\n';
+            msg += `──────────────────────\n`;
 
             const codFee = (typeof currentPaymentMethod !== 'undefined' && currentPaymentMethod === 'cod') ? 10 : 0;
             const isDelivery = (currentFulfillmentType === 'delivery');
@@ -3342,8 +3348,8 @@
             const finalPayable = itemsTotal + codFee + deliveryFee;
 
             if (totalSavings > 0) {
-                msg += `🏷️ *Total MRP Value:* ₹${Math.round(mrpTotal).toLocaleString('en-IN')}\n`;
-                msg += `🎁 *Discount Saved:* −₹${Math.round(totalSavings).toLocaleString('en-IN')}${savingsPercent > 0 ? ` (${savingsPercent}% OFF)` : ''}\n`;
+                msg += `🏷️ *Total MRP:* ₹${Math.round(mrpTotal).toLocaleString('en-IN')}\n`;
+                msg += `🎁 *You Saved:* −₹${Math.round(totalSavings).toLocaleString('en-IN')}${savingsPercent > 0 ? ` (${savingsPercent}% OFF)` : ''}\n`;
             }
             msg += `💳 *Payment Method:* ${currentPaymentMethod === 'online' ? 'Online Payment (Instant UPI/QR)' : 'Cash on Delivery (Cash/UPI)'}\n`;
             if (currentPaymentMethod === 'cod') {
@@ -3352,16 +3358,18 @@
                 msg += `💵 *Online Payment Fee:* FREE (₹0)\n`;
             }
             if (!isDelivery) {
-                msg += `🚚 *Fulfillment Option:* Self Store Pickup (FREE at Kataganj Hub)\n`;
-                msg += `🚚 *Delivery Charges:* FREE\n`;
+                msg += `🚚 *Delivery Charges:* FREE (Self Store Pickup)\n`;
             } else {
                 const distVal = (window.currentDeliveryCalc && window.currentDeliveryCalc.dist != null) ? window.currentDeliveryCalc.dist : 0;
                 const tierVal = (window.currentDeliveryCalc && window.currentDeliveryCalc.tierLabel) ? window.currentDeliveryCalc.tierLabel : 'Within 3 km';
-                msg += `🚚 *Delivery Distance:* ~${distVal} km from E-ZONE Kataganj Shop\n`;
+                msg += `📍 *Distance:* ~${distVal} km from E-ZONE Kataganj Shop\n`;
                 msg += `🚚 *Delivery Charges:* ${deliveryFee === 0 ? 'FREE (Within 3 km)' : `₹${deliveryFee} (${tierVal})`}\n`;
             }
-            msg += `💰 *TOTAL PAYABLE:* ${hasUnknownPrice ? (finalPayable > 0 ? `₹${finalPayable.toLocaleString('en-IN')} + ??` : '??') : `₹${finalPayable.toLocaleString('en-IN')}/-`}\n\n`;
-            msg += `✅ *Status:* Order details confirmed. Please confirm and pack!`;
+            msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *TOTAL PAYABLE: ${hasUnknownPrice ? (finalPayable > 0 ? `₹${finalPayable.toLocaleString('en-IN')} + ??` : '??') : `₹${finalPayable.toLocaleString('en-IN')}/-`}*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            msg += `✅ *Status:* Order details confirmed. Please confirm and pack!\n\n`;
+            msg += `🔗 *Track / View My Orders:*\n${ordersUrl}`;
 
             const saveAsDefaultChecked = document.getElementById('save-as-default-address')?.checked ?? true;
             if (currentFulfillmentType === 'delivery' && address && saveAsDefaultChecked) {
