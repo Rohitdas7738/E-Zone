@@ -2291,9 +2291,12 @@ Here is the exact electrical engineering wire breakdown for a standard ${length}
       let hasDragged = false;
       let activePointerId = null;
 
-      trigger.style.touchAction = 'none';
+      if (window.innerWidth > 767) {
+        trigger.style.touchAction = 'none';
+      }
 
       trigger.addEventListener('pointerdown', function(e) {
+        if (window.innerWidth <= 767) return;
         if (widget.classList.contains('roxx-expanded-mode')) return;
         if (e.button !== undefined && e.button !== 0) return;
 

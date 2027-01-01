@@ -679,8 +679,14 @@ footer {
   #roxx-ai-launcher,
   #roxx-ai-widget,
   #roxx-ai-widget.roxx-pill-mode {
+    position: fixed !important;
     left: 12px !important;
+    top: auto !important;
     bottom: calc(74px + var(--safe-bottom)) !important;
+    transform: translate3d(0, 0, 0) !important;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: none !important;
   }
 
   .roxx-pill-btn {
