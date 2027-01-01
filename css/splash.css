@@ -247,6 +247,14 @@ body:not(.home-loaded) #roxx-ai-launcher {
     box-sizing: border-box;
     animation: nyRise 1s ease-out;
 }
+#ny-splash-layer .ny-logo {
+    display: block;
+    width: clamp(56px, 9vw, 84px);
+    height: clamp(56px, 9vw, 84px);
+    object-fit: contain;
+    margin: 0 auto 14px;
+    filter: drop-shadow(0 0 18px rgba(246, 201, 107, 0.35));
+}
 #ny-splash-layer .ny-overline {
     display: inline-flex;
     align-items: center;
