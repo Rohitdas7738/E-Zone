@@ -201,6 +201,26 @@
                     <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-white text-emerald-800 font-black text-[9.5px] sm:text-[10px] min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center border border-emerald-800 shadow">0</span>
                 </a>
 
+                <!-- Language Switcher -->
+                <div class="relative inline-block text-left shrink-0 lang-dropdown-container" id="wishlist-lang-container">
+                    <button type="button" id="wishlist-lang-btn" onclick="toggleWishlistLangMenu(event)" class="h-8 sm:h-auto px-2 sm:px-2.5 sm:py-1 rounded-full sm:rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center gap-1 text-xs font-bold cursor-pointer transition active:scale-95 shrink-0" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
+                        <i class="fas fa-globe text-xs text-emerald-200"></i>
+                        <span class="current-lang-label hidden sm:inline">English</span>
+                        <i class="fas fa-chevron-down text-[9px] text-emerald-200"></i>
+                    </button>
+                    <div id="wishlist-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-40 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 rounded-xl shadow-2xl border border-gray-200 dark:border-teal-800 z-[999999] overflow-hidden text-xs">
+                        <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 border-b border-gray-100 dark:border-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                            <span>English</span><span class="text-[10px] text-teal-600 dark:text-teal-400">EN</span>
+                        </button>
+                        <button type="button" data-lang="bn" onclick="changeLanguage('bn')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 border-b border-gray-100 dark:border-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                            <span>বাংলা</span><span class="text-[10px] text-teal-600 dark:text-teal-400">BN</span>
+                        </button>
+                        <button type="button" data-lang="hi" onclick="changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 cursor-pointer font-bold flex items-center justify-between">
+                            <span>हिन्दी</span><span class="text-[10px] text-teal-600 dark:text-teal-400">HI</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Subtle Theme Switcher -->
                 <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn !min-h-[32px] !w-8 sm:!w-auto !h-8 sm:!h-auto !p-0 sm:!px-2.5 sm:!py-1 text-xs shrink-0" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
                     <i class="fas fa-moon text-teal-200 theme-toggle-icon"></i>
@@ -493,9 +513,28 @@
     <script>
         var currentLang = (typeof currentLang !== 'undefined' ? currentLang : 'en');
 
+        function toggleWishlistLangMenu(e) {
+            if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+            const menu = document.getElementById('wishlist-lang-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#wishlist-lang-container')) {
+                const menu = document.getElementById('wishlist-lang-menu');
+                if (menu) menu.classList.add('hidden');
+            }
+        });
+
         function changeLanguage(langCode) {
             currentLang = langCode || 'en';
             window.currentLang = currentLang;
+            try { localStorage.setItem('ezone_language', currentLang); } catch(e) {}
+
+            const menu = document.getElementById('wishlist-lang-menu');
+            if (menu) menu.classList.add('hidden');
+            const labelText = currentLang === 'bn' ? 'বাংলা' : (currentLang === 'hi' ? 'हिन्दी' : 'English');
+            document.querySelectorAll('.current-lang-label').forEach(el => { el.innerText = labelText; });
 
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
