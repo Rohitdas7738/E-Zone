@@ -285,14 +285,23 @@
             try {
                 const idemKey = window.__ezoneCheckoutIdemKey || ('idem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
                 window.__ezoneCheckoutIdemKey = idemKey;
+                const headers = { 'Content-Type': 'application/json' };
+                if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                    try {
+                        const idToken = await firebase.auth().currentUser.getIdToken();
+                        if (idToken) headers['Authorization'] = `Bearer ${idToken}`;
+                    } catch (_) {}
+                }
                 const serverRes = await fetch('/api/orders', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers,
+                    credentials: 'same-origin',
                     body: JSON.stringify({
                         idempotency_key: idemKey,
                         customer_name: customerName,
                         customer_phone: customerPhone,
                         customer_address: customerAddress,
+                        delivery_type: deliveryType,
                         payment_method: method === 'online' ? 'Online (UPI/QR)' : 'Cash on Delivery (COD)',
                         payment_status: method === 'online' ? 'paid' : 'pending',
                         confirm: true,

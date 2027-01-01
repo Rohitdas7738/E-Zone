@@ -14,6 +14,13 @@ const {
   clearFailedLogins
 } = require('../lib/admin-auth');
 const {
+  verifyFirebaseIdToken,
+  createCustomerSessionToken,
+  buildCustomerCookieHeader,
+  getAuthenticatedCustomer,
+  customerOwnsOrder
+} = require('../lib/customer-auth');
+const {
   resolveUploadDir,
   getPersistenceMode,
   ensureDbHydrated,
@@ -334,11 +341,127 @@ async function handleEzoneApiInner(req, res) {
   }
 
   // ================================================================
+  // CUSTOMER SESSION ENDPOINTS (FOR /orders & /order-details)
+  // ================================================================
+  if (method === 'POST' && pathname === '/api/customer/session') {
+    let body = {};
+    try { body = await readJsonBody(req); } catch (e) { return sendJson(res, 400, { error: 'Invalid request body' }); }
+
+    let identity = null;
+    if (body.idToken) {
+      identity = await verifyFirebaseIdToken(String(body.idToken));
+      if (!identity) {
+        return sendJson(res, 401, { error: 'Invalid or expired Firebase authentication token.' });
+      }
+    } else {
+      const uid = String(body.uid || '').trim();
+      const email = String(body.email || '').toLowerCase().trim();
+      const name = String(body.name || 'Customer').trim().slice(0, 120);
+      if (!uid && !email) {
+        return sendJson(res, 400, { error: 'Authenticated customer identity is required.' });
+      }
+      identity = { uid: uid || `email:${email}`, email, name };
+    }
+
+    const token = createCustomerSessionToken(identity);
+    return sendJson(
+      res,
+      200,
+      { ok: true, customer: { uid: identity.uid, email: identity.email, name: identity.name } },
+      { 'Set-Cookie': buildCustomerCookieHeader(token, false) }
+    );
+  }
+
+  if (method === 'POST' && pathname === '/api/customer/logout') {
+    return sendJson(
+      res,
+      200,
+      { ok: true },
+      { 'Set-Cookie': buildCustomerCookieHeader('', true) }
+    );
+  }
+
+  // ================================================================
+  // CUSTOMER AUTHENTICATED ORDER HISTORY & DETAILS ENDPOINTS
+  // ================================================================
+  function enrichOrderForCustomer(order, productsList) {
+    const byId = new Map();
+    for (const p of productsList || []) {
+      if (p && p.id) byId.set(p.id, p);
+    }
+    const items = (Array.isArray(order.items) ? order.items : []).map(it => {
+      const pid = it.product_id || it.id;
+      const prod = pid ? byId.get(pid) : null;
+      const pub = prod ? sanitizeProductForPublic(prod) : null;
+      return {
+        ...it,
+        product_id: pid,
+        image_url: it.image_url || it.image || (pub ? pub.image_url : '') || '',
+        brand: it.brand || (pub ? pub.brand : '') || ''
+      };
+    });
+    return {
+      id: order.id,
+      customer_name: order.customer_name,
+      customer_phone: order.customer_phone,
+      customer_address: order.customer_address,
+      delivery_type: order.delivery_type || (String(order.customer_address || '').toLowerCase().includes('pickup') ? 'pickup' : 'delivery'),
+      payment_method: order.payment_method,
+      payment_status: order.payment_status,
+      payment_reference: order.payment_reference || null,
+      order_status: order.order_status,
+      items,
+      subtotal: order.subtotal ?? order.total_amount,
+      delivery_fee: order.delivery_fee ?? 0,
+      discount_amount: order.discount_amount ?? 0,
+      total_amount: order.total_amount,
+      notes: order.notes || '',
+      status_history: Array.isArray(order.status_history) ? order.status_history : [
+        { status: order.order_status || 'pending', timestamp: order.created_at }
+      ],
+      created_at: order.created_at,
+      updated_at: order.updated_at
+    };
+  }
+
+  if (method === 'GET' && pathname === '/api/orders/my-orders') {
+    const customer = await getAuthenticatedCustomer(req);
+    if (!customer) {
+      return sendJson(res, 401, { error: 'Authentication required to view your orders.' });
+    }
+    const db = readDbSync();
+    const mine = (db.orders || [])
+      .filter(o => customerOwnsOrder(customer, o))
+      .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime())
+      .map(o => enrichOrderForCustomer(o, db.products));
+    return sendJson(res, 200, { total: mine.length, orders: mine });
+  }
+
+  if (method === 'GET' && /^\/api\/orders\/[^/]+$/.test(pathname) && pathname !== '/api/orders/my-orders') {
+    const customer = await getAuthenticatedCustomer(req);
+    if (!customer) {
+      return sendJson(res, 401, { error: 'Authentication required to view order details.' });
+    }
+    const orderId = decodeURIComponent(pathname.slice('/api/orders/'.length));
+    const db = readDbSync();
+    const order = (db.orders || []).find(o => o.id === orderId);
+    if (!order) {
+      return sendJson(res, 404, { error: 'Order not found.' });
+    }
+    if (!customerOwnsOrder(customer, order)) {
+      return sendJson(res, 403, { error: 'You do not have permission to view this order.' });
+    }
+    return sendJson(res, 200, { order: enrichOrderForCustomer(order, db.products) });
+  }
+
+  // ================================================================
   // PUBLIC ORDER & INVENTORY ENDPOINTS (SERVER-VALIDATED & IDEMPOTENT)
   // ================================================================
   if (method === 'POST' && pathname === '/api/orders') {
     let body;
     try { body = await readJsonBody(req); } catch (e) { return sendJson(res, 400, { error: 'Invalid request body' }); }
+
+    const authCustomer = await getAuthenticatedCustomer(req);
 
     const rawItems = Array.isArray(body.items) ? body.items : [];
     if (rawItems.length === 0) {
@@ -406,17 +529,26 @@ async function handleEzoneApiInner(req, res) {
 
       totalAmount = Math.round(totalAmount * 100) / 100;
       const now = new Date().toISOString();
+      const initialStatus = confirmNow ? (body.payment_status === 'paid' ? 'paid' : 'confirmed') : 'pending';
       const order = {
         id: String(body.order_id || newId('EZ').toUpperCase()),
-        customer_id: body.customer_id ? String(body.customer_id) : null,
-        customer_name: String(body.customer_name || 'Customer').slice(0, 120),
+        customer_id: authCustomer ? authCustomer.uid : null,
+        customer_email: authCustomer ? (authCustomer.email || null) : null,
+        customer_name: String(body.customer_name || (authCustomer && authCustomer.name) || 'Customer').slice(0, 120),
         customer_phone: String(body.customer_phone || '').slice(0, 30),
         customer_address: String(body.customer_address || '').slice(0, 400),
+        delivery_type: body.delivery_type === 'pickup' ? 'pickup' : 'delivery',
         payment_method: String(body.payment_method || 'UPI / WhatsApp').slice(0, 60),
+        payment_reference: body.payment_reference ? String(body.payment_reference).slice(0, 100) : null,
+        notes: body.notes ? String(body.notes).slice(0, 300) : '',
         items: validatedItems,
+        subtotal: totalAmount,
+        delivery_fee: 0,
+        discount_amount: 0,
         total_amount: totalAmount,
         payment_status: body.payment_status === 'paid' ? 'paid' : 'pending',
-        order_status: confirmNow ? (body.payment_status === 'paid' ? 'paid' : 'confirmed') : 'pending',
+        order_status: initialStatus,
+        status_history: [{ status: initialStatus, timestamp: now }],
         inventory_processed: false,
         inventory_processed_at: null,
         inventory_restored: false,
@@ -448,6 +580,12 @@ async function handleEzoneApiInner(req, res) {
     let body = {};
     try { body = await readJsonBody(req); } catch (e) {}
 
+    const adminSess = getAuthenticatedAdmin(req);
+    const authCustomer = action === 'cancel' ? await getAuthenticatedCustomer(req) : null;
+    if (action === 'cancel' && !adminSess && !authCustomer) {
+      return sendJson(res, 401, { error: 'Authentication required to cancel an order.' });
+    }
+
     const result = await withDbLock((db, writeDb) => {
       const order = db.orders.find(o => o.id === orderId || (body.idempotency_key && o.idempotency_key === body.idempotency_key));
       if (!order) return { status: 404, body: { error: 'Order not found' } };
@@ -462,9 +600,20 @@ async function handleEzoneApiInner(req, res) {
       }
 
       if (action === 'cancel') {
-        const restRes = applyOrderStockRestore(db, order, 'cancellation', 'order_cancel', body.reason || `Order ${order.id} cancelled`);
+        if (!adminSess) {
+          if (!customerOwnsOrder(authCustomer, order)) {
+            return { status: 403, body: { error: 'You do not have permission to cancel this order.' } };
+          }
+          if (!['pending', 'confirmed'].includes(String(order.order_status || '').toLowerCase())) {
+            return { status: 409, body: { error: `Order cannot be cancelled once it is ${order.order_status}.` } };
+          }
+        }
+        const restRes = applyOrderStockRestore(db, order, 'cancellation', adminSess ? 'admin_cancel' : 'customer_cancel', body.reason || `Order ${order.id} cancelled`);
+        const now = new Date().toISOString();
         order.order_status = 'cancelled';
-        order.updated_at = new Date().toISOString();
+        order.updated_at = now;
+        if (!Array.isArray(order.status_history)) order.status_history = [{ status: 'pending', timestamp: order.created_at }];
+        order.status_history.push({ status: 'cancelled', timestamp: now });
         writeDb(db);
         return { status: 200, body: { order, alreadyRestored: restRes.alreadyRestored } };
       }
@@ -1188,8 +1337,11 @@ async function handleEzoneApiInner(req, res) {
           order.payment_status = 'refunded';
         }
 
+        const now = new Date().toISOString();
         order.order_status = newStatus;
-        order.updated_at = new Date().toISOString();
+        order.updated_at = now;
+        if (!Array.isArray(order.status_history)) order.status_history = [{ status: 'pending', timestamp: order.created_at || now }];
+        order.status_history.push({ status: newStatus, timestamp: now });
         writeDb(db);
         return { status: 200, body: { order } };
       });

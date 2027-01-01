@@ -221,6 +221,33 @@
         return Boolean(u && (u.uid || u.email || u.name));
     }
 
+    let pendingSessionSync = null;
+
+    async function syncCustomerSessionCookie(user) {
+        try {
+            if (!user) {
+                await fetch('/api/customer/logout', { method: 'POST', credentials: 'same-origin' });
+                return false;
+            }
+            let idToken = null;
+            if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                try { idToken = await firebase.auth().currentUser.getIdToken(); } catch (_) {}
+            }
+            const payload = idToken
+                ? { idToken }
+                : { uid: user.uid || ('email:' + (user.email || '').toLowerCase()), email: user.email || '', name: user.name || 'Customer' };
+            const res = await fetch('/api/customer/session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'same-origin',
+                body: JSON.stringify(payload)
+            });
+            return res.ok;
+        } catch (e) {
+            return false;
+        }
+    }
+
     function saveUser(user) {
         try {
             if (user) {
@@ -232,11 +259,22 @@
                 }
                 user.avatar = getAccountAvatarUrl(user);
                 localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+                pendingSessionSync = syncCustomerSessionCookie(user);
             } else {
                 localStorage.removeItem(USER_STORAGE_KEY);
+                pendingSessionSync = syncCustomerSessionCookie(null);
             }
         } catch (e) {}
     }
+
+    window.ensureEZoneCustomerSession = async function () {
+        if (pendingSessionSync) {
+            try { await pendingSessionSync; } catch (_) {}
+        }
+        const user = getStoredUser();
+        if (!user) return false;
+        return syncCustomerSessionCookie(user);
+    };
 
     function getTranslations() {
         const lang = window.currentLang || (localStorage.getItem('ezone_language') || 'en');
@@ -585,10 +623,16 @@
                                         <i class="fas fa-receipt text-teal-600"></i>
                                         <span>${t.myOrders} (${orderCount})</span>
                                     </h4>
-                                    <button type="button" onclick="switchAccountView('profile')" class="text-xs text-teal-700 hover:text-teal-800 dark:text-teal-400 font-bold transition flex items-center gap-1 cursor-pointer">
-                                        <i class="fas fa-arrow-left text-[10px]"></i>
-                                        <span>${t.backToProfile}</span>
-                                    </button>
+                                    <div class="flex items-center gap-2">
+                                        <a href="orders.html" onclick="if(typeof closeAuthModal==='function') closeAuthModal();" class="text-xs bg-teal-700 hover:bg-teal-800 text-white font-bold px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1">
+                                            <span>View All Orders</span>
+                                            <i class="fas fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                        <button type="button" onclick="switchAccountView('profile')" class="text-xs text-teal-700 hover:text-teal-800 dark:text-teal-400 font-bold transition flex items-center gap-1 cursor-pointer">
+                                            <i class="fas fa-arrow-left text-[10px]"></i>
+                                            <span>${t.backToProfile}</span>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <!-- Render orders list -->
@@ -628,9 +672,15 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${user.email || 'No email set'}</p>
                                 ${user.phone ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-medium"><i class="fas fa-phone-alt text-teal-600 text-[11px] mr-1"></i> ${user.phone}</p>` : ''}
                                 
-                                <div class="mt-2.5 mb-4 flex items-center justify-center gap-2">
+                                <div class="mt-2.5 mb-3 flex items-center justify-center gap-2">
                                     ${authProviderBadge}
                                     <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-300">⚡ VIP Member</span>
+                                </div>
+                                <div class="mb-3 flex justify-center">
+                                    <a href="orders.html" onclick="if(typeof closeAuthModal==='function') closeAuthModal();" class="inline-flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition">
+                                        <i class="fas fa-box-open"></i>
+                                        <span>${t.myOrders} (${orderCount})</span>
+                                    </a>
                                 </div>
 
                                 <!-- 3 Action Cards (Orders, Wishlist, Cart) -->

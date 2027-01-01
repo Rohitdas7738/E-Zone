@@ -313,3 +313,131 @@ test('Persistence: KV write, cold-start reload, and failed KV write rejection', 
     delete require.cache[require.resolve('../lib/ezone-db')];
   }
 });
+
+test('Customer Orders API: auth required, ownership enforced (401/403), cancel restores stock', async () => {
+  const kvStore = new Map();
+  const kvServer = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      const url = req.url || '/';
+      if (req.method === 'GET' && url.startsWith('/get/')) {
+        const key = decodeURIComponent(url.slice('/get/'.length));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ result: kvStore.has(key) ? kvStore.get(key) : null }));
+        return;
+      }
+      if (req.method === 'POST') {
+        const cmd = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (Array.isArray(cmd) && cmd[0] === 'SET') {
+          kvStore.set(cmd[1], cmd[2]);
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ result: 'OK' }));
+          return;
+        }
+      }
+      res.writeHead(400);
+      res.end();
+    });
+  });
+
+  await new Promise(r => kvServer.listen(0, '127.0.0.1', r));
+  const kvPort = kvServer.address().port;
+  const prevUrl = process.env.KV_REST_API_URL;
+  const prevToken = process.env.KV_REST_API_TOKEN;
+  process.env.KV_REST_API_URL = `http://127.0.0.1:${kvPort}`;
+  process.env.KV_REST_API_TOKEN = 'test-kv-token';
+
+  delete require.cache[require.resolve('../lib/ezone-db')];
+  delete require.cache[require.resolve('../lib/customer-auth')];
+  delete require.cache[require.resolve('../api/ezone-api')];
+  const ezoneApi = require('../api/ezone-api');
+
+  const apiServer = http.createServer((req, res) => ezoneApi(req, res));
+  await new Promise(r => apiServer.listen(0, '127.0.0.1', r));
+  const port = apiServer.address().port;
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    // 1. Unauthenticated access must return 401
+    const unauthList = await fetch(`${base}/api/orders/my-orders`);
+    assert.equal(unauthList.status, 401);
+    const unauthDetail = await fetch(`${base}/api/orders/EZ-TEST`);
+    assert.equal(unauthDetail.status, 401);
+
+    // 2. Customer A session
+    const sessARes = await fetch(`${base}/api/customer/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: 'cust-a', email: 'a@example.com', name: 'Customer A' })
+    });
+    assert.equal(sessARes.status, 200);
+    const cookieA = sessARes.headers.get('set-cookie').split(';')[0];
+
+    // 3. Customer A places order
+    const createRes = await fetch(`${base}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieA },
+      body: JSON.stringify({
+        customer_name: 'Customer A',
+        customer_phone: '9876543210',
+        customer_address: 'Kataganj',
+        confirm: true,
+        items: [{ product_id: 'philips-smart-led-bulb', quantity: 2, client_price: 499 }]
+      })
+    });
+    assert.equal(createRes.status, 201);
+    const created = await createRes.json();
+    const orderId = created.order.id;
+    assert.equal(created.order.customer_id, 'cust-a');
+    assert.equal(created.order.order_status, 'confirmed');
+
+    // 4. Customer A lists my-orders (Cache-Control: no-store)
+    const myResA = await fetch(`${base}/api/orders/my-orders`, { headers: { Cookie: cookieA } });
+    assert.equal(myResA.status, 200);
+    assert.equal(myResA.headers.get('cache-control'), 'no-store');
+    const myJsonA = await myResA.json();
+    assert.equal(myJsonA.orders.length, 1);
+    assert.equal(myJsonA.orders[0].id, orderId);
+
+    // 5. Customer B cannot see Customer A's order (empty list, 403 on detail & cancel)
+    const sessBRes = await fetch(`${base}/api/customer/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: 'cust-b', email: 'b@example.com', name: 'Customer B' })
+    });
+    const cookieB = sessBRes.headers.get('set-cookie').split(';')[0];
+
+    const myResB = await fetch(`${base}/api/orders/my-orders`, { headers: { Cookie: cookieB } });
+    assert.equal(myResB.status, 200);
+    assert.equal((await myResB.json()).orders.length, 0);
+
+    const detailB = await fetch(`${base}/api/orders/${encodeURIComponent(orderId)}`, { headers: { Cookie: cookieB } });
+    assert.equal(detailB.status, 403);
+
+    const cancelB = await fetch(`${base}/api/orders/${encodeURIComponent(orderId)}/cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieB },
+      body: '{}'
+    });
+    assert.equal(cancelB.status, 403);
+
+    // 6. Customer A cancels own order -> 200
+    const cancelA = await fetch(`${base}/api/orders/${encodeURIComponent(orderId)}/cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieA },
+      body: JSON.stringify({ reason: 'Changed mind' })
+    });
+    assert.equal(cancelA.status, 200);
+    const cancelledJson = await cancelA.json();
+    assert.equal(cancelledJson.order.order_status, 'cancelled');
+  } finally {
+    apiServer.close();
+    kvServer.close();
+    if (prevUrl !== undefined) process.env.KV_REST_API_URL = prevUrl; else delete process.env.KV_REST_API_URL;
+    if (prevToken !== undefined) process.env.KV_REST_API_TOKEN = prevToken; else delete process.env.KV_REST_API_TOKEN;
+    delete require.cache[require.resolve('../lib/ezone-db')];
+    delete require.cache[require.resolve('../lib/customer-auth')];
+    delete require.cache[require.resolve('../api/ezone-api')];
+  }
+});

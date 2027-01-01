@@ -288,6 +288,76 @@
         `;
     }
 
+    // Server-validated Reorder: checks live stock & uses current authoritative prices
+    async function reorderFromServerOrder(order) {
+        if (!order || !Array.isArray(order.items) || order.items.length === 0) {
+            return { ok: false, addedCount: 0, warnings: ['Order items not available for reordering.'] };
+        }
+        let cart = [];
+        try {
+            const raw = localStorage.getItem('ezone_cart');
+            if (raw) cart = JSON.parse(raw) || [];
+            if (!Array.isArray(cart)) cart = [];
+        } catch { cart = []; }
+
+        let addedCount = 0;
+        const warnings = [];
+
+        for (const it of order.items) {
+            const pid = it.product_id || it.id;
+            const reqQty = Math.max(1, Math.floor(Number(it.quantity ?? it.qty ?? 1)));
+            if (!pid) continue;
+            try {
+                const res = await fetch(`/api/products/${encodeURIComponent(pid)}`, { cache: 'no-store' });
+                if (!res.ok) {
+                    warnings.push(`${it.name || pid} is no longer available.`);
+                    continue;
+                }
+                const prod = await res.json();
+                const avail = Math.max(0, Math.floor(Number(prod.available_quantity ?? prod.stock ?? 0)));
+                if (!prod || prod.is_active === false || avail <= 0) {
+                    warnings.push(`${it.name || pid} is currently out of stock.`);
+                    continue;
+                }
+                const existing = cart.find(c => String(c.id) === String(prod.id) && (c.selectedVariant || null) === (it.variant || null));
+                const alreadyInCart = existing ? (Number(existing.qty) || 0) : 0;
+                const canAdd = Math.min(reqQty, Math.max(0, avail - alreadyInCart));
+                if (canAdd <= 0) {
+                    warnings.push(`Maximum available stock (${avail}) for ${prod.name} is already in your cart.`);
+                    continue;
+                }
+                if (canAdd < reqQty) {
+                    warnings.push(`Only ${avail} unit(s) of ${prod.name} available; added ${canAdd}.`);
+                }
+                const livePrice = Number(prod.selling_price ?? prod.price ?? 0);
+                if (existing) {
+                    existing.qty = alreadyInCart + canAdd;
+                    existing.price = livePrice;
+                    existing.image = prod.image_url || prod.image || existing.image;
+                } else {
+                    cart.push({
+                        id: prod.id,
+                        name: prod.name,
+                        brand: prod.brand || 'E-ZONE',
+                        price: livePrice,
+                        qty: canAdd,
+                        selectedVariant: it.variant || null,
+                        image: prod.image_url || prod.image || ''
+                    });
+                }
+                addedCount += canAdd;
+            } catch {
+                warnings.push(`Could not verify live stock for ${it.name || pid}.`);
+            }
+        }
+
+        if (addedCount > 0) {
+            localStorage.setItem('ezone_cart', JSON.stringify(cart));
+            if (typeof window.updateCartCount === 'function') window.updateCartCount();
+        }
+        return { ok: addedCount > 0, addedCount, warnings };
+    }
+
     // Expose APIs globally
     window.getEZoneOrders = getStoredOrders;
     window.recordEZoneOrder = recordOrder;
@@ -295,5 +365,6 @@
     window.clearUserEZoneOrders = clearUserOrders;
     window.trackOrderOnWhatsApp = trackOrderOnWhatsApp;
     window.reorderItems = reorderItems;
+    window.reorderFromServerOrder = reorderFromServerOrder;
     window.renderOrdersHtml = renderOrdersHtml;
 })();
