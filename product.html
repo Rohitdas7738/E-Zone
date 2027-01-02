@@ -145,9 +145,9 @@
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col justify-between product-details-page">
 
     <!-- TOP NAVIGATION BAR (Fixed/Sticky on Smartphones, Tablets, and PCs) -->
-    <nav id="main-navbar" class="main-navigation-bar bg-black text-white w-full px-4 sm:px-6 md:px-8 lg:px-12 py-3 flex justify-between items-center gap-3 shadow-xl sticky top-0 z-50">
+    <nav id="main-navbar" class="main-navigation-bar bg-black text-white w-full px-2.5 sm:px-6 md:px-8 lg:px-12 py-2.5 sm:py-3 flex justify-between items-center gap-1.5 sm:gap-3 shadow-xl sticky top-0 z-50">
         <!-- LEFT SIDE: Back button & Desktop Brand/Logo -->
-        <div class="flex items-center gap-3 select-none">
+        <div class="flex items-center gap-2 sm:gap-3 select-none shrink-0">
             <!-- Back Button on the Left -->
             <button type="button" onclick="goBackToStore()" class="w-9 h-9 rounded-xl bg-teal-950/80 border border-teal-700/80 hover:border-teal-500 hover:text-amber-400 text-gray-200 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0 shadow-sm" title="Back to Selected Product" aria-label="Back">
                 <i class="fas fa-arrow-left text-sm"></i>
@@ -167,8 +167,8 @@
             </div>
         </div>
 
-        <!-- RIGHT SIDE: Categories (desktop), Sign In & Cart -->
-        <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold uppercase tracking-wider text-gray-300">
+        <!-- RIGHT SIDE: Categories (sm+), Language, Sign In, Theme & Cart -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2.5 md:gap-3 text-xs font-bold uppercase tracking-wider text-gray-300 min-w-0">
             <!-- Categories Link (visible on sm+) -->
             <button type="button" onclick="goBackToStore(true)" class="hover:text-amber-400 items-center gap-1.5 transition hidden sm:inline-flex px-2 py-1.5 shrink-0 cursor-pointer">
                 <i class="fas fa-boxes text-sm"></i> <span>Categories</span>
@@ -176,12 +176,12 @@
 
             <!-- Language Switcher (beside Categories) -->
             <div class="relative inline-block text-left shrink-0 lang-dropdown-container" id="product-lang-container">
-                <button type="button" id="product-lang-btn" onclick="toggleLangMenu(event, 'product-lang-menu')" class="bg-[#0b5c54] hover:bg-[#0e746a] border border-teal-700 text-white px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer text-xs font-bold leading-none active:scale-95 min-h-[36px]" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
+                <button type="button" id="product-lang-btn" onclick="toggleLangMenu(event, 'product-lang-menu')" class="bg-[#0b5c54] hover:bg-[#0e746a] border border-teal-700 text-white px-2 sm:px-2.5 py-1.5 rounded-xl flex items-center gap-1 sm:gap-1.5 transition cursor-pointer text-[11px] sm:text-xs font-bold leading-none active:scale-95 min-h-[36px]" aria-label="Select Language" aria-expanded="false" aria-haspopup="true">
                     <i class="fas fa-globe text-xs text-teal-300"></i>
                     <span class="current-lang-label hidden sm:inline normal-case tracking-normal">English</span>
                     <i class="fas fa-chevron-down text-[9px] text-teal-300"></i>
                 </button>
-                <div id="product-lang-menu" class="lang-dropdown-menu hidden absolute right-0 top-full mt-1.5 w-40 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 rounded-xl shadow-2xl border border-gray-200 dark:border-teal-800 z-[999999] overflow-hidden text-xs normal-case tracking-normal">
+                <div id="product-lang-menu" class="lang-dropdown-menu hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-40 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 rounded-xl shadow-2xl border border-gray-200 dark:border-teal-800 z-[999999] overflow-hidden text-xs normal-case tracking-normal">
                     <button type="button" data-lang="en" onclick="changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 hover:bg-teal-50 dark:hover:bg-slate-800 border-b border-gray-100 dark:border-slate-800 cursor-pointer font-bold flex items-center justify-between">
                         <span>English</span>
                         <span class="text-[10px] text-teal-600 dark:text-teal-400">EN</span>
@@ -197,24 +197,22 @@
                 </div>
             </div>
 
-
             <!-- Login / Sign In Button (Centered text, no letter overflow) -->
-            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer bg-teal-950/90 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]" title="Account / Sign In" aria-label="Sign In">
+            <button type="button" id="nav-login-btn" onclick="openAuthModal()" class="hover:text-teal-300 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer bg-teal-950/90 border border-teal-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-[11px] sm:text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]" title="Account / Sign In" aria-label="Sign In">
                 <i class="fas fa-user-circle text-sm text-teal-400 shrink-0" id="nav-login-icon"></i>
-                <span id="nav-login-text" class="whitespace-nowrap inline-block leading-none text-center" data-key="nav-login">Sign In</span>
+                <span id="nav-login-text" class="whitespace-nowrap inline-block leading-none text-center max-w-[92px] sm:max-w-none truncate" data-key="nav-login">Sign In</span>
             </button>
 
             <!-- Theme Toggle Button (Navbar) -->
-            <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn" id="nav-theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
+            <button type="button" onclick="toggleEzoneTheme()" class="ezone-theme-toggle-btn shrink-0" id="nav-theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark / Light Mode">
                 <i class="fas fa-moon text-teal-300 theme-toggle-icon"></i>
-                <span class="theme-toggle-text hidden md:inline text-[11px] font-bold">Theme</span>
             </button>
 
             <!-- Cart Trigger -->
-            <a href="cart.html" class="hover:text-amber-400 inline-flex items-center justify-center gap-1.5 text-gray-200 transition cursor-pointer relative bg-teal-900/70 border border-teal-700 px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]">
+            <a href="cart.html" class="hover:text-amber-400 inline-flex items-center justify-center gap-1 sm:gap-1.5 text-gray-200 transition cursor-pointer relative bg-teal-900/70 border border-teal-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl whitespace-nowrap leading-none font-bold text-[11px] sm:text-xs shadow-sm active:scale-95 shrink-0 min-h-[36px]">
                 <i class="fas fa-shopping-cart text-sm text-amber-400 shrink-0"></i>
-                <span class="whitespace-nowrap inline-block leading-none">Cart</span>
-                <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full ml-1 leading-none">0</span>
+                <span class="whitespace-nowrap hidden min-[375px]:inline-block leading-none">Cart</span>
+                <span id="nav-cart-count" class="bg-amber-500 text-cyan-950 font-black text-[10px] min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full ml-0.5 sm:ml-1 leading-none">0</span>
             </a>
         </div>
     </nav>
