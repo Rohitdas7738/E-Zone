@@ -281,8 +281,12 @@
                 customerAddress = "Self Store Pickup at E-ZONE Shop (Bedibhawan, Kataganj)";
             }
 
+            let canonicalServerOrder = null;
             // Server-side authoritative price & stock validation + atomic stock decrement
             try {
+                if (typeof window.ensureEZoneCustomerSession === 'function') {
+                    await window.ensureEZoneCustomerSession();
+                }
                 const idemKey = window.__ezoneCheckoutIdemKey || ('idem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
                 window.__ezoneCheckoutIdemKey = idemKey;
                 const headers = { 'Content-Type': 'application/json' };
@@ -312,23 +316,25 @@
                         }))
                     })
                 });
-                if (serverRes.status === 409) {
-                    const errData = await serverRes.json();
-                    alert(errData.error || 'Some items in your cart are out of stock.');
-                    if (typeof window.syncAuthoritativeCatalog === 'function') window.syncAuthoritativeCatalog();
+                if (!serverRes.ok) {
+                    const errData = await serverRes.json().catch(() => ({}));
+                    alert(errData.error || 'Could not place order on server. Please try again.');
+                    if (serverRes.status === 409 && typeof window.syncAuthoritativeCatalog === 'function') {
+                        window.syncAuthoritativeCatalog();
+                    }
                     return;
                 }
-                if (serverRes.ok) {
-                    const orderResp = await serverRes.json();
-                    window.__ezoneCheckoutIdemKey = null;
-                    if (orderResp.priceChanged && Array.isArray(orderResp.priceChanges) && orderResp.priceChanges.length > 0) {
-                        const summary = orderResp.priceChanges.map(pc => `${pc.name}: ₹${pc.old_price} → ₹${pc.new_price}`).join('\n');
-                        if (typeof window.syncAuthoritativeCatalog === 'function') await window.syncAuthoritativeCatalog();
-                        alert(`Some product prices were updated to the latest store rates:\n${summary}\n\nYour order total has been updated.`);
-                    }
+                const orderResp = await serverRes.json();
+                canonicalServerOrder = orderResp.order || null;
+                window.__ezoneCheckoutIdemKey = null;
+                if (orderResp.priceChanged && Array.isArray(orderResp.priceChanges) && orderResp.priceChanges.length > 0) {
+                    const summary = orderResp.priceChanges.map(pc => `${pc.name}: ₹${pc.old_price} → ₹${pc.new_price}`).join('\n');
+                    if (typeof window.syncAuthoritativeCatalog === 'function') await window.syncAuthoritativeCatalog();
+                    alert(`Some product prices were updated to the latest store rates:\n${summary}\n\nYour order total has been updated.`);
                 }
             } catch (e) {
-                // Static/offline fallback continues smoothly
+                alert('Network error while creating your order. Your order was not placed — please try again.');
+                return;
             }
 
             const ordersUrl = (window.location && /^https?:/i.test(window.location.origin) && !window.location.hostname.includes('127.0.0.1') && !window.location.hostname.includes('localhost'))
@@ -337,6 +343,9 @@
 
             let msg = "⚡ *E-ZONE ELECTRIC — NEW ORDER REQUEST*\n";
             msg += "━━━━━━━━━━━━━━━━━━━━━━\n\n";
+            if (canonicalServerOrder && canonicalServerOrder.id) {
+                msg += `🆔 *Order ID:* ${canonicalServerOrder.id}\n`;
+            }
             msg += "👤 *CUSTOMER & DELIVERY DETAILS*\n";
             msg += `• *Name:* ${customerName}\n`;
             msg += `• *Phone:* ${customerPhone}\n`;
@@ -461,7 +470,9 @@
             try {
                 const currentUser = (typeof getStoredUser === 'function') ? getStoredUser() : ((typeof window.getEZoneUser === 'function') ? window.getEZoneUser() : null);
                 const orderData = {
-                    total: grandTotalWithDelivery,
+                    id: (canonicalServerOrder && canonicalServerOrder.id) || undefined,
+                    status: (canonicalServerOrder && canonicalServerOrder.order_status) || 'confirmed',
+                    total: (canonicalServerOrder && Number(canonicalServerOrder.total_amount)) || grandTotalWithDelivery,
                     items: cart.map(it => ({
                         id: it.id,
                         name: it.name,

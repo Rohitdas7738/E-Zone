@@ -19,19 +19,6 @@
     <link rel="stylesheet" href="css/roxx-ai.css">
     <link rel="stylesheet" href="css/dark-theme.css">
     <script src="js/modules/theme.js"></script>
-    <script>
-        (function () {
-            try {
-                const raw = localStorage.getItem('ezone_auth_user');
-                const user = raw ? JSON.parse(raw) : null;
-                if (!user || (!user.email && !user.name && !user.uid)) {
-                    window.location.replace('login.html?redirect=' + encodeURIComponent('orders.html'));
-                }
-            } catch (e) {
-                window.location.replace('login.html?redirect=' + encodeURIComponent('orders.html'));
-            }
-        })();
-    </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col">
 
@@ -47,7 +34,7 @@
 
             <nav aria-label="Customer Navigation" class="flex items-center gap-1.5 sm:gap-2.5">
                 <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:text-amber-400 transition">
-                    <i class="fas fa-home text-xs"></i><span>Shop</span>
+                    <i class="fas fa-arrow-left text-xs"></i><span>Back to Store</span>
                 </a>
                 <a href="wishlist.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:text-rose-400 transition">
                     <i class="fas fa-heart text-xs"></i><span>Wishlist</span>
@@ -68,7 +55,7 @@
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
         <!-- Page Header -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -83,18 +70,49 @@
                     </span>
                     <span>My Orders</span>
                 </h1>
+                <p id="customer-identity-line" class="text-xs text-slate-500 dark:text-slate-400 mt-1 hidden"></p>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="button" id="orders-refresh-btn" onclick="loadMyOrders()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-teal-800/70 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-teal-600 shadow-xs transition cursor-pointer">
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="orders-refresh-btn" onclick="loadMyOrders(true)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-teal-800/70 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-teal-600 shadow-xs transition cursor-pointer">
                     <i class="fas fa-rotate-right" id="orders-refresh-icon"></i>
                     <span>Refresh</span>
                 </button>
                 <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition">
                     <i class="fas fa-store text-amber-300"></i>
-                    <span>Shop More</span>
+                    <span>Back to Store</span>
                 </a>
             </div>
         </div>
+
+        <!-- Feedback Banner -->
+        <div id="orders-feedback-banner" class="hidden rounded-2xl p-3.5 text-xs font-semibold border" role="status"></div>
+
+        <!-- Auth / Guest Lookup Card (Shown when logged out) -->
+        <section id="guest-lookup-section" class="hidden bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800/70 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h2 class="text-sm font-black text-slate-900 dark:text-white">Please sign in to view your account orders</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sign in with Google or Email to sync orders across all devices, or track a guest order below.</p>
+                </div>
+                <a href="login.html?redirect=orders.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shrink-0">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>Sign In</span>
+                </a>
+            </div>
+            <form id="guest-lookup-form" onsubmit="handleGuestLookup(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                <div>
+                    <label for="guest-order-id" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Order ID</label>
+                    <input type="text" id="guest-order-id" required placeholder="e.g. EZ-A1B2C3..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-teal-600">
+                </div>
+                <div>
+                    <label for="guest-order-phone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Checkout Phone Number</label>
+                    <input type="tel" id="guest-order-phone" required placeholder="10-digit mobile number" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-teal-600">
+                </div>
+                <button type="submit" id="guest-lookup-btn" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-teal-700 hover:bg-slate-800 dark:hover:bg-teal-600 text-white text-xs font-bold cursor-pointer transition min-h-[36px]">
+                    Lookup Guest Order
+                </button>
+            </form>
+        </section>
 
         <!-- Summary Cards -->
         <section aria-label="Order Summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -168,25 +186,44 @@
     <script src="js/modules/auth.js"></script>
     <script src="js/modules/orders.js"></script>
     <script>
+        const MIGRATION_KEY = 'ezone_orders_migration_v2';
+        const CANCELLABLE_STATUSES = new Set(['pending', 'confirmed', 'paid', 'processing']);
+        const ACTIVE_POLL_STATUSES = new Set(['pending', 'confirmed', 'paid', 'processing', 'packed', 'shipped', 'ready_for_pickup']);
         let allOrders = [];
         let filteredOrders = [];
         let activeFilter = 'all';
         let visibleLimit = 10;
+        let activePollTimer = null;
 
         const STATUS_META = {
-            pending:    { label: 'Pending',    icon: 'fa-clock',            cls: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70' },
-            confirmed:  { label: 'Confirmed',  icon: 'fa-check-circle',     cls: 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/70' },
-            paid:       { label: 'Paid',       icon: 'fa-badge-check',      cls: 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800/70' },
-            processing: { label: 'Processing', icon: 'fa-cog',              cls: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70' },
-            packed:     { label: 'Packed',     icon: 'fa-box',              cls: 'bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800/70' },
-            shipped:    { label: 'Shipped',    icon: 'fa-truck-fast',       cls: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/70' },
-            delivered:  { label: 'Delivered',  icon: 'fa-circle-check',     cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70' },
-            cancelled:  { label: 'Cancelled',  icon: 'fa-ban',              cls: 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70' },
-            refunded:   { label: 'Refunded',   icon: 'fa-rotate-left',      cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700' }
+            pending:          { label: 'Pending',          icon: 'fa-clock',        cls: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70' },
+            confirmed:        { label: 'Confirmed',        icon: 'fa-check-circle', cls: 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/70' },
+            paid:             { label: 'Paid',             icon: 'fa-badge-check',  cls: 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800/70' },
+            processing:       { label: 'Processing',       icon: 'fa-cog',          cls: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70' },
+            packed:           { label: 'Packed',           icon: 'fa-box',          cls: 'bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800/70' },
+            shipped:          { label: 'Shipped',          icon: 'fa-truck-fast',   cls: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/70' },
+            ready_for_pickup: { label: 'Ready for Pickup', icon: 'fa-store',        cls: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/70' },
+            delivered:        { label: 'Delivered',        icon: 'fa-circle-check', cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70' },
+            completed:        { label: 'Completed',        icon: 'fa-circle-check', cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70' },
+            cancelled:        { label: 'Cancelled',        icon: 'fa-ban',          cls: 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70' },
+            refunded:         { label: 'Refunded',         icon: 'fa-rotate-left',  cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700' }
         };
 
         function esc(s) {
             return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        function showBanner(msg, type = 'info') {
+            const box = document.getElementById('orders-feedback-banner');
+            if (!box) return;
+            const styles = type === 'error'
+                ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
+                : (type === 'success'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+                    : 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200');
+            box.className = `rounded-2xl p-3.5 text-xs font-semibold border ${styles}`;
+            box.innerHTML = msg;
+            box.classList.remove('hidden');
         }
 
         function formatOrderDate(iso) {
@@ -195,6 +232,72 @@
             if (isNaN(d.getTime())) return String(iso);
             return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' +
                    d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function getCurrentUser() {
+            try {
+                const raw = localStorage.getItem('ezone_auth_user');
+                const u = raw ? JSON.parse(raw) : null;
+                return (u && (u.uid || u.email || u.name)) ? u : null;
+            } catch { return null; }
+        }
+
+        function normalizeLegacyOrder(o) {
+            const items = (Array.isArray(o.items) ? o.items : []).map(it => {
+                const qty = Math.max(1, Number(it.quantity ?? it.qty) || 1);
+                const unit = Number(it.unit_price ?? it.price) || 0;
+                return {
+                    product_id: it.product_id || it.id || '',
+                    name: it.name || 'Product',
+                    brand: it.brand || 'E-ZONE',
+                    image_url: it.image_url || it.image || '',
+                    variant: it.variant || null,
+                    quantity: qty,
+                    unit_price: unit,
+                    line_total: Number(it.line_total ?? (unit * qty)) || 0
+                };
+            });
+            const created = o.created_at || (o.timestamp ? new Date(o.timestamp).toISOString() : new Date().toISOString());
+            return {
+                id: String(o.id || ''),
+                customer_id: o.customer_id || o.userId || null,
+                customer_email: o.customer_email || o.userEmail || null,
+                customer_name: o.customer_name || o.customerName || 'Customer',
+                customer_phone: o.customer_phone || o.customerPhone || '',
+                customer_address: o.customer_address || o.customerAddress || '',
+                fulfillment_type: o.fulfillment_type || ((o.fulfillment || '').toLowerCase().includes('pickup') || o.deliveryType === 'pickup' ? 'pickup' : 'delivery'),
+                payment_method: o.payment_method || o.paymentMethod || 'UPI / WhatsApp',
+                payment_status: o.payment_status || 'pending',
+                order_status: String(o.order_status || o.status || 'pending').toLowerCase(),
+                items,
+                total_amount: Number(o.total_amount ?? o.total) || 0,
+                created_at: created,
+                updated_at: o.updated_at || created,
+                isLocalOnly: true
+            };
+        }
+
+        function getLegacyLocalOrders(user, serverOrderIds) {
+            try {
+                const raw = localStorage.getItem('ezone_order_history');
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+                const uEmail = (user && user.email) ? user.email.toLowerCase().trim() : '';
+                const uId = (user && user.uid) ? String(user.uid) : '';
+                const matched = [];
+                for (const rawOrd of parsed) {
+                    if (!rawOrd || !rawOrd.id || serverOrderIds.has(String(rawOrd.id))) continue;
+                    const oEmail = String(rawOrd.customer_email || rawOrd.userEmail || '').toLowerCase().trim();
+                    const oUid = String(rawOrd.customer_id || rawOrd.userId || '');
+                    const belongs = !user
+                        ? (!oEmail && !oUid)
+                        : ((!oEmail && !oUid) || (uEmail && oEmail === uEmail) || (uId && oUid === uId));
+                    if (belongs) matched.push(normalizeLegacyOrder(rawOrd));
+                }
+                localStorage.setItem(MIGRATION_KEY, '1');
+                return matched;
+            } catch { return []; }
         }
 
         function updateCartBadge() {
@@ -207,13 +310,13 @@
         }
 
         function updateStats(orders) {
-            const activeSet = new Set(['confirmed', 'paid', 'processing', 'packed', 'shipped']);
+            const activeSet = new Set(['confirmed', 'paid', 'processing', 'packed', 'shipped', 'ready_for_pickup']);
             let pending = 0, active = 0, delivered = 0, cancelled = 0;
             for (const o of orders) {
                 const st = String(o.order_status || 'pending').toLowerCase();
                 if (st === 'pending') pending++;
                 else if (activeSet.has(st)) active++;
-                else if (st === 'delivered') delivered++;
+                else if (st === 'delivered' || st === 'completed') delivered++;
                 else if (st === 'cancelled' || st === 'refunded') cancelled++;
             }
             document.getElementById('stat-total').textContent = orders.length;
@@ -238,12 +341,12 @@
         function applyOrderFilters() {
             const q = String(document.getElementById('orders-search-input').value || '').trim().toLowerCase();
             const sort = document.getElementById('orders-sort-select').value;
-            const activeSet = new Set(['pending', 'confirmed', 'paid', 'processing', 'packed', 'shipped']);
+            const activeSet = new Set(['pending', 'confirmed', 'paid', 'processing', 'packed', 'shipped', 'ready_for_pickup']);
 
             filteredOrders = allOrders.filter(o => {
                 const st = String(o.order_status || 'pending').toLowerCase();
                 if (activeFilter === 'active' && !activeSet.has(st)) return false;
-                if (activeFilter === 'delivered' && st !== 'delivered') return false;
+                if (activeFilter === 'delivered' && st !== 'delivered' && st !== 'completed') return false;
                 if (activeFilter === 'cancelled' && st !== 'cancelled' && st !== 'refunded') return false;
                 if (q) {
                     const idMatch = String(o.id || '').toLowerCase().includes(q);
@@ -265,6 +368,57 @@
         function loadMoreOrders() {
             visibleLimit += 10;
             renderOrdersList();
+        }
+
+        async function copyOrderId(orderId) {
+            try {
+                await navigator.clipboard.writeText(orderId);
+                showBanner(`Copied Order ID <strong>${esc(orderId)}</strong> to clipboard.`, 'success');
+            } catch {
+                showBanner(`Order ID: <strong>${esc(orderId)}</strong>`, 'info');
+            }
+        }
+
+        async function cancelOrderFromList(orderId, btnEl) {
+            if (!confirm(`Are you sure you want to cancel order ${orderId}?`)) return;
+            const reason = prompt('Optional cancellation reason:', 'Cancelled by customer') || 'Cancelled by customer';
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Cancelling...'; }
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                    try { const tok = await firebase.auth().currentUser.getIdToken(); if (tok) headers['Authorization'] = `Bearer ${tok}`; } catch {}
+                }
+                const res = await fetch(`/api/customer/orders/${encodeURIComponent(orderId)}/cancel`, {
+                    method: 'POST',
+                    headers,
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ reason })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showBanner(esc(data.error || 'Could not cancel order.'), 'error');
+                    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<i class="fas fa-ban text-[10px]"></i><span>Cancel</span>'; }
+                    return;
+                }
+                showBanner(`Your order <strong>${esc(orderId)}</strong> has been cancelled.`, 'success');
+                await loadMyOrders(false);
+            } catch (e) {
+                showBanner('Network error while cancelling order. Please try again.', 'error');
+                if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<i class="fas fa-ban text-[10px]"></i><span>Cancel</span>'; }
+            }
+        }
+
+        async function reorderFromList(orderId, btnEl) {
+            const ord = allOrders.find(x => x.id === orderId);
+            if (!ord || typeof window.reorderFromServerOrder !== 'function') return;
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Checking stock...'; }
+            const res = await window.reorderFromServerOrder(ord);
+            updateCartBadge();
+            if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<i class="fas fa-redo text-[10px]"></i><span>Reorder</span>'; }
+            const msg = (res.ok ? `Added ${res.addedCount} item(s) to cart at current store prices. ` : '') +
+                (res.warnings.length ? res.warnings.map(esc).join(' ') : '') +
+                (res.ok ? ' <a href="cart.html" class="underline font-black ml-1">View Cart →</a>' : '');
+            showBanner(msg || 'No items could be reordered.', res.ok ? 'success' : 'error');
         }
 
         function renderOrdersList() {
@@ -304,7 +458,7 @@
 
             container.innerHTML = slice.map(o => {
                 const stKey = String(o.order_status || 'pending').toLowerCase();
-                const st = STATUS_META[stKey] || { label: stKey, icon: 'fa-circle-info', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+                const st = STATUS_META[stKey] || { label: 'Status update', icon: 'fa-circle-info', cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' };
                 const payKey = String(o.payment_status || 'pending').toLowerCase();
                 const payBadge = payKey === 'paid'
                     ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
@@ -322,44 +476,66 @@
                 }).join('');
 
                 const namesSummary = items.map(it => `${esc(it.name)} × ${Number(it.quantity ?? it.qty) || 1}`).join(', ');
+                const isPickup = o.fulfillment_type === 'pickup';
+                const canCancel = !o.isLocalOnly && CANCELLABLE_STATUSES.has(stKey);
+                const detailHref = o.isGuestLookup
+                    ? `order-details.html?id=${encodeURIComponent(o.id)}&phone=${encodeURIComponent(o.customer_phone || '')}`
+                    : `order-details.html?id=${encodeURIComponent(o.id)}`;
+                const waText = encodeURIComponent(`Hi E-ZONE Electric, I need support for Order ${o.id} (Status: ${o.order_status}).`);
 
                 return `
                     <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-teal-900/60 rounded-2xl p-4 sm:p-5 shadow-2xs hover:border-teal-500/60 transition">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-mono text-xs sm:text-sm font-black text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">${esc(o.id)}</span>
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg border ${st.cls}">
-                                    <i class="fas ${st.icon} text-[10px]" aria-hidden="true"></i>
-                                    <span>${esc(st.label)}</span>
-                                </span>
+                                <button type="button" onclick="copyOrderId('${esc(o.id)}')" class="text-[11px] font-bold text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300 px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Copy Order ID" aria-label="Copy Order ID ${esc(o.id)}">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                ${o.isLocalOnly
+                                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"><i class="fas fa-mobile-screen text-[10px]"></i><span>Saved on this device</span></span>`
+                                    : `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg border ${st.cls}"><i class="fas ${st.icon} text-[10px]" aria-hidden="true"></i><span>${esc(st.label)}</span></span>`}
                                 <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border ${payBadge}">
                                     <span>Payment: ${esc(payKey.toUpperCase())}</span>
                                 </span>
                             </div>
-                            <time class="text-xs font-medium text-slate-500 dark:text-slate-400">${esc(formatOrderDate(o.created_at))}</time>
+                            <div class="text-right text-[11px] text-slate-500 dark:text-slate-400">
+                                <time class="block font-semibold">${esc(formatOrderDate(o.created_at))}</time>
+                                ${o.updated_at && o.updated_at !== o.created_at ? `<span class="text-[10px] opacity-80">Updated: ${esc(formatOrderDate(o.updated_at))}</span>` : ''}
+                            </div>
                         </div>
 
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                             <div class="flex items-start gap-3 min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 shrink-0">${thumbsHtml}</div>
                                 <div class="min-w-0 flex-1">
                                     <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2">${namesSummary || 'Order Items'}</p>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                                         <span><i class="fas fa-cubes text-teal-600 mr-1"></i>${totalQty} item${totalQty === 1 ? '' : 's'}</span>
-                                        <span><i class="fas fa-user text-teal-600 mr-1"></i>${esc(o.customer_name || 'Customer')}</span>
+                                        <span><i class="fas ${isPickup ? 'fa-store' : 'fa-truck'} text-teal-600 mr-1"></i>${isPickup ? 'Store Pickup' : 'Doorstep Delivery'}</span>
                                         <span><i class="fas fa-wallet text-teal-600 mr-1"></i>${esc(o.payment_method || 'UPI / WhatsApp')}</span>
                                     </p>
+                                    ${o.customer_address ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate"><i class="fas fa-map-marker-alt text-rose-500 mr-1"></i>${esc(o.customer_address)}</p>` : ''}
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
-                                <div class="text-left md:text-right">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Order Total</span>
+                            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                <div class="mr-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Amount</span>
                                     <span class="text-lg font-black text-teal-800 dark:text-teal-300">₹${Number(o.total_amount || 0).toLocaleString('en-IN')}</span>
                                 </div>
-                                <a href="order-details.html?id=${encodeURIComponent(o.id)}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition shrink-0">
-                                    <span>View Details</span>
-                                    <i class="fas fa-arrow-right text-[10px]"></i>
+                                ${!o.isLocalOnly ? `
+                                    <a href="${detailHref}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition">
+                                        <i class="fas fa-route text-[10px]"></i><span>Track / Details</span>
+                                    </a>` : ''}
+                                <button type="button" onclick="reorderFromList('${esc(o.id)}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 cursor-pointer transition">
+                                    <i class="fas fa-redo text-[10px]"></i><span>Reorder</span>
+                                </button>
+                                ${canCancel ? `
+                                    <button type="button" onclick="cancelOrderFromList('${esc(o.id)}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs font-bold cursor-pointer transition">
+                                        <i class="fas fa-ban text-[10px]"></i><span>Cancel</span>
+                                    </button>` : ''}
+                                <a href="https://api.whatsapp.com/send?phone=918276969741&text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="Contact Support on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i><span>Support</span>
                                 </a>
                             </div>
                         </div>
@@ -368,56 +544,130 @@
             }).join('');
         }
 
-        async function loadMyOrders() {
-            const container = document.getElementById('orders-list-section');
-            const refreshIcon = document.getElementById('orders-refresh-icon');
-            if (refreshIcon) refreshIcon.classList.add('fa-spin');
+        async function handleGuestLookup(e) {
+            if (e) e.preventDefault();
+            const id = String(document.getElementById('guest-order-id').value || '').trim();
+            const phone = String(document.getElementById('guest-order-phone').value || '').trim();
+            const btn = document.getElementById('guest-lookup-btn');
+            if (!id || !phone) return;
+            if (btn) { btn.disabled = true; btn.textContent = 'Searching...'; }
             try {
-                if (typeof window.ensureEZoneCustomerSession === 'function') {
-                    await window.ensureEZoneCustomerSession();
-                }
-                const headers = {};
-                if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-                    try {
-                        const tok = await firebase.auth().currentUser.getIdToken();
-                        if (tok) headers['Authorization'] = `Bearer ${tok}`;
-                    } catch {}
-                }
-                const res = await fetch('/api/orders/my-orders', {
-                    method: 'GET',
-                    headers,
-                    credentials: 'same-origin',
-                    cache: 'no-store'
-                });
-                if (res.status === 401) {
-                    window.location.replace('login.html?redirect=' + encodeURIComponent('orders.html'));
+                const res = await fetch(`/api/guest/orders/${encodeURIComponent(id)}?phone=${encodeURIComponent(phone)}`, { cache: 'no-store' });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.order) {
+                    showBanner(esc(data.error || 'This order is no longer available or phone did not match.'), 'error');
                     return;
                 }
-                if (!res.ok) {
-                    const errData = await res.json().catch(() => ({}));
-                    throw new Error(errData.error || `Server error (${res.status})`);
-                }
-                const data = await res.json();
-                allOrders = Array.isArray(data.orders) ? data.orders : [];
+                const found = { ...data.order, isGuestLookup: true };
+                const others = allOrders.filter(o => o.id !== found.id);
+                allOrders = [found, ...others];
                 updateStats(allOrders);
                 applyOrderFilters();
+                showBanner(`Found order <strong>${esc(found.id)}</strong>.`, 'success');
+            } catch {
+                showBanner('Network error while looking up guest order.', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Lookup Guest Order'; }
+            }
+        }
+
+        function scheduleActivePolling() {
+            if (activePollTimer) { clearInterval(activePollTimer); activePollTimer = null; }
+            const hasActiveServerOrder = allOrders.some(o => !o.isLocalOnly && ACTIVE_POLL_STATUSES.has(String(o.order_status || '').toLowerCase()));
+            if (hasActiveServerOrder && document.visibilityState === 'visible') {
+                activePollTimer = setInterval(() => {
+                    if (document.visibilityState === 'visible') loadMyOrders(false);
+                }, 30000);
+            }
+        }
+
+        async function loadMyOrders(showSpinner = true) {
+            const container = document.getElementById('orders-list-section');
+            const refreshIcon = document.getElementById('orders-refresh-icon');
+            const guestSection = document.getElementById('guest-lookup-section');
+            const idLine = document.getElementById('customer-identity-line');
+            const user = getCurrentUser();
+
+            if (showSpinner && refreshIcon) refreshIcon.classList.add('fa-spin');
+
+            if (user) {
+                if (guestSection) guestSection.classList.add('hidden');
+                if (idLine) {
+                    idLine.textContent = `${user.name || 'Customer'}${user.email ? ' • ' + user.email : ''}`;
+                    idLine.classList.remove('hidden');
+                }
+            } else {
+                if (guestSection) guestSection.classList.remove('hidden');
+                if (idLine) idLine.classList.add('hidden');
+            }
+
+            try {
+                let serverOrders = [];
+                if (user) {
+                    if (typeof window.ensureEZoneCustomerSession === 'function') {
+                        await window.ensureEZoneCustomerSession();
+                    }
+                    const headers = {};
+                    if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                        try {
+                            const tok = await firebase.auth().currentUser.getIdToken();
+                            if (tok) headers['Authorization'] = `Bearer ${tok}`;
+                        } catch {}
+                    }
+                    const res = await fetch('/api/customer/orders', {
+                        method: 'GET',
+                        headers,
+                        credentials: 'same-origin',
+                        cache: 'no-store'
+                    });
+                    if (res.status === 401) {
+                        if (guestSection) guestSection.classList.remove('hidden');
+                        showBanner('Please sign in to view your orders.', 'info');
+                    } else if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        throw new Error(errData.error || `Server error (${res.status})`);
+                    } else {
+                        const data = await res.json();
+                        serverOrders = Array.isArray(data.orders) ? data.orders : [];
+                    }
+                }
+
+                const serverIds = new Set(serverOrders.map(o => String(o.id)));
+                const legacyOrders = getLegacyLocalOrders(user, serverIds);
+                allOrders = [...serverOrders, ...legacyOrders];
+                if (legacyOrders.length > 0) {
+                    showBanner('Some older orders are available only on this device.', 'info');
+                }
+
+                updateStats(allOrders);
+                applyOrderFilters();
+                scheduleActivePolling();
             } catch (e) {
                 container.innerHTML = `
                     <div class="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 rounded-2xl p-8 text-center">
                         <i class="fas fa-triangle-exclamation text-2xl text-rose-500 mb-2"></i>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Unable to load your orders</h2>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">We could not load your orders. Try again.</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">${esc(e.message || 'Network or database error.')}</p>
-                        <button type="button" onclick="loadMyOrders()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">Try Again</button>
+                        <button type="button" onclick="loadMyOrders(true)" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">Try Again</button>
                     </div>`;
             } finally {
                 if (refreshIcon) refreshIcon.classList.remove('fa-spin');
             }
         }
 
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                loadMyOrders(false);
+            } else if (activePollTimer) {
+                clearInterval(activePollTimer);
+                activePollTimer = null;
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             updateCartBadge();
             if (typeof window.updateNavLoginUI === 'function') window.updateNavLoginUI();
-            loadMyOrders();
+            loadMyOrders(true);
         });
     </script>
 </body>

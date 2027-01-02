@@ -34,8 +34,29 @@ const {
 } = require('../lib/ezone-db');
 
 const VALID_ORDER_STATUSES = new Set([
-  'pending', 'confirmed', 'paid', 'processing', 'packed', 'shipped', 'delivered', 'cancelled', 'refunded'
+  'pending', 'confirmed', 'paid', 'processing', 'packed', 'shipped', 'ready_for_pickup', 'delivered', 'completed', 'cancelled', 'refunded'
 ]);
+const CUSTOMER_CANCELLABLE_STATUSES = new Set(['pending', 'confirmed', 'paid', 'processing']);
+const guestLookupAttempts = new Map();
+
+function checkGuestLookupRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const maxAttempts = 20;
+  const rec = guestLookupAttempts.get(ip);
+  if (!rec || (now - rec.start) > windowMs) {
+    guestLookupAttempts.set(ip, { start: now, count: 1 });
+    return true;
+  }
+  if (rec.count >= maxAttempts) return false;
+  rec.count++;
+  return true;
+}
+
+function normalizePhoneDigits(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length > 10 ? digits.slice(-10) : digits;
+}
 
 function sendJson(res, status, data, extraHeaders = {}) {
   res.statusCode = status;
@@ -402,10 +423,15 @@ async function handleEzoneApiInner(req, res) {
     });
     return {
       id: order.id,
+      customer_id: order.customer_id || null,
+      customer_email: order.customer_email || null,
       customer_name: order.customer_name,
       customer_phone: order.customer_phone,
       customer_address: order.customer_address,
-      delivery_type: order.delivery_type || (String(order.customer_address || '').toLowerCase().includes('pickup') ? 'pickup' : 'delivery'),
+      customer_city: order.customer_city || '',
+      customer_pin: order.customer_pin || '',
+      fulfillment_type: order.fulfillment_type || order.delivery_type || (String(order.customer_address || '').toLowerCase().includes('pickup') ? 'pickup' : 'delivery'),
+      delivery_type: order.delivery_type || order.fulfillment_type || (String(order.customer_address || '').toLowerCase().includes('pickup') ? 'pickup' : 'delivery'),
       payment_method: order.payment_method,
       payment_status: order.payment_status,
       payment_reference: order.payment_reference || null,
@@ -413,18 +439,27 @@ async function handleEzoneApiInner(req, res) {
       items,
       subtotal: order.subtotal ?? order.total_amount,
       delivery_fee: order.delivery_fee ?? 0,
+      cod_fee: order.cod_fee ?? 0,
       discount_amount: order.discount_amount ?? 0,
       total_amount: order.total_amount,
       notes: order.notes || '',
+      cancellation_reason: order.cancellation_reason || null,
+      cancelled_at: order.cancelled_at || null,
+      confirmed_at: order.confirmed_at || null,
+      packed_at: order.packed_at || null,
+      shipped_at: order.shipped_at || null,
+      delivered_at: order.delivered_at || null,
       status_history: Array.isArray(order.status_history) ? order.status_history : [
         { status: order.order_status || 'pending', timestamp: order.created_at }
       ],
+      inventory_processed: !!order.inventory_processed,
+      inventory_restored: !!order.inventory_restored,
       created_at: order.created_at,
       updated_at: order.updated_at
     };
   }
 
-  if (method === 'GET' && pathname === '/api/orders/my-orders') {
+  if (method === 'GET' && (pathname === '/api/orders/my-orders' || pathname === '/api/customer/orders')) {
     const customer = await getAuthenticatedCustomer(req);
     if (!customer) {
       return sendJson(res, 401, { error: 'Authentication required to view your orders.' });
@@ -437,12 +472,12 @@ async function handleEzoneApiInner(req, res) {
     return sendJson(res, 200, { total: mine.length, orders: mine });
   }
 
-  if (method === 'GET' && /^\/api\/orders\/[^/]+$/.test(pathname) && pathname !== '/api/orders/my-orders') {
+  if (method === 'GET' && /^\/api\/(orders|customer\/orders)\/[^/]+$/.test(pathname) && pathname !== '/api/orders/my-orders') {
     const customer = await getAuthenticatedCustomer(req);
     if (!customer) {
       return sendJson(res, 401, { error: 'Authentication required to view order details.' });
     }
-    const orderId = decodeURIComponent(pathname.slice('/api/orders/'.length));
+    const orderId = decodeURIComponent(pathname.split('/').pop());
     const db = readDbSync();
     const order = (db.orders || []).find(o => o.id === orderId);
     if (!order) {
@@ -452,6 +487,24 @@ async function handleEzoneApiInner(req, res) {
       return sendJson(res, 403, { error: 'You do not have permission to view this order.' });
     }
     return sendJson(res, 200, { order: enrichOrderForCustomer(order, db.products) });
+  }
+
+  if (method === 'GET' && /^\/api\/guest\/orders\/[^/]+$/.test(pathname)) {
+    const ip = getClientIp(req);
+    if (!checkGuestLookupRateLimit(ip)) {
+      return sendJson(res, 429, { error: 'Too many order lookup attempts. Please try again later.' });
+    }
+    const orderId = decodeURIComponent(pathname.slice('/api/guest/orders/'.length));
+    const phoneParam = normalizePhoneDigits(parsedUrl.searchParams.get('phone') || '');
+    if (!phoneParam || phoneParam.length < 10) {
+      return sendJson(res, 400, { error: 'A valid 10-digit phone number is required for guest order lookup.' });
+    }
+    const db = readDbSync();
+    const order = (db.orders || []).find(o => o.id === orderId);
+    if (!order || normalizePhoneDigits(order.customer_phone) !== phoneParam) {
+      return sendJson(res, 404, { error: 'Order not found for that Order ID and phone number.' });
+    }
+    return sendJson(res, 200, { order: enrichOrderForCustomer(order, db.products), guestLookup: true });
   }
 
   // ================================================================
@@ -520,6 +573,9 @@ async function handleEzoneApiInner(req, res) {
         validatedItems.push({
           product_id: prod.id,
           name: prod.name,
+          brand: prod.brand || 'E-ZONE',
+          image: prod.image_url || prod.image || '',
+          variant: reqItem.variant ? String(reqItem.variant).slice(0, 80) : null,
           quantity: reqQty,
           unit_price: unitPrice,
           line_total: Math.round(unitPrice * reqQty * 100) / 100
@@ -527,9 +583,13 @@ async function handleEzoneApiInner(req, res) {
         totalAmount += unitPrice * reqQty;
       }
 
-      totalAmount = Math.round(totalAmount * 100) / 100;
+      const itemsSubtotal = Math.round(totalAmount * 100) / 100;
+      const deliveryFee = Math.max(0, Number(body.delivery_fee) || 0);
+      const codFee = Math.max(0, Number(body.cod_fee) || 0);
+      totalAmount = Math.round((itemsSubtotal + deliveryFee + codFee) * 100) / 100;
       const now = new Date().toISOString();
       const initialStatus = confirmNow ? (body.payment_status === 'paid' ? 'paid' : 'confirmed') : 'pending';
+      const fulfillmentType = (body.fulfillment_type || body.delivery_type) === 'pickup' ? 'pickup' : 'delivery';
       const order = {
         id: String(body.order_id || newId('EZ').toUpperCase()),
         customer_id: authCustomer ? authCustomer.uid : null,
@@ -537,17 +597,27 @@ async function handleEzoneApiInner(req, res) {
         customer_name: String(body.customer_name || (authCustomer && authCustomer.name) || 'Customer').slice(0, 120),
         customer_phone: String(body.customer_phone || '').slice(0, 30),
         customer_address: String(body.customer_address || '').slice(0, 400),
-        delivery_type: body.delivery_type === 'pickup' ? 'pickup' : 'delivery',
+        customer_city: String(body.customer_city || '').slice(0, 80),
+        customer_pin: String(body.customer_pin || '').slice(0, 16),
+        fulfillment_type: fulfillmentType,
+        delivery_type: fulfillmentType,
         payment_method: String(body.payment_method || 'UPI / WhatsApp').slice(0, 60),
         payment_reference: body.payment_reference ? String(body.payment_reference).slice(0, 100) : null,
         notes: body.notes ? String(body.notes).slice(0, 300) : '',
         items: validatedItems,
-        subtotal: totalAmount,
-        delivery_fee: 0,
+        subtotal: itemsSubtotal,
+        delivery_fee: deliveryFee,
+        cod_fee: codFee,
         discount_amount: 0,
         total_amount: totalAmount,
         payment_status: body.payment_status === 'paid' ? 'paid' : 'pending',
         order_status: initialStatus,
+        confirmed_at: confirmNow ? now : null,
+        packed_at: null,
+        shipped_at: null,
+        delivered_at: null,
+        cancelled_at: null,
+        cancellation_reason: null,
         status_history: [{ status: initialStatus, timestamp: now }],
         inventory_processed: false,
         inventory_processed_at: null,
@@ -573,14 +643,15 @@ async function handleEzoneApiInner(req, res) {
     return sendJson(res, result.status, result.body);
   }
 
-  if (method === 'POST' && /^\/api\/orders\/[^/]+\/(confirm|cancel|refund)$/.test(pathname)) {
+  if (method === 'POST' && (/^\/api\/orders\/[^/]+\/(confirm|cancel|refund)$/.test(pathname) || /^\/api\/customer\/orders\/[^/]+\/cancel$/.test(pathname))) {
     const parts = pathname.split('/');
-    const orderId = decodeURIComponent(parts[3]);
-    const action = parts[4];
+    const isCustomerCancelRoute = pathname.startsWith('/api/customer/orders/');
+    const orderId = decodeURIComponent(isCustomerCancelRoute ? parts[4] : parts[3]);
+    const action = isCustomerCancelRoute ? 'cancel' : parts[4];
     let body = {};
     try { body = await readJsonBody(req); } catch (e) {}
 
-    const adminSess = getAuthenticatedAdmin(req);
+    const adminSess = isCustomerCancelRoute ? null : getAuthenticatedAdmin(req);
     const authCustomer = action === 'cancel' ? await getAuthenticatedCustomer(req) : null;
     if (action === 'cancel' && !adminSess && !authCustomer) {
       return sendJson(res, 401, { error: 'Authentication required to cancel an order.' });
@@ -593,8 +664,11 @@ async function handleEzoneApiInner(req, res) {
       if (action === 'confirm') {
         const decRes = applyOrderStockDecrement(db, order, 'order_confirm', `Order ${order.id} confirmed`);
         if (!decRes.ok) return { status: decRes.status, body: decRes };
+        const now = new Date().toISOString();
         if (order.order_status === 'pending') order.order_status = 'confirmed';
+        if (!order.confirmed_at) order.confirmed_at = now;
         if (body.payment_status === 'paid') order.payment_status = 'paid';
+        order.updated_at = now;
         writeDb(db);
         return { status: 200, body: { order, alreadyProcessed: decRes.alreadyProcessed } };
       }
@@ -604,18 +678,22 @@ async function handleEzoneApiInner(req, res) {
           if (!customerOwnsOrder(authCustomer, order)) {
             return { status: 403, body: { error: 'You do not have permission to cancel this order.' } };
           }
-          if (!['pending', 'confirmed'].includes(String(order.order_status || '').toLowerCase())) {
-            return { status: 409, body: { error: `Order cannot be cancelled once it is ${order.order_status}.` } };
+          const curStatus = String(order.order_status || '').toLowerCase();
+          if (!CUSTOMER_CANCELLABLE_STATUSES.has(curStatus)) {
+            return { status: 409, body: { error: `This order cannot be cancelled once it is ${order.order_status}.` } };
           }
         }
-        const restRes = applyOrderStockRestore(db, order, 'cancellation', adminSess ? 'admin_cancel' : 'customer_cancel', body.reason || `Order ${order.id} cancelled`);
+        const reasonText = String(body.reason || `Order ${order.id} cancelled`).slice(0, 240);
+        const restRes = applyOrderStockRestore(db, order, 'cancellation', adminSess ? 'admin_cancel' : 'customer_cancel', reasonText);
         const now = new Date().toISOString();
         order.order_status = 'cancelled';
+        order.cancelled_at = order.cancelled_at || now;
+        order.cancellation_reason = reasonText;
         order.updated_at = now;
         if (!Array.isArray(order.status_history)) order.status_history = [{ status: 'pending', timestamp: order.created_at }];
         order.status_history.push({ status: 'cancelled', timestamp: now });
         writeDb(db);
-        return { status: 200, body: { order, alreadyRestored: restRes.alreadyRestored } };
+        return { status: 200, body: { order: enrichOrderForCustomer(order, db.products), alreadyRestored: restRes.alreadyRestored } };
       }
 
       if (action === 'refund') {
@@ -1339,6 +1417,11 @@ async function handleEzoneApiInner(req, res) {
 
         const now = new Date().toISOString();
         order.order_status = newStatus;
+        if (newStatus === 'confirmed' && !order.confirmed_at) order.confirmed_at = now;
+        if (newStatus === 'packed' && !order.packed_at) order.packed_at = now;
+        if ((newStatus === 'shipped' || newStatus === 'ready_for_pickup') && !order.shipped_at) order.shipped_at = now;
+        if ((newStatus === 'delivered' || newStatus === 'completed') && !order.delivered_at) order.delivered_at = now;
+        if (newStatus === 'cancelled' && !order.cancelled_at) order.cancelled_at = now;
         order.updated_at = now;
         if (!Array.isArray(order.status_history)) order.status_history = [{ status: 'pending', timestamp: order.created_at || now }];
         order.status_history.push({ status: newStatus, timestamp: now });

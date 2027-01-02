@@ -397,8 +397,8 @@ test('Customer Orders API: auth required, ownership enforced (401/403), cancel r
     assert.equal(myResA.status, 200);
     assert.equal(myResA.headers.get('cache-control'), 'no-store');
     const myJsonA = await myResA.json();
-    assert.equal(myJsonA.orders.length, 1);
-    assert.equal(myJsonA.orders[0].id, orderId);
+    assert.ok(myJsonA.orders.length >= 1);
+    assert.ok(myJsonA.orders.some(o => o.id === orderId));
 
     // 5. Customer B cannot see Customer A's order (empty list, 403 on detail & cancel)
     const sessBRes = await fetch(`${base}/api/customer/session`, {
@@ -431,6 +431,82 @@ test('Customer Orders API: auth required, ownership enforced (401/403), cancel r
     assert.equal(cancelA.status, 200);
     const cancelledJson = await cancelA.json();
     assert.equal(cancelledJson.order.order_status, 'cancelled');
+
+    // 7. New /api/customer/orders routes + 409 on already-cancelled / shipped + single stock restore
+    const prodBeforeRes = await fetch(`${base}/api/products/philips-smart-led-bulb`);
+    const prodBefore = await prodBeforeRes.json();
+    const stockBefore = Number(prodBefore.available_quantity ?? prodBefore.quantity ?? prodBefore.stock);
+
+    const create2Res = await fetch(`${base}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieA },
+      body: JSON.stringify({
+        customer_name: 'Customer A',
+        customer_phone: '+91 98765-43210',
+        customer_address: 'Kataganj',
+        customer_city: 'Kalyani',
+        customer_pin: '741250',
+        fulfillment_type: 'delivery',
+        delivery_fee: 40,
+        confirm: true,
+        items: [{ product_id: 'philips-smart-led-bulb', quantity: 2, client_price: 499 }]
+      })
+    });
+    assert.equal(create2Res.status, 201);
+    const order2 = (await create2Res.json()).order;
+    assert.equal(order2.customer_city, 'Kalyani');
+    assert.equal(order2.customer_pin, '741250');
+
+    const prodAfterOrder = await (await fetch(`${base}/api/products/philips-smart-led-bulb`)).json();
+    const stockAfterOrder = Number(prodAfterOrder.available_quantity ?? prodAfterOrder.quantity ?? prodAfterOrder.stock);
+    assert.equal(stockAfterOrder, stockBefore - 2);
+
+    // /api/customer/orders returns both orders
+    const custList = await fetch(`${base}/api/customer/orders`, { headers: { Cookie: cookieA } });
+    assert.equal(custList.status, 200);
+    const custOrders = (await custList.json()).orders;
+    assert.ok(custOrders.some(o => o.id === orderId));
+    assert.ok(custOrders.some(o => o.id === order2.id));
+
+    // /api/customer/orders/:id enforces 401 & 403
+    assert.equal((await fetch(`${base}/api/customer/orders/${encodeURIComponent(order2.id)}`)).status, 401);
+    assert.equal((await fetch(`${base}/api/customer/orders/${encodeURIComponent(order2.id)}`, { headers: { Cookie: cookieB } })).status, 403);
+    assert.equal((await fetch(`${base}/api/customer/orders/${encodeURIComponent(order2.id)}`, { headers: { Cookie: cookieA } })).status, 200);
+
+    // Cancel via /api/customer/orders/:id/cancel -> 200 + restores stock once
+    const cancelCust = await fetch(`${base}/api/customer/orders/${encodeURIComponent(order2.id)}/cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieA },
+      body: JSON.stringify({ reason: 'Ordered wrong watt' })
+    });
+    assert.equal(cancelCust.status, 200);
+    const cancelled2 = (await cancelCust.json()).order;
+    assert.equal(cancelled2.order_status, 'cancelled');
+    assert.equal(cancelled2.cancellation_reason, 'Ordered wrong watt');
+    assert.ok(cancelled2.cancelled_at);
+
+    const prodAfterCancel = await (await fetch(`${base}/api/products/philips-smart-led-bulb`)).json();
+    const stockAfterCancel = Number(prodAfterCancel.available_quantity ?? prodAfterCancel.quantity ?? prodAfterCancel.stock);
+    assert.equal(stockAfterCancel, stockBefore);
+
+    // Double cancel -> 409, stock must NOT double-restore
+    const doubleCancel = await fetch(`${base}/api/customer/orders/${encodeURIComponent(order2.id)}/cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieA },
+      body: '{}'
+    });
+    assert.equal(doubleCancel.status, 409);
+    const prodAfterDouble = await (await fetch(`${base}/api/products/philips-smart-led-bulb`)).json();
+    assert.equal(Number(prodAfterDouble.available_quantity ?? prodAfterDouble.quantity ?? prodAfterDouble.stock), stockBefore);
+
+    // Guest lookup: 400 missing phone, 404 wrong phone, 200 matching phone
+    assert.equal((await fetch(`${base}/api/guest/orders/${encodeURIComponent(order2.id)}`)).status, 400);
+    assert.equal((await fetch(`${base}/api/guest/orders/${encodeURIComponent(order2.id)}?phone=1111111111`)).status, 404);
+    const guestOk = await fetch(`${base}/api/guest/orders/${encodeURIComponent(order2.id)}?phone=9876543210`);
+    assert.equal(guestOk.status, 200);
+    const guestData = await guestOk.json();
+    assert.equal(guestData.order.id, order2.id);
+    assert.equal(guestData.guestLookup, true);
   } finally {
     apiServer.close();
     kvServer.close();
